@@ -47,7 +47,7 @@ namespace MXMortem
             return fights.TryGetValue(kind, out var ff) ? ff : (fights.TryGetValue("omega", out var fo) ? fo : new Fight());
         }
 
-        public float SCARE_LEN { get { return sFight != null ? sFight.len : 3.8f; } }
+        public float SCARE_LEN { get { return sFight != null ? sFight.len + sIntroLen : 3.8f; } }
         public float sKnock { get { return sFight != null ? sFight.knock : 1.8f; } }
         public float sFlash, sDark;     // read by DrawDeath
 
@@ -260,8 +260,11 @@ namespace MXMortem
             sLight = fl;
             MX.SetLayer(sArms.gameObject, 2);
             MakeHurtTextures();
-            Sfx.Play("scream", kind == "hush" ? 0.35f : 1f, kind == "pup" ? 1.6f : 1f);
-            Sfx.Play("slam", 0.8f);
+            if (!sDidIntro)   // the cinematic snap already played the sting; don't double it
+            {
+                Sfx.Play("scream", kind == "hush" ? 0.35f : 1f, kind == "pup" ? 1.6f : 1f);
+                Sfx.Play("slam", 0.8f);
+            }
             StruggleTick(0f);
         }
 
@@ -690,6 +693,7 @@ namespace MXMortem
             if (player != null && player.cam != null) { player.cam.transform.localPosition = sCamLocal0; player.cam.fieldOfView = sFov0; }
             AudioListener.volume = sVol0;
             sHitStop = 0f;
+            Time.timeScale = 1f;
             if (sGrip != null) { Destroy(sGrip.gameObject); sGrip = null; }
             sFlash = 0f; sDark = 0f; sGrabDark = 0f;
             sSplats.Clear();

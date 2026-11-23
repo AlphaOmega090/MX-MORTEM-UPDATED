@@ -840,6 +840,8 @@ namespace MXMortem
             Box(new Rect(0, 0, w, h), new Color(0.05f, 0, 0, 0.95f));
             Lbl(new Rect(0, h * 0.12f, w, 80), "CAUGHT", sBig, new Color(0.9f, 0.15f, 0.2f));
             Lbl(new Rect(0, h * 0.12f + 80, w, 40), deathWhy, sMid, Color.white);
+            if (sBeat != null && !string.IsNullOrEmpty(sBeat.move))
+                Lbl(new Rect(0, h * 0.12f + 118, w, 30), sBeat.move, new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = true }, new Color(0.9f, 0.55f, 0.55f, 0.85f));
             var dd = J.D(MXData.Story["DEATH"]);
             if (J.Has(dd, deathKind))
             {

@@ -284,7 +284,7 @@ namespace MXMortem
             parts = new List<string>();
             toys = 0; fuses = 0; tapes = 0; bone = false;
             clock = 0f; nightT = 0f; blackoutT = 0f; dread = 0f;
-            chaseMode = false; trapDone = false; allasCallT = 0f;
+            chaseMode = false; trapDone = false; allasCallT = 0f; scareArea = "";
             officeShut = false; officePower = 100f; officeVisitT = 30f; officeWarn = "";
             ui = ""; msg = ""; sub = "";
             for (int x = 0; x < level.W; x++) for (int y = 0; y < level.H; y++) level.dynBlock[x, y] = false;
@@ -447,7 +447,7 @@ namespace MXMortem
                 case "dead":
                     deadT += dt;
                     shake = Mathf.Max(0f, shake - dt);
-                    if (scare != null) StruggleTick(deadT);
+                    TickDeathScare(deadT);
                     if (deadT > SCARE_LEN && scare != null) { StruggleEnd(); Destroy(scare); scare = null; }
                     if (deadT > SCARE_LEN + 0.2f && (Inp.Down(K.R) || Inp.Down(K.Enter) || Inp.Down(K.Space))) RestartFromCheckpoint();
                     return;
@@ -685,16 +685,15 @@ namespace MXMortem
                 new Vector3(0, kind == "pup" ? -0.75f : (kind == "exceller" ? -2.75f : (kind == "omega" ? -3.65f : (kind == "aagar" ? -2.95f : (kind == "kabob" ? -2.3f : (kind == "teacher" || kind == "snicker" ? -3.3f : -2.05f))))), kind == "pup" ? 0.75f : (kind == "omega" ? 1.65f : (kind == "aagar" ? 1.4f : (kind == "kabob" ? 1.2f : (kind == "teacher" || kind == "snicker" ? 1.5f : 1.05f)))));
             scare.transform.localRotation = Quaternion.Euler(0, 180, 0);
             MXModel.Build(kind, scare.transform, 1f, null);
-            var orig = scare.GetComponentInChildren<OmegaRig>();
-            if (orig != null) orig.Scare(); // Omega: red glitch screen, cracked glass, lunge
             var l = scare.AddComponent<Light>();
             l.type = LightType.Point;
             l.range = 4f;
             l.intensity = 3f;
             l.color = MXModel.EyeColor(kind);
             MX.SetLayer(scare, 2);
-            shake = 0.3f;
-            StruggleStart(kind);   // you fight it... and lose (Struggle.cs)
+            // cinematic set-up first: stillness, then the snap (ScareDirector.cs), then the fight
+            BeginScare(kind);
+            if (!sIntro) StruggleStart(kind);
         }
 
         Dictionary<string, object> SaveCheckpoint()
