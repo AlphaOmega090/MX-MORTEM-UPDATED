@@ -398,6 +398,7 @@ namespace MXMortem
                     Vector3 op = MX.W(ot);
                     float ceil = level.Ceil(ot);
                     Vector3 look = V(39.5f, 30f, 0f) - op; look.y = 0; if (look.sqrMagnitude < 0.01f) look = Vector3.back; look.Normalize();
+                    ChaseAlarm.Create(cinRoot, op, ceil, look);   // Mimic-style doorway and alarm wash for the chase
                     GameObject cover = null; bool clang = false;
                     var b = S(2.8f, op + look * 7f + Vector3.up * 1.5f, op + Vector3.up * (ceil * 0.6f), op + look * 6.5f + Vector3.up * 1.3f, op + Vector3.up * 0.4f);
                     b.on = () => { cover = MX.Prim(PrimitiveType.Cube, cinRoot, op + Vector3.up * (ceil - 0.08f), new Vector3(1.3f, 0.06f, 1.3f), MX.Mat(new Color(0.55f, 0.56f, 0.6f), 0.6f, 0f, 0.8f)); Sfx.Play("knock", 0.9f); };

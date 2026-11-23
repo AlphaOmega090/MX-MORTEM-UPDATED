@@ -22,6 +22,9 @@ namespace MXMortem
         public OmegaRig rig;
         public MXFeet feet; // the real 3D Omega, if loaded
         float bob;
+        Vector3 moveDir, dirVel;   // damped steering: 90-degree grid corners become arcs, not snaps
+        Vector3 prevFacing;
+        float leanV;               // smoothed body roll into the turn
 
         // MX Sudden
         public float stare, flee, hop = 2f;
@@ -127,6 +130,7 @@ namespace MXMortem
             e.kind = kind;
             e.target = go.transform.position;
             e.lastPos = go.transform.position;
+            e.prevFacing = go.transform.forward;
             e.model = new GameObject("body").transform;
             e.model.SetParent(go.transform, false);
             e.head = MXModel.Build(kind, e.model, kind == "pup" ? 1.1f : 1f, null);
@@ -523,14 +527,22 @@ namespace MXMortem
             d.y = 0f;
             float ml = d.magnitude;
             if (ml < 0.25f) { pi++; return; }
-            Vector3 step = d / ml * Mathf.Min(spd * dt, ml);
+            Vector3 wantDir = d / ml;
+            // Damped steering: grid waypoints no longer snap the heading 90 degrees. Heavy MXs
+            // swing their weight round slowly, skittery ones turn almost immediately.
+            float steer = Mathf.Lerp(0.30f, 0.07f, Mathf.Clamp01(prof.turnRate / 620f));
+            if (moveDir.sqrMagnitude < 0.01f) moveDir = wantDir;
+            moveDir = Vector3.SmoothDamp(moveDir, wantDir, ref dirVel, steer, Mathf.Infinity, dt);
+            moveDir.y = 0f;
+            if (moveDir.sqrMagnitude < 0.0001f) moveDir = wantDir; else moveDir.Normalize();
+            Vector3 step = moveDir * Mathf.Min(spd * dt, ml);
             // never walk into a tile that has just been shut (the office shutter, puzzle doors, chase gates):
             // the path was planned while it was open, so stop and plan again
             var cur = MX.Tile(p);
             var ahead = MX.Tile(p + d / ml * 0.7f);
             if (ahead != cur && Level.I.InB(ahead) && Level.I.dynBlock[ahead.x, ahead.y]) { path.Clear(); pi = 0; repath = 0f; return; }
             transform.position = p + step;
-            Quaternion want = Quaternion.LookRotation(d);
+            Quaternion want = Quaternion.LookRotation(moveDir);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, want, prof.turnRate * (state == "chase" ? 1f : 0.6f) * dt);   // a steady turn, never a snap
             stuck += dt;
             if (stuck > 1.5f)
@@ -546,6 +558,15 @@ namespace MXMortem
 
         void Animate(float spd, float dt)
         {
+            // the visual body rolls slightly into the turn while the collider stays upright
+            if (model != null && dt > 0f)
+            {
+                float rate = Vector3.SignedAngle(prevFacing, transform.forward, Vector3.up) / dt;
+                float wantLean = Mathf.Clamp(-rate * 0.045f, -8f, 8f);
+                leanV = Mathf.Lerp(leanV, wantLean, 1f - Mathf.Exp(-dt * 6f));
+                model.localRotation = Quaternion.Euler(0f, 0f, leanV);
+                prevFacing = transform.forward;
+            }
             if (rig != null)
             {
                 // real animations instead of the placeholder bobbing

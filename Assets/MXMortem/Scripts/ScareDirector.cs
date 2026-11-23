@@ -23,6 +23,45 @@ namespace MXMortem
             public string sting = "stinger", cue = "scream", move = "";
         }
 
+        // The Mimic animatronic chase, condensed from the six-beat reference breakdown:
+        // doorway stare, eye whip, raised arms in the dark, red alert, face close-up, final rush.
+        // One global profile; each MX keeps its own model, eye colour and sting from its ScareBeat.
+        class MimicBeat
+        {
+            public bool on;
+            public float stare, whip, dark, alert, flash, rush;
+            public float dist, shake, eyes, fov, roll;
+            public string sting;
+            public float Total { get { return stare + whip + dark + alert + flash + rush; } }
+        }
+
+        static MimicBeat mimic;
+        static MimicBeat Mimic()
+        {
+            if (mimic != null) return mimic;
+            mimic = new MimicBeat();
+            var ta = Resources.Load<TextAsset>("Omega/mx_scare_beats");
+            if (ta == null) return mimic;
+            var d = J.D(MiniJson.Parse(ta.text));
+            if (d == null || !d.TryGetValue("mimic", out var mv)) return mimic;
+            var o = J.D(mv);
+            if (o == null) return mimic;
+            mimic.on = J.GF(o, "on", 0f) > 0.5f;
+            mimic.stare = J.GF(o, "stare", 1.1f);
+            mimic.whip = J.GF(o, "whip", 0.55f);
+            mimic.dark = J.GF(o, "dark", 0.85f);
+            mimic.alert = J.GF(o, "alert", 0.65f);
+            mimic.flash = J.GF(o, "flash", 0.7f);
+            mimic.rush = J.GF(o, "rush", 0.45f);
+            mimic.dist = J.GF(o, "dist", 7.5f);
+            mimic.shake = J.GF(o, "shake", 1.35f);
+            mimic.eyes = J.GF(o, "eyes", 2.4f);
+            mimic.fov = J.GF(o, "fov", 16f);
+            mimic.roll = J.GF(o, "roll", 14f);
+            mimic.sting = J.GS(o, "sting", "stinger");
+            return mimic;
+        }
+
         static Dictionary<string, ScareBeat> beats;
         static ScareBeat BeatFor(string key)
         {
@@ -103,6 +142,13 @@ namespace MXMortem
         Light sEyeLight;
         Color sAreaTint = Color.clear;   // the room colours the stare: furnace amber, greenhouse green, stage gold...
 
+        // Mimic chase sequence state (layered on top of the existing scare for every MX)
+        MimicBeat mb;
+        bool mimicMode;
+        int mStep;
+        float mT0, mT1, mT2, mT3, mT4, mT5;
+        OmegaRig mRig;
+
         // Called by Die() instead of starting the fight straight away.
         void BeginScare(string kind)
         {
@@ -145,6 +191,22 @@ namespace MXMortem
             sEyeLight = scare != null ? scare.GetComponent<Light>() : null;
             sEyeL0 = sEyeLight != null ? sEyeLight.intensity : 0f;
 
+            // the Mimic chase can layer over every MX: same six camera beats, the MX's own face.
+            var mm = Mimic();
+            mimicMode = mm != null && mm.on;
+            if (mimicMode)
+            {
+                mb = mm;
+                mStep = 0;
+                mT0 = mb.stare; mT1 = mT0 + mb.whip; mT2 = mT1 + mb.dark;
+                mT3 = mT2 + mb.alert; mT4 = mT3 + mb.flash; mT5 = mT4 + mb.rush;
+                sIntroLen = mT5;
+                sFarMon = player.transform.position + sFwd * mb.dist + Vector3.up * sBeat.height;
+                mRig = scare != null ? scare.GetComponentInChildren<OmegaRig>() : null;
+                if (mRig != null) mRig.SetRed(true);
+                if (sEyeLight != null) sEyeLight.color = new Color(1f, 0.12f, 0.16f);
+            }
+
             // the monster is placed in WORLD space: the camera is about to whip around underneath it
             if (scare != null)
             {
@@ -162,7 +224,11 @@ namespace MXMortem
             // early while dead, so it has to be applied here (this also fixes the existing fight).
             if (sHitStop > 0f) { sHitStop -= Time.unscaledDeltaTime; Time.timeScale = Mathf.Clamp(sHitStop / 0.08f, 0.06f, 1f); }
             else Time.timeScale = 1f;
-            if (sIntro) TickScareIntro(t);
+            if (sIntro)
+            {
+                if (mimicMode) TickMimic(t);
+                else TickScareIntro(t);
+            }
             else if (scare != null) StruggleTick(t - sIntroLen);
         }
 
@@ -228,6 +294,157 @@ namespace MXMortem
                 punch * b.roll * 4f + (Mathf.PerlinNoise(Time.time * 24f * f, 1.7f) - 0.5f) * 7f * sh);
             player.cam.fieldOfView = Mathf.Lerp(sFovBase - 5f, sFovBase + b.fov, punch) + sh * 2f;
             if (r >= 1f) FinishIntro();
+        }
+
+        // Six beats from the Mimic reference: doorway stare, eye whip, raised arms in the dark,
+        // red alert, huge glowing face, final rush. Compressed to ~4.3s so play keeps flowing.
+        void TickMimic(float t)
+        {
+            if (scare == null || player == null || player.cam == null || mb == null) { FinishIntro(); return; }
+            var cam = player.cam.transform;
+            Vector3 fwd = sFwd, right = sRightS;
+            float eye = mb.eyes;
+
+            // 1. DOORWAY STARE - far away, dead still, one red eye burning, slow camera creep
+            if (t < mT0)
+            {
+                float u = mT0 > 0f ? Mathf.Clamp01(t / mT0) : 1f;
+                float s = Sm(u);
+                cam.position = sFarEye + Vector3.up * (Mathf.Sin(t * 2.1f) * 0.01f) + fwd * (s * 0.42f);
+                cam.rotation = sRot0 * Quaternion.Euler(Mathf.Sin(t * 1.4f) * 0.3f, Mathf.Sin(t * 0.9f) * 0.45f, -s * mb.roll * 0.12f);
+                player.cam.fieldOfView = Mathf.Lerp(sFovBase, sFovBase - 6f, s);
+                scare.transform.position = sFarMon + Vector3.up * Mathf.Sin(t * 1.7f) * 0.025f + fwd * (s * s * 0.55f);
+                scare.transform.rotation = Quaternion.LookRotation(-fwd) * Quaternion.Euler(0f, Mathf.Sin(t * 1.1f) * 1.5f, 0f);
+                scare.transform.localScale = Vector3.one;
+                if (sEyeLight != null) sEyeLight.intensity = Mathf.Lerp(sEyeL0, sEyeL0 * (1f + eye * 2f) + 2f * eye, s);
+                sAreaTint = Color.Lerp(new Color(0.06f, 0.42f, 0.22f, 0.13f), new Color(0.62f, 0.26f, 0.03f, 0.10f), s);
+                AudioListener.volume = sVolBase * Mathf.Lerp(1f, 0.24f, s);
+                sMuffle = s;
+                sStareHeartT -= Time.deltaTime;
+                if (sStareHeartT <= 0f) { Sfx.Play("heart", 0.28f + s * 0.4f, 0.72f + s * 0.12f); sStareHeartT = Mathf.Lerp(0.9f, 0.44f, s); }
+                return;
+            }
+
+            // 2. FIRST CONTACT - whip onto one eye, stinger, hit-stop, cracked screen
+            if (t < mT1)
+            {
+                float u = mb.whip > 0f ? Mathf.Clamp01((t - mT0) / mb.whip) : 1f;
+                if (mStep < 2)
+                {
+                    mStep = 2;
+                    Sfx.Play(string.IsNullOrEmpty(mb.sting) ? sBeat.sting : mb.sting, 1f, Random.Range(0.94f, 1.06f));
+                    if (!string.IsNullOrEmpty(sBeat.cue)) Sfx.Play(sBeat.cue, 0.8f, 1f);
+                    sFlash = 0.55f;
+                    shake = Mathf.Max(shake, mb.shake);
+                    sJoltV += new Vector3(mb.shake * 24f, -mb.shake * 12f, mb.shake * 10f);
+                    sHitStop = 0.045f;
+                    if (mRig != null) mRig.Scare();
+                    AudioListener.volume = sVolBase;
+                }
+                float p = Sm(u);
+                Vector3 face = sFarMon - fwd * 0.85f + right * 0.22f + Vector3.up * 0.35f;
+                scare.transform.position = Vector3.Lerp(sFarMon, face, p);
+                scare.transform.rotation = Quaternion.LookRotation((sFarEye - scare.transform.position).normalized, Vector3.up);
+                cam.position = Vector3.Lerp(sFarEye + fwd * 0.42f, face - fwd * 1.35f + right * 0.18f, p);
+                cam.rotation = sRot0 * Quaternion.Euler(-p * 8f, -p * 16f, p * mb.roll * 1.6f);
+                player.cam.fieldOfView = Mathf.Lerp(sFovBase - 6f, sFovBase - 13f, p);
+                if (sEyeLight != null) sEyeLight.intensity = sEyeL0 * (1f + eye * 3.2f) + 3f * eye;
+                sAreaTint = Color.Lerp(new Color(0.08f, 0.5f, 0.3f, 0.13f), new Color(0.1f, 0.2f, 0.75f, 0.2f), p);
+                sMuffle = 0f;
+                return;
+            }
+
+            // 3. DARK ROOM - arms raised in a blue doorway, then it closes in through warm light
+            if (t < mT2)
+            {
+                float u = mb.dark > 0f ? Mathf.Clamp01((t - mT1) / mb.dark) : 1f;
+                if (mStep < 3) { mStep = 3; if (mRig != null) mRig.Once("Roar", 1.25f, 0.55f); Sfx.Play("creak", 0.55f, 0.7f); }
+                float p = Sm(u);
+                Vector3 far = sFarMon + right * 1.6f + Vector3.up * 0.15f;
+                Vector3 near = sNearMon + right * 0.35f;
+                scare.transform.position = Vector3.Lerp(far, near, p * p);
+                scare.transform.rotation = Quaternion.LookRotation((sFarEye - scare.transform.position).normalized, Vector3.up);
+                scare.transform.localScale = Vector3.one * Mathf.Lerp(1f, 1.08f, p);
+                cam.position = sFarEye + fwd * (0.35f + p * 0.25f) + Vector3.up * Mathf.Sin(t * 9f) * 0.012f;
+                cam.rotation = sRot0 * Quaternion.Euler(-4f - p * 5f, Mathf.Lerp(10f, -6f, p), Mathf.Lerp(-9f, 5f, p));
+                player.cam.fieldOfView = Mathf.Lerp(sFovBase - 11f, sFovBase - 3f, p);
+                if (sEyeLight != null) sEyeLight.intensity = sEyeL0 * (1f + eye * 3.6f) + 3.5f * eye;
+                sAreaTint = Color.Lerp(new Color(0.05f, 0.03f, 0.2f, 0.42f), new Color(0.85f, 0.35f, 0.05f, 0.16f), p);
+                return;
+            }
+
+            // 4. RED ALERT - alarm wash, crouched by a lit window, camera tilts up to the ceiling
+            if (t < mT3)
+            {
+                float u = mb.alert > 0f ? Mathf.Clamp01((t - mT2) / mb.alert) : 1f;
+                if (mStep < 4) { mStep = 4; Sfx.Play("tone0", 0.5f, 1.4f); shake = Mathf.Max(shake, mb.shake * 0.8f); }
+                if (u > 0.72f && mStep < 5) { mStep = 5; Sfx.Play("stinger", 0.65f, 0.8f); sFlash = Mathf.Max(sFlash, 0.4f); }
+                float tilt = Mathf.Sin(u * Mathf.PI);
+                scare.transform.position = sNearMon + right * 1.05f - Vector3.up * 0.32f;
+                scare.transform.rotation = Quaternion.LookRotation((sFarEye - scare.transform.position).normalized, Vector3.up);
+                scare.transform.localScale = Vector3.one * 1.06f;
+                cam.position = sFarEye + fwd * 0.5f + Vector3.up * (Mathf.Sin(t * 11f) * 0.02f);
+                cam.rotation = sRot0 * Quaternion.Euler(-tilt * 34f, tilt * 12f, tilt * 10f * mb.roll / 14f);
+                player.cam.fieldOfView = sFovBase + tilt * 7f;
+                if (sEyeLight != null) sEyeLight.intensity = sEyeL0 * (1f + eye * 3f) + 3f * eye;
+                sAreaTint = new Color(0.62f, 0.015f, 0.02f, 0.32f);
+                return;
+            }
+
+            // 5. FACE CLOSE-UP - full red flash, huge eyes, jaw and camera shaking at peak intensity
+            if (t < mT4)
+            {
+                float u = mb.flash > 0f ? Mathf.Clamp01((t - mT3) / mb.flash) : 1f;
+                if (mStep < 6)
+                {
+                    mStep = 6;
+                    sFlash = 1f;
+                    shake = Mathf.Max(shake, mb.shake * 1.4f);
+                    sJoltV += new Vector3(-mb.shake * 18f, mb.shake * 16f, mb.shake * 12f);
+                    Sfx.Play("whoosh", 0.9f, 0.85f);
+                    if (mRig != null) mRig.Once("Attack", 0.9f, 0.5f);
+                }
+                float p = Sm(u);
+                float sh = (1f - p * 0.45f) * mb.shake;
+                scare.transform.position = sNearMon + Vector3.up * 0.15f + right * Mathf.Sin(t * 17f) * 0.05f;
+                scare.transform.rotation = Quaternion.LookRotation((sFarEye - scare.transform.position).normalized, Vector3.up);
+                scare.transform.localScale = Vector3.one * Mathf.Lerp(1.12f, 1.3f, p);
+                cam.position = sFarEye + fwd * 0.75f + new Vector3(
+                    (Mathf.PerlinNoise(Time.time * 31f, 1.1f) - 0.5f) * 0.16f * sh,
+                    (Mathf.PerlinNoise(2.3f, Time.time * 29f) - 0.5f) * 0.16f * sh, 0f);
+                cam.rotation = sRot0 * Quaternion.Euler(Mathf.Sin(t * 26f) * 3f * sh, Mathf.Sin(t * 19f) * 4f * sh,
+                    Mathf.Sin(t * 33f) * 6f * sh + p * mb.roll * 0.5f);
+                player.cam.fieldOfView = sFovBase + mb.fov * p + sh * 2f;
+                if (sEyeLight != null) sEyeLight.intensity = sEyeL0 * (1f + eye * 4.5f) + 5f * eye;
+                sAreaTint = new Color(0.85f, 0.03f, 0.03f, Mathf.Lerp(0.4f, 0.22f, p));
+                return;
+            }
+
+            // 6. FINAL RUSH - it fills the frame edges, then the existing death fight takes over
+            {
+                float u = mb.rush > 0f ? Mathf.Clamp01((t - mT4) / mb.rush) : 1f;
+                if (mStep < 7)
+                {
+                    mStep = 7;
+                    Sfx.Play(string.IsNullOrEmpty(mb.sting) ? "stinger" : mb.sting, 1f, 0.9f);
+                    sHitStop = 0.04f;
+                    shake = Mathf.Max(shake, mb.shake * 1.5f);
+                }
+                float p = Sm(u);
+                scare.transform.position = Vector3.Lerp(sNearMon + right * 0.75f, sNearMon + fwd * 0.35f, p);
+                scare.transform.rotation = Quaternion.LookRotation((sFarEye - scare.transform.position).normalized, Vector3.up);
+                scare.transform.localScale = Vector3.one * Mathf.Lerp(1.3f, 1.45f, p);
+                cam.position = sFarEye + fwd * (0.75f + p * 0.5f);
+                cam.rotation = sRot0 * Quaternion.Euler(p * 6f, p * -8f, p * mb.roll);
+                player.cam.fieldOfView = sFovBase + mb.fov + p * 6f;
+                if (sEyeLight != null) sEyeLight.intensity = sEyeL0 * (1f + eye * 5f) + 6f * eye;
+                sAreaTint = new Color(0.32f, 0.005f, 0.01f, 0.42f);
+                if (t >= mT5)
+                {
+                    scare.transform.localScale = Vector3.one;   // Struggle repositions the transform
+                    FinishIntro();
+                }
+            }
         }
 
         void FinishIntro()

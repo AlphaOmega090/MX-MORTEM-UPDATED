@@ -240,6 +240,7 @@ namespace MXMortem
             AreaDressing.Build(this);
             Outdoors.Build(this);
             RoomDetail.Build(this);
+            SetDressing.Build(this);
             Grand.Build(this);
             BuildLamps();
             BuildLockers();
