@@ -542,6 +542,7 @@ namespace MXMortem
                 if (enemies[i] != null) enemies[i].Tick(dt);
             }
             if (state != "play") return;
+            TickLockerTension(dt);
             UpdatePDoors(false);
             UpdateOffice(dt);
             RunEvents();
@@ -552,7 +553,7 @@ namespace MXMortem
             bannerT = Mathf.Max(0f, bannerT - dt);
             allasCallT = Mathf.Max(0f, allasCallT - dt);
             CheckExit(dt);
-            if (ghost != null) { ghostT -= dt; if (ghostT <= 0f) { Destroy(ghost); ghost = null; } }
+            TickPeek(dt);
         }
 
         void UpdateAtmosphere(float dt)
@@ -1661,9 +1662,7 @@ namespace MXMortem
                 ghost.transform.rotation = Quaternion.LookRotation(-fwd);
                 MXModel.Build(kind, ghost.transform, 1f, null);
                 MX.SetLayer(ghost, 2);
-                ghostT = 0.9f;
-                Sfx.Play("stinger", 1f);
-                Shake(0.3f);
+                PeekStare();   // hold still first, then sting and lunge (ScareDirector.cs)
                 return;
             }
         }
