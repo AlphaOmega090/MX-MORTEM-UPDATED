@@ -393,6 +393,7 @@ namespace MXMortem
             if (sSleeve != null) sSleeve.color = Color.Lerp(new Color(0.09f, 0.1f, 0.13f), new Color(0.2f, 0.02f, 0.03f), sHurt * 0.6f);
             Sfx.Play(how == "stick" ? "knock" : "slam", 1f, how == "stick" ? 0.55f : (how == "claw" ? 1.5f : 1.0f));
             if (how == "claw") Sfx.Play("whoosh", 0.8f, 1.6f);
+            if (sRig != null) sRig.Express(final ? "scream" : "claw");   // the MX reacts with its whole body, not just camera shake
             if (final) { Sfx.Play("scream", 1f, sKind == "pup" ? 1.6f : 0.85f); Sfx.Play("stomp", 1f, 0.5f); sDeadBeat = true; }
         }
 

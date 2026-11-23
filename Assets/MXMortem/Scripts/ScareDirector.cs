@@ -148,6 +148,7 @@ namespace MXMortem
         int mStep;
         float mT0, mT1, mT2, mT3, mT4, mT5;
         OmegaRig mRig;
+        // sRig lives in Struggle.cs (same partial Game class) - it drives expressive poses through every beat
 
         // Called by Die() instead of starting the fight straight away.
         void BeginScare(string kind)
@@ -173,7 +174,7 @@ namespace MXMortem
             if (sBeat.stare <= 0f)
             {
                 var r = scare != null ? scare.GetComponentInChildren<OmegaRig>() : null;
-                if (r != null) r.Scare();
+                if (r != null) { r.Scare(); r.Express("lunge"); }
                 sIntro = false; sIntroLen = 0f; sDidIntro = false; return;
             }
 
@@ -190,6 +191,8 @@ namespace MXMortem
             sStareHeartT = 0f; sVolBase = AudioListener.volume;
             sEyeLight = scare != null ? scare.GetComponent<Light>() : null;
             sEyeL0 = sEyeLight != null ? sEyeLight.intensity : 0f;
+            sRig = scare != null ? scare.GetComponentInChildren<OmegaRig>() : null;
+            if (sRig != null) sRig.Express("stare");   // totally still at first, arms bolt straight
 
             // the Mimic chase can layer over every MX: same six camera beats, the MX's own face.
             var mm = Mimic();
@@ -202,7 +205,7 @@ namespace MXMortem
                 mT3 = mT2 + mb.alert; mT4 = mT3 + mb.flash; mT5 = mT4 + mb.rush;
                 sIntroLen = mT5;
                 sFarMon = player.transform.position + sFwd * mb.dist + Vector3.up * sBeat.height;
-                mRig = scare != null ? scare.GetComponentInChildren<OmegaRig>() : null;
+                mRig = sRig;
                 if (mRig != null) mRig.SetRed(true);
                 if (sEyeLight != null) sEyeLight.color = new Color(1f, 0.12f, 0.16f);
             }
@@ -266,7 +269,7 @@ namespace MXMortem
             {
                 sSnap = true;
                 var rig = scare.GetComponentInChildren<OmegaRig>();
-                if (rig != null) rig.Scare();                      // face rips into the grin, jaw opens
+                if (rig != null) { rig.Scare(); rig.Express("whip"); }   // face rips into the grin, arm snaps out
                 Sfx.Play(string.IsNullOrEmpty(b.sting) ? "stinger" : b.sting, 1f, Random.Range(0.94f, 1.06f));
                 if (!string.IsNullOrEmpty(b.cue)) Sfx.Play(b.cue, deathKind == "hush" ? 0.35f : 0.85f, deathKind == "tick" ? 1.5f : 1f);
                 sFlash = 0.65f;
@@ -276,6 +279,7 @@ namespace MXMortem
                 AudioListener.volume = sVolBase;
             }
             float r = b.rush > 0f ? Mathf.Clamp01((t - b.stare) / b.rush) : 1f;
+            if (sRig != null) sRig.Express(r < 0.45f ? "whip" : (r < 0.75f ? "claw" : "lunge"));
             float punch = Sm(r);                                   // accelerate into the face
             float decay = 1f - Sm(Mathf.Clamp01((r - 0.55f) / 0.45f)) * 0.55f;
             var cam = player.cam.transform;
@@ -310,6 +314,7 @@ namespace MXMortem
             {
                 float u = mT0 > 0f ? Mathf.Clamp01(t / mT0) : 1f;
                 float s = Sm(u);
+                if (mRig != null) mRig.Express(u > 0.68f ? "lurch" : "stare");   // holds, then begins to lurch
                 cam.position = sFarEye + Vector3.up * (Mathf.Sin(t * 2.1f) * 0.01f) + fwd * (s * 0.42f);
                 cam.rotation = sRot0 * Quaternion.Euler(Mathf.Sin(t * 1.4f) * 0.3f, Mathf.Sin(t * 0.9f) * 0.45f, -s * mb.roll * 0.12f);
                 player.cam.fieldOfView = Mathf.Lerp(sFovBase, sFovBase - 6f, s);
@@ -338,7 +343,7 @@ namespace MXMortem
                     shake = Mathf.Max(shake, mb.shake);
                     sJoltV += new Vector3(mb.shake * 24f, -mb.shake * 12f, mb.shake * 10f);
                     sHitStop = 0.045f;
-                    if (mRig != null) mRig.Scare();
+                    if (mRig != null) { mRig.Scare(); mRig.Express("whip"); }
                     AudioListener.volume = sVolBase;
                 }
                 float p = Sm(u);
@@ -360,6 +365,7 @@ namespace MXMortem
                 float u = mb.dark > 0f ? Mathf.Clamp01((t - mT1) / mb.dark) : 1f;
                 if (mStep < 3) { mStep = 3; if (mRig != null) mRig.Once("Roar", 1.25f, 0.55f); Sfx.Play("creak", 0.55f, 0.7f); }
                 float p = Sm(u);
+                if (mRig != null) mRig.Express(p < 0.55f ? "raised" : "reach");   // arms overhead, then out toward you
                 Vector3 far = sFarMon + right * 1.6f + Vector3.up * 0.15f;
                 Vector3 near = sNearMon + right * 0.35f;
                 scare.transform.position = Vector3.Lerp(far, near, p * p);
@@ -380,6 +386,7 @@ namespace MXMortem
                 if (mStep < 4) { mStep = 4; Sfx.Play("tone0", 0.5f, 1.4f); shake = Mathf.Max(shake, mb.shake * 0.8f); }
                 if (u > 0.72f && mStep < 5) { mStep = 5; Sfx.Play("stinger", 0.65f, 0.8f); sFlash = Mathf.Max(sFlash, 0.4f); }
                 float tilt = Mathf.Sin(u * Mathf.PI);
+                if (mRig != null) mRig.Express(u < 0.72f ? "crouch" : "scream");
                 scare.transform.position = sNearMon + right * 1.05f - Vector3.up * 0.32f;
                 scare.transform.rotation = Quaternion.LookRotation((sFarEye - scare.transform.position).normalized, Vector3.up);
                 scare.transform.localScale = Vector3.one * 1.06f;
@@ -405,6 +412,7 @@ namespace MXMortem
                     if (mRig != null) mRig.Once("Attack", 0.9f, 0.5f);
                 }
                 float p = Sm(u);
+                if (mRig != null) mRig.Express(p < 0.5f ? "scream" : "claw");   // jaw wide, then fingers raking the screen
                 float sh = (1f - p * 0.45f) * mb.shake;
                 scare.transform.position = sNearMon + Vector3.up * 0.15f + right * Mathf.Sin(t * 17f) * 0.05f;
                 scare.transform.rotation = Quaternion.LookRotation((sFarEye - scare.transform.position).normalized, Vector3.up);
@@ -431,6 +439,7 @@ namespace MXMortem
                     shake = Mathf.Max(shake, mb.shake * 1.5f);
                 }
                 float p = Sm(u);
+                if (mRig != null) mRig.Express("lunge");
                 scare.transform.position = Vector3.Lerp(sNearMon + right * 0.75f, sNearMon + fwd * 0.35f, p);
                 scare.transform.rotation = Quaternion.LookRotation((sFarEye - scare.transform.position).normalized, Vector3.up);
                 scare.transform.localScale = Vector3.one * Mathf.Lerp(1.3f, 1.45f, p);
@@ -449,6 +458,7 @@ namespace MXMortem
 
         void FinishIntro()
         {
+            if (sRig != null) sRig.Express("grab");   // the fight starts with both hands already reaching for you
             sIntro = false;
             AudioListener.volume = sVolBase;
             sMuffle = 0f;

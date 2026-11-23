@@ -43,6 +43,10 @@ namespace MXMortem
         float blinkT = 3f, glanceT = 2f, staticT = 6f, talkT, faceT;
         GameObject cracks;
 
+        // Expressive horror poses: retargeted Humanoid muscles layered on top of whatever clip is playing.
+        Expression expr; float exprW, exprPhase;
+        HumanPose exprPose; float[] exprMuscles;
+
         PlayableGraph graph;
         AnimationMixerPlayable mix;
         readonly List<AnimationClipPlayable> ps = new List<AnimationClipPlayable>();
@@ -204,6 +208,172 @@ namespace MXMortem
                 float want = transform.position.y + footY;
                 meshT.position += Vector3.up * (want - LowestFoot());
             }
+        }
+
+        // -------------------------------------------------------------------------------------------
+        // EXPRESSIVE POSES. The clips give us the walk / attack cycle; these muscles give us the acting:
+        // arms thrown overhead, a clawing reach, a crouch, a snapped head, fingers splayed wide.
+        // Humanoid muscles are rig-independent, so the same pose reads on Omega, the sheet MXs and Aagar.
+        class Expression
+        {
+            public string name;
+            public float[] m;          // NaN = leave the animated value alone
+            public float shake;        // size of the never-still horror twitch
+            public float speed;
+        }
+
+        static Dictionary<string, int> muscleIndex;
+        static Dictionary<string, Expression> expressions;
+
+        static int MI(string name)
+        {
+            if (muscleIndex == null)
+            {
+                muscleIndex = new Dictionary<string, int>();
+                for (int i = 0; i < HumanTrait.MuscleCount; i++) muscleIndex[HumanTrait.MuscleName[i]] = i;
+            }
+            int v;
+            return muscleIndex.TryGetValue(name, out v) ? v : -1;
+        }
+
+        static Expression P(string name, float shake, float speed, params object[] kv)
+        {
+            var e = new Expression { name = name, shake = shake, speed = speed, m = new float[HumanTrait.MuscleCount] };
+            for (int i = 0; i < e.m.Length; i++) e.m[i] = float.NaN;
+            for (int i = 0; i + 1 < kv.Length; i += 2)
+            {
+                string k = kv[i] as string;
+                if (k == null || !(kv[i + 1] is float)) continue;
+                int mi = MI(k);
+                if (mi >= 0) e.m[mi] = (float)kv[i + 1];
+            }
+            return e;
+        }
+
+        static void InitExpressions()
+        {
+            if (expressions != null) return;
+            expressions = new Dictionary<string, Expression>();
+            const string LA = "Left Arm Down-Up", RA = "Right Arm Down-Up";
+            const string LF = "Left Arm Front-Back", RF = "Right Arm Front-Back";
+            const string LS = "Left Forearm Stretch", RS = "Right Forearm Stretch";
+            const string LH = "Left Hand Down-Up", RH = "Right Hand Down-Up";
+
+            expressions["clear"] = P("clear", 0f, 1f);
+            expressions["idle"] = P("idle", 0.12f, 1f,
+                LA, -0.48f, RA, -0.48f, LF, 0.10f, RF, 0.10f, LS, 0.62f, RS, 0.62f,
+                "Left Shoulder Down-Up", -0.1f, "Right Shoulder Down-Up", -0.1f, "Head Nod Down-Up", 0.08f);
+            // the long still stare before he moves: arms bolt straight, only the eyes alive
+            expressions["stare"] = P("stare", 0.045f, 1f,
+                LA, -0.68f, RA, -0.68f, LF, 0.02f, RF, 0.02f, LS, 0.12f, RS, 0.12f,
+                "Left Arm Twist In-Out", -0.15f, "Right Arm Twist In-Out", 0.15f,
+                "Head Tilt Left-Right", 0.14f, "Spine Front-Back", -0.06f);
+            expressions["lurch"] = P("lurch", 0.5f, 1.25f,
+                LA, 0.12f, RA, -0.3f, LF, 0.85f, RF, -0.28f, LS, 0.28f, RS, 0.65f,
+                "Chest Front-Back", 0.45f, "Spine Front-Back", 0.3f, "Head Nod Down-Up", -0.22f);
+            // a single arm WHIPS up and out at the camera; the head follows a frame late
+            expressions["whip"] = P("whip", 0.95f, 1.7f,
+                RA, 0.9f, RF, 0.95f, RS, 0.08f, RH, 0.6f,
+                LA, -0.25f, LF, -0.2f, LS, 0.4f,
+                "Chest Twist Left-Right", 0.5f, "Head Turn Left-Right", -0.32f, "Head Nod Down-Up", -0.3f);
+            expressions["raised"] = P("raised", 0.3f, 1f,
+                LA, 1f, RA, 1f, LF, 0.12f, RF, 0.12f, LS, 0.22f, RS, 0.22f,
+                LH, 0.45f, RH, 0.45f, "Head Nod Down-Up", 0.42f, "Chest Front-Back", -0.18f);
+            expressions["reach"] = P("reach", 0.75f, 1.35f,
+                LA, 0.42f, RA, 0.42f, LF, 1f, RF, 1f, LS, 0.04f, RS, 0.04f,
+                LH, -0.4f, RH, -0.4f, "Chest Front-Back", 0.42f, "Head Nod Down-Up", 0.3f,
+                "Left Index 1 Stretched", 0.8f, "Right Index 1 Stretched", 0.8f);
+            expressions["claw"] = P("claw", 1f, 1.8f,
+                LA, 0.72f, RA, 0.72f, LF, 0.75f, RF, 0.75f, LS, 0.72f, RS, 0.72f,
+                LH, 0.8f, RH, 0.8f, "Spine Front-Back", 0.25f, "Head Nod Down-Up", -0.35f,
+                "Left Index 1 Stretched", -0.9f, "Right Index 1 Stretched", -0.9f,
+                "Left Middle 1 Stretched", -0.9f, "Right Middle 1 Stretched", -0.9f);
+            expressions["crouch"] = P("crouch", 0.18f, 0.9f,
+                "Left Upper Leg Front-Back", 0.9f, "Right Upper Leg Front-Back", 0.9f,
+                "Left Lower Leg Stretch", 0.95f, "Right Lower Leg Stretch", 0.95f,
+                "Left Foot Up-Down", -0.45f, "Right Foot Up-Down", -0.45f,
+                "Spine Front-Back", 0.6f, "Chest Front-Back", 0.3f,
+                LA, -0.25f, RA, -0.25f, LF, -0.4f, RF, -0.4f, LS, 0.9f, RS, 0.9f,
+                "Head Nod Down-Up", 0.62f);
+            expressions["scream"] = P("scream", 1f, 1.9f,
+                LA, 0.78f, RA, 0.78f, LF, 0.62f, RF, 0.62f, LS, 0.7f, RS, 0.7f,
+                LH, 0.7f, RH, 0.7f, "Head Nod Down-Up", -0.85f, "Neck Nod Down-Up", -0.3f,
+                "Chest Front-Back", -0.35f, "Spine Front-Back", -0.12f);
+            expressions["lunge"] = P("lunge", 0.9f, 1.6f,
+                LA, 0.35f, RA, 0.35f, LF, 1f, RF, 1f, LS, 0.08f, RS, 0.08f,
+                "Left Arm Twist In-Out", -0.45f, "Right Arm Twist In-Out", 0.45f,
+                "Chest Front-Back", 0.62f, "Spine Front-Back", 0.45f, "Head Nod Down-Up", -0.28f);
+            expressions["grab"] = P("grab", 0.65f, 1.5f,
+                LA, 0.2f, RA, 0.2f, LF, 1f, RF, 1f, LS, 0.45f, RS, 0.45f,
+                "Left Arm Twist In-Out", 0.65f, "Right Arm Twist In-Out", 0.65f,
+                "Left Hand In-Out", -0.6f, "Right Hand In-Out", 0.6f,
+                "Left Index 1 Stretched", -0.85f, "Right Index 1 Stretched", -0.85f,
+                "Chest Front-Back", 0.35f);
+            expressions["point"] = P("point", 0.22f, 1f,
+                RA, 0.3f, RF, 1f, RS, 0.03f, RH, -0.25f,
+                LA, 0.75f, LF, 0.1f, LS, 0.55f, "Chest Twist Left-Right", -0.35f,
+                "Head Tilt Left-Right", 0.22f);
+            expressions["hang"] = P("hang", 0.2f, 0.8f,
+                LA, -0.85f, RA, -0.85f, LF, -0.1f, RF, -0.1f, LS, 0.15f, RS, 0.15f,
+                "Head Nod Down-Up", 0.35f, "Spine Front-Back", -0.15f);
+            expressions["climb"] = P("climb", 0.45f, 1.3f,
+                LA, 1f, LF, 0.35f, LS, 0.18f, RA, 0.25f, RF, 0.1f, RS, 0.8f,
+                "Left Upper Leg Front-Back", 0.6f, "Right Upper Leg Front-Back", 0.25f,
+                "Chest Twist Left-Right", -0.25f);
+            expressions["stomp"] = P("stomp", 0.4f, 1.2f,
+                "Right Upper Leg Front-Back", 0.95f, "Right Lower Leg Stretch", 0.55f,
+                "Left Arm Down-Up", 0.55f, "Right Arm Down-Up", -0.35f,
+                "Left Arm Front-Back", -0.25f, "Right Arm Front-Back", 0.35f, "Chest Front-Back", 0.2f);
+            expressions["crawl"] = P("crawl", 0.32f, 1.1f,
+                "Spine Front-Back", 0.9f, "Chest Front-Back", 0.35f,
+                "Left Upper Leg Front-Back", 0.45f, "Right Upper Leg Front-Back", 0.45f,
+                "Left Lower Leg Stretch", 0.85f, "Right Lower Leg Stretch", 0.85f,
+                LF, 0.65f, RF, 0.65f, LS, 0.3f, RS, 0.3f, "Head Nod Down-Up", 0.65f);
+        }
+
+        // Set an expressive pose by name; the crossfade is handled in ApplyExpression.
+        public void Express(string name)
+        {
+            if (string.IsNullOrEmpty(name)) name = "clear";
+            InitExpressions();
+            Expression e;
+            if (!expressions.TryGetValue(name, out e)) return;
+            if (expr != e && (name == "whip" || name == "scream" || name == "lunge" || name == "point")) exprPhase = Random.Range(0f, 6f);
+            expr = e;
+        }
+        public string ExpressName { get { return expr != null ? expr.name : ""; } }
+
+        // Called at the top of LateUpdate: after the playable graph has posed the bones, before head
+        // tracking / jaw / recoil add their own layer. The pose is an additive muscle overlay, so the
+        // walk / attack clips keep playing underneath and the character never locks into a statue.
+        void ApplyExpression()
+        {
+            float dt = Time.deltaTime;
+            exprW = Mathf.MoveTowards(exprW, expr != null && expr.name != "clear" ? 1f : 0f, dt * (exprW < 0.5f ? 7f : 3.5f));
+            if (exprW < 0.002f || hph == null || anim == null || !anim.enabled || !graph.IsValid() || posed)
+            {
+                if (exprW < 0.002f) { expr = null; exprW = 0f; }
+                return;
+            }
+            if (exprMuscles == null || exprMuscles.Length != HumanTrait.MuscleCount)
+            {
+                exprMuscles = new float[HumanTrait.MuscleCount];
+                exprPose.muscles = exprMuscles;
+            }
+            hph.GetHumanPose(ref exprPose);
+            float t = Time.time * (expr != null ? expr.speed : 1f) + exprPhase;
+            float sh = expr != null ? expr.shake * exprW : 0f;
+            // a stepped Perlin component makes the small movements click like servos instead of breathing smoothly
+            float step = (Mathf.PerlinNoise(Mathf.Floor(t * 7f) * 0.31f, exprPhase) - 0.5f) * 2f;
+            for (int i = 0; i < exprMuscles.Length; i++)
+            {
+                float target = expr != null ? expr.m[i] : float.NaN;
+                if (float.IsNaN(target)) continue;
+                float j = sh * (0.62f * Mathf.Sin(t * (1.9f + (i % 7) * 0.37f) + i * 0.7f) + 0.38f * step);
+                target = Mathf.Clamp(target + j, -1f, 1f);
+                exprMuscles[i] = Mathf.Lerp(exprMuscles[i], target, exprW);
+            }
+            hph.SetHumanPose(ref exprPose);
         }
 
         float LowestFoot()
@@ -771,6 +941,7 @@ namespace MXMortem
 
         void LateUpdate()
         {
+            ApplyExpression();   // act with the whole body first; head/jaw/recoil layer on top below
             // looks around when searching for you
             float target = mode == "search" ? Mathf.Sin(Time.time * 2f) * 50f : 0f;
             headYaw = Mathf.Lerp(headYaw, target, Time.deltaTime * 4f);
