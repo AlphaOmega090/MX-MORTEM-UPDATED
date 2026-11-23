@@ -1,0 +1,3 @@
+Poppins by Indian Type Foundry (https://github.com/itfoundry/Poppins)
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+The font may be used, embedded and redistributed with the game.

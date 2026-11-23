@@ -1,0 +1,519 @@
+// MX Mortem - Omega 090's real 3D model (made in Blender) with Mixamo animations played through Unity's Humanoid retargeting.
+// Falls back to the old primitive placeholder if the model files are missing from Resources/Omega.
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
+
+namespace MXMortem
+{
+    public class OmegaRig : MonoBehaviour
+    {
+        const float HEIGHT = 4.0f; // 8 ft even when hunched over (10 ft stood fully upright)
+        static readonly string[] CLIPS = { "Run", "Roar", "JumpAttack", "Climb", "Sneak" };
+
+        public Animator anim;
+        public Transform head;
+        Renderer screenR;
+        Material screenM;
+        Texture2D calmTex, redTex, crackTex, atlas;
+        public bool asleep;
+        public bool reaching;        // Aagar: one arm stretched out, grabbing for you while he runs
+        public Vector3 reachTarget;
+        float reachW;
+        public bool friendly;   // on display / not switched on yet: stands tall and still, smiling (like Huggy in the lobby)
+        HumanPoseHandler hph;
+        HumanPose restPose;
+        bool posed, hasRest;
+        Transform meshT;
+        Vector3 meshHome;
+        float footY;   // height of the lowest foot bone above his feet origin in the bind pose
+        int face = -1, rest;
+        readonly List<int> seq = new List<int>();
+        float blinkT = 3f, glanceT = 2f, staticT = 6f, talkT, faceT;
+        GameObject cracks;
+
+        PlayableGraph graph;
+        AnimationMixerPlayable mix;
+        readonly List<AnimationClipPlayable> ps = new List<AnimationClipPlayable>();
+        readonly Dictionary<string, int> idx = new Dictionary<string, int>();
+        float[] w;
+        int cur = -1;
+        float oneShotT;
+        bool wasChase, red, scared;
+        float headYaw, glitchT;
+        string mode = "";
+
+        // Builds Omega under parent (feet at the parent's origin, facing +Z). Returns the head bone, or null if the model isn't there.
+        // kind: "omega" (Omega 090) or "aagar" (the beagle) - both share the same humanoid rig and animations
+        public static Transform Build(Transform parent, float scale, string kind = "omega")
+        {
+            // the other MXs built from turnaround sheets: model + texture name, and height in metres
+            string other = kind == "aagar" ? "Aagar" : kind == "kabob" ? "Kabob" : null;
+            bool dog = other != null;
+            float height = kind == "aagar" ? 3.4f : kind == "kabob" ? 2.75f : HEIGHT;   // Aagar 11 ft, Kabob 9 ft
+            var prefab = Resources.Load<GameObject>(dog ? "Omega/" + other + "_Rigged" : "Omega/Omega090_Rigged");
+            if (prefab == null) return null;
+            bool still = parent != null && parent.name == "omega_cutout"; // the cardboard standee doesn't move
+
+            var root = new GameObject("model_omega").transform;
+            root.SetParent(parent, false);
+            root.localScale = Vector3.one * scale;
+            var inst = Instantiate(prefab, root, false);
+            inst.name = "omega_mesh";
+
+            var an = inst.GetComponent<Animator>();
+            if (an == null) an = inst.AddComponent<Animator>();
+            an.applyRootMotion = false;
+            an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+
+            // face +Z: point the feet forward
+            if (an.isHuman)
+            {
+                var lf = an.GetBoneTransform(HumanBodyBones.LeftFoot);
+                var lt = an.GetBoneTransform(HumanBodyBones.LeftToes);
+                if (lf != null && lt != null)
+                {
+                    Vector3 f = root.InverseTransformDirection(lt.position - lf.position);
+                    f.y = 0f;
+                    if (f.sqrMagnitude > 1e-8f)
+                        inst.transform.localRotation = Quaternion.Euler(0, Vector3.SignedAngle(f, Vector3.forward, Vector3.up), 0) * inst.transform.localRotation;
+                }
+            }
+
+            // materials: textured body, glowing TV screen with the real face
+            var rig = root.gameObject.AddComponent<OmegaRig>();
+            rig.anim = an;
+            rig.friendly = parent != null && parent.name.StartsWith("pod_"); // the show mascot on his pedestal
+            rig.calmTex = Resources.Load<Texture2D>("Omega/omega_screen");
+            rig.redTex = Resources.Load<Texture2D>("Omega/omega_screen_red");
+            rig.crackTex = Resources.Load<Texture2D>("Omega/omega_cracks");
+            rig.atlas = Resources.Load<Texture2D>("Omega/omega_face_atlas");
+            var bodyTex = Resources.Load<Texture2D>(dog ? "Omega/" + other + "_BaseColor" : "Omega/Omega090_BaseColor");
+            var lit = Shader.Find("Universal Render Pipeline/Lit");
+            if (lit == null) lit = Shader.Find("Standard");
+            var bodyM = new Material(lit);
+            bodyM.SetColor("_BaseColor", Color.white);
+            bodyM.color = Color.white;
+            if (bodyTex != null) { bodyM.SetTexture("_BaseMap", bodyTex); bodyM.mainTexture = bodyTex; }
+            bodyM.SetFloat("_Smoothness", 0.22f);
+            bodyM.SetFloat("_Glossiness", 0.22f);
+            foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r.name.StartsWith("Screen"))
+                {
+                    rig.screenR = r;
+                    var m = new Material(lit);
+                    m.SetColor("_BaseColor", new Color(0.05f, 0.05f, 0.05f));
+                    m.SetFloat("_Smoothness", 0.85f);
+                    m.EnableKeyword("_EMISSION");
+                    m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+                    m.SetTexture("_EmissionMap", rig.atlas != null ? rig.atlas : rig.calmTex);
+                    if (rig.atlas != null) m.SetTexture("_BaseMap", rig.atlas);
+                    m.SetColor("_EmissionColor", Color.white * 1.6f);
+                    rig.screenM = m;
+                    r.sharedMaterial = m;
+                }
+                else
+                {
+                    var mats = new Material[r.sharedMaterials.Length];
+                    for (int i = 0; i < mats.Length; i++) mats[i] = bodyM;
+                    r.sharedMaterials = mats;
+                    var sk = r as SkinnedMeshRenderer;
+                    if (sk != null) sk.updateWhenOffscreen = true;
+                }
+            }
+
+            // size: exactly 8 ft (times scale), feet on the floor, hips centred
+            var b = MeasureBounds(inst);
+            if (b.size.y > 0.001f) inst.transform.localScale *= height * root.lossyScale.y / b.size.y;
+            b = MeasureBounds(inst);
+            var hips = an.isHuman ? an.GetBoneTransform(HumanBodyBones.Hips) : null;
+            Vector3 c = hips != null ? hips.position : b.center;
+            Vector3 off = root.InverseTransformVector(new Vector3(c.x, b.min.y, c.z) - root.position);
+            inst.transform.localPosition -= off;
+
+            // a soft glow from the screen
+            rig.head = an.isHuman ? an.GetBoneTransform(HumanBodyBones.Head) : null;
+            if (rig.screenR != null)
+            {
+                var gl = new GameObject("screen_glow").AddComponent<Light>();
+                gl.transform.SetParent(rig.screenR.transform, false);
+                gl.transform.position = rig.screenR.bounds.center + root.forward * 0.35f;
+                gl.type = LightType.Point;
+                gl.range = 3f;
+                gl.intensity = 1.2f;
+                gl.color = new Color(0.35f, 0.95f, 1f);
+                gl.shadows = LightShadows.None;
+            }
+
+            if (an.isHuman && an.avatar != null)
+            {
+                rig.hph = new HumanPoseHandler(an.avatar, an.transform);
+                rig.hph.GetHumanPose(ref rig.restPose);   // the bind pose: legs straight, feet on the floor
+                rig.hasRest = true;
+                rig.meshT = inst.transform;
+                rig.meshHome = inst.transform.localPosition;
+                rig.footY = height * root.lossyScale.y * 0.025f;   // ankle/toe joints sit just above the soles
+            }
+            if (!still) rig.InitGraph();
+            return rig.head != null ? rig.head : root;
+        }
+
+        // standing tall and still: arms hanging relaxed at his sides, elbows soft, head tilted down at the visitors with a friendly lean
+        static readonly Dictionary<string, float> POSE = new Dictionary<string, float> {
+            { "Left Arm Down-Up", -0.55f }, { "Right Arm Down-Up", -0.55f },
+            { "Left Arm Front-Back", 0.12f }, { "Right Arm Front-Back", 0.12f },
+            { "Left Forearm Stretch", 0.72f }, { "Right Forearm Stretch", 0.72f },
+            { "Left Forearm Twist In-Out", 0.25f }, { "Right Forearm Twist In-Out", 0.25f },
+            { "Left Shoulder Down-Up", -0.1f }, { "Right Shoulder Down-Up", -0.1f },
+            { "Head Nod Down-Up", -0.22f }, { "Head Tilt Left-Right", 0.16f }, { "Neck Nod Down-Up", -0.08f },
+            { "Chest Front-Back", 0.04f }
+            };
+
+        void FriendlyPose()
+        {
+            if (hph == null) return;
+            var hp = restPose;
+            hp.muscles = (float[])restPose.muscles.Clone();
+            for (int i = 0; i < HumanTrait.MuscleCount && i < hp.muscles.Length; i++)
+            {
+                float v;
+                if (POSE.TryGetValue(HumanTrait.MuscleName[i], out v)) hp.muscles[i] = v;
+            }
+            hph.SetHumanPose(ref hp);
+            // feet flat on the pedestal, not floating
+            if (meshT != null)
+            {
+                float want = transform.position.y + footY;
+                meshT.position += Vector3.up * (want - LowestFoot());
+            }
+        }
+
+        float LowestFoot()
+        {
+            float y = float.MaxValue;
+            foreach (var b in new[] { HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot, HumanBodyBones.LeftToes, HumanBodyBones.RightToes })
+            {
+                var t = anim != null ? anim.GetBoneTransform(b) : null;
+                if (t != null) y = Mathf.Min(y, t.position.y);
+            }
+            return y == float.MaxValue ? transform.position.y : y;
+        }
+
+        static Bounds MeasureBounds(GameObject g)
+        {
+            var rs = g.GetComponentsInChildren<Renderer>(true);
+            var b = new Bounds(g.transform.position, Vector3.zero);
+            bool any = false;
+            foreach (var r in rs)
+            {
+                if (r.name.StartsWith("Screen")) continue;
+                if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+            }
+            return b;
+        }
+
+        void InitGraph()
+        {
+            if (anim == null || !anim.isHuman) return;
+            var clips = new List<AnimationClip>();
+            foreach (var n in CLIPS)
+                foreach (var c in Resources.LoadAll<AnimationClip>("Omega/Anims/Omega_" + n))
+                    if (!c.name.StartsWith("__preview__")) { idx[n] = clips.Count; clips.Add(c); break; }
+            if (clips.Count == 0) return;
+            graph = PlayableGraph.Create("omega_anim");
+            graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
+            var output = AnimationPlayableOutput.Create(graph, "anim", anim);
+            mix = AnimationMixerPlayable.Create(graph, clips.Count);
+            for (int i = 0; i < clips.Count; i++)
+            {
+                var p = AnimationClipPlayable.Create(graph, clips[i]);
+                graph.Connect(p, 0, mix, i);
+                ps.Add(p);
+            }
+            output.SetSourcePlayable(mix);
+            w = new float[clips.Count];
+            Loop("Sneak", 0.25f);
+            if (cur >= 0) { w[cur] = 1f; mix.SetInputWeight(cur, 1f); }
+            graph.Play();
+        }
+
+        void OnDestroy() { if (graph.IsValid()) graph.Destroy(); }
+
+        public bool Has(string n) { return idx.ContainsKey(n); }
+
+        public void Loop(string n, float speed)
+        {
+            if (!idx.ContainsKey(n) || oneShotT > 0f) return;
+            cur = idx[n];
+            ps[cur].SetSpeed(speed);
+        }
+
+        public void Once(string n, float speed, float maxTime = 99f)
+        {
+            if (!idx.ContainsKey(n)) return;
+            cur = idx[n];
+            var p = ps[cur];
+            p.SetTime(0);
+            p.SetSpeed(speed);
+            oneShotT = Mathf.Min(maxTime, p.GetAnimationClip().length / Mathf.Max(0.01f, speed) - 0.1f);
+        }
+
+        // called every frame by Enemy.Animate
+        public void Drive(float spd, string state, float dt)
+        {
+            bool chase = state == "chase";
+            if (chase && !wasChase)
+            {
+                Once("Roar", 1.9f, 1.1f);          // shriek when he spots you
+                Play(44, 44, 44, 44, 44, 14, 14, 43, 43, 43, 43, 43, 45, 45, 31, 45, 31, 45, 16); // "!", shock, an evil smirk, a laugh... then rage
+                SetMood("enraged", 0f);
+            }
+            if (!chase && wasChase) SetMood("angry", Random.Range(3f, 5f)); // lost you: furious, then sad
+            wasChase = chase;
+            SetRed(chase);
+            mode = state;
+            if (spd > 0.15f) Loop("Run", Mathf.Clamp(spd / 4.2f, 0.5f, 1.7f));
+            else Loop("Roar", 0.06f);  // stands up tall, barely moving, watching
+        }
+
+        public void SetRed(bool on)
+        {
+            if (red == on || screenM == null) return;
+            red = on;
+            if (atlas == null) screenM.SetTexture("_EmissionMap", on ? redTex : calmTex);
+            screenM.SetColor("_EmissionColor", (on && atlas == null ? new Color(1f, 0.35f, 0.3f) : Color.white) * (on ? 2.2f : 1.6f));
+            var gl = screenR.GetComponentInChildren<Light>();
+            if (gl != null) gl.color = on ? new Color(1f, 0.15f, 0.12f) : new Color(0.35f, 0.95f, 1f);
+        }
+
+        // the death jumpscare: red glitching screen, cracked glass, lunging at you
+        public void Scare()
+        {
+            scared = true;
+            SetRed(true);
+            Once("JumpAttack", 1.35f);
+            if (screenR != null && crackTex != null && cracks == null)
+            {
+                cracks = Instantiate(screenR.gameObject, screenR.transform.parent);
+                cracks.name = "Cracks";
+                foreach (Transform ch in cracks.transform) Destroy(ch.gameObject);
+                var mf = screenR.GetComponent<MeshFilter>();
+                Vector3 n = mf != null && mf.sharedMesh != null && mf.sharedMesh.normals.Length > 0
+                    ? screenR.transform.TransformDirection(mf.sharedMesh.normals[0]) : transform.forward;
+                cracks.transform.position = screenR.transform.position + n.normalized * 0.006f;
+                var sh = Shader.Find("Universal Render Pipeline/Unlit");
+                if (sh == null) sh = Shader.Find("Unlit/Transparent Cutout");
+                var m = new Material(sh);
+                m.SetTexture("_BaseMap", crackTex);
+                m.mainTexture = crackTex;
+                m.SetColor("_BaseColor", new Color(1f, 0.85f, 0.85f));
+                m.SetFloat("_AlphaClip", 1f);
+                m.SetFloat("_Cutoff", 0.4f);
+                m.EnableKeyword("_ALPHATEST_ON");
+                cracks.GetComponent<Renderer>().sharedMaterial = m;
+            }
+        }
+
+        void Update()
+        {
+            float dt = Time.deltaTime;
+            if (oneShotT > 0f) oneShotT -= dt;
+            bool wantPose = (asleep || friendly) && !scared && oneShotT <= 0f && hasRest;
+            if (wantPose != posed)
+            {
+                posed = wantPose;
+                if (anim != null) anim.enabled = !posed;   // no animation at all while he's inactive: he doesn't move
+                if (meshT != null) meshT.localPosition = meshHome;
+                if (posed) FriendlyPose();
+            }
+            if (w != null)
+            {
+                float sum = 0f;
+                for (int i = 0; i < w.Length; i++) { w[i] = Mathf.MoveTowards(w[i], i == cur ? 1f : 0f, dt * 6f); sum += w[i]; }
+                for (int i = 0; i < w.Length; i++) mix.SetInputWeight(i, sum > 0f ? w[i] / sum : 0f);
+            }
+            if (screenM != null && atlas != null) AnimateFace(dt);
+            else if (screenM != null && (red || scared))
+            {
+                // no face atlas: just jitter the red screen
+                glitchT -= dt;
+                if (glitchT <= 0f)
+                {
+                    glitchT = Random.Range(0.03f, scared ? 0.08f : 0.25f);
+                    bool jump = Random.value < (scared ? 0.6f : 0.25f);
+                    screenM.SetTextureOffset("_BaseMap", jump ? new Vector2(Random.Range(-0.06f, 0.06f), Random.Range(-0.02f, 0.02f)) : Vector2.zero);
+                }
+            }
+        }
+
+        // ---- the TV face (Mr Puzzles / Vox style). Atlas frames, 6 x 5:
+        // 0 calm  1 half blink  2 eyes shut  3 look left  4 look right  5 suspicious  6 talk  7 glow pulse
+        // 8 happy  9 maniac grin  10 sad  11 crying  12 angry  13 angry shout  14 surprised  15 dazed
+        // 16 ENRAGED  17 enraged roar  18 enraged glitch  19 berserk  20-22 static  23 off
+        // 24 red grin  25 red glitch  26 roar glitch  27 angry glitch
+        // 28 dizzy  29 love  30 tired  31 laughing  32 wink  33 skeptical  34 worried  35 scared
+        // 36 annoyed  37 asleep Zz  38 NO SIGNAL  39 colour bars  40 confused  41 flustered  42 sobbing
+        // 43 evil smirk  44 alert!  45 evil laugh (red)
+        public bool stunned;
+        string mood = "calm";
+        bool wasStunned;
+        float moodT;
+
+        public void Talk(float t) { talkT = Mathf.Max(talkT, t); }
+
+        void Play(params int[] frames) { seq.Clear(); seq.AddRange(frames); }
+
+        int moodFace = -1;
+        void SetMood(string m, float t, int faceIdx = -1) { mood = m; moodT = t; moodFace = faceIdx; }
+
+        int Pick(params int[] f) { return f[Random.Range(0, f.Length)]; }
+
+        void AnimateFace(float dt)
+        {
+            if (!stunned) wasStunned = false;
+            if (moodT > 0f) { moodT -= dt; if (moodT <= 0f) { if (mood == "angry") SetMood("sad", Random.Range(4f, 7f)); else if (mood != "enraged") mood = "calm"; } }
+            faceT -= dt;
+            if (faceT > 0f) return;
+            int f;
+            bool talking = talkT > 0f;
+            if (talking) talkT -= 0.11f;
+            bool flap = talking && Time.time * 9f % 2f < 1f;
+
+            if (scared)
+            {
+                faceT = Random.Range(0.03f, 0.07f);
+                f = Pick(17, 26, 19, 16, 26, 23, 18);
+            }
+            else if (seq.Count > 0)
+            {
+                faceT = 0.06f;
+                f = seq[0];
+                seq.RemoveAt(0);
+            }
+            else if (asleep)
+            {
+                faceT = 0.4f;
+                f = Mathf.Sin(Time.time * 0.8f) > 0f ? 37 : 2;
+                if (Random.value < 0.02f) Play(20, 2);
+            }
+            else if (friendly)
+            {
+                // the mascot smile, with a blink now and then and the odd wink or heart eyes
+                faceT = Random.Range(1.8f, 4f);
+                float r = Random.value;
+                if (r < 0.55f) Play(1, 2, 2, 1);
+                else if (r < 0.65f) Play(32, 32, 32, 32, 32, 32, 32, 32);
+                else if (r < 0.72f) Play(29, 29, 29, 29, 29, 29, 29, 29, 29, 29);
+                f = 8;
+            }
+            else if (stunned)
+            {
+                faceT = Random.Range(0.08f, 0.2f);
+                if (!wasStunned) { wasStunned = true; Play(35, 35, 35, 35, 35, 35, 38, 38, 21); }
+                float r = Random.value;
+                f = r < 0.5f ? 28 : r < 0.75f ? 15 : Pick(20, 21, 22, 38);
+            }
+            else if (red)
+            {
+                wasStunned = false;
+                faceT = Random.Range(0.06f, 0.16f);
+                if (flap) f = Pick(17, 26);
+                else { float r = Random.value; f = r < 0.55f ? 16 : r < 0.72f ? 17 : r < 0.84f ? 18 : r < 0.94f ? 26 : 19; }
+            }
+            else if (mood == "angry")
+            {
+                faceT = 0.11f;
+                f = flap ? 13 : (Random.value < 0.06f ? 27 : (Random.value < 0.25f ? 36 : 12));
+            }
+            else if (mood == "sad")
+            {
+                faceT = 0.35f;
+                f = flap ? (face == 10 ? 42 : 10) : Pick(10, 11, 11, 34, 42);
+                if (Random.value < 0.05f) Play(1, 2, 1);
+            }
+            else if (mood == "happy")
+            {
+                faceT = 0.12f;
+                f = flap ? (face == 8 ? 31 : 8) : 8;
+            }
+            else if (mood != "calm" && mood != "enraged" && moodFace >= 0)
+            {
+                // a short one-off mood: tired, wink, skeptical, annoyed, love, flustered, confused, evil smirk...
+                faceT = 0.12f;
+                f = flap ? 6 : moodFace;
+            }
+            else
+            {
+                faceT = 0.05f;
+                blinkT -= 0.05f; glanceT -= 0.05f; staticT -= 0.05f;
+                bool searching = mode == "search";
+                if (glanceT <= 0f)
+                {
+                    glanceT = searching ? Random.Range(0.4f, 0.9f) : Random.Range(1.2f, 3.5f);
+                    float r = Random.value;
+                    rest = searching ? (r < 0.35f ? 3 : r < 0.7f ? 4 : 5)
+                                     : (r < 0.5f ? 0 : r < 0.66f ? 3 : r < 0.82f ? 4 : r < 0.9f ? 5 : r < 0.96f ? 7 : 0);
+                    // now and then a mood swing: a smug grin or a sad, broken moment
+                    if (!searching && Random.value < 0.09f)
+                    {
+                        float q = Random.value;
+                        if (q < 0.2f) SetMood("happy", Random.Range(2f, 4f));
+                        else if (q < 0.32f) SetMood("sad", Random.Range(2f, 4f));
+                        else SetMood("swing", Random.Range(1.5f, 3f), Pick(30, 30, 32, 33, 36, 43, 43, 41, 29, 40));
+                    }
+                    if (searching && Random.value < 0.25f) SetMood("swing", Random.Range(0.8f, 1.6f), Pick(33, 40, 5, 34));
+                }
+                if (blinkT <= 0f) { blinkT = Random.Range(2.2f, 6f); Play(1, 2, 2, 1); }
+                else if (staticT <= 0f)
+                {
+                    staticT = Random.Range(5f, 12f);
+                    float q = Random.value;
+                    if (q < 0.12f) Play(20, 38, 38, 38, 38, 38, 38, 38, 38, 21, 20);      // NO SIGNAL
+                    else if (q < 0.22f) Play(21, 39, 39, 39, 39, 39, 39, 20);           // colour bars
+                    else Play(20, 21, 22, 20);
+                }
+                f = talking ? (flap ? 6 : 0) : rest;
+            }
+            SetFace(f);
+        }
+
+        void SetFace(int f)
+        {
+            if (f == face) return;
+            face = f;
+            const float inset = 0.002f;
+            const int COLS = 8, ROWS = 6;
+            var tiling = new Vector2(1f / COLS - inset * 2f, 1f / ROWS - inset * 2f);
+            var off = new Vector2((f % COLS) / (float)COLS + inset, 1f - (f / COLS + 1) / (float)ROWS + inset);
+            screenM.SetTextureScale("_BaseMap", tiling);
+            screenM.SetTextureOffset("_BaseMap", off);
+        }
+
+        void LateUpdate()
+        {
+            // looks around when searching for you
+            float target = mode == "search" ? Mathf.Sin(Time.time * 2f) * 50f : 0f;
+            headYaw = Mathf.Lerp(headYaw, target, Time.deltaTime * 4f);
+            if (head != null && graph.IsValid() && Mathf.Abs(headYaw) > 0.1f) head.rotation = Quaternion.AngleAxis(headYaw, transform.up) * head.rotation;
+            // reach out for the player: bend the right arm, on top of the run animation, so the hand points at you
+            reachW = Mathf.MoveTowards(reachW, reaching && !posed ? 1f : 0f, Time.deltaTime * 3f);
+            if (reachW > 0.01f && anim != null && anim.isHuman && anim.enabled)
+            {
+                float grab = 0.92f + 0.08f * Mathf.Sin(Time.time * 9f);   // the fingers twitch as he grabs
+                AimBone(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, reachW * 0.95f);
+                AimBone(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, reachW * grab);
+            }
+        }
+
+        void AimBone(HumanBodyBones a, HumanBodyBones b, float w)
+        {
+            var ta = anim.GetBoneTransform(a); var tb = anim.GetBoneTransform(b);
+            if (ta == null || tb == null) return;
+            Vector3 cur = tb.position - ta.position, want = reachTarget - ta.position;
+            if (cur.sqrMagnitude < 1e-6f || want.sqrMagnitude < 1e-6f) return;
+            ta.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(cur, want), w) * ta.rotation;
+        }
+    }
+}

@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2416d478f503b4f8fa9835506a0c1e90, type: 3}
+  m_Name: PropLinks
+  m_EditorClassIdentifier: Assembly-CSharp::MXMortem.PropLinks
+  names:
+  - desk
+  - sdesk
+  - filecab
+  - bookshelf
+  - cubby
+  - wall_clock
+  - wall_corkboard
+  - wall_whiteboard
+  - wall_chalkboard
+  - wall_phone
+  - wall_hooks
+  - wall_extinguisher
+  - wall_alarm
+  - wall_exit
+  - clutter_backpack
+  - clutter_box
+  - clutter_books
+  - clutter_globe
+  - clutter_tote
+  - clutter_paper
+  - clutter_rubble
+  prefabs:
+  - {fileID: 237945989842771688, guid: 0e5c41da0979c9b459345beacdd811a0, type: 3}
+  - {fileID: 6783766215664917872, guid: 6fb30bb540dc7014788b85b3d6859a8e, type: 3}
+  - {fileID: 2105276428986132589, guid: d46150addc603344583a289edf9b43c1, type: 3}
+  - {fileID: 357424386250241887, guid: 36bbf643ba6007b4f8c0e3528e4e3a84, type: 3}
+  - {fileID: 7799034824599682403, guid: 588e63ec7826426499132240e7bf0ff1, type: 3}
+  - {fileID: 6018949477727706118, guid: 2b3235ac9919ec949a634461cf02d37b, type: 3}
+  - {fileID: 3703562966095836478, guid: 199ff36f02f73c14e92da54e71a475cb, type: 3}
+  - {fileID: 4597112860901174263, guid: 8c6f181ae0cf99f4586bf08db96bd3b4, type: 3}
+  - {fileID: 3867752129023049354, guid: 1af80fe6891f7e54a82806496de7f861, type: 3}
+  - {fileID: 7825778079327090057, guid: d40703699c87c5a41b9e002b7398c05a, type: 3}
+  - {fileID: 8937422926257574820, guid: 7a80a78782434ea47ab5b8f6064c45e2, type: 3}
+  - {fileID: 4087290606775070353, guid: 1949f70f899e8b8469d90b45e90b6e30, type: 3}
+  - {fileID: 2319602998122598139, guid: 562b1a5dd63ce2641834dda38271b12f, type: 3}
+  - {fileID: 9005006583518961273, guid: 62168e2fc38bd9f4b873aedbd9408740, type: 3}
+  - {fileID: 5463661613288489915, guid: 1d46c76fab43b6e4ead7b708175f83de, type: 3}
+  - {fileID: 7755479294204844920, guid: e77d2ed947f8daa48abadc6f5c803b95, type: 3}
+  - {fileID: 4308814914078743435, guid: e6641de3283e3934c87e3b3230e13e4d, type: 3}
+  - {fileID: 2026105298299482823, guid: 208e76885cc6ca74ea64e17c5ba9197b, type: 3}
+  - {fileID: 1910921624455716307, guid: 6aecb19ec5e5f1d4596679ac3448d794, type: 3}
+  - {fileID: 3711972558486977775, guid: 3e241e018e2a5294e82b5c81ef42a765, type: 3}
+  - {fileID: 5493136727793199661, guid: 30eb9058a935fdd499534507d70b8602, type: 3}
+  texNames:
+  - wall_bc
+  - wall_n
+  - floor_bc
+  - floor_n
+  - ceil_bc
+  - ceil_n
+  textures:
+  - {fileID: 2800000, guid: b30c6779afbbb10438b2a2a5628f024b, type: 3}
+  - {fileID: 2800000, guid: cbb36a167850e394ea21ad7bf7020625, type: 3}
+  - {fileID: 2800000, guid: ab9115bcccde1ef4a868c9a1bdca62d7, type: 3}
+  - {fileID: 2800000, guid: f877160dddeb0614aa6a32f900913372, type: 3}
+  - {fileID: 2800000, guid: b841e34b0098f7b4a9217c505845d82d, type: 3}
+  - {fileID: 2800000, guid: d133e2f5bb014be45aab044ecb5abd40, type: 3}
