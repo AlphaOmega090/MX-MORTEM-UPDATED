@@ -207,7 +207,8 @@ namespace MXMortem
             float punch = Sm(r);                                   // accelerate into the face
             float decay = 1f - Sm(Mathf.Clamp01((r - 0.55f) / 0.45f)) * 0.55f;
             var cam = player.cam.transform;
-            scare.transform.position = Vector3.Lerp(sFarMon, sNearMon, punch) + Vector3.up * (b.height > 0f ? b.height * (1f - punch) : 0f);
+            // sFarMon already carries the drop height; the lerp brings it all the way down
+            scare.transform.position = Vector3.Lerp(sFarMon, sNearMon, punch);
             scare.transform.rotation = Quaternion.LookRotation((sFarEye - scare.transform.position).normalized, Vector3.up);
 
             // whip pan + tilt + roll, then a fast decaying shake - this is the camera work from the reference
