@@ -1,0 +1,760 @@
+{
+ "omega": {
+  "len": 3.8,
+  "knock": 1.85,
+  "ktype": "hammer",
+  "flinch": 0.8,
+  "ground": "over",
+  "ev": [
+   [
+    0.55,
+    "plR"
+   ],
+   [
+    0.8,
+    "mxL"
+   ],
+   [
+    1.05,
+    "plL"
+   ],
+   [
+    1.25,
+    "plR"
+   ],
+   [
+    1.5,
+    "mxR"
+   ]
+  ],
+  "fin": [
+   [
+    2.45,
+    "grab"
+   ],
+   [
+    3.35,
+    "twist"
+   ]
+  ],
+  "line": "Omega pins you down and his screen grin fills your vision.",
+  "fx": [
+   [
+    0.8,
+    "blood"
+   ],
+   [
+    1.5,
+    "blood"
+   ],
+   [
+    1.85,
+    "blood"
+   ],
+   [
+    2.45,
+    "headgrab"
+   ],
+   [
+    3.35,
+    "neck"
+   ]
+  ]
+ },
+ "teacher": {
+  "len": 3.8,
+  "knock": 1.7,
+  "ktype": "stick",
+  "flinch": 0.8,
+  "ground": "stand",
+  "ev": [
+   [
+    0.7,
+    "mxR"
+   ],
+   [
+    0.95,
+    "plL"
+   ],
+   [
+    1.15,
+    "plR"
+   ],
+   [
+    1.38,
+    "mxL"
+   ]
+  ],
+  "fin": [
+   [
+    2.45,
+    "gpunchR"
+   ],
+   [
+    2.8,
+    "gpunchR"
+   ],
+   [
+    3.25,
+    "stickdown"
+   ]
+  ],
+  "line": "Omega 030 stands over you, raises the teaching stick... class dismissed.",
+  "fx": [
+   [
+    0.7,
+    "stick"
+   ],
+   [
+    1.38,
+    "blood"
+   ],
+   [
+    1.7,
+    "stick"
+   ],
+   [
+    2.45,
+    "stick"
+   ],
+   [
+    2.8,
+    "stick"
+   ],
+   [
+    3.25,
+    "stick"
+   ]
+  ]
+ },
+ "kabob": {
+  "len": 3.8,
+  "knock": 1.65,
+  "ktype": "haymaker",
+  "flinch": 0.3,
+  "ground": "stand",
+  "ev": [
+   [
+    0.5,
+    "plR"
+   ],
+   [
+    0.72,
+    "plL"
+   ],
+   [
+    1.0,
+    "mxR"
+   ],
+   [
+    1.3,
+    "plR"
+   ]
+  ],
+  "fin": [
+   [
+    2.75,
+    "stomp"
+   ],
+   [
+    3.3,
+    "stomp"
+   ]
+  ],
+  "line": "Your punches barely move Kabob. He brings his boot down.",
+  "fx": [
+   [
+    1.0,
+    "blood"
+   ],
+   [
+    1.65,
+    "blood"
+   ],
+   [
+    2.75,
+    "stomp"
+   ],
+   [
+    3.3,
+    "stomp"
+   ]
+  ]
+ },
+ "exceller": {
+  "len": 3.8,
+  "knock": 1.7,
+  "ktype": "shove",
+  "flinch": 0.5,
+  "ground": "over",
+  "dark": true,
+  "ev": [
+   [
+    0.7,
+    "mxL"
+   ],
+   [
+    0.95,
+    "plR"
+   ],
+   [
+    1.25,
+    "mxR"
+   ]
+  ],
+  "fin": [
+   [
+    2.7,
+    "bite"
+   ],
+   [
+    3.15,
+    "bite"
+   ]
+  ],
+  "line": "The lights die as Exceller towers over you.",
+  "fx": [
+   [
+    0.7,
+    "blood"
+   ],
+   [
+    1.25,
+    "blood"
+   ],
+   [
+    1.7,
+    "blood"
+   ],
+   [
+    2.2,
+    "maw_open"
+   ],
+   [
+    2.7,
+    "maw_snap"
+   ],
+   [
+    2.85,
+    "maw_open"
+   ],
+   [
+    3.15,
+    "maw_snap"
+   ]
+  ]
+ },
+ "snicker": {
+  "len": 3.8,
+  "knock": 1.7,
+  "ktype": "headbutt",
+  "flinch": 1.2,
+  "ground": "over",
+  "ev": [
+   [
+    0.55,
+    "plR"
+   ],
+   [
+    0.8,
+    "mxL"
+   ],
+   [
+    1.0,
+    "mxR"
+   ],
+   [
+    1.25,
+    "plL"
+   ]
+  ],
+  "fin": [
+   [
+    2.45,
+    "laugh"
+   ],
+   [
+    2.95,
+    "bite"
+   ],
+   [
+    3.3,
+    "bite"
+   ]
+  ],
+  "line": "Snickee giggles the whole time.",
+  "fx": [
+   [
+    0.8,
+    "blood"
+   ],
+   [
+    1.0,
+    "blood"
+   ],
+   [
+    1.7,
+    "blood"
+   ],
+   [
+    2.95,
+    "headbutt"
+   ],
+   [
+    3.3,
+    "headbutt"
+   ]
+  ]
+ },
+ "x": {
+  "len": 3.8,
+  "knock": 1.75,
+  "ktype": "throw",
+  "flinch": 0.7,
+  "ground": "over",
+  "ev": [
+   [
+    0.6,
+    "plR"
+   ],
+   [
+    0.85,
+    "plL"
+   ],
+   [
+    1.1,
+    "plR"
+   ],
+   [
+    1.35,
+    "mxR"
+   ]
+  ],
+  "fin": [
+   [
+    2.55,
+    "gpunchL"
+   ],
+   [
+    2.8,
+    "gpunchR"
+   ],
+   [
+    3.05,
+    "gpunchL"
+   ],
+   [
+    3.35,
+    "gpunchR"
+   ]
+  ],
+  "line": "X throws you down and doesn't stop.",
+  "fx": [
+   [
+    1.3,
+    "choke"
+   ],
+   [
+    1.75,
+    "blood"
+   ],
+   [
+    2.55,
+    "blood"
+   ],
+   [
+    2.8,
+    "blood"
+   ],
+   [
+    3.05,
+    "blood"
+   ],
+   [
+    3.35,
+    "blood"
+   ]
+  ]
+ },
+ "echo": {
+  "len": 3.8,
+  "knock": 1.8,
+  "ktype": "shove",
+  "flinch": 0.9,
+  "ground": "over",
+  "ev": [
+   [
+    0.7,
+    "mxR"
+   ],
+   [
+    0.9,
+    "plL"
+   ],
+   [
+    1.1,
+    "plR"
+   ],
+   [
+    1.35,
+    "screech"
+   ]
+  ],
+  "fin": [
+   [
+    2.55,
+    "screech"
+   ],
+   [
+    3.35,
+    "bite"
+   ]
+  ],
+  "line": "Echo screams right into your face.",
+  "fx": [
+   [
+    0.7,
+    "claw"
+   ],
+   [
+    1.8,
+    "blood"
+   ],
+   [
+    3.35,
+    "claw"
+   ]
+  ]
+ },
+ "hush": {
+  "len": 3.8,
+  "knock": 1.9,
+  "ktype": "shove",
+  "flinch": 0.0,
+  "ground": "over",
+  "ev": [
+   [
+    0.7,
+    "plR"
+   ],
+   [
+    0.95,
+    "plL"
+   ],
+   [
+    1.2,
+    "plR"
+   ],
+   [
+    1.45,
+    "mxR"
+   ]
+  ],
+  "fin": [
+   [
+    2.5,
+    "lean"
+   ],
+   [
+    3.4,
+    "snap"
+   ]
+  ],
+  "line": "Hush doesn't even flinch. Then it leans down... slowly.",
+  "fx": [
+   [
+    1.45,
+    "facegrab"
+   ],
+   [
+    1.9,
+    "blood"
+   ],
+   [
+    3.4,
+    "blood"
+   ]
+  ]
+ },
+ "tick": {
+  "len": 3.8,
+  "knock": 1.6,
+  "ktype": "tackle",
+  "flinch": 1.0,
+  "ground": "over",
+  "ev": [
+   [
+    0.55,
+    "mxL"
+   ],
+   [
+    0.68,
+    "mxR"
+   ],
+   [
+    0.81,
+    "mxL"
+   ],
+   [
+    1.0,
+    "plR"
+   ],
+   [
+    1.2,
+    "mxR"
+   ],
+   [
+    1.32,
+    "mxL"
+   ]
+  ],
+  "fin": [
+   [
+    2.4,
+    "twitch"
+   ],
+   [
+    3.0,
+    "bite"
+   ],
+   [
+    3.3,
+    "bite"
+   ]
+  ],
+  "line": "Tick is on you in a flurry of claws.",
+  "fx": [
+   [
+    0.55,
+    "claw"
+   ],
+   [
+    0.68,
+    "claw"
+   ],
+   [
+    0.81,
+    "claw"
+   ],
+   [
+    1.2,
+    "claw"
+   ],
+   [
+    1.32,
+    "claw"
+   ],
+   [
+    1.6,
+    "blood"
+   ],
+   [
+    3.0,
+    "claw"
+   ],
+   [
+    3.3,
+    "blood"
+   ]
+  ]
+ },
+ "sudden": {
+  "len": 3.8,
+  "knock": 1.5,
+  "ktype": "tackle",
+  "flinch": 0.8,
+  "ground": "over",
+  "drop": true,
+  "ev": [
+   [
+    0.7,
+    "mxR"
+   ],
+   [
+    0.95,
+    "plL"
+   ],
+   [
+    1.15,
+    "plR"
+   ]
+  ],
+  "fin": [
+   [
+    2.5,
+    "gpunchL"
+   ],
+   [
+    2.75,
+    "gpunchR"
+   ],
+   [
+    3.25,
+    "bite"
+   ]
+  ],
+  "line": "Sudden drops from the ceiling onto you.",
+  "fx": [
+   [
+    0.7,
+    "claw"
+   ],
+   [
+    1.5,
+    "blood"
+   ],
+   [
+    2.5,
+    "claw"
+   ],
+   [
+    2.75,
+    "claw"
+   ],
+   [
+    3.25,
+    "blood"
+   ]
+  ]
+ },
+ "aagar": {
+  "len": 3.8,
+  "knock": 1.7,
+  "ktype": "tackle",
+  "flinch": 1.0,
+  "ground": "over",
+  "ev": [
+   [
+    0.6,
+    "plR"
+   ],
+   [
+    0.85,
+    "mxL"
+   ],
+   [
+    1.05,
+    "plL"
+   ],
+   [
+    1.3,
+    "mxR"
+   ]
+  ],
+  "fin": [
+   [
+    2.6,
+    "bite"
+   ],
+   [
+    2.95,
+    "bite"
+   ],
+   [
+    3.3,
+    "bite"
+   ]
+  ],
+  "line": "Aagar pins you like a toy.",
+  "fx": [
+   [
+    0.85,
+    "claw"
+   ],
+   [
+    1.3,
+    "armbite"
+   ],
+   [
+    1.7,
+    "blood"
+   ],
+   [
+    2.25,
+    "jaw_open"
+   ],
+   [
+    2.6,
+    "jaw_snap"
+   ],
+   [
+    2.72,
+    "jaw_open"
+   ],
+   [
+    2.95,
+    "jaw_snap"
+   ],
+   [
+    3.08,
+    "jaw_open"
+   ],
+   [
+    3.3,
+    "jaw_snap"
+   ]
+  ]
+ },
+ "pup": {
+  "len": 3.4,
+  "knock": 1.2,
+  "ktype": "tackle",
+  "flinch": 1.0,
+  "ground": "over",
+  "ev": [
+   [
+    0.45,
+    "plR"
+   ],
+   [
+    0.75,
+    "plL"
+   ]
+  ],
+  "fin": [
+   [
+    1.95,
+    "bite"
+   ],
+   [
+    2.4,
+    "bite"
+   ],
+   [
+    2.9,
+    "bite"
+   ]
+  ],
+  "line": "The Pup goes for your throat.",
+  "fx": [
+   [
+    0.45,
+    "pack"
+   ],
+   [
+    0.7,
+    "armbite"
+   ],
+   [
+    0.95,
+    "armbite"
+   ],
+   [
+    1.55,
+    "blood"
+   ],
+   [
+    1.95,
+    "blood"
+   ],
+   [
+    2.4,
+    "blood"
+   ],
+   [
+    2.9,
+    "blood"
+   ]
+  ]
+ }
+}

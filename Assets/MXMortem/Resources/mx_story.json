@@ -1,0 +1,771 @@
+{
+ "TITLE": "MX MORTEM",
+ "TAGLINE": "There was no fire.",
+ "INTRO": [
+  "February 4th, 1991.\nThe founders of Life Co. died in a fire in the Tech department.\nTheir son, Saldgs, never forgot the day they said they'd come home early.",
+  "Years later he learned the truth. There was no fire.\nHis uncle Ly murdered them, because they refused to turn people into robots.\nLy's serum, mxm, turns flesh into metal.",
+  "A man named Samuel helped Saldgs expose him... then hid inside the MX Kabob chef suit\nand let Ly fuse him into it. Samuel became KABOB. Ly's first living MX, OMEGA 090, was already awake.",
+  "Saldgs burned the lab down. Neither Ly's body nor Samuel's was ever found.\nLife Co. called it an accident, and the factory never closed."
+ ],
+ "NAMES": {
+  "omega": "OMEGA 090",
+  "snicker": "SNICKEE",
+  "kabob": "KABOB",
+  "aagar": "AAGAR",
+  "pup": "MX PUP",
+  "hush": "HUSH",
+  "tick": "TICK",
+  "x": "X",
+  "echo": "ECHO",
+  "teacher": "OMEGA 030",
+  "exceller": "EXCELLER",
+  "allas": "ALLAS",
+  "sudden": "SUDDEN",
+  "guard": "GUARD",
+  "secbot": "SECURITY BOT",
+  "ly": "LY",
+  "jones": "SAMUEL",
+  "saldgs": "SALDGS"
+ },
+ "COLORS": {
+  "omega": [
+   0.8,
+   0.45,
+   1.0
+  ],
+  "snicker": [
+   0.9,
+   0.9,
+   1.0
+  ],
+  "kabob": [
+   1.0,
+   0.5,
+   0.15
+  ],
+  "aagar": [
+   0.4,
+   0.7,
+   1.0
+  ],
+  "pup": [
+   0.85,
+   0.65,
+   0.4
+  ],
+  "hush": [
+   0.8,
+   0.88,
+   0.95
+  ],
+  "tick": [
+   1.0,
+   0.85,
+   0.2
+  ],
+  "x": [
+   0.3,
+   0.95,
+   0.95
+  ],
+  "echo": [
+   0.6,
+   0.75,
+   1.0
+  ],
+  "teacher": [
+   0.35,
+   0.9,
+   0.75
+  ],
+  "exceller": [
+   0.9,
+   0.15,
+   0.2
+  ],
+  "allas": [
+   1.0,
+   0.6,
+   0.8
+  ],
+  "sudden": [
+   0.8,
+   0.8,
+   0.75
+  ],
+  "guard": [
+   0.55,
+   0.7,
+   1.0
+  ],
+  "secbot": [
+   0.3,
+   0.95,
+   0.9
+  ],
+  "ly": [
+   1.0,
+   0.45,
+   0.2
+  ],
+  "jones": [
+   0.85,
+   0.75,
+   0.55
+  ],
+  "saldgs": [
+   0.6,
+   0.85,
+   1.0
+  ]
+ },
+ "LINES": {
+  "omega": {
+   "spot": [
+    "Saldgs! You came back for me.",
+    "Don't run. It's rude.",
+    "Playtime, Saldgs. My favorite."
+   ],
+   "idle": [
+    "I wanted this, you know. All of it.",
+    "You can't hide from the host.",
+    "Every day, a brand new episode."
+   ]
+  },
+  "snicker": {
+   "spot": [
+    "hehehehehe...!"
+   ],
+   "idle": [
+    "heh...",
+    "...hehe."
+   ]
+  },
+  "kabob": {
+   "spot": [
+    "YOU'RE ON THE MENU!",
+    "STAND STILL, I'M NOT DONE COOKING!",
+    "GET OVER HERE, BOSS!"
+   ],
+   "idle": [
+    "I SMELL FRESH MEAT!",
+    "WHO TOUCHED MY GRILL?!"
+   ]
+  },
+  "aagar": {
+   "spot": [
+    "Found you... *wheeze*"
+   ],
+   "idle": [
+    "I can hear you breathing...",
+    "*wheeze*... shhh... listen..."
+   ]
+  },
+  "pup": {
+   "spot": [
+    "*YIP YIP YIP!*",
+    "*BARK BARK!*"
+   ],
+   "idle": [
+    "*pant pant*",
+    "*sniff sniff*",
+    "*whine*"
+   ]
+  },
+  "hush": {
+   "spot": [
+    "You looked away.",
+    "There you are."
+   ],
+   "idle": [
+    "...don't look away.",
+    "shhh. right behind you."
+   ]
+  },
+  "tick": {
+   "spot": [
+    "TICK TICK TICK!"
+   ],
+   "idle": [
+    "tick... tick...",
+    "Your light is so warm."
+   ]
+  },
+  "echo": {
+   "spot": [
+    "...following your footsteps."
+   ],
+   "idle": [
+    "step... step...",
+    "I remember where you were."
+   ]
+  },
+  "allas": {
+   "spot": [
+    "OMEGA! HE'S HERE!",
+    "s-sALDGS... rUN... I can't stOP...",
+    "oMEGA, THIS WAY!"
+   ],
+   "idle": [
+    "...Saldgs? Are you there?",
+    "Not everything here wants to hurt you.",
+    "*static* ...help..."
+   ]
+  },
+  "teacher": {
+   "spot": [
+    "Eyes on the board, Saldgs!",
+    "No running in the halls!",
+    "Detention. Forever."
+   ],
+   "idle": [
+    "Class is in session.",
+    "Who forgot their homework?",
+    "Raise your hand if you can hear me..."
+   ],
+   "swing": [
+    "Pay attention!",
+    "WRONG answer!",
+    "Sit DOWN!"
+   ]
+  },
+  "sudden": {
+   "spot": [
+    "..."
+   ],
+   "idle": [
+    "..."
+   ],
+   "flee": [
+    "*skitter skitter*",
+    "*hiss*",
+    "*click click click*"
+   ]
+  },
+  "exceller": {
+   "spot": [
+    "...",
+    "*THOOM* *THOOM*"
+   ],
+   "idle": [
+    "*heavy breathing*",
+    "...the lights are mine..."
+   ]
+  },
+  "x": {
+   "spot": [
+    "Look at me. No, really look.",
+    "He lies. I lie better."
+   ],
+   "idle": [
+    "Ly made me from the leftovers.",
+    "Which of us is real? Guess.",
+    "I never liked Omega's voice."
+   ]
+  },
+  "secbot": {
+   "spot": [
+    "*SCREEEECH* INTRUDER. ALERTING UNITS.",
+    "*click click* ...VIBRATION DETECTED."
+   ],
+   "idle": [
+    "*click*",
+    "*sniff*... *click click*"
+   ]
+  },
+  "guard": {
+   "spot": [
+    "HEY! Stop right there!",
+    "Found him! Over here!",
+    "Mr. Ly wants you alive."
+   ],
+   "idle": [
+    "*radio static* ...all quiet in sector four.",
+    "Who's there?",
+    "Probably just the MXs again."
+   ]
+  }
+ },
+ "DOCS": {
+  "1": [
+   "Document - Tech Department",
+   "February 4th, 1991:\nThe first effort of creating a living ████████████\n█████████████████████ ███████\n\n(The rest is blacked out with ink.)"
+  ],
+  "2": [
+   "Document - Storage",
+   "February 4th, 1991:\nThe first effort of creating a living ████ ██████████\nSubjects required: ██ (human)\n\nmxm batch 01 delivered to ██████████."
+  ],
+  "3": [
+   "Document - Production",
+   "February 4th, 1991:\nThe first effort of creating a living character for MC Adventures\nfailed. The founders refused to ██████████ ███.\n\nThey will not refuse again.\n- L."
+  ]
+ },
+ "TAPES": {
+  "1": [
+   "VHS 01 - MC Adventures, Episode 1",
+   "\"Hi friends! I'm Allas, and this is MC ADVENTURES!\"\n\n(A pink-and-white MX waves at the camera.)\n\"Every MX here was built with love by Life Co.\nWell... almost every MX.\""
+  ],
+  "2": [
+   "VHS 02 - Maintenance Log",
+   "We upgraded Aagar's microphones. He hears everything now.\nEverything.\n\nIf he's close, hide, and do not breathe.\nTick loves a warm light. If you hear ticking, turn your flashlight off."
+  ],
+  "3": [
+   "VHS 03 - The Founders",
+   "(Home video. A man and a woman laugh in an office.)\n\n\"Allas is the only one we'll ever make this way, Ly.\nNo shortcuts. No people. Promise me.\"\n\n(Off camera, someone doesn't answer.)"
+  ],
+  "4": [
+   "VHS 04 - Kabob's Kitchen",
+   "Today's recipe: something that runs!\n\nRemember kids, a Kabob in a rage is a Kabob you can't outrun.\nKeep out of his sight and he cools down."
+  ],
+  "5": [
+   "VHS 05 - Subject Notes",
+   "Unit: SNICKEE, the MC Adventures comedy sidekick.\nmxm dose: 40 ml. Upgrade: complete.\nHe was built to make the kids laugh. Now he laughs at everything. Even when nobody is there.\n\nHush only moves when nobody is looking at him. Keep your eyes on him."
+  ],
+  "6": [
+   "VHS 06 - The Fire, Police Report",
+   "Two bodies were expected in the ruins of the experimental lab.\nNone were found.\n\nCase closed by order of Life Co. The factory reopened the next week."
+  ],
+  "7": [
+   "VHS 07 - Samuel",
+   "\"If you're watching this, Saldgs... I'm sorry.\nI told Ly you were coming. I WANTED the suit.\nI wanted to live forever on TV.\n\nIt hurts more than he said it would.\nIf any part of me is left in there... I'll make it up to you. Watch the kitchen.\"\n- S."
+  ],
+  "8": [
+   "VHS 08 - Unit X, Test Log",
+   "Unit X was made from what was left after Omega.\nIt copies other units, and it copies people.\n\nIt calls Ly 'father'. Ly does not answer."
+  ],
+  "9": [
+   "VHS 09 - The 090 Suit",
+   "Unit 090 is the first living MX.\nThe man inside chose it. He still talks about episodes that never aired.\n\nDo not let him near the Founders' son."
+  ],
+  "10": [
+   "VHS 10 - Ly's Voice Memo",
+   "\"Saldgs thinks the fire ended it. Fire is how this STARTED.\nmxm does not burn, boy. It hardens.\n\nAnd so did I.\""
+  ],
+  "11": [
+   "VHS 11 - Echo",
+   "Echo was a tracking test. It follows where you have been, not where you are.\nIf it is close behind you, keep moving."
+  ],
+  "12": [
+   "VHS 12 - Showtime",
+   "The theater stage was built for MC Adventures live shows.\nThe MX units still perform there every day, to empty seats."
+  ],
+  "13": [
+   "VHS 13 - Allas",
+   "\"Saldgs, it's me. Allas. Your parents made me.\nI'm the only one here who isn't... made of somebody.\n\nLy wants that to change. Please hurry.\""
+  ]
+ },
+ "DEATH": {
+  "omega": {
+   "quote": "Welcome to the show, Saldgs.",
+   "tips": [
+    "Omega is nearly invisible in the dark. Listen for his music-box hum and watch the warning icon.",
+    "He can't see into lockers, and a laser shot stuns him for 4 seconds.",
+    "In a chase, never stop. Hold E at the levers to open the gates ahead."
+   ]
+  },
+  "snicker": {
+   "quote": "hehehehehe...",
+   "tips": [
+    "Snickee senses you through walls once you're close. Distance stops him, walls don't.",
+    "Listen for the giggling. Keep your distance, or hide in a locker until he wanders off.",
+    "A laser shot stuns him for 4 seconds."
+   ]
+  },
+  "kabob": {
+   "quote": "ORDER UP!",
+   "tips": [
+    "You can hear him sizzling before you see him. His rage fills while he can see you.",
+    "Break line of sight early: duck through a door or behind shelves.",
+    "Laser him before the rage fills.",
+    "Kabob is rough on intruders... but have you noticed things in the kitchen that seem left there for you?"
+   ]
+  },
+  "aagar": {
+   "quote": "*wheeze* ...found you.",
+   "tips": [
+    "Aagar is blind and hunts by sound. Listen for his wheezing breath.",
+    "Walk or sneak near him. Sprinting is heard from far away.",
+    "Squeaky floors give you away unless you sneak."
+   ]
+  },
+  "pup": {
+   "quote": "*BARK!*",
+   "tips": [
+    "Pups are short-sighted but fast, and they run with Omega.",
+    "Wear the MX mask and don't run: they'll think you're a Pup.",
+    "A laser shot stuns a pup for 4 seconds."
+   ]
+  },
+  "hush": {
+   "quote": "You looked away.",
+   "tips": [
+    "Hush is a stalker. He only moves when you aren't looking at him.",
+    "When the warning says HUSH IS BEHIND YOU, turn around and keep your eyes on him.",
+    "Back away while facing him. He freezes as long as you watch."
+   ]
+  },
+  "tick": {
+   "quote": "TICK TICK TICK!",
+   "tips": [
+    "Tick only hunts your flashlight. Turn it off (F) when you hear ticking.",
+    "With the light off he loses you, even up close.",
+    "When the power goes out your flashlight switches on by itself, so be ready to turn it off."
+   ]
+  },
+  "x": {
+   "quote": "Which of us was real?",
+   "tips": [
+    "X makes copies of other MX units. A copy glitches away when your flashlight touches it.",
+    "If it doesn't vanish in the light, it's real: run, or laser it.",
+    "Stay out of his sight and he can't make new copies."
+   ]
+  },
+  "teacher": {
+   "quote": "Class dismissed.",
+   "tips": [
+    "Omega 030 hides in the dark like Omega. She came right after him.",
+    "Her teaching stick reaches about two tiles. When you hear the whoosh, back away.",
+    "A missed swing leaves her open for a moment. She sees straight through masks."
+   ]
+  },
+  "sudden": {
+   "quote": "...",
+   "tips": [
+    "Sudden lives in the MX Express tunnel. It crawls on the walls and ceiling and never chases you.",
+    "It watches. The longer it stares at you without being seen, the closer it gets to dropping on you.",
+    "Listen for the clicking. Shine your flashlight on it and it skitters away."
+   ]
+  },
+  "exceller": {
+   "quote": "*THOOM*",
+   "tips": [
+    "When the screen edges go dark and the lights fade, Exceller is close.",
+    "Follow the stomps: they get faster when he is chasing you. Sprint away early.",
+    "He hunts by sight. Lockers and doors break his line of sight, and a laser shot stuns him."
+   ]
+  },
+  "echo": {
+   "quote": "...I remembered where you were.",
+   "tips": [
+    "Echo walks your exact path from seven seconds behind.",
+    "Keep moving, and don't double back over your own trail.",
+    "A locker breaks the trail. Echo gives up and wanders off."
+   ]
+  },
+  "guard": {
+   "quote": "Mr. Ly will want to see this one.",
+   "tips": [
+    "Guards carry flashlights and see far down a hallway. Their radios crackle when they're close.",
+    "Hide in lockers, sneak (Ctrl) and break their line of sight.",
+    "After the alarm goes off, every guard is looking for you."
+   ]
+  },
+  "secbot": {
+   "quote": "*SCREEEECH*",
+   "tips": [
+    "Security bots are blind. They feel vibrations: footsteps close by, sprinting, squeaky floors, thrown toys.",
+    "Sneak (Ctrl) past them and they never notice you. Listen for the deep thumping in their chest.",
+    "When one hears you it screeches and calls the MXs that live in THAT area. Throw a toy to send it away."
+   ]
+  },
+  "allas": {
+   "quote": "s-sorry, Saldgs...",
+   "tips": [
+    "The mxm is in control of Allas now. She is fast, but she can't see into lockers.",
+    "Purge the mxm tank in the Innovation lab to save her... if you dare.",
+    "Or leave her behind and run for the front doors."
+   ]
+  }
+ },
+ "CUTSCENES": {
+  "jones_meets": [
+   {
+    "d": 3.5,
+    "scene": "door",
+    "text": "The doorbell rings. A man in a wet coat stands outside."
+   },
+   {
+    "d": 4.5,
+    "scene": "door",
+    "text": "SAMUEL: My name is Samuel. I sent the email. Your uncle is making living robots out of people."
+   },
+   {
+    "d": 4.5,
+    "scene": "door",
+    "text": "SAMUEL: He needs a living MX for MC Adventures. Only you can stop Ly."
+   },
+   {
+    "d": 4.0,
+    "scene": "corridor",
+    "text": "SALDGS: The police work for Life Co. ...We do this ourselves."
+   },
+   {
+    "d": 4.5,
+    "scene": "omega",
+    "text": "SAMUEL: I'll hide in the Kabob chef suit. Nobody looks twice at an MX. Meet me at the lab."
+   },
+   {
+    "d": 3.0,
+    "scene": "alarm",
+    "text": "*ALARM* INTRUDERS: SALDGS AND SAMUEL. ALL GUARDS TO THE TECH LAB."
+   }
+  ],
+  "jones_pod": [
+   {
+    "d": 3.5,
+    "scene": "pod",
+    "text": "Two guards carry the Kabob chef suit into a glass cylinder. Samuel is still inside."
+   },
+   {
+    "d": 4.0,
+    "scene": "pod",
+    "text": "He finds you through the window. He smiles."
+   },
+   {
+    "d": 4.0,
+    "scene": "pod",
+    "text": "Only Samuel knew you were here. He told Ly. He WANTED this."
+   },
+   {
+    "d": 4.0,
+    "scene": "pod",
+    "text": "mxm drips onto the suit. The screaming starts."
+   },
+   {
+    "d": 3.5,
+    "scene": "eyes",
+    "text": "Rig the lab's wiring panel. Burn it all down."
+   }
+  ],
+  "the_fire": [
+   {
+    "d": 4.0,
+    "scene": "fire",
+    "text": "LY: I told you not to do this."
+   },
+   {
+    "d": 5.0,
+    "scene": "fire",
+    "text": "LY: But you just had to go down a path I should have gotten rid of, all those years ago."
+   },
+   {
+    "d": 3.0,
+    "scene": "fire",
+    "text": "The Tech lab blows."
+   },
+   {
+    "d": 4.5,
+    "scene": "facility",
+    "text": "Life Co. calls it an accident. The factory stays open. Saldgs keeps his job, and his secret."
+   },
+   {
+    "d": 4.5,
+    "scene": "facility",
+    "text": "The police report says neither Ly's body nor Samuel's was ever found."
+   },
+   {
+    "d": 3.5,
+    "scene": "eyes",
+    "text": "They were alive."
+   }
+  ],
+  "return": [
+   {
+    "d": 4.5,
+    "scene": "facility",
+    "text": "Years later. Life Co. never closed. Saldgs still works the night shift."
+   },
+   {
+    "d": 4.5,
+    "scene": "facility",
+    "text": "Every night the MX units go to sleep in their pods, under the glass dome in the MX Center."
+   },
+   {
+    "d": 4.5,
+    "scene": "intercom",
+    "text": "ALLAS: Saldgs... it's Allas. Tonight they won't stay asleep. Ly is back."
+   },
+   {
+    "d": 4.0,
+    "scene": "intercom",
+    "text": "ALLAS: I'll guide you over the speakers. Don't wake them if you can help it."
+   }
+  ],
+  "lights_out": [
+   {
+    "d": 3.0,
+    "scene": "eyes",
+    "text": "The memory board flashes a smiley face. Every light in the Theater dies."
+   },
+   {
+    "d": 4.0,
+    "scene": "intercom",
+    "text": "ALLAS: That woke the Playtime Wing. There's a mask backstage. Hurry!"
+   }
+  ],
+  "lift_down": [
+   {
+    "d": 3.5,
+    "scene": "corridor",
+    "text": "The service lift drops into the dark. Something stomps on the roof."
+   },
+   {
+    "d": 4.0,
+    "scene": "intercom",
+    "text": "ALLAS: You're under the kitchen. Crawl through the vents to the Security Office."
+   }
+  ],
+  "omega_wakes": [
+   {
+    "d": 3.5,
+    "scene": "corridor",
+    "text": "The Assembler clunks. The Lift Key drops into the tray."
+   },
+   {
+    "d": 3.5,
+    "scene": "door",
+    "text": "Somewhere in Innovation, a vent cover hits the floor."
+   },
+   {
+    "d": 4.5,
+    "scene": "omega",
+    "text": "OMEGA: Saldgs! Welcome back to the show. I've waited so long for my favourite guest."
+   },
+   {
+    "d": 3.0,
+    "scene": "eyes",
+    "text": "RUN."
+   }
+  ],
+  "shutter": [
+   {
+    "d": 3.0,
+    "scene": "shutter",
+    "text": "The shutter slams down."
+   },
+   {
+    "d": 4.0,
+    "scene": "omega",
+    "text": "OMEGA: ...clever. You always were the smart one."
+   }
+  ],
+  "allas_turns": [
+   {
+    "d": 3.5,
+    "scene": "intercom",
+    "text": "ALLAS: You found the key! Now get out, before-- wait. Who's--"
+   },
+   {
+    "d": 4.0,
+    "scene": "fire",
+    "text": "LY: Hello, Saldgs. I told you not to do this. Twice now."
+   },
+   {
+    "d": 4.0,
+    "scene": "pod",
+    "text": "Ly's half-metal hand opens a valve. mxm pours over Allas."
+   },
+   {
+    "d": 3.5,
+    "scene": "allas",
+    "text": "ALLAS: s-sALDGS... iT BURNS..."
+   },
+   {
+    "d": 4.0,
+    "scene": "allas",
+    "text": "ALLAS: oMEGA... wAKE UP. tHE SHOW mUST gO oN."
+   },
+   {
+    "d": 4.0,
+    "scene": "pod",
+    "text": "Allas sinks back into the mxm tank, laughing. Through the greenhouse glass, a TV screen flickers on. Red."
+   },
+   {
+    "d": 4.5,
+    "scene": "omega",
+    "text": "OMEGA: Thank you, Allas. Hello, Saldgs. Let's play."
+   },
+   {
+    "d": 4.5,
+    "scene": "eyes",
+    "text": "Get to the service lift. Then lead him under the cracked ceiling by the Innovation lab... and bring it down."
+   }
+  ],
+  "ending_saved": [
+   {
+    "d": 4.0,
+    "scene": "allas",
+    "text": "The purge hisses. The mxm drains away. Allas's eyes turn back to teal."
+   },
+   {
+    "d": 4.5,
+    "scene": "door",
+    "text": "ALLAS: You came back for me. Your parents would be proud."
+   },
+   {
+    "d": 4.5,
+    "scene": "facility",
+    "text": "Behind the lab window, a man in a burned coat watches you leave. He doesn't follow."
+   },
+   {
+    "d": 4.0,
+    "scene": "eyes",
+    "text": "LY: Next time, Saldgs."
+   }
+  ],
+  "ending_left": [
+   {
+    "d": 4.0,
+    "scene": "door",
+    "text": "You run. The front doors grind shut behind you."
+   },
+   {
+    "d": 4.5,
+    "scene": "allas",
+    "text": "Through the speakers, in a voice that isn't hers anymore: \"YOU LEFT ME.\""
+   },
+   {
+    "d": 4.5,
+    "scene": "facility",
+    "text": "On the top floor, a pink shape and a purple one watch you go."
+   },
+   {
+    "d": 4.0,
+    "scene": "eyes",
+    "text": "OMEGA: See you next episode, Saldgs."
+   }
+  ],
+  "allas_betrays": [
+   {
+    "d": 4.0,
+    "scene": "allas",
+    "text": "The purge hisses. The mxm drains out of the tank. Allas's eyes flicker back to teal."
+   },
+   {
+    "d": 4.0,
+    "scene": "allas",
+    "text": "ALLAS: ...Saldgs? I can see again."
+   },
+   {
+    "d": 4.5,
+    "scene": "allas",
+    "text": "ALLAS: Thank you. Really. But I don't need you anymore."
+   },
+   {
+    "d": 4.0,
+    "scene": "allas",
+    "text": "ALLAS: OMEGA! Get up. Saldgs is in the lab."
+   },
+   {
+    "d": 3.5,
+    "scene": "door",
+    "text": "Behind the wall, metal screams. Something huge is crawling through the vents."
+   },
+   {
+    "d": 2.0,
+    "scene": "eyes",
+    "text": "RUN."
+   }
+  ]
+ }
+}
