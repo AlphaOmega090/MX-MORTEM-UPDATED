@@ -18,6 +18,7 @@ namespace MXMortem
             public Action<float> tick;     // every frame, with the shot's progress 0..1
             public bool linear;            // constant-speed camera instead of ease in/out
             public bool dark;              // no fill light (scenes that are meant to be dark)
+            public string pose, pose2;     // expressive muscle poses for the first / later actor in this shot
         }
         List<Shot> cin;
         int cinI; float cinT, cinSkip, cinFade, cinTotalT;
@@ -26,6 +27,7 @@ namespace MXMortem
         Transform camParent; Vector3 camLP; Quaternion camLR; Light cinFill;
         Enemy cinExceller; Vector3 cinBone; string cinPrev = "play";
         readonly List<Action> cinEnd = new List<Action>();
+        readonly List<Enemy> cinActors = new List<Enemy>();   // actors spawned for this cutscene, driven by Shot.pose
 
         static Vector3 V(float x, float y, float h) { return MX.W(new Vector2(x, y), h); }
         static float Ease(float k) { k = Mathf.Clamp01(k); return k * k * (3f - 2f * k); }
@@ -39,6 +41,7 @@ namespace MXMortem
             e.enabled = false;
             e.transform.position = pos;
             face.y = 0f; if (face.sqrMagnitude > 0.001f) e.transform.rotation = Quaternion.LookRotation(face);
+            cinActors.Add(e);
             return e;
         }
 
@@ -48,6 +51,7 @@ namespace MXMortem
             cinRoot = new GameObject("Cinema_" + id).transform;
             cinRoot.SetParent(chRoot != null ? chRoot : transform, false);
             cinEnd.Clear();
+            cinActors.Clear();
             List<Shot> shots = null;
             try { shots = BuildCinema(id); }
             catch (Exception ex) { Debug.LogWarning("Cinema " + id + " failed: " + ex.Message); shots = null; }
@@ -87,6 +91,17 @@ namespace MXMortem
             if ((l - p).sqrMagnitude > 0.0001f) cam.rotation = Quaternion.LookRotation(l - p);
             if (cinFill != null) { cinFill.enabled = !s.dark; cinFill.transform.position = Vector3.Lerp(l, p, 0.35f) + Vector3.up * 1.6f; }
             s.tick?.Invoke(k);
+            // act with the limbs, not just the camera: each shot names a pose for its actors
+            if (!string.IsNullOrEmpty(s.pose) || !string.IsNullOrEmpty(s.pose2))
+            {
+                string p0 = s.pose, pN = string.IsNullOrEmpty(s.pose2) ? s.pose : s.pose2;
+                for (int i = 0; i < cinActors.Count; i++)
+                {
+                    var a = cinActors[i];
+                    string poseName = i == 0 ? p0 : pN;
+                    if (a != null && a.rig != null && !string.IsNullOrEmpty(poseName)) a.rig.Express(poseName);
+                }
+            }
             // fade in at the start, out at the very end
             bool last = cinI == cin.Count - 1;
             cinFade = Mathf.Max(Mathf.Clamp01(1f - cinTotalT / 0.5f), last ? Mathf.Clamp01((cinT - (s.d - 0.5f)) / 0.5f) : 0f);
@@ -102,6 +117,12 @@ namespace MXMortem
             // finish every shot's lasting effects even when skipped
             for (int i = cinI + 1; i < cin.Count; i++) { cin[i].on?.Invoke(); cin[i].tick?.Invoke(1f); }
             if (cinI < cin.Count) cin[cinI].tick?.Invoke(1f);
+            foreach (var a in cinActors) if (a != null && a.rig != null) a.rig.Express("clear");
+            cinActors.Clear();
+            foreach (var e in enemies) if (e != null && e.rig != null) e.rig.Express("clear");
+            if (cinExceller != null && cinExceller.rig != null) cinExceller.rig.Express("clear");
+            if (eRig != null) eRig.Express("clear");
+            if (eKRig != null) eKRig.Express("clear");
             foreach (var a in cinEnd) a();
             cinEnd.Clear();
             var cam = player.cam.transform;
@@ -284,7 +305,7 @@ namespace MXMortem
                     {
                         ex.transform.position = Vector3.Lerp(start, stop, k);
                         ex.transform.rotation = Quaternion.LookRotation(dir);
-                        if (ex.rig != null) ex.rig.Drive(k < 0.95f ? 1.4f : 0f, "patrol", Time.deltaTime);
+                        if (ex.rig != null) { ex.rig.Drive(k < 0.95f ? 1.4f : 0f, "patrol", Time.deltaTime); ex.rig.Express("lurch"); }
                         if (Mathf.Repeat(k * 4f, 1f) < 0.05f) Sfx.Play("stomp", 0.6f);
                     };
                     L.Add(a);
@@ -305,6 +326,7 @@ namespace MXMortem
                     spot.transform.SetParent(cinRoot, false); spot.transform.position = stop + Vector3.up * 5f;
                     spot.type = LightType.Point; spot.range = 14f; spot.intensity = 5f; spot.color = new Color(1f, 0.85f, 0.7f); spot.shadows = LightShadows.None;
                     var b = S(3.2f, stop + side * 7f + Vector3.up * 5f - dir * 3f, stop + Vector3.up * 1f, stop + side * 6f + Vector3.up * 4.5f + dir * 1f, stop + Vector3.up * 1.2f);
+                    b.pose = b.pose2 = "crawl";   // the pups bound in on all fours
                     b.on = () => { foreach (var p in pups) p.gameObject.SetActive(true); Sfx.Play("pup", 1f); Sfx.Play("pup", 0.8f, 1.3f); };
                     b.tick = k =>
                     {
@@ -321,11 +343,12 @@ namespace MXMortem
                     L.Add(b);
                     // they leap onto him; he roars, staggers and goes down
                     var c = S(4f, stop + side * 4f + Vector3.up * 1.6f + dir * 2f, stop + Vector3.up * 2.4f, stop + side * 5f + Vector3.up * 2.2f + dir * 2.5f, stop + Vector3.up * 1.0f);
+                    c.pose = c.pose2 = "claw";   // the pups sink their claws in as he falls
                     bool roared = false, thud = false;
                     c.tick = k =>
                     {
-                        if (!roared) { roared = true; if (ex.rig != null) ex.rig.Drive(0f, "chase", Time.deltaTime); Sfx.Play("exceller", 1f); Sfx.Play("scream", 0.5f, 0.6f); }
-                        else if (ex.rig != null) ex.rig.Drive(0f, "chase", Time.deltaTime);
+                        if (!roared) { roared = true; if (ex.rig != null) { ex.rig.Drive(0f, "chase", Time.deltaTime); ex.rig.Express("scream"); } Sfx.Play("exceller", 1f); Sfx.Play("scream", 0.5f, 0.6f); }
+                        else if (ex.rig != null) { ex.rig.Drive(0f, "chase", Time.deltaTime); ex.rig.Express(k > 0.55f ? "claw" : "scream"); }
                         for (int i = 0; i < pups.Count; i++)
                         {
                             float kk = Mathf.Clamp01(k * 2f - i * 0.08f);
@@ -345,6 +368,7 @@ namespace MXMortem
                     };
                     L.Add(c);
                     var d = S(3.2f, stop + side * 5f + Vector3.up * 2.2f + dir * 2.5f, stop + Vector3.up * 0.6f, stop + side * 8f + Vector3.up * 3.5f + dir * 5f, stop + Vector3.up * 0.4f);
+                    d.pose = d.pose2 = "crouch";
                     d.tick = k =>
                     {
                         level.lampMul = 1f;
@@ -422,7 +446,7 @@ namespace MXMortem
                         if (om == null) return;
                         om.transform.position = op + Vector3.up * (ceil + 3.3f - Mathf.SmoothStep(0f, 0.25f, k));
                         om.transform.rotation = hanging * Quaternion.Euler(0, Mathf.Sin(k * 9f) * 25f * (1f - k), 0);
-                        if (om.rig != null) { om.rig.SetRed(true); om.rig.Drive(0f, "linger", Time.deltaTime); }
+                        if (om.rig != null) { om.rig.SetRed(true); om.rig.Drive(0f, "linger", Time.deltaTime); om.rig.Express("hang"); }
                     };
                     L.Add(c);
                     // ...then shoves himself out, flips in the air and lands crouched
@@ -438,7 +462,7 @@ namespace MXMortem
                         om.transform.rotation = Quaternion.Slerp(hanging, upright, flip);
                         if (push < 1f && Mathf.Repeat(k * 6f, 1f) < 0.08f) Sfx.Play("slam", 0.5f, 1.4f);
                         if (flip >= 1f && !landed) { landed = true; Sfx.Play("stomp", 1f, 0.7f); Sfx.Play("slam", 0.8f, 0.6f); }
-                        if (om.rig != null) om.rig.Drive(0f, "linger", Time.deltaTime);
+                        if (om.rig != null) { om.rig.Drive(0f, "linger", Time.deltaTime); om.rig.Express(flip < 0.5f ? "climb" : "crouch"); }
                     };
                     L.Add(d);
                     // he roars at you
@@ -449,7 +473,7 @@ namespace MXMortem
                     {
                         if (om == null) return;
                         om.transform.position = op + look * 0.8f; om.transform.rotation = upright;
-                        if (om.rig != null) { if (!roared) { roared = true; Sfx.Play("scream", 0.8f, 0.6f); } om.rig.Drive(0f, "chase", Time.deltaTime); }
+                        if (om.rig != null) { if (!roared) { roared = true; Sfx.Play("scream", 0.8f, 0.6f); } om.rig.Drive(0f, "chase", Time.deltaTime); om.rig.Express("scream"); }
                     };
                     L.Add(e);
                     // and comes for you, almost on all fours
@@ -458,7 +482,7 @@ namespace MXMortem
                     {
                         if (om == null) return;
                         om.transform.position = op + look * (0.8f + k * 9.5f); om.transform.rotation = upright;
-                        if (om.rig != null) { if (om.rig.Has("Crawl")) om.rig.Loop("Crawl", 1.5f); else om.rig.Drive(5f, "chase", Time.deltaTime); }
+                        if (om.rig != null) { if (om.rig.Has("Crawl")) om.rig.Loop("Crawl", 1.5f); else om.rig.Drive(5f, "chase", Time.deltaTime); om.rig.Express("lunge"); }
                         if (Mathf.Repeat(k * 7f, 1f) < 0.1f) Sfx.Play("stomp", 0.6f, 1.2f);
                     };
                     L.Add(f2);
@@ -476,7 +500,7 @@ namespace MXMortem
                     var a = S(3.6f, gc + toP * 4f + Vector3.up * 1.7f, gc + Vector3.up * 2f, gc + toP * 2.8f + Vector3.up * 1.9f, gc + Vector3.up * 2.4f);
                     a.who = "omega"; a.line = "...clever. You always were the smart one.";
                     a.on = () => { om = Actor("omega", gc - toP * 1.6f, toP); Sfx.Play("slam", 1f, 0.7f); };
-                    a.tick = k => { if (om != null && om.rig != null) { om.rig.SetRed(true); om.rig.Drive(0f, "linger", Time.deltaTime); } if (k > 0.5f && k < 0.52f) Sfx.Play("knock", 1f, 0.6f); };
+                    a.tick = k => { if (om != null && om.rig != null) { om.rig.SetRed(true); om.rig.Drive(0f, "linger", Time.deltaTime); om.rig.Express("point"); } if (k > 0.5f && k < 0.52f) Sfx.Play("knock", 1f, 0.6f); };
                     L.Add(a);
                     L.Add(S(1.2f, Eye(), EyeLook(), Eye(), EyeLook()));
                     break;
@@ -499,7 +523,8 @@ namespace MXMortem
                         float t = Mathf.Clamp01(k * 1.6f);
                         eKabob.position = Vector3.Lerp(k0, hit - across * 0.6f, t);
                         eKabob.rotation = Quaternion.LookRotation(across);
-                        if (eKRig != null) eKRig.Loop("Run", 1.8f);
+                        if (eKRig != null) { eKRig.Loop("Run", 1.8f); eKRig.Express(t >= 1f ? "grab" : "lunge"); }
+                        if (eRig != null) eRig.Express(t >= 1f ? "scream" : "stare");
                         if (t >= 1f)
                         {
                             if (!smack) { smack = true; Sfx.Play("slam", 1f, 0.5f); Sfx.Play("scream", 0.6f, 0.7f); }
@@ -520,7 +545,8 @@ namespace MXMortem
                         eOmega.position = o1;
                         Vector3 tt = tank - o1; tt.y = 0;
                         eOmega.rotation = Quaternion.Slerp(Quaternion.LookRotation(-across), Quaternion.LookRotation(tt), Mathf.Clamp01(k * 2f));
-                        if (eRig != null) eRig.Loop("Roar", 1.1f);
+                        if (eRig != null) { eRig.Loop("Roar", 1.1f); eRig.Express("grab"); }
+                        if (eKRig != null) eKRig.Express("scream");
                         if (k < 0.35f) eKabob.position = o1 + across * 0.5f + Vector3.up * k * 3f;
                         else
                         {
@@ -538,8 +564,9 @@ namespace MXMortem
                     {
                         eKabob.position = Vector3.Lerp(kb, o1 - (o1 - kb).normalized * 0.9f, Mathf.Clamp01(k * 1.5f));
                         eKabob.rotation = Quaternion.LookRotation(o1 - kb);
-                        if (eKRig != null) eKRig.Loop("Run", 2.2f);
                         float pull = Mathf.Clamp01((k - 0.55f) / 0.45f);
+                        if (eKRig != null) { eKRig.Loop("Run", 2.2f); eKRig.Express(pull > 0.1f ? "claw" : "lunge"); }
+                        if (eRig != null) eRig.Express(pull > 0.1f ? "scream" : "stare");
                         eOmega.position = o1 + Vector3.up * Mathf.Sin(Time.time * 30f) * 0.03f;
                         eOmega.rotation = Quaternion.LookRotation(kb - o1) * Quaternion.Euler(25f * pull, 0, 10f * pull);
                         if (pull > 0f && pull < 0.05f) { Sfx.Play("slam", 0.9f, 0.6f); Sfx.Play("omega", 0.8f, 0.7f); }
@@ -548,7 +575,7 @@ namespace MXMortem
                     // 4. "GO, KID!" - and you run
                     var d = S(2.4f, Eye(), (kb + o1) * 0.5f + Vector3.up * 1.8f, Eye(), (kb + o1) * 0.5f + Vector3.up * 1.6f);
                     d.who = "kabob"; d.line = "GO, KID! The vent behind the tank - GO!";
-                    d.tick = k => { eOmega.position = o1 + Vector3.up * Mathf.Sin(Time.time * 30f) * 0.03f; if (eRig != null) eRig.Loop("Roar", 1.3f); if (eKRig != null) eKRig.Loop("Run", 2.4f); };
+                    d.tick = k => { eOmega.position = o1 + Vector3.up * Mathf.Sin(Time.time * 30f) * 0.03f; if (eRig != null) { eRig.Loop("Roar", 1.3f); eRig.Express("stare"); } if (eKRig != null) { eKRig.Loop("Run", 2.4f); eKRig.Express("point"); } };
                     L.Add(d);
                     break;
                 }
