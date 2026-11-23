@@ -94,7 +94,7 @@ namespace MXMortem
         void PlayTapeAt(TapeTV tv)
         {
             tv.playing = true; tv.t = 0f; tv.line = -1; tv.lineT = 0f;
-            tv.it.taken = true; tapes++;
+            tv.it.taken = true; collectedItems.Add(tv.it.key); tapes++;
             carriedTapes.Remove(tv.it.id);
             tv.tapeIn.gameObject.SetActive(true);
             Sfx.At("tape", tv.root.position, 0.9f);
@@ -154,7 +154,7 @@ namespace MXMortem
                     {
                         // insert the tape and start the recording (it counts as found)
                         tv.playing = true; tv.t = 0f; tv.line = -1; tv.lineT = 0f;
-                        tv.it.taken = true; tapes++;
+                        tv.it.taken = true; collectedItems.Add(tv.it.key); tapes++;
                         tv.tapeIn.gameObject.SetActive(false);
                         Sfx.At("tape", tv.root.position, 0.9f);
                         Say("A tape slides into the VCR... (" + tapes + "/" + J.L(J.Get(ch, "tapes")).Count + ")", 2.5f);

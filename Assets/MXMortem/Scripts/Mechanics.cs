@@ -65,11 +65,10 @@ namespace MXMortem
         void ResetMech(bool tutorial)
         {
             hookPts.Clear(); sludge.Clear(); flagPlatforms.Clear(); sludgeSurf.Clear();
-            cells = 0; carriedTapes.Clear(); crankProg.Clear(); genStage.Clear(); heavyS.Clear(); bankFill.Clear(); mechMove.Clear(); bankCells.Clear();
+            // cells, carried cassettes and acquired tools are run-wide inventory: StartChapter()
+            // owns their fresh-run defaults, so do not wipe them here.
+            crankProg.Clear(); genStage.Clear(); heavyS.Clear(); bankFill.Clear(); mechMove.Clear(); bankCells.Clear();
             crankP = null; aimHook = null;
-            player.hasLaserTool = !tutorial;
-            player.hasGrapple = !tutorial;
-            player.hasMagnet = !tutorial;
             player.grappling = false;
             tutStep = tutorial ? 0 : -1; tutT = 0f; tutLook = 0f; tutSprint = 0f; tutText = "";
             tutFrom = player.transform.position;
@@ -221,7 +220,10 @@ namespace MXMortem
                             list.Add(cell);
                         }
                         bankCells[p.id] = list;
-                        bankFill[p.id] = Flag(J.GS(p.d, "flag")) ? n : 0;
+                        int filled = Flag(J.GS(p.d, "flag")) ? n
+                                   : runBankFill.TryGetValue(p.id, out int saved) ? Mathf.Clamp(saved, 0, n) : 0;
+                        bankFill[p.id] = filled;
+                        runBankFill[p.id] = filled;
                         for (int i = 0; i < list.Count; i++) list[i].gameObject.SetActive(i < bankFill[p.id]);
                         MX.Text(t, new Vector3(0, 1.6f, -0.27f), "POWER CELLS", new Color(0.6f, 0.9f, 1f), 0.016f);
                         p.lamp = MX.Prim(PrimitiveType.Sphere, t, new Vector3(0, 2.05f, -0.1f), Vector3.one * 0.18f, MX.Mat(Color.red, 0.5f, 2f)).GetComponent<Renderer>();
@@ -315,6 +317,7 @@ namespace MXMortem
                         int n = J.GI(d, "slots", 3);
                         if (cells <= 0) { Say("You need power cells. Look around for glowing blue cells.", 2.5f); Sfx.Play("buzz", 0.3f); break; }
                         cells--; bankFill[p.id] = (bankFill.ContainsKey(p.id) ? bankFill[p.id] : 0) + 1;
+                        runBankFill[p.id] = bankFill[p.id];
                         var list = bankCells[p.id];
                         for (int i = 0; i < list.Count; i++) list[i].gameObject.SetActive(i < bankFill[p.id]);
                         Sfx.Play("zap", 0.7f, 1.3f);

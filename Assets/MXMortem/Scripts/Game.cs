@@ -9,9 +9,21 @@ namespace MXMortem
     public class Item
     {
         public string type;
+        public string key;   // stable run-wide identity; UIDs are regenerated when a chapter rebuilds
         public int id, uid;
         public bool taken, spawned, raised;
         public GameObject go, ring;
+        public Vector3 pos;
+    }
+
+    // A spawned item has to keep its identity across checkpoint rebuilds, so the checkpoint stores
+    // the key as well as the type/position.
+    [System.Serializable]
+    class SavedItem
+    {
+        public string type;
+        public string key;
+        public int id;
         public Vector3 pos;
     }
 
@@ -113,7 +125,17 @@ namespace MXMortem
         readonly HashSet<Vector2Int> squeak = new HashSet<Vector2Int>();
         readonly List<Vector3> trail = new List<Vector3>();
         float trailT, exitMsgT, squeakT;
-        int itemUid;
+        int itemUid, itemSpawnUid;
+
+        // Run-wide progress. A "run" is one playthrough from part 1 to the ending; nothing here is
+        // written to PlayerPrefs. These sets only grow, so dying after a checkpoint cannot un-solve
+        // a puzzle or un-collect an item.
+        readonly HashSet<string> persistentFlags = new HashSet<string>();
+        readonly HashSet<string> runFlagNames = new HashSet<string>();
+        readonly HashSet<string> collectedItems = new HashSet<string>();
+        readonly Dictionary<string, int> runBankFill = new Dictionary<string, int>();
+        readonly List<int> seenChapters = new List<int>();
+
         Transform chRoot;
         GameObject officeDoor;
         Transform officeShutter;
@@ -163,6 +185,7 @@ namespace MXMortem
             RenderSettings.reflectionIntensity = 0.2f;
 
             MXData.Load();
+            IndexRunWideFlags();
             level = new GameObject("Level").AddComponent<Level>();
             level.transform.SetParent(transform, false);
             level.Build();
@@ -259,9 +282,28 @@ namespace MXMortem
         }
 
         // ---------------------------------------------------------------- chapters
+        // Used when the ending loops back to a fresh playthrough. Nothing is saved on disk.
+        void ResetRun()
+        {
+            persistentFlags.Clear();
+            collectedItems.Clear();
+            runBankFill.Clear();
+            seenChapters.Clear();
+            valves.Clear();
+            cards.Clear();
+            parts.Clear();
+            toys = fuses = tapes = 0;
+            bone = false;
+            cells = 0;
+            carriedTapes.Clear();
+            docsGot = 0;
+            player.hasLaserTool = player.hasGrapple = player.hasMagnet = false;
+        }
+
         public void StartChapter(int i, bool showCard)
         {
             chapter = i;
+            if (!seenChapters.Contains(i)) seenChapters.Add(i);
             ch = J.D(MXData.Chapters[i]);
             if (chRoot != null) Destroy(chRoot.gameObject);
             chRoot = new GameObject("Hour" + (i + 1)).transform;
@@ -278,11 +320,16 @@ namespace MXMortem
             ResetSetPieces();
             flags = new Dictionary<string, bool>();
             foreach (var pf in J.L(J.Get(ch, "preset"))) flags[J.S(pf)] = true;
+            // Chapter presets are the *starting* state; anything the player has solved or picked up
+            // earlier in this run stays solved.
+            foreach (var f in persistentFlags) flags[f] = true;
             dormantFlag = null;
             foreach (var o in J.L(J.Get(ch, "puzzles"))) { var pd = J.D(o); if (J.GS(pd, "type") == "simon") dormantFlag = J.GS(pd, "flag"); }
-            cards = new List<string>();
-            parts = new List<string>();
-            toys = 0; fuses = 0; tapes = 0; bone = false;
+            bool freshRun = collectedItems.Count == 0 && persistentFlags.Count == 0;
+            if (J.Has(ch, "tutorial") && freshRun)
+                player.hasLaserTool = player.hasGrapple = player.hasMagnet = false;
+            else if (!J.Has(ch, "tutorial") && !Flag("got_laser") && !Flag("got_hands") && !Flag("got_grapple"))
+                player.hasLaserTool = player.hasGrapple = player.hasMagnet = true;   // debug jumps straight to a later part
             clock = 0f; nightT = 0f; blackoutT = 0f; dread = 0f;
             chaseMode = false; trapDone = false; allasCallT = 0f; scareArea = "";
             officeShut = false; officePower = 100f; officeVisitT = 30f; officeWarn = "";
@@ -298,9 +345,17 @@ namespace MXMortem
 
             foreach (var o in J.L(J.Get(ch, "doors"))) MakePDoor(J.D(o));
             ResetMech(J.Has(ch, "tutorial"));
-            foreach (var o in J.L(J.Get(ch, "puzzles"))) MakePuzzle(J.D(o));
+            // Rebuild every puzzle encountered so far, not just this chapter's. Finished puzzles
+            // therefore stay in the world for the rest of the run, with their solved state intact.
+            var puzzleIds = new HashSet<string>();
+            foreach (int pc in seenChapters)
+                foreach (var o in J.L(J.Get(J.D(MXData.Chapters[pc]), "puzzles")))
+                {
+                    var pd = J.D(o);
+                    if (puzzleIds.Add(J.GS(pd, "id"))) MakePuzzle(pd);
+                }
             BuildPowerLines();
-            docsGot = 0; docsNeed = 0;
+            docsNeed = 0;
             foreach (var o in J.L(J.Get(ch, "items")))
             {
                 var l = J.L(o);
@@ -367,12 +422,54 @@ namespace MXMortem
         }
 
         // ---------------------------------------------------------------- flags
+        // Only puzzle and pickup flags survive a chapter rebuild. Set-piece flags (lift, finale,
+        // events) are intentionally chapter-scoped.
+        void IndexRunWideFlags()
+        {
+            runFlagNames.Clear();
+            for (int i = 0; i < MXData.Chapters.Count; i++)
+            {
+                var c = J.D(MXData.Chapters[i]);
+                foreach (var o in J.L(J.Get(c, "puzzles")))
+                {
+                    var d = J.D(o);
+                    string f = J.GS(d, "flag"); if (!string.IsNullOrEmpty(f)) runFlagNames.Add(f);
+                    f = J.GS(d, "group"); if (!string.IsNullOrEmpty(f)) runFlagNames.Add(f);
+                    string door = J.GS(d, "door"); if (!string.IsNullOrEmpty(door)) runFlagNames.Add("door_" + door);
+                    string id = J.GS(d, "id");
+                    if (J.GS(d, "type") == "assembler" && !string.IsNullOrEmpty(id)) runFlagNames.Add("parts_" + id);
+                }
+                foreach (var o in J.L(J.Get(c, "doors")))
+                {
+                    var d = J.D(o);
+                    if (J.Has(d, "card")) runFlagNames.Add("door_" + J.GS(d, "id"));
+                }
+                foreach (var o in J.L(J.Get(c, "items")))
+                {
+                    string tp = J.S(J.L(o)[0]);
+                    if (tp.StartsWith("card_")) runFlagNames.Add(tp);
+                }
+            }
+            runFlagNames.Add("docs_done");
+            runFlagNames.Add("got_mask");
+            runFlagNames.Add("got_laser");
+            runFlagNames.Add("got_hands");
+            runFlagNames.Add("got_grapple");
+            runFlagNames.Add("got_exitkey");
+        }
+
+        bool IsRunWideFlag(string f)
+        {
+            return !string.IsNullOrEmpty(f) && !f.StartsWith("_ev") && f != "lights_tour" && runFlagNames.Contains(f);
+        }
+
         public bool Flag(string f) { return !string.IsNullOrEmpty(f) && flags.ContainsKey(f) && flags[f]; }
 
         public void SetFlag(string f)
         {
-            if (Flag(f)) return;
+            if (string.IsNullOrEmpty(f) || Flag(f)) return;
             flags[f] = true;
+            if (IsRunWideFlag(f)) persistentFlags.Add(f);
             UpdatePDoors(false);
             foreach (var o in J.L(J.Get(ch, "steps")))
                 if (J.GS(J.D(o), "flag") == f && !chaseMode) { checkpoint = SaveCheckpoint(); break; }
@@ -462,7 +559,7 @@ namespace MXMortem
                     return;
 
                 case "end":
-                    if (Inp.Down(K.Enter)) { StartChapter(0, false); state = "title"; }
+                    if (Inp.Down(K.Enter)) { ResetRun(); StartChapter(0, false); state = "title"; }
                     return;
             }
             if (Inp.Down(K.Esc) || Inp.Down(K.P))
@@ -711,14 +808,12 @@ namespace MXMortem
             cp["mask"] = player.maskOn;
             cp["chase"] = chaseMode;
             cp["pos"] = player.transform.position;
-            var taken = new List<int>();
-            var extra = new List<KeyValuePair<string, Vector3>>();
+            var extra = new List<SavedItem>();
             foreach (var it in items)
             {
-                if (it.taken) taken.Add(it.uid);
-                else if (it.spawned) extra.Add(new KeyValuePair<string, Vector3>(it.type, it.pos));
+                if (it.taken || !it.spawned) continue;
+                extra.Add(new SavedItem { type = it.type, id = it.id, pos = it.pos, key = it.key });
             }
-            cp["taken"] = taken;
             cp["extra"] = extra;
             return cp;
         }
@@ -729,33 +824,20 @@ namespace MXMortem
             if (scare != null) { StruggleEnd(); Destroy(scare); scare = null; }
             StartChapter(chapter, false);
             if (cp == null) return;
-            flags = new Dictionary<string, bool>((Dictionary<string, bool>)cp["flags"]);
-            cards = new List<string>((List<string>)cp["cards"]);
-            parts = new List<string>((List<string>)cp["parts"]);
-            toys = (int)cp["toys"]; bone = (bool)cp["bone"]; fuses = (int)cp["fuses"]; tapes = (int)cp["tapes"];
-            if (cp.ContainsKey("cells"))
-            {
-                cells = (int)cp["cells"];
-                carriedTapes.Clear(); foreach (var ti in (List<int>)cp["mtapes"]) carriedTapes.Add(ti);
-                foreach (var kv in (Dictionary<string, int>)cp["bank"])
-                {
-                    bankFill[kv.Key] = kv.Value;
-                    if (bankCells.ContainsKey(kv.Key)) for (int i = 0; i < bankCells[kv.Key].Count; i++) bankCells[kv.Key][i].gameObject.SetActive(i < kv.Value);
-                }
-                var tl = (bool[])cp["tools"]; player.hasLaserTool = tl[0]; player.hasGrapple = tl[1]; player.hasMagnet = tl[2];
-                if (tl[0] && tl[1] && tl[2]) tutStep = -1;
-            }
+            // StartChapter() has already restored every run-wide flag. Only the per-chapter event
+            // flags need replaying from the checkpoint so an event does not fire twice.
+            foreach (var kv in (Dictionary<string, bool>)cp["flags"])
+                if (kv.Value && kv.Key.StartsWith("_ev")) flags[kv.Key] = true;
+            // Inventory is deliberately NOT rolled back: an item in your hands when you die stays
+            // in your hands, and a solved puzzle stays solved. Checkpoints only rewind position/time.
             clock = (float)cp["clock"];
             player.battery = Mathf.Max(40f, (float)cp["battery"]);
             foreach (var e in enemies) if (e != null) e.grace = 6f;   // respawning: nobody is waiting right on top of you
             player.maskOn = (bool)cp["mask"];
-            var taken = (List<int>)cp["taken"];
-            foreach (var it in items)
-                if (taken.Contains(it.uid)) { it.taken = true; if (it.go != null) it.go.SetActive(false); if (it.ring != null) it.ring.SetActive(false); }
-            foreach (var ex in (List<KeyValuePair<string, Vector3>>)cp["extra"])
+            foreach (var ex in (List<SavedItem>)cp["extra"])
             {
-                var it = AddItem(ex.Key, MX.Tile(ex.Value), true, 0);
-                it.pos = ex.Value;
+                var it = AddItem(ex.type, MX.Tile(ex.pos), true, ex.id, ex.key);
+                it.pos = ex.pos;
             }
             for (int i = 0; i < events.Count; i++)
             {
@@ -776,10 +858,13 @@ namespace MXMortem
         }
 
         // ---------------------------------------------------------------- items
-        Item AddItem(string type, Vector2Int tile, bool spawned, int id)
+        Item AddItem(string type, Vector2Int tile, bool spawned, int id, string key = null)
         {
             itemUid++;
-            var it = new Item { type = type, id = id, uid = itemUid, spawned = spawned, pos = MX.W(tile, 0.18f) };
+            if (string.IsNullOrEmpty(key))
+                key = spawned ? "spawn:" + (++itemSpawnUid)
+                              : "fixed:" + chapter + ":" + type + ":" + id + ":" + tile.x + "," + tile.y;
+            var it = new Item { type = type, id = id, uid = itemUid, key = key, spawned = spawned, pos = MX.W(tile, 0.18f) };
             it.go = new GameObject("Item_" + type);
             it.go.transform.SetParent(chRoot, false);
             it.go.transform.position = it.pos;
@@ -828,6 +913,12 @@ namespace MXMortem
             it.ring = MX.Prim(PrimitiveType.Cylinder, chRoot, new Vector3(it.pos.x, 0.01f, it.pos.z), new Vector3(0.7f, 0.005f, 0.7f), MX.Mat(type.StartsWith("card_") ? CardCol(type.Substring(5)) : new Color(1f, 0.85f, 0.3f), 0.2f, 0.6f));
             if (type == "tape") it.ring.SetActive(false);
             MX.SetLayer(it.go, 2);
+            if (collectedItems.Contains(key))
+            {
+                it.taken = true;
+                it.go.SetActive(false);
+                if (it.ring != null) it.ring.SetActive(false);
+            }
             items.Add(it);
             return it;
         }
@@ -865,6 +956,7 @@ namespace MXMortem
         void TakeItem(Item it)
         {
             it.taken = true;
+            collectedItems.Add(it.key);
             it.go.SetActive(false);
             if (it.ring != null) it.ring.SetActive(false);
             string tp = it.type;
