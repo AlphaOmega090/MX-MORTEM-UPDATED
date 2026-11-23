@@ -1,4 +1,19 @@
 {
+  "mimic": {
+    "on": 1,
+    "stare": 1.10,
+    "whip": 0.55,
+    "dark": 0.85,
+    "alert": 0.65,
+    "flash": 0.70,
+    "rush": 0.45,
+    "dist": 7.5,
+    "shake": 1.35,
+    "eyes": 2.4,
+    "fov": 16,
+    "roll": 14,
+    "sting": "stinger"
+  },
   "default": {
     "stare": 0.8,
     "rush": 0.3,
