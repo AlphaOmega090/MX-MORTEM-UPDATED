@@ -60,7 +60,7 @@ namespace MXMortem
             eDoorShut = eDoorBroken = eRideOn = eRoared = eCollapsed = eInCage = false;
             eKabobGone = stage > 0;
             eHold = eBangT = eRoarT = eDescT = 0f; eT = 0f; phaseT = 0f;
-            eRideS = sCart0; eRideV = 0f;
+            eRideS = sCart0; eRideV = 0f; eNearCd = 0f;
             zipped = grabbed = false; cageV = 0f; hangY = -3.7f; omegaVy = 0f; fallV = 0f; camPitch = 0f; camRoll = 0f;
             fadeA = 1f; finPrompt = "";
             switch (stage)
@@ -652,6 +652,7 @@ namespace MXMortem
         readonly System.Collections.Generic.List<float> eBeams = new System.Collections.Generic.List<float>();
         readonly System.Collections.Generic.List<bool> eBeamHit = new System.Collections.Generic.List<bool>();
         float rideLaserCd;
+        float eNearCd;   // near-miss stingers: a chase needs near misses, not just the final hit
 
         void PlaceCart()
         {
@@ -929,6 +930,15 @@ namespace MXMortem
                             PlaceOmega(spd);
                             if (Mathf.Repeat(phaseT, 0.32f) < dt) { Sfx.At("step", eOmega.position, 1f); if (eRideS - eOmS < 5f) Shake(0.2f); }
                             if (eRideS - eOmS < 3.5f && Random.value < dt * 0.6f) { subWho = "omega"; sub = Random.value < 0.5f ? "SALDGS!" : "GET BACK HERE!"; subT = 1.6f; }
+                            // modern chase beat: a close pass gets its own sting + camera kick,
+                            // so the player feels every near miss instead of one long continuous rumble
+                            eNearCd -= dt;
+                            if (eRideS - eOmS < 4.2f && eNearCd <= 0f)
+                            {
+                                eNearCd = 4.5f;
+                                Sfx.Play("stinger", 0.5f, 1.18f); Shake(0.55f);
+                                subWho = "omega"; sub = "HE'S RIGHT BEHIND YOU!"; subT = 1.3f;
+                            }
                         }
                         if (u >= 1f)
                         {
