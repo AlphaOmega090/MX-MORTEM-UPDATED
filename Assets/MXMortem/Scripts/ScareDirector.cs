@@ -106,6 +106,12 @@ namespace MXMortem
         // Called by Die() instead of starting the fight straight away.
         void BeginScare(string kind)
         {
+            // a peek may still be holding the FOV narrow - clear it before we capture the baseline
+            if (ghost != null)
+            {
+                Destroy(ghost); ghost = null;
+                if (pkFov0 > 0f && player != null && player.cam != null) player.cam.fieldOfView = pkFov0;
+            }
             // an area-specific profile wins over the plain MX profile
             var area = CurrentScareArea();
             sBeat = BeatFor(string.IsNullOrEmpty(area) ? kind : kind + "_" + area);
@@ -239,6 +245,80 @@ namespace MXMortem
                 player.cam.fieldOfView = sFovBase;
             }
             StruggleStart(deathKind);   // the existing fight picks up from here, time-shifted by sIntroLen
+        }
+
+        // ------------------------------------------------------------ non-lethal set-piece scares
+        // A "peek" is the short MX silhouette the chapter events drop in front of you. Originally
+        // it just appeared with a stinger. Now it HOLDS still while the camera squeezes in, then
+        // hits you with the sting and a lunge - the same grammar as the death scares.
+        float pkSnapT, pkFov0;
+        bool pkSnapped;
+
+        void PeekStare()
+        {
+            pkSnapT = 0.55f;
+            pkSnapped = false;
+            pkFov0 = player != null && player.cam != null ? player.cam.fieldOfView : 72f;
+            ghostT = 1.35f;
+        }
+
+        public void TickPeek(float dt)
+        {
+            if (ghost == null) return;
+            if (!pkSnapped)
+            {
+                pkSnapT -= dt;
+                float u = 1f - Mathf.Clamp01(pkSnapT / 0.55f);
+                if (player != null && player.cam != null)
+                    player.cam.fieldOfView = Mathf.Lerp(pkFov0, pkFov0 - 4f, Sm(u));
+                if (pkSnapT <= 0f)
+                {
+                    pkSnapped = true;
+                    Sfx.Play("stinger", 1f, Random.Range(0.94f, 1.06f));
+                    Shake(0.75f);
+                    // the silhouette stops being a statue: one hard step into your face
+                    ghost.transform.position += ghost.transform.forward * 1.2f;
+                    ghost.transform.localScale *= 1.12f;
+                }
+            }
+            else if (player != null && player.cam != null)
+                player.cam.fieldOfView = Mathf.MoveTowards(player.cam.fieldOfView, pkFov0, dt * 22f);
+
+            ghostT -= dt;
+            if (ghostT <= 0f)
+            {
+                Destroy(ghost); ghost = null;
+                if (player != null && player.cam != null) player.cam.fieldOfView = pkFov0;
+            }
+        }
+
+        // Hiding is not safe: when a hunting MX gets close to your locker you get one slow
+        // heartbeat, a beat of nothing, then a single knock on the door. No stinger - the
+        // dread is in wondering whether it knows you are in there.
+        float lkCool, lkBeatT;
+        bool lkBeatPending;
+
+        public void TickLockerTension(float dt)
+        {
+            if (player == null || !player.hidden) { lkBeatPending = false; lkCool = 0f; return; }
+            if (lkBeatPending)
+            {
+                lkBeatT -= dt;
+                if (lkBeatT <= 0f) { lkBeatPending = false; Sfx.Play("knock", 0.8f, 0.65f); Shake(0.28f); }
+                return;
+            }
+            lkCool -= dt;
+            if (lkCool > 0f) return;
+            float near = 999f;
+            foreach (var e in enemies)
+            {
+                if (e == null || e.state != "chase") continue;
+                near = Mathf.Min(near, MX.Flat(e.transform.position, player.transform.position));
+            }
+            if (near > 3.2f) return;
+            lkCool = 7f;
+            Sfx.Play("heart", 0.45f, 0.78f);
+            lkBeatPending = true; lkBeatT = 0.5f;
         }
     }
 }
