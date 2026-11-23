@@ -80,6 +80,17 @@ namespace MXMortem
 #endif
                 yield break;
             }
+            if (only == "persist")
+            {
+                string pdir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour");
+                System.IO.Directory.CreateDirectory(pdir);
+                yield return PersistTest();
+                Debug.Log("MXTOUR done 0");
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#endif
+                yield break;
+            }
             if (only == "playtest")
             {
                 string pdir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour");

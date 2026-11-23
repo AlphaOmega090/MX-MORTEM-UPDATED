@@ -260,6 +260,7 @@ namespace MXMortem
             m.SetFloat("_Smoothness", smooth);
             m.SetFloat("_Glossiness", smooth);
             m.SetFloat("_Metallic", metal);
+            Realism.Upgrade(m, c, smooth, emit, metal);
             if (emit > 0f)
             {
                 m.EnableKeyword("_EMISSION");
@@ -300,6 +301,11 @@ namespace MXMortem
         {
             var g = GameObject.CreatePrimitive(t);
             if (!keepCollider) UnityEngine.Object.DestroyImmediate(g.GetComponent<Collider>());
+            if (t == PrimitiveType.Cube && Realism.enabled)
+            {
+                var mf = g.GetComponent<MeshFilter>();
+                if (mf != null) mf.sharedMesh = Realism.Bevel;   // chamfered edges catch light instead of reading as a block
+            }
             g.transform.SetParent(parent, false);
             g.transform.localPosition = localPos;
             g.transform.localScale = scale;
