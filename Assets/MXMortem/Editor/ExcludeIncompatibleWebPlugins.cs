@@ -19,6 +19,16 @@ namespace MXMortem.EditorTools
 
         static void Apply()
         {
+            // Unity 6.6 generates embind bindings for App UI but does not pass --bind to emcc,
+            // leaving _embind_register_class / _emval_* undefined at link time. Link the runtime.
+            string args = PlayerSettings.WebGL.emscriptenArgs ?? "";
+            if (!args.Contains("--bind"))
+            {
+                PlayerSettings.WebGL.emscriptenArgs = string.IsNullOrEmpty(args) ? "--bind" : args + " --bind";
+                AssetDatabase.SaveAssets();
+                UnityEngine.Debug.Log("[MX WebGL] Added --bind to Emscripten args");
+            }
+
             foreach (PluginImporter plugin in PluginImporter.GetAllImporters())
             {
                 if (plugin == null || !plugin.assetPath.EndsWith(Library)) continue;
