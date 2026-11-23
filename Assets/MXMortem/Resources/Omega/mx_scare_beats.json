@@ -460,5 +460,19 @@
     "sting": "stomp",
     "cue": "scream",
     "move": "he lands on the front of the cart and stomps"
+  },
+  "allas": {
+    "stare": 0.45,
+    "rush": 0.18,
+    "dist": 3.0,
+    "shake": 0.9,
+    "freq": 1.1,
+    "roll": 3.0,
+    "fov": 7.0,
+    "height": 0.0,
+    "eyes": 0.0,
+    "sting": "whoosh",
+    "cue": "",
+    "move": "the mxm sludge closes over you"
   }
 }
