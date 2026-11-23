@@ -1,0 +1,224 @@
+// MX Mortem - cinematic jumpscare director.
+//
+// Modern horror set-up (Mimic / Huggy Wuggy / FNAF): the scare is not the lunge, it is the WAIT.
+// The monster stands dead still, the sound drops out, the camera creeps in, then it SNAPS -
+// a whip pan, a FOV punch, one stinger, real camera shake - before the death fight takes over.
+//
+// Each MX gets its own stare length, lunge speed, shake signature, roll, FOV hit and stinger.
+// The area the player dies in can override the profile (furnace / locker / theater / greenhouse / ride).
+// Data: Resources/Omega/mx_scare_beats.json. The existing death fight (Struggle.cs) is untouched.
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace MXMortem
+{
+    public partial class Game
+    {
+        class ScareBeat
+        {
+            public float stare = 0f, rush = 0.3f, dist = 6f;
+            public float shake = 1f, freq = 1f, roll = 1f, fov = 10f;
+            public float height = 0f;            // >0 = the monster drops in from above (Sudden)
+            public float eyes = 1f;              // how hard its eye light blooms during the stare
+            public string sting = "stinger", cue = "scream", move = "";
+        }
+
+        static Dictionary<string, ScareBeat> beats;
+        static ScareBeat BeatFor(string key)
+        {
+            if (beats == null)
+            {
+                beats = new Dictionary<string, ScareBeat>();
+                var ta = Resources.Load<TextAsset>("Omega/mx_scare_beats");
+                if (ta != null)
+                {
+                    var d = J.D(MiniJson.Parse(ta.text));
+                    if (d != null) foreach (var kv in d)
+                    {
+                        var o = J.D(kv.Value); if (o == null) continue;
+                        beats[kv.Key] = new ScareBeat
+                        {
+                            stare = J.GF(o, "stare", 0f), rush = J.GF(o, "rush", 0.3f), dist = J.GF(o, "dist", 6f),
+                            shake = J.GF(o, "shake", 1f), freq = J.GF(o, "freq", 1f), roll = J.GF(o, "roll", 1f),
+                            fov = J.GF(o, "fov", 10f), height = J.GF(o, "height", 0f), eyes = J.GF(o, "eyes", 1f),
+                            sting = J.GS(o, "sting", "stinger"), cue = J.GS(o, "cue", "scream"), move = J.GS(o, "move")
+                        };
+                    }
+                }
+            }
+            if (beats.TryGetValue(key, out var b)) return b;
+            int us = key.IndexOf('_');
+            if (us > 0)
+            {
+                string baseKey = key.Substring(0, us), areaKey = "default_" + key.Substring(us + 1);
+                if (beats.TryGetValue(areaKey, out var ab) && beats.TryGetValue(baseKey, out var bb))
+                    // the MX keeps its timing, the room supplies the shake, the sting and the light
+                    return new ScareBeat
+                    {
+                        stare = bb.stare, rush = bb.rush, dist = bb.dist, height = bb.height, move = bb.move,
+                        shake = ab.shake, freq = ab.freq, roll = ab.roll, fov = ab.fov, eyes = ab.eyes,
+                        sting = ab.sting, cue = ab.cue
+                    };
+                if (beats.TryGetValue(baseKey, out var b2)) return b2;
+            }
+            return beats.TryGetValue("default", out var d0) ? d0 : new ScareBeat();
+        }
+
+        // area tag set by the level when the player enters a set-piece room; cleared on chapter rebuild
+        public string scareArea = "";
+
+        // Where did they die? Lockers, the furnaces, the theater, the greenhouse and the ride
+        // each get their own framing and sting. Areas come straight from mx_map.json.
+        string CurrentScareArea()
+        {
+            if (!string.IsNullOrEmpty(scareArea)) return scareArea;
+            if (player == null) return "";
+            if (player.hidden) return "locker";
+            var pt = MX.Tile(player.transform.position);
+            var areas = J.D(MXData.Map["areas"]);
+            if (areas == null) return "";
+            foreach (var kv in areas)
+            {
+                var r = J.L(kv.Value); if (r.Count < 4) continue;
+                int x = J.I(r[0]), y = J.I(r[1]), w = J.I(r[2]), h = J.I(r[3]);
+                if (pt.x < x || pt.x >= x + w || pt.y < y || pt.y >= y + h) continue;
+                switch (kv.Key)
+                {
+                    case "powerplant": case "production": return "furnace";
+                    case "theater": return "theater";
+                    case "greenhouse": return "greenhouse";
+                    case "express": case "genhall": return "ride";
+                }
+            }
+            if (state == "finale") return "ride";
+            return "";
+        }
+
+        ScareBeat sBeat;
+        bool sIntro, sSnap, sDidIntro;
+        float sIntroLen, sVolBase, sStareHeartT, sEyeL0;
+        Vector3 sFarEye, sFarMon, sNearMon, sFwd, sRightS;
+        Quaternion sRot0;
+        float sFovBase;
+        Light sEyeLight;
+
+        // Called by Die() instead of starting the fight straight away.
+        void BeginScare(string kind)
+        {
+            // an area-specific profile wins over the plain MX profile
+            var area = CurrentScareArea();
+            sBeat = BeatFor(string.IsNullOrEmpty(area) ? kind : kind + "_" + area);
+            if (sBeat.stare <= 0f)
+            {
+                var r = scare != null ? scare.GetComponentInChildren<OmegaRig>() : null;
+                if (r != null) r.Scare();
+                sIntro = false; sIntroLen = 0f; sDidIntro = false; return;
+            }
+
+            var cam = player.cam.transform;
+            sFarEye = cam.position; sRot0 = cam.rotation; sFovBase = player.cam.fieldOfView;
+            sFwd = cam.forward; sFwd.y = 0f;
+            if (sFwd.sqrMagnitude < 0.01f) sFwd = player.transform.forward;
+            sFwd.Normalize(); sRightS = Vector3.Cross(Vector3.up, sFwd);
+            Vector3 baseP = player.transform.position;
+            sFarMon = baseP + sFwd * sBeat.dist + Vector3.up * sBeat.height;
+            sNearMon = baseP + sFwd * 1.5f;
+            sIntroLen = sBeat.stare + sBeat.rush;
+            sIntro = true; sSnap = false; sDidIntro = true;
+            sStareHeartT = 0f; sVolBase = AudioListener.volume;
+            sEyeLight = scare != null ? scare.GetComponent<Light>() : null;
+            sEyeL0 = sEyeLight != null ? sEyeLight.intensity : 0f;
+
+            // the monster is placed in WORLD space: the camera is about to whip around underneath it
+            if (scare != null)
+            {
+                scare.transform.SetParent(chRoot != null ? chRoot : null, true);
+                scare.transform.position = sFarMon;
+                scare.transform.rotation = Quaternion.LookRotation(-sFwd);
+            }
+            shake = 0f;
+        }
+
+        // ---------------------------------------------------------------- the two cinematic beats
+        public void TickDeathScare(float t)
+        {
+            // hit-stop: a big blow hangs for a handful of unscaled frames. The update loop returns
+            // early while dead, so it has to be applied here (this also fixes the existing fight).
+            if (sHitStop > 0f) { sHitStop -= Time.unscaledDeltaTime; Time.timeScale = Mathf.Clamp(sHitStop / 0.08f, 0.06f, 1f); }
+            else Time.timeScale = 1f;
+            if (sIntro) TickScareIntro(t);
+            else if (scare != null) StruggleTick(t - sIntroLen);
+        }
+
+        void TickScareIntro(float t)
+        {
+            if (scare == null || sBeat == null) { FinishIntro(); return; }
+            var b = sBeat;
+            float camT = Mathf.Min(t, b.stare);
+            float u = b.stare > 0f ? Mathf.Clamp01(camT / b.stare) : 1f;
+
+            if (t < b.stare)
+            {
+                // ---- BEAT 1: THE STARE. Nothing moves. Sound drains away. The camera creeps in.
+                float breathe = Mathf.Sin(t * 2.2f);
+                player.cam.transform.position = sFarEye + Vector3.up * (breathe * 0.012f) + sFwd * (u * u * 0.35f);
+                float creep = Mathf.Sin(u * Mathf.PI * 0.5f);
+                player.cam.transform.rotation = sRot0 * Quaternion.Euler(Mathf.Sin(t * 1.7f) * 0.4f, Mathf.Sin(t * 1.1f) * 0.6f, -creep * 0.7f * b.roll);
+                player.cam.fieldOfView = Mathf.Lerp(sFovBase, sFovBase - 5f, creep);
+
+                // it does not walk. It only leans in - the stillness is the scare.
+                scare.transform.position = sFarMon + Vector3.up * Mathf.Sin(t * 1.9f) * 0.035f + sFwd * (u * u * 0.5f);
+                scare.transform.rotation = Quaternion.LookRotation(-sFwd) * Quaternion.Euler(0, Mathf.Sin(t * 1.3f) * 2f, Mathf.Sin(t * 2.3f) * 1.2f);
+                if (sEyeLight != null) sEyeLight.intensity = Mathf.Lerp(sEyeL0, sEyeL0 * (1f + b.eyes * 2.2f) + 1.5f * b.eyes, Sm(u));
+
+                // silence, then one slow heartbeat - the "something is wrong" cue
+                AudioListener.volume = sVolBase * Mathf.Lerp(1f, 0.22f, Sm(u));
+                sMuffle = Mathf.Clamp01(u);
+                sStareHeartT -= Time.deltaTime;
+                if (sStareHeartT <= 0f) { Sfx.Play("heart", 0.25f + u * 0.45f, 0.75f + u * 0.15f); sStareHeartT = Mathf.Lerp(0.95f, 0.46f, u); }
+                return;
+            }
+
+            // ---- BEAT 2: THE SNAP. One frame of stillness, then the whole view is taken.
+            if (!sSnap)
+            {
+                sSnap = true;
+                var rig = scare.GetComponentInChildren<OmegaRig>();
+                if (rig != null) rig.Scare();                      // face rips into the grin, jaw opens
+                Sfx.Play(string.IsNullOrEmpty(b.sting) ? "stinger" : b.sting, 1f, Random.Range(0.94f, 1.06f));
+                if (!string.IsNullOrEmpty(b.cue)) Sfx.Play(b.cue, deathKind == "hush" ? 0.35f : 0.85f, deathKind == "tick" ? 1.5f : 1f);
+                sFlash = 0.65f;
+                shake = Mathf.Max(shake, b.shake);
+                sJoltV += new Vector3(b.shake * 22f, -b.shake * 14f, b.shake * 9f);
+                sHitStop = 0.045f;                                 // the impact hangs for a frame
+                AudioListener.volume = sVolBase;
+            }
+            float r = b.rush > 0f ? Mathf.Clamp01((t - b.stare) / b.rush) : 1f;
+            float punch = Sm(r);                                   // accelerate into the face
+            float decay = 1f - Sm(Mathf.Clamp01((r - 0.55f) / 0.45f)) * 0.55f;
+            var cam = player.cam.transform;
+            scare.transform.position = Vector3.Lerp(sFarMon, sNearMon, punch) + Vector3.up * (b.height > 0f ? b.height * (1f - punch) : 0f);
+            scare.transform.rotation = Quaternion.LookRotation((sFarEye - scare.transform.position).normalized, Vector3.up);
+
+            // whip pan + tilt + roll, then a fast decaying shake - this is the camera work from the reference
+            float f = b.freq;
+            float sh = b.shake * decay;
+            float wob = Mathf.Sin(r * 40f * f) * (1f - r) * 9f;
+            cam.position = sFarEye + sFwd * (punch * 0.55f) + new Vector3(
+                (Mathf.PerlinNoise(Time.time * 27f * f, 0.4f) - 0.5f) * 0.24f * sh,
+                -punch * 0.28f + (Mathf.PerlinNoise(0.8f, Time.time * 31f * f) - 0.5f) * 0.24f * sh, 0f);
+            cam.rotation = sRot0 * Quaternion.Euler(-punch * 12f + wob * 0.6f, Mathf.Sin(r * 26f * f) * (1f - r) * 11f,
+                punch * b.roll * 9f + (Mathf.PerlinNoise(Time.time * 24f * f, 1.7f) - 0.5f) * 7f * sh);
+            player.cam.fieldOfView = Mathf.Lerp(sFovBase - 5f, sFovBase + b.fov, punch) + sh * 2f;
+            if (r >= 1f) FinishIntro();
+        }
+
+        void FinishIntro()
+        {
+            sIntro = false;
+            AudioListener.volume = sVolBase;
+            sMuffle = 0f;
+            StruggleStart(deathKind);   // the existing fight picks up from here, time-shifted by sIntroLen
+        }
+    }
+}
