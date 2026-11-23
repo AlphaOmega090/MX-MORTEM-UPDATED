@@ -20,11 +20,20 @@ namespace MXMortem
 
         void LoadGfx()
         {
-            gfxQuality = PlayerPrefs.GetInt("mx_gq", 2);
+            // WebGL uses the Mobile URP asset and has no extra threads: start at Medium with a small
+            // render-scale reduction so the jam build opens smoothly. Players can still raise it.
+#if UNITY_WEBGL && !UNITY_EDITOR
+            const int defaultQuality = 1;
+            const float defaultScale = 0.85f;
+#else
+            const int defaultQuality = 2;
+            const float defaultScale = 1f;
+#endif
+            gfxQuality = PlayerPrefs.GetInt("mx_gq", defaultQuality);
             gfxFps = PlayerPrefs.GetInt("mx_gfps", 1);
             gfxVsync = PlayerPrefs.GetInt("mx_gvs", 0) == 1;
             gfxShowFps = PlayerPrefs.GetInt("mx_gshow", 0) == 1;
-            gfxScale = PlayerPrefs.GetFloat("mx_gscale", gfxQuality == 0 ? 0.7f : 1f);
+            gfxScale = PlayerPrefs.GetFloat("mx_gscale", gfxQuality == 0 ? 0.7f : defaultScale);
             ApplyGfx();
         }
 

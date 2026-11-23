@@ -165,5 +165,43 @@ namespace MXMortem
             PT("cinetest " + id + " done, " + pic + " pictures");
             animTest = false;
         }
+
+        // Verifies the run-scoped progress added for the persistence rework: a solved puzzle and a
+        // picked-up item must survive a part change AND a checkpoint death, then clear on a new run.
+        IEnumerator PersistTest()
+        {
+            animTest = true;
+            StartChapter(0, false);
+            yield return PTWait(12);
+
+            string flag = "shutter_on";
+            var card = items.Find(x => x.type == "card_red" && !x.taken);
+            string key = card == null ? "" : card.key;
+            SetFlag(flag);
+            if (card != null) TakeItem(card);
+            PT("PERSIST part1 key='" + key + "' taken=" + (card != null && card.taken) + " flag=" + Flag(flag) + " puzzles=" + puzzles.Count);
+
+            StartChapter(1, false);
+            yield return PTWait(12);
+            PT("PERSIST part2 flag=" + Flag(flag) + " puzzles=" + puzzles.Count
+               + " cardActive=" + items.Exists(x => x.key == key && x.go != null && x.go.activeSelf)
+               + " cardTaken=" + items.Exists(x => x.key == key && x.taken));
+
+            checkpoint = SaveCheckpoint();
+            RestartFromCheckpoint();
+            yield return PTWait(12);
+            PT("PERSIST after-death flag=" + Flag(flag) + " puzzles=" + puzzles.Count
+               + " cardActive=" + items.Exists(x => x.key == key && x.go != null && x.go.activeSelf)
+               + " cardTaken=" + items.Exists(x => x.key == key && x.taken));
+
+            ResetRun();
+            StartChapter(0, false);
+            yield return PTWait(12);
+            PT("PERSIST after-reset flag=" + Flag(flag) + " puzzles=" + puzzles.Count
+               + " items=" + items.Count + " cardActive=" + items.Exists(x => x.key == key && x.go != null && x.go.activeSelf));
+
+            animTest = false;
+            PT("PERSIST DONE");
+        }
     }
 }
