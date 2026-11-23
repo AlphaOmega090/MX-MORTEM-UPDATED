@@ -101,6 +101,7 @@ namespace MXMortem
         Quaternion sRot0;
         float sFovBase;
         Light sEyeLight;
+        Color sAreaTint = Color.clear;   // the room colours the stare: furnace amber, greenhouse green, stage gold...
 
         // Called by Die() instead of starting the fight straight away.
         void BeginScare(string kind)
@@ -108,6 +109,15 @@ namespace MXMortem
             // an area-specific profile wins over the plain MX profile
             var area = CurrentScareArea();
             sBeat = BeatFor(string.IsNullOrEmpty(area) ? kind : kind + "_" + area);
+            switch (area)
+            {
+                case "furnace": sAreaTint = new Color(1f, 0.32f, 0.08f, 0.17f); break;
+                case "locker": sAreaTint = new Color(0f, 0f, 0f, 0.55f); break;
+                case "theater": sAreaTint = new Color(0.95f, 0.72f, 0.25f, 0.14f); break;
+                case "greenhouse": sAreaTint = new Color(0.15f, 0.7f, 0.35f, 0.15f); break;
+                case "ride": sAreaTint = new Color(0.9f, 0.08f, 0.15f, 0.16f); break;
+                default: sAreaTint = Color.clear; break;
+            }
             if (sBeat.stare <= 0f)
             {
                 var r = scare != null ? scare.GetComponentInChildren<OmegaRig>() : null;
@@ -208,7 +218,7 @@ namespace MXMortem
                 (Mathf.PerlinNoise(Time.time * 27f * f, 0.4f) - 0.5f) * 0.24f * sh,
                 -punch * 0.28f + (Mathf.PerlinNoise(0.8f, Time.time * 31f * f) - 0.5f) * 0.24f * sh, 0f);
             cam.rotation = sRot0 * Quaternion.Euler(-punch * 12f + wob * 0.6f, Mathf.Sin(r * 26f * f) * (1f - r) * 11f,
-                punch * b.roll * 9f + (Mathf.PerlinNoise(Time.time * 24f * f, 1.7f) - 0.5f) * 7f * sh);
+                punch * b.roll * 4f + (Mathf.PerlinNoise(Time.time * 24f * f, 1.7f) - 0.5f) * 7f * sh);
             player.cam.fieldOfView = Mathf.Lerp(sFovBase - 5f, sFovBase + b.fov, punch) + sh * 2f;
             if (r >= 1f) FinishIntro();
         }
@@ -218,6 +228,15 @@ namespace MXMortem
             sIntro = false;
             AudioListener.volume = sVolBase;
             sMuffle = 0f;
+            // hand the camera back in its ORIGINAL state. StruggleStart() captures FOV and local
+            // position as its baseline; if we left the rush's wide FOV and roll there, the whole
+            // fight would play through a fisheye lens.
+            if (player != null && player.cam != null)
+            {
+                player.cam.transform.position = sFarEye;
+                player.cam.transform.rotation = sRot0;
+                player.cam.fieldOfView = sFovBase;
+            }
             StruggleStart(deathKind);   // the existing fight picks up from here, time-shifted by sIntroLen
         }
     }

@@ -832,6 +832,7 @@ namespace MXMortem
             {
                 // Exceller's darkness, your wounds (blood, claw marks, the red closing in), a flash on every hit, then the fade at the kill
                 if (sDark > 0f) Box(new Rect(0, 0, w, h), new Color(0, 0, 0, sDark));
+                if (sIntro && sAreaTint.a > 0f) Box(new Rect(0, 0, w, h), sAreaTint);
                 DrawHurt(w, h);
                 float fade = Mathf.Clamp01((deadT - (SCARE_LEN - 0.3f)) / 0.3f);
                 Box(new Rect(0, 0, w, h), new Color(0.55f, 0, 0, Mathf.Max(sFlash * 0.55f, fade * 0.97f)));
