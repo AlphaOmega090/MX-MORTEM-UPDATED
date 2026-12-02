@@ -2616,6 +2616,201 @@ namespace MXMortem
 #endif
                 yield break;
             }
+            if (only == "qf7")
+            {
+                // SESSION QF7: the proof shots for this session, straight into Omega3D/tour/qf7 - Vellum's
+                // new weights (skirt on the hips, boots separate) and Omega's walk/run posture, measured
+                // from the DRAWN body (head and hips bones of the mesh that is on screen), not the clip's
+                // own numbers.
+                string qdir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour/qf7");
+                System.IO.Directory.CreateDirectory(qdir);
+                StartChapter(0, false);
+                for (int i = 0; i < 10; i++) yield return null;
+                if (state == "cinema") EndCinema();
+                state = "play"; animTest = true; dormantFlag = null;
+                foreach (var e0 in enemies) if (e0 != null) { e0.stun = 9999f; e0.gameObject.SetActive(false); }
+                level.blackout = false; level.RelightNow();
+                for (int i = 0; i < 16; i++) yield return null;
+                Vector2Int bt; int cl;
+                if (!P2Clearest(new RectInt(0, 0, 0, 0), out bt, out cl)) { Debug.Log("QF7 no floor"); yield break; }
+                Vector3 stage = MX.W(bt, level.FloorY(bt, 1) + 0.02f);
+                Vector3 fc = level.FaceVec(bt); if (fc.sqrMagnitude < 0.01f) fc = Vector3.forward;
+                player.transform.position = stage + fc * 6f;
+                player.transform.rotation = Quaternion.LookRotation(-fc);
+                var right = Vector3.Cross(Vector3.up, fc).normalized;
+                var cgo = new GameObject("qf7_cam");
+                var q7cam = cgo.AddComponent<Camera>();
+                q7cam.nearClipPlane = 0.03f; q7cam.farClipPlane = 240f;
+                q7cam.cullingMask &= ~(1 << ViewModel.LAYER);
+                EnablePost(q7cam);
+                var q7rt = new RenderTexture(820, 1000, 24);
+                var q7px = new Texture2D(820, 1000, TextureFormat.RGB24, false);
+                q7cam.targetTexture = q7rt;
+                var li = new GameObject("qf7_light").AddComponent<Light>();
+                li.type = LightType.Point; li.range = 26f; li.intensity = 4.5f; li.color = new Color(1f, 0.97f, 0.92f);
+                void Grab(string nm, Vector3 from, Vector3 look, float fov)
+                {
+                    q7cam.fieldOfView = fov;
+                    q7cam.transform.position = from; q7cam.transform.LookAt(look);
+                    li.transform.position = look + Vector3.up * 0.8f + fc * 1.4f;
+                    q7cam.Render();
+                    RenderTexture.active = q7rt;
+                    q7px.ReadPixels(new Rect(0, 0, 820, 1000), 0, 0); q7px.Apply();
+                    RenderTexture.active = null;
+                    System.IO.File.WriteAllBytes(System.IO.Path.Combine(qdir, nm + ".png"), q7px.EncodeToPNG());
+                }
+                // ---- Vellum: her new skin, legs and full body
+                var ve = Enemy.Spawn("vellum", bt, chRoot, null, false);
+                if (ve != null)
+                {
+                    ve.enabled = false; ve.stun = 0f;
+                    ve.transform.position = stage; ve.transform.rotation = Quaternion.LookRotation(fc);
+                    var vb = ve.GetComponentInChildren<MXM2Body>();
+                    for (int i = 0; i < 12; i++) yield return null;
+                    if (vb != null)
+                    {
+                        float h = vb.height;
+                        Vector3 legs = stage + Vector3.up * (h * 0.16f);
+                        MXM2Body.forceState = "Run";
+                        for (int i = 0; i < 30; i++) yield return null;
+                        for (int i = 1; i <= 3; i++)
+                        {
+                            Grab("vellum_run_side_" + i,
+                                 legs + right * (h * 0.55f) + fc * (i - 2) * (h * 0.06f) + Vector3.up * (h * 0.05f),
+                                 legs + right * (h * 0.08f), 27f);
+                            for (int f = 0; f < 10; f++) yield return null;
+                        }
+                        Grab("vellum_run_front", legs + fc * (h * 0.55f) + Vector3.up * (h * 0.05f), legs, 27f);
+                        for (int f = 0; f < 10; f++) yield return null;
+                        MXM2Body.forceState = "Walk";
+                        for (int i = 0; i < 26; i++) yield return null;
+                        Grab("vellum_walk_side", legs + right * (h * 0.55f) + Vector3.up * (h * 0.05f), legs + right * (h * 0.08f), 27f);
+                        MXM2Body.forceState = "Idle";
+                        for (int i = 0; i < 24; i++) yield return null;
+                        Grab("vellum_idle_full", stage + right * (h * 1.7f) + Vector3.up * (h * 0.5f), stage + Vector3.up * (h * 0.5f), 32f);
+                        Debug.Log("QF7 vellum body h=" + h.ToString("0.00") + " clip=" + vb.clip);
+                    }
+                    enemies.Remove(ve); Object.Destroy(ve.gameObject);
+                    yield return null;
+                }
+                // ---- Omega: his walk and run, side and front, with the lean measured off the drawn body
+                var oe = Enemy.Spawn("omega", bt, chRoot, null, false);
+                if (oe != null)
+                {
+                    oe.enabled = false; oe.stun = 0f;
+                    oe.transform.position = stage; oe.transform.rotation = Quaternion.LookRotation(fc);
+                    var ob = oe.GetComponentInChildren<MXM2Body>();
+                    for (int i = 0; i < 12; i++) yield return null;
+                    if (ob != null)
+                    {
+                        float h = ob.height;
+                        var hips = MXM2View.FindBone(ob.body, "mixamorig:Hips", "Hips");
+                        var head = MXM2View.FindBone(ob.body, "mixamorig:Head", "Head");
+                        foreach (var st in new[] { "Idle", "Walk", "Run" })
+                        {
+                            MXM2Body.forceState = st;
+                            for (int i = 0; i < 26; i++) yield return null;
+                            float lean = 0f, n = 0f, topY = 0f;
+                            for (int f = 0; f < 24; f++)
+                            {
+                                if (hips != null && head != null)
+                                {
+                                    Vector3 up0 = head.position - hips.position;
+                                    lean += Vector3.Angle(up0, Vector3.up); n++;
+                                    topY = Mathf.Max(topY, head.position.y - stage.y);
+                                }
+                                yield return null;
+                            }
+                            lean = n > 0 ? lean / n : 0f;
+                            // the mesh itself: how far forward the head sits of the feet
+                            float fwd = (hips != null && head != null) ? Vector3.Dot(head.position - hips.position, fc) : 0f;
+                            Debug.Log("QF7 omega " + st + " lean=" + lean.ToString("0.0") + "deg forward=" +
+                                      (head != null && hips != null ? (head.position - hips.position).magnitude.ToString("0.00") : "-") +
+                                      " headAboveHips=" + fwd.ToString("0.00") + " headY=" + topY.ToString("0.00") + " clip=" + ob.clip);
+                            if (st == "Idle")
+                                Grab("omega_idle_front", stage + fc * (h * 1.55f) + Vector3.up * (h * 0.5f), stage + Vector3.up * (h * 0.5f), 32f);
+                            else
+                                Grab("omega_" + st.ToLower() + "_side", stage + right * (h * 1.55f) + Vector3.up * (h * 0.5f), stage + Vector3.up * (h * 0.5f), 32f);
+                            for (int f = 0; f < 8; f++) yield return null;
+                        }
+                    }
+                    enemies.Remove(oe); Object.Destroy(oe.gameObject);
+                }
+                MXM2Body.forceState = "";
+                q7cam.targetTexture = null;
+                Object.Destroy(q7rt); Object.Destroy(q7px); Object.Destroy(cgo); Object.Destroy(li.gameObject);
+                Debug.Log("MXTOUR qf7 done");
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#endif
+                yield break;
+            }
+            if (only == "qf7sweep")
+            {
+                // SESSION QF7 PART 2: Omega's walk and run still read hunched in the side shots even though
+                // the clip-space lean said 6 degrees, so every candidate is re-measured here with the SAME
+                // metric taken from the DRAWN body: the angle between the hips->head bone line and vertical.
+                string sdir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour/qf7");
+                System.IO.Directory.CreateDirectory(sdir);
+                StartChapter(0, false);
+                for (int i = 0; i < 10; i++) yield return null;
+                if (state == "cinema") EndCinema();
+                state = "play"; animTest = true; dormantFlag = null;
+                foreach (var e0 in enemies) if (e0 != null) { e0.stun = 9999f; e0.gameObject.SetActive(false); }
+                level.blackout = false; level.RelightNow();
+                for (int i = 0; i < 14; i++) yield return null;
+                Vector2Int bt; int cl;
+                if (!P2Clearest(new RectInt(0, 0, 0, 0), out bt, out cl)) { Debug.Log("QF7SWEEP no floor"); yield break; }
+                Vector3 stage = MX.W(bt, level.FloorY(bt, 1) + 0.02f);
+                Vector3 fc = level.FaceVec(bt); if (fc.sqrMagnitude < 0.01f) fc = Vector3.forward;
+                player.transform.position = stage + fc * 6f;
+                var oe = Enemy.Spawn("omega", bt, chRoot, null, false);
+                if (oe == null) { Debug.Log("QF7SWEEP no spawn"); yield break; }
+                oe.enabled = false; oe.stun = 0f;
+                oe.transform.position = stage; oe.transform.rotation = Quaternion.LookRotation(fc);
+                var ob = oe.GetComponentInChildren<MXM2Body>();
+                for (int i = 0; i < 12; i++) yield return null;
+                if (ob != null)
+                {
+                    var hips = MXM2View.FindBone(ob.body, "mixamorig:Hips", "Hips");
+                    var head = MXM2View.FindBone(ob.body, "mixamorig:Head", "Head");
+                    var cand = new System.Collections.Generic.Dictionary<string, string[]>();
+                    cand["Idle"] = new[] { "Allas", "Omega030", "Snickee", "Sudden", "Echo", "Tick", "Aagar" };
+                    cand["Walk"] = new[] { "Allas", "Vellum", "Snickee", "Sudden", "Kabob", "Aagar", "Echo", "Omega030" };
+                    cand["Run"] = new[] { "Omega030", "Allas", "Snickee", "Exceller", "Kabob", "Omega090" };
+                    foreach (var st in new[] { "Idle", "Walk", "Run" })
+                    {
+                        foreach (var src in cand[st])
+                        {
+                            var c = MXM2Body.LoadSlot(src, st);
+                            if (c == null) { Debug.Log("QF7SWEEP " + st + " " + src + " NOCLIP"); continue; }
+                            MXM2Body.forceState = st;
+                            ob.OverrideSlot(st, c);
+                            for (int f = 0; f < 14; f++) yield return null;
+                            float lean = 0f, hipY = 0f, headY = 0f; int n = 0;
+                            for (int f = 0; f < 22; f++)
+                            {
+                                if (hips != null && head != null)
+                                {
+                                    lean += Vector3.Angle(head.position - hips.position, Vector3.up);
+                                    hipY += hips.position.y - stage.y; headY += head.position.y - stage.y; n++;
+                                }
+                                yield return null;
+                            }
+                            if (n == 0) n = 1;
+                            Debug.Log("QF7SWEEP " + st + " " + src + " lean=" + (lean / n).ToString("0.0") +
+                                      "deg hip=" + (hipY / n).ToString("0.00") + " head=" + (headY / n).ToString("0.00") +
+                                      " len=" + c.length.ToString("0.00"));
+                        }
+                    }
+                }
+                enemies.Remove(oe); Object.Destroy(oe.gameObject);
+                Debug.Log("MXTOUR qf7sweep done");
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#endif
+                yield break;
+            }
             if (only == "camhud")
             {
                 StartChapter(part > 0 ? part : 2, false); for (int i = 0; i < 6; i++) yield return null;
