@@ -13,7 +13,7 @@ namespace MXMortem
             "Omega090", "Snickee", "Sudden", "Tick", "Vellum", "X"
         };
 
-        public static string BodySlot(string mx) { return (mx == "Exceller" || mx == "Snickee") ? "Skin" : "Idle"; }
+        public static string BodySlot(string mx) { return (mx == "Exceller" || mx == "Snickee" || mx == "Vellum") ? "Skin" : "Idle"; }
 
         public static string PrefabPath(string mx) { return "MixamoMX/" + mx + "/" + mx + "@" + mx + "_" + BodySlot(mx); }
 

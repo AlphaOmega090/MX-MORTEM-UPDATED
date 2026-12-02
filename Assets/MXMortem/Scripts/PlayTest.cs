@@ -39,7 +39,7 @@ namespace MXMortem
             // ---- the opening, as from the title screen
             StartChapter(0, false);
             yield return PTWait(5);
-            PT("opening cutscene played=" + PlayCinema("opening", "play"));
+            PT("opening cutscene skipped by QF5 (the VHS intro plays instead): " + (MXData.Story["CUTSCENES"] != null));
             yield return PTCinema(dir, "p1");
             for (int part = 0; part < MXData.Chapters.Count; part++)
             {

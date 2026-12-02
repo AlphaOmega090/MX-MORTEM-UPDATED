@@ -435,7 +435,9 @@ namespace MXMortem
                                 float sc = Mathf.Lerp(1.75f, 1f, k * k);
                                 var big = new GUIStyle(sBig) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(sBig.fontSize * sc) };
                                 Lbl(new Rect(0, h * 0.4f, w, 100), "MX MORTEM", big, Color.white);
-                                Box(new Rect(w * 0.5f - 150f * sc, h * 0.4f + 64f * sc, 300f * sc, 5), BRAND_RED);
+                                // QF5: the line sits UNDER the wordmark. At +64 it crossed the bottoms of
+                                // the glyphs like a strike-through; the caps end ~+82, so it goes below them.
+                                Box(new Rect(w * 0.5f - 150f * sc, h * 0.4f + 86f * sc, 300f * sc, 5), BRAND_RED);
                             }
                             return;
                         }

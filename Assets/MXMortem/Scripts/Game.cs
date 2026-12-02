@@ -562,10 +562,12 @@ namespace MXMortem
                 case "title":
                     if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0))
                     {
-                        // no more story pages: straight into the opening cutscene
+                        // SESSION QF5: a New Game opens on the VHS intro (intro_vo, the pages, the dead
+                        // picture, the MX MORTEM title at 50.66 s) and only then drops into Part 1. The old
+                        // "opening" cutscene is kept in the story JSON but is no longer played.
                         saidLines.Clear();                      // a new run gets every line again
                         StartChapter(0, false);
-                        if (!PlayCinema("opening", "play")) { state = "intro"; introPage = 0; introVo = false; introT = 0f; }
+                        state = "intro"; introPage = 0; introVo = false; introT = 0f;
                     }
                     return;
                 case "intro":
