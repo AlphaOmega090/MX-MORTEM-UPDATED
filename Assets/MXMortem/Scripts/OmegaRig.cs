@@ -493,6 +493,24 @@ internal static void RebindSkinsToHumanoid(GameObject instance, Animator animato
                     AimArm(an, false, t.up * -0.85f - t.right * 0.3f, t.up * -0.9f - t.right * 0.2f + t.forward * 0.2f);
                     TiltHead(an, -9f);
                     break;
+                case "snicker": // theme-park greeter: big overhead wave, other hand on the hip
+                    AimArm(an, true, t.up * 0.7f + t.right * 0.55f, t.up * 0.95f + t.right * 0.1f);
+                    AimArm(an, false, -t.up * 0.7f - t.right * 0.55f, -t.up * 0.15f + t.right * 0.5f + t.forward * 0.6f);
+                    TiltHead(an, -8f);
+                    break;
+                case "teacher": // the tour guide: one arm pointing out to the attractions, the other tucked at the chest
+                    AimArm(an, true, t.up * 0.05f + t.right * 0.55f + t.forward * 0.8f, t.up * 0.1f + t.right * 0.45f + t.forward * 0.88f);
+                    AimArm(an, false, -t.up * 0.55f - t.right * 0.3f + t.forward * 0.3f, t.up * 0.55f + t.right * 0.3f + t.forward * 0.75f);
+                    break;
+                case "exceller": // a ta-da cheer: both arms thrown up in a V
+                    AimArm(an, false, t.up * 0.55f - t.right * 0.8f, t.up * 0.85f - t.right * 0.5f);
+                    AimArm(an, true, t.up * 0.55f + t.right * 0.8f, t.up * 0.85f + t.right * 0.5f);
+                    TiltHead(an, 5f);
+                    break;
+                case "omega":   // the park mascot: one arm pointing at the sky, the other sweeping out to welcome you in
+                    AimArm(an, true, t.up * 0.75f + t.right * 0.45f, t.up * 0.98f + t.right * 0.1f);
+                    AimArm(an, false, -t.up * 0.1f - t.right * 0.85f + t.forward * 0.35f, t.up * 0.05f - t.right * 0.8f + t.forward * 0.55f);
+                    break;
                 case "pup":     // small and hopeful, both hands held out
                     AimArm(an, false, t.up * -0.1f - t.right * 0.3f + t.forward * 0.9f, t.up * 0.3f - t.right * 0.2f + t.forward * 0.9f);
                     AimArm(an, true, t.up * -0.1f + t.right * 0.3f + t.forward * 0.9f, t.up * 0.3f + t.right * 0.2f + t.forward * 0.9f);

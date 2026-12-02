@@ -561,9 +561,9 @@ namespace MXMortem
                 switch (want)
                 {
                     case "notice": c = new Color(1f, 0.92f, 0.35f); break;
-                    case "chase": c = new Color(1f, 0.12f, 0.07f); break;
+                    case "chase": c = new Color(1f, 0.05f, 0.03f); break;
                     case "search": c = new Color(1f, 0.45f, 0.1f); break;
-                    case "scare": c = new Color(1f, 0.06f, 0.04f); break;
+                    case "scare": c = new Color(1f, 0.02f, 0.015f); break;
                     case "stunned": c = new Color(1f, 0.2f, 0.12f); break;
                     case "off": c = new Color(0.05f, 0.05f, 0.06f); break;
                     case "dark": c = new Color(0.03f, 0.03f, 0.04f); break;
@@ -577,7 +577,7 @@ namespace MXMortem
                     if (m == null) continue;
                     if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c);
                     if (m.HasProperty("_Color")) m.SetColor("_Color", c);
-                    if (m.HasProperty("_EmissionColor")) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", c * 2.2f); }
+                    if (m.HasProperty("_EmissionColor")) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", c * (want == "scare" || want == "chase" ? 1.25f : 2.2f)); }   // ACES washes a 2.2x red out to peach
                 }
                 smr.materials = mats;
             }

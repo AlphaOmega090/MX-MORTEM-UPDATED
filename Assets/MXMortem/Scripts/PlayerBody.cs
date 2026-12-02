@@ -12,7 +12,9 @@ namespace MXMortem
     public class PlayerBody : MonoBehaviour
     {
         public static PlayerBody I;
-        public const float BACK = 0.12f;        // the camera sits at the neck: the body moves back this far
+        public const float BACK = 0.12f;
+        // Technician_Body was exported Z-up (head along +Z): stand it up so the head points along +Y
+        static readonly Quaternion UPRIGHT = Quaternion.Euler(-90f, 0f, 0f);        // the camera sits at the neck: the body moves back this far
 
         Player p;
         Transform model;
@@ -94,7 +96,7 @@ namespace MXMortem
             inst.name = "Body";
             model = inst.transform;
             model.localPosition = new Vector3(0f, 0f, -BACK);
-            model.localRotation = Quaternion.identity;
+            model.localRotation = UPRIGHT;
             model.localScale = Vector3.one;      // authored at 1.75 m: no runtime scaling
             foreach (var t in inst.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = LAYER;
 
@@ -239,8 +241,13 @@ namespace MXMortem
 
             // a crouched torso leans forward into the space the camera occupies, so it also shifts back
             float back = BACK + crouch * 0.34f;
-            model.localPosition = new Vector3(0f, 0f, -back);
-            model.localRotation = Quaternion.identity;
+            // looking down, slide the body back (and a touch lower) so the view clears the chest and
+            // shows the legs and boots in front of you, the way first-person body games frame it
+            float camPitch = p.cam != null ? Mathf.DeltaAngle(0f, p.cam.transform.localEulerAngles.x) : 0f;
+            float down = Mathf.Clamp01((camPitch - 25f) / 55f);
+            back += down * 0.26f;
+            model.localPosition = new Vector3(0f, -down * 0.08f, -back);
+            model.localRotation = UPRIGHT;
         }
 
         // bend this leg: thigh swings, knee folds against it, foot stays roughly level
@@ -253,7 +260,7 @@ namespace MXMortem
             float h = hitK * hitK;
 
             model.localPosition = new Vector3(0.05f * hitDir * h, -0.04f * h, -BACK + 0.30f * g + 0.22f * h);
-            model.localRotation = Quaternion.Euler(8f * g + 14f * h, 0f, 11f * hitDir * h);
+            model.localRotation = Quaternion.Euler(8f * g + 14f * h, 0f, 11f * hitDir * h) * UPRIGHT;
 
             float drop = 0.44f * h - 0.05f * g;
             hips.localPosition = hipsHome + hips.parent.InverseTransformDirection(Vector3.down) * drop;

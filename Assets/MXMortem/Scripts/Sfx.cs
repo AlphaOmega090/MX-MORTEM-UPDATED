@@ -169,8 +169,8 @@ namespace MXMortem
                 case "omega":   return new[] { L("birthday/musicbox", 0f, 0f, 0.55f, 2400f) };
                 case "teacher": return new[] { L("ui/click", 0f, 0.7f, 0.5f, 6000f), L("mx/servo_a", 1.1f, 1.4f, 0.18f, 1500f) };
                 case "aagar":   return new[] { L("mx/breath", 0f, 1.9f, 1.1f, 1800f) };
-                case "kabob":   return new[] { L("mx/growl_reverb", 0f, 0f, 0.8f, 900f), L("amb/hum", 0.7f, 2.4f, 0.18f, 700f) };
-                case "snicker": return new[] { L("mx/growl", 0.2f, 2.1f, 0.4f, 4000f) };
+                case "kabob":   return new[] { L("mx/growl_5", 0f, 0f, 0.8f, 900f), L("amb/hum", 0.7f, 2.4f, 0.18f, 700f) };
+                case "snicker": return new[] { L("mx/growl_3", 0.2f, 2.1f, 0.4f, 4000f) };
                 case "tick":    return new[] { L("ui/click", 0f, 0.5f, 0.6f, 9000f) };
                 case "exceller":return new[] { L("mx/step_metal", 0f, 1.4f, 0.9f, 800f), L("mx/breath", 0.5f, 2.8f, 0.5f, 700f) };
                 case "hush":    return new[] { L("vent/scrape_soft", 0.3f, 0f, 0.22f, 900f) };

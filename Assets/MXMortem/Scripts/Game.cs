@@ -547,6 +547,14 @@ namespace MXMortem
 
         public void Shake(float a) { shake = Mathf.Max(shake, a); }
 
+        // A New Game opens on the VHS intro (intro_vo + pages + glitch + MX MORTEM title), then Part 1.
+        public void BeginNewGame()
+        {
+            saidLines.Clear();                      // a new run gets every line again
+            StartChapter(0, false);
+            state = "intro"; introPage = 0; introVo = false; introT = 0f;
+        }
+
         // ---------------------------------------------------------------- update
         void Update()
         {
@@ -565,9 +573,7 @@ namespace MXMortem
                         // SESSION QF5: a New Game opens on the VHS intro (intro_vo, the pages, the dead
                         // picture, the MX MORTEM title at 50.66 s) and only then drops into Part 1. The old
                         // "opening" cutscene is kept in the story JSON but is no longer played.
-                        saidLines.Clear();                      // a new run gets every line again
-                        StartChapter(0, false);
-                        state = "intro"; introPage = 0; introVo = false; introT = 0f;
+                        BeginNewGame();
                     }
                     return;
                 case "intro":
@@ -575,7 +581,14 @@ namespace MXMortem
                     // glitch, the tape-death and the stinger, so the pages (41.2 s), the dead picture (50.2 s)
                     // and the MX MORTEM title card (50.66 s) are timed to it. ENTER skips to the part.
                     if (!introVo) { introVo = true; introT = 0f; MXVoice.Sal("intro_vo", 1f); }
-                    introT += dt;
+                    else
+                    {
+                        // Locked to the voiceover's own clock, so the level-build hitch on New Game (one long
+                        // frame) can't skip the intro ahead. Without audio (muted), advance by capped frame time.
+                        float vt = MXVoice.SalTime("intro_vo");
+                        if (vt >= 0f) introT = Mathf.Max(introT, vt);
+                        else introT += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+                    }
                     if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0)) introT = INTRO_END + 1f;
                     {
                         int np = Mathf.Max(1, J.L(MXData.Story["INTRO"]).Count);
@@ -594,7 +607,8 @@ namespace MXMortem
                 case "dead":
                     deadT += dt;
                     shake = Mathf.Max(0f, shake - dt);
-                    if (js != null) js.Tick(deadT); else TickDeathScare(deadT);
+                    if (fnaf != null) fnaf.Tick(deadT); else if (js != null) js.Tick(deadT); else TickDeathScare(deadT);
+                    if (deadT > SCARE_LEN && fnaf != null) { fnaf.Stop(); Destroy(fnaf.gameObject); fnaf = null; }
                     if (deadT > SCARE_LEN && js != null) { js.Stop(); Destroy(js.gameObject); js = null; }
                     if (deadT > SCARE_LEN && scare != null) { StruggleEnd(); Destroy(scare); scare = null; }
                     if (deadT > SCARE_LEN + 0.2f && (Inp.Down(K.R) || Inp.Down(K.Enter) || Inp.Down(K.Space))) RestartFromCheckpoint();
@@ -833,6 +847,7 @@ namespace MXMortem
         // ---------------------------------------------------------------- death and checkpoints
         GameObject scare;
         [System.NonSerialized] public Jumpscare js;
+        [System.NonSerialized] public FnafScare fnaf;   // the FNAF 2 Reimagined-style scare (preferred)
         float deadT;
         public string deathKind = "", deathWhy = "";
 
@@ -872,6 +887,8 @@ namespace MXMortem
                 }
                 if (who != null) player.SnapLook(who.transform.position + Vector3.up * 1.5f);
                 else player.SnapLook(player.transform.position + player.transform.forward * 2f + Vector3.up * 1.5f);
+                fnaf = FnafScare.Play(kind, player);
+                if (fnaf != null) return;
                 js = Jumpscare.Play(kind, player, who != null ? who.transform.position : player.transform.position);
                 if (js != null) return;
             }
@@ -927,6 +944,8 @@ namespace MXMortem
             cp["extra"] = extra;
             return cp;
         }
+
+        public void RestartDebug() { RestartFromCheckpoint(); }
 
         void RestartFromCheckpoint()
         {
@@ -1898,7 +1917,7 @@ namespace MXMortem
         string cutAfter = "play";
         public int introPage;
         // SESSION QF4: intro_vo timing (see the intro state) and the colour of the current message
-        public bool introVo;
+        public bool introVo; int introLogged = -1;
         public float introT;
         public const float INTRO_GLITCH = 41.2f, INTRO_STATIC = 50.2f, INTRO_TITLE = 50.66f, INTRO_END = 56.2f;
         public Color msgCol = Color.white;
