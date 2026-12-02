@@ -51,6 +51,10 @@ namespace MXMortem
             if (what.StartsWith("room")) yield return QF10Room(dir);
             else if (what.StartsWith("walk")) yield return QF10Walk(dir);
             else if (what.StartsWith("ui")) yield return QF10UI(dir);
+            else if (what.StartsWith("kill")) yield return QF10Kills(dir);
+            else if (what.StartsWith("pose")) yield return QF10Poses(dir);
+            else if (what.StartsWith("fight")) yield return QF10Fight(dir);
+            else if (what.StartsWith("evidence")) { StartChapter(0, false); for (int i = 0; i < 8; i++) yield return null; state = "play"; yield return QF10Kills(dir); yield return QF10Poses(dir); yield return QF10Fight(dir); }
             else if (what.StartsWith("walls")) yield return QF10Walls(dir);
             else if (what.StartsWith("cutso")) yield return QF10CutOmega(dir);
             else if (what.StartsWith("cuts")) yield return QF10Cuts(dir);
@@ -191,12 +195,49 @@ namespace MXMortem
                 foreach (var e in cinActors)
                 {
                     if (e == null) continue;
-                    var vp = player.cam.WorldToViewportPoint(e.transform.position + Vector3.up * 1.4f);
+                    // a hanging body's pivot is at its feet: project the renderer bounds, not pivot+1.4
+                    var rend = e.GetComponentInChildren<Renderer>();
+                    Vector3 centre = rend != null ? rend.bounds.center : e.transform.position + Vector3.up * 1.4f;
+                    var vp = player.cam.WorldToViewportPoint(centre);
                     bool vis = vp.z > 0f && vp.x > 0f && vp.x < 1f && vp.y > 0f && vp.y < 1f;
                     if (vis) { inf++; names += e.kind + "@" + vp.x.ToString("0.00") + "," + vp.y.ToString("0.00") + " "; }
                 }
+                foreach (var fighter in new[] { eOmega, eKabob })
+                {
+                    if (fighter == null) continue;
+                    var rend = fighter.GetComponentInChildren<Renderer>();
+                    Vector3 centre = rend != null ? rend.bounds.center : fighter.position + Vector3.up * 1.4f;
+                    var vp = player.cam.WorldToViewportPoint(centre);
+                    bool vis = vp.z > 0f && vp.x > 0f && vp.x < 1f && vp.y > 0f && vp.y < 1f;
+                    if (vis) { inf++; names += "fighter@" + vp.x.ToString("0.00") + "," + vp.y.ToString("0.00") + " "; }
+                }
+                // cinActors only holds the enemies PlayCinema spawned. The return/lights_out scenes use
+                // MXs already in the level (statues, sleepers), so also count every MX body actually on
+                // screen, whether drawn by its Mixamo mesh or by its original rig.
+                int worldInf = 0; string worldNames = "";
+                foreach (var bod in Object.FindObjectsByType<MXM2Body>())
+                {
+                    if (bod == null || bod.body == null) continue;
+                    var wr = bod.body.GetComponentInChildren<Renderer>();
+                    if (wr == null) continue;
+                    var wvp = player.cam.WorldToViewportPoint(wr.bounds.center);
+                    if (wvp.z > 0f && wvp.x > 0f && wvp.x < 1f && wvp.y > 0f && wvp.y < 1f) { worldInf++; worldNames += bod.kind + "@" + wvp.x.ToString("0.00") + "," + wvp.y.ToString("0.00") + " "; }
+                }
+                foreach (var rig in Object.FindObjectsByType<OmegaRig>())
+                {
+                    if (rig == null) continue;
+                    bool anyR = false; var wb = new Bounds();
+                    foreach (var wr in rig.GetComponentsInChildren<Renderer>(true))
+                    {
+                        if (wr == null || !wr.enabled) continue;
+                        if (!anyR) { wb = wr.bounds; anyR = true; } else wb.Encapsulate(wr.bounds);
+                    }
+                    if (!anyR) continue;
+                    var wvp = player.cam.WorldToViewportPoint(wb.center);
+                    if (wvp.z > 0f && wvp.x > 0f && wvp.x < 1f && wvp.y > 0f && wvp.y < 1f) { worldInf++; worldNames += rig.gameObject.name + "@" + wvp.x.ToString("0.00") + "," + wvp.y.ToString("0.00") + " "; }
+                }
                 Debug.Log("QF10 CUT " + id + " shot" + (s + 1) + " actors=" + cinActors.Count + " inFrame=" + inf +
-                          " " + names + " cinT=" + cinTotalT.ToString("0.0") + "/" + total.ToString("0.0"));
+                          " " + names + " worldInFrame=" + worldInf + " " + worldNames + " cinT=" + cinTotalT.ToString("0.0") + "/" + total.ToString("0.0"));
             }
             if (state == "cinema") EndCinema();
             state = "play";
@@ -254,6 +295,132 @@ namespace MXMortem
             yield return C10Cut("omega_wakes", dir, 2);
         }
 
+        // ---------------------------------------------------------------- item 5b: kill scenes
+        // Every MX's death cutscene, three frames each, with the body's renderer bounds projected
+        // into the camera so a body that leaves the frame is visible in the log, not just the picture.
+        IEnumerator QF10Kills(string dir)
+        {
+            animTest = false;   // deaths must actually play, not be logged and skipped
+            string[] kinds = { "aagar", "kabob", "snicker", "vellum", "teacher", "hush", "echo", "tick",
+                               "exceller", "sudden", "allas", "omega", "pup" };
+            Vector2Int bt; int cl;
+            if (!P2Clearest(new RectInt(0, 0, 0, 0), out bt, out cl)) { Debug.Log("QF10 KILL no floor"); yield break; }
+            Vector3 stage = MX.W(bt, level.FloorY(bt, 1) + 0.02f);
+            player.Teleport(stage + Vector3.forward * 4f);
+            foreach (var kind in kinds)
+            {
+                // clear whatever the previous death left behind, then put the attacker on a clean stage
+                if (killActive) KillCleanup();
+                if (scare != null) { StruggleEnd(); Destroy(scare); scare = null; }
+                if (fnaf != null) { fnaf.Stop(); Destroy(fnaf.gameObject); fnaf = null; }
+                if (js != null) { js.Stop(); Destroy(js.gameObject); js = null; }
+                state = "play"; Time.timeScale = 1f; sDark = 0f; sIntro = false;
+                player.Teleport(stage + Vector3.forward * 4f);
+                player.SnapLook(stage + Vector3.up * 1.5f);
+                var e = Enemy.Spawn(kind, bt, chRoot, null, false);
+                if (e == null) continue;
+                e.enabled = false; e.stun = 0f; e.frozen = false; e.transform.position = stage;
+                yield return PTWait(8);
+                // Die() takes the FNAF overlay first and returns before the kill-cutscene copy exists.
+                // That is why the first kill matrix was 12 wall-only frames. Build the same scare copy
+                // Die() builds, then hand it straight to KillBegin() / the scare director.
+                state = "dead"; deadT = 0f;
+                deathKind = kind; deathWhy = "Caught by " + MXData.Name(kind) + ".";
+                ui = ""; msg = ""; sub = "";
+                scare = new GameObject("Jumpscare");
+                scare.transform.SetParent(player.cam.transform, false);
+                float sheetH = OmegaRig.SheetName(kind) != null ? OmegaRig.SheetHeight(kind, 3.4f) : 0f;
+                scare.transform.localPosition = sheetH > 0f ? new Vector3(0, -sheetH * 0.88f, sheetH * 0.42f) :
+                    new Vector3(0, kind == "pup" ? -0.75f : (kind == "exceller" ? -2.75f : (kind == "omega" ? -3.65f : (kind == "aagar" ? -2.95f : (kind == "kabob" ? -2.3f : (kind == "teacher" || kind == "snicker" ? -3.3f : -2.05f))))), kind == "pup" ? 0.75f : (kind == "omega" ? 1.65f : (kind == "aagar" ? 1.4f : (kind == "kabob" ? 1.2f : (kind == "teacher" || kind == "snicker" ? 1.5f : 1.05f)))));
+                scare.transform.localRotation = Quaternion.Euler(0, 180, 0);
+                MXModel.Build(kind, scare.transform, 1f, null);
+                var scareRigQf = scare.GetComponentInChildren<OmegaRig>();
+                var scareBodyQf = MXM2View.Scare(kind, scare.transform, scareRigQf, 1f);
+                if (scareBodyQf != null)
+                {
+                    var sAnimQf = scareBodyQf.GetComponentInChildren<Animator>();
+                    if (sAnimQf != null) sAnimQf.CrossFade("Scream", 0.1f, 0, 0f);
+                }
+                var sl = scare.AddComponent<Light>();
+                sl.type = LightType.Point; sl.range = 4f; sl.intensity = 3f; sl.color = MXModel.EyeColor(kind);
+                MX.SetLayer(scare, 2);
+                // Spawn() does not put the attacker in the enemies list, so KillBegin() cannot hide
+                // this staged copy; left alive it doubled the MX in the wide non-kill scares.
+                if (e != null) { Destroy(e.gameObject); e = null; }
+                bool killCut = KillBegin(kind);
+                if (!killCut) { BeginScare(kind); if (!sIntro) StruggleStart(kind); }
+                // The kill cutscenes run 5.4-9.6 s, so three frames bunched into the first two
+                // seconds only ever showed the opening beat. Spread them across the real length:
+                // deadT is the scene clock and SCARE_LEN is exactly that length for a kill cutscene.
+                float total = killCut ? SCARE_LEN : 3.0f;
+                Debug.Log("QF10 KILL " + kind + " begin killCut=" + killCut + " scare=" + (scare != null) + " state=" + state + " length=" + total.ToString("0.0"));
+                float[] at = { 0.30f, 0.60f, 0.88f };
+                for (int s = 0; s < 3; s++)
+                {
+                    float tw = Time.realtimeSinceStartup;
+                    while (state == "dead" && deadT < total * at[s] && Time.realtimeSinceStartup - tw < 15f) yield return null;
+                    Q10PlayerShot(dir, "kill_" + kind + "_" + (s + 1));
+                    Transform bodyT = scare != null ? scare.transform : player.transform;
+                    var rend = bodyT.GetComponentInChildren<Renderer>();
+                    Vector3 c = rend != null ? rend.bounds.center : bodyT.position + Vector3.up * 1.4f;
+                    var vp = player.cam.WorldToViewportPoint(c);
+                    bool vis = vp.z > 0f && vp.x > 0f && vp.x < 1f && vp.y > 0f && vp.y < 1f;
+                    Debug.Log("QF10 KILL " + kind + " shot" + (s + 1) + " state=" + state + " killActive=" + killActive + " scare=" + (scare != null) + " inFrame=" + vis +
+                              " vp=" + vp.ToString("0.00") + " bodyY=" + c.y.ToString("0.00") + " deadT=" + deadT.ToString("0.00"));
+                    yield return PTWait(4);
+                }
+                if (killActive) KillCleanup();
+                if (scare != null) { StruggleEnd(); Destroy(scare); scare = null; }
+                sDark = 0f; sIntro = false; Time.timeScale = 1f; state = "play";
+                if (e != null) { enemies.Remove(e); Destroy(e.gameObject); }
+                yield return PTWait(14);
+            }
+        }
+
+        // the cutscene animation library itself: three MXCutAnim clips on a real body in frame
+        IEnumerator QF10Poses(string dir)
+        {
+            Vector2Int bt; int cl;
+            if (!P2Clearest(new RectInt(0, 0, 0, 0), out bt, out cl)) yield break;
+            Vector3 stage = MX.W(bt, level.FloorY(bt, 1) + 0.02f);
+            var e = Enemy.Spawn("kabob", bt, chRoot, null, false);
+            if (e == null) yield break;
+            // frozen=true makes MXM2Body force Idle and stop the animator before the cutscene branch,
+            // so the clips below would never be seen. Keep the AI off instead, not the body frozen.
+            e.enabled = false; e.stun = 999f; e.frozen = false; e.transform.position = stage; e.transform.rotation = Quaternion.identity;
+            player.Teleport(stage + Vector3.forward * 4.5f);
+            player.SnapLook(stage + Vector3.up * 1.8f);
+            yield return PTWait(12);
+            var bod = e.GetComponentInChildren<MXM2Body>();
+            string[] clips = { "CS_Grab", "CS_Roar", "CS_Crawl" };
+            string[] tags = { "Grab", "Roar", "Crawl" };
+            for (int i = 0; i < clips.Length; i++)
+            {
+                bool ok = MXCutAnim.Play(bod, clips[i]);
+                yield return PTWait(24);
+                Q10PlayerShot(dir, "pose_" + tags[i]);
+                var rend = e.GetComponentInChildren<Renderer>();
+                Vector3 c = rend != null ? rend.bounds.center : e.transform.position + Vector3.up * 1.4f;
+                var vp = player.cam.WorldToViewportPoint(c);
+                bool vis = vp.z > 0f && vp.x > 0f && vp.x < 1f && vp.y > 0f && vp.y < 1f;
+                Debug.Log("QF10 POSE " + clips[i] + " played=" + ok + " inFrame=" + vis + " vp=" + vp.ToString("0.00"));
+            }
+            enemies.Remove(e); Destroy(e.gameObject);
+        }
+
+        // debug + evidence route for the fight: build the ending, wait for the brawl, film the cutscene
+        IEnumerator QF10Fight(string dir)
+        {
+            animTest = false;
+            StartEnding(0);
+            endAuto = true;
+            float t0 = Time.realtimeSinceStartup;
+            while (ePhase != "brawl" && Time.realtimeSinceStartup - t0 < 150f) yield return null;
+            Debug.Log("QF10 FIGHT phase=" + ePhase + " at " + (Time.realtimeSinceStartup - t0).ToString("0.0") + "s omega=" + (eOmega != null) + " kabob=" + (eKabob != null));
+            yield return C10Cut("kabob_fight", dir, 3);
+            endAuto = false;
+        }
+
         // ---------------------------------------------------------------- item 6: chase-end walls
         // QF9 only sprinted into the ending corridor. The other chase is Part 3's run to the shutter:
         // probe the shutter line and the exit throat the player is funnelled into, at sprint speed.
@@ -266,11 +433,31 @@ namespace MXMortem
             BeginChase();
             for (int i = 0; i < 4; i++) yield return null;
             foreach (var e in enemies) if (e != null) { e.frozen = true; e.stun = 999f; }
-            var spots = new[] { new Vector2Int(39, 52), new Vector2Int(39, 55), new Vector2Int(39, 57), new Vector2Int(35, 53), new Vector2Int(43, 53) };
+            // close the final shutter the way the last lever does, then sprint into the closed line
+            Lever fin = null; foreach (var lv in levers) if (lv.final) fin = lv;
+            if (fin != null)
+            {
+                foreach (var g in fin.gateGos) if (g != null) g.SetActive(true);
+                foreach (var gt in fin.gates) level.dynBlock[gt.x, gt.y] = true;
+                fin.done = true; trapDone = true;
+                var gl = new System.Text.StringBuilder();
+                foreach (var gt in fin.gates) gl.Append(gt + " ");
+                Debug.Log("QF10 WALL closed final shutter at " + fin.gates.Count + " gates: " + gl + " lever=" + fin.tile);
+            }
+            // the whole line from five tiles back: the gate cubes are 3.4 m tall, the player is 1 m from
+            // one in the spot close-ups, where the flashlight only shows texture.
+            Q10Shot(MX.W(new Vector2Int(39, 56), 1.7f), MX.W(new Vector2Int(39, 51), 1.7f), dir, "wall_shutter_wide", 62f);
+            var spots = new[] { new Vector2Int(39, 52), new Vector2Int(39, 53), new Vector2Int(44, 52), new Vector2Int(35, 52), new Vector2Int(39, 57) };
             var dirs = new[] { new Vector3(0, 0, 1), new Vector3(1, 0, 0), new Vector3(0, 0, -1), new Vector3(-1, 0, 0) };
             var dn = new[] { "N", "E", "S", "W" };
             foreach (var t in spots)
             {
+                // a picture of the closed line itself, looking north at the shutter, before the probes
+                Vector3 shotP = MX.W(t, 0.2f);
+                player.Teleport(shotP);
+                player.SnapLook(shotP + Vector3.forward * 8f);
+                yield return PTWait(3);
+                Q10PlayerShot(dir, "wall_" + t.x + "_" + t.y + "_closed");
                 for (int di = 0; di < dirs.Length; di++)
                 {
                     Vector3 p0 = MX.W(t, 0.2f);
@@ -292,7 +479,6 @@ namespace MXMortem
                               " travelled=" + trav.ToString("0.00") + " tile=" + e1 + " outside=" + outside + " inWall=" + inWall +
                               (trav > 5.0f ? " OPEN" : ""));
                 }
-                Q10PlayerShot(dir, "wall_" + t.x + "_" + t.y);
             }
             Debug.Log("QF10 WALL done: Part 4's chase ends in the ending corridor already probed by QF9 (corridor_end 8.85 m)");
         }
