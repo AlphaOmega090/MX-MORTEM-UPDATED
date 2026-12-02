@@ -95,7 +95,12 @@ namespace MXMortem
             // (lean 28.8 deg). Omega 030 is the other female rig - her idle stands at 10.3 deg and her run
             // at 21.3, so Vellum borrows those two and keeps her own Walk (6.3 deg, the best walk measured)
             // and her own Look, which her search state needs.
-            { "Vellum", "Idle=Omega030,Run=Omega030" }
+            // QF6: Vellum is fixed in her own CONTROLLER, not here. Her Idle and Look states shared one
+            // clip (Vellum_Look), so a clip-level override could not replace her idle without replacing her
+            // look. Vellum.controller now plays Omega030_Idle for Idle and Allas_Run for Run, and her Look
+            // and Walk (6.3 deg lean, the best walk measured) stay her own.
+            //   Idle  Omega030_Idle  lean 10.3 deg (was Vellum_Look, 28.8)
+            //   Run   Allas_Run      lean 24.1 deg (was Vellum_Run, 46.4)
         };
         AnimatorOverrideController aoc;
         public static int skipped;
@@ -134,8 +139,12 @@ namespace MXMortem
                 if (orig == null) { Debug.Log("M2OV no clip for " + slot + " on " + mx); return; }
                 aoc[orig.name] = c;
             }
-            if (anim.GetCurrentAnimatorClipInfo(0).Length > 0 && anim.GetCurrentAnimatorClipInfo(0)[0].clip == c) skipped++;
-            else Debug.Log("M2OV " + mx + " " + slot + " override did not take, playing " + (anim.GetCurrentAnimatorClipInfo(0).Length > 0 ? anim.GetCurrentAnimatorClipInfo(0)[0].clip.name : "?"));
+            // QF6: the check is against the OVERRIDE CONTROLLER, not the playing clip. Straight after
+            // anim.Play the animator still reports the PREVIOUS state's clip (that was the false
+            // "Vellum Run override did not take, playing Vellum_Look" - the Run state had not run yet).
+            bool okKey = aoc[slot] == c || (SlotClip(aoc.runtimeAnimatorController, slot) != null && aoc[SlotClip(aoc.runtimeAnimatorController, slot).name] == c);
+            if (okKey) skipped++;
+            else Debug.Log("M2OV " + mx + " " + slot + " override did not take");
             anim.runtimeAnimatorController = aoc;
             anim.Play(slot, 0, 0f);
             clip = slot;
