@@ -5140,3 +5140,2234 @@ Error reason is 'NoSubscription' and no additional error information was provide
 
 [Error]   graphicsApiMask: 2048 -> 67584
 
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2081,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[Error] Assets/MXMortem/Editor/ClaudeTools.cs(72,23): error CS1061: 'Game' does not contain a definition for 'BeginNewGame' and no accessible extension method 'BeginNewGame' accepting a first argument of type 'Game' could be found (are you missing a using directive or an assembly reference?)
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2081,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[Error] All compiler errors have to be fixed before you can enter playmode!
+    UnityEditor.SceneView:ShowCompileErrorNotification () (at /Users/bokken/build/output/unity/unity/Editor/Mono/SceneView/SceneView.cs:4533)
+    
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2084,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-01T22:18:02.7062150-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+CLAUDETOOLS ready 2026-12-01T22:18:05.3076760-06:00
+CLAUDETOOLS ready 2026-12-01T22:18:05.3100590-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+MXTOUR qf8 done
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2084,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-01T22:19:17.8389290-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+CLAUDETOOLS ready 2026-12-01T22:19:20.3955520-06:00
+CLAUDETOOLS ready 2026-12-01T22:19:20.3982690-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY snicker mx=Snickee authored=3.75 scale=1.00 drawn=3.75 measured=3.92
+MXFACE Snickee eye material rebuilt on 2 parts
+MXFACE Snickee eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+[Error] Can't get data from streamed samples for audio clip "hum". If you created the audio clip with AudioClip.Create, set the 'stream' argument to false, so you can access the data with 'AudioClip.GetData'. For a disk-based audio clip, change the load type to 'DecompressOnLoad', so you can access the data with 'AudioClip.GetData'.
+    UnityEngine.AudioClip:GetData (single[],int)
+    MXMortem.Sfx:MixLayer (single[],MXMortem.Sfx/Layer) (at Assets/MXMortem/Scripts/Sfx.cs:223)
+    MXMortem.Sfx:Cue (string) (at Assets/MXMortem/Scripts/Sfx.cs:199)
+    MXMortem.Enemy:Spawn (string,UnityEngine.Vector2Int,UnityEngine.Transform,string,bool) (at Assets/MXMortem/Scripts/Enemy.cs:186)
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+MXVOICE sal intro_vo
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+[Exception] InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.
+    UnityEngine.Input.get_mousePosition () (at <08d4efec22974e3b8c56579dba6afe8f>:0)
+    MXMortem.Game.DrawTitle (System.Single w, System.Single h) (at Assets/MXMortem/Scripts/GameUI.cs:638)
+    MXMortem.Game.OnGUI () (at Assets/MXMortem/Scripts/GameUI.cs:493)
+    UnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&) (at /Users/bokken/build/output/unity/unity/Editor/Mono/GUIView.cs:70)
+MXTOUR qf8 done
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2084,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-01T22:20:50.3015200-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+CLAUDETOOLS ready 2026-12-01T22:20:52.9176400-06:00
+CLAUDETOOLS ready 2026-12-01T22:20:52.9363360-06:00
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+[Error] Can't get data from streamed samples for audio clip "hum". If you created the audio clip with AudioClip.Create, set the 'stream' argument to false, so you can access the data with 'AudioClip.GetData'. For a disk-based audio clip, change the load type to 'DecompressOnLoad', so you can access the data with 'AudioClip.GetData'.
+    UnityEngine.AudioClip:GetData (single[],int)
+    MXMortem.Sfx:MixLayer (single[],MXMortem.Sfx/Layer) (at Assets/MXMortem/Scripts/Sfx.cs:223)
+    MXMortem.Sfx:Cue (string) (at Assets/MXMortem/Scripts/Sfx.cs:199)
+    MXMortem.Enemy:Spawn (string,UnityEngine.Vector2Int,UnityEngine.Transform,string,bool) (at Assets/MXMortem/Scripts/Enemy.cs:186)
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+MXVOICE sal intro_vo
+MXVOICE sal intro_vo
+MXTOUR qf8 done
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2084,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-01T22:22:03.4337140-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+CLAUDETOOLS ready 2026-12-01T22:22:06.1176650-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+[Error] Can't get data from streamed samples for audio clip "hum". If you created the audio clip with AudioClip.Create, set the 'stream' argument to false, so you can access the data with 'AudioClip.GetData'. For a disk-based audio clip, change the load type to 'DecompressOnLoad', so you can access the data with 'AudioClip.GetData'.
+    UnityEngine.AudioClip:GetData (single[],int)
+    MXMortem.Sfx:MixLayer (single[],MXMortem.Sfx/Layer) (at Assets/MXMortem/Scripts/Sfx.cs:223)
+    MXMortem.Sfx:Cue (string) (at Assets/MXMortem/Scripts/Sfx.cs:199)
+    MXMortem.Enemy:Spawn (string,UnityEngine.Vector2Int,UnityEngine.Transform,string,bool) (at Assets/MXMortem/Scripts/Enemy.cs:186)
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+MXVOICE sal intro_vo
+MXVOICE sal intro_vo
+MXTOUR qf8 done
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2088,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-01T22:23:20.0034900-06:00
+CLAUDETOOLS ready 2026-12-01T22:23:22.7765120-06:00
+CLAUDETOOLS ready 2026-12-01T22:23:22.7787320-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+[Error] Can't get data from streamed samples for audio clip "hum". If you created the audio clip with AudioClip.Create, set the 'stream' argument to false, so you can access the data with 'AudioClip.GetData'. For a disk-based audio clip, change the load type to 'DecompressOnLoad', so you can access the data with 'AudioClip.GetData'.
+    UnityEngine.AudioClip:GetData (single[],int)
+    MXMortem.Sfx:MixLayer (single[],MXMortem.Sfx/Layer) (at Assets/MXMortem/Scripts/Sfx.cs:223)
+    MXMortem.Sfx:Cue (string) (at Assets/MXMortem/Scripts/Sfx.cs:199)
+    MXMortem.Enemy:Spawn (string,UnityEngine.Vector2Int,UnityEngine.Transform,string,bool) (at Assets/MXMortem/Scripts/Enemy.cs:186)
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+MXVOICE sal intro_vo
+MXVOICE sal intro_vo
+MXTOUR qf8 done
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2088,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-01T22:24:18.8579740-06:00
+CLAUDETOOLS ready 2026-12-01T22:24:21.5516420-06:00
+[Warning] [Pipeline] Failed to restore console log buffer: Additional text encountered after finished reading JSON content: ]. Path '', line 1, position 25467.
+[Warning] [Pipeline] Failed to restore console log buffer: Additional text encountered after finished reading JSON content: ]. Path '', line 1, position 25467.
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+[Error] Can't get data from streamed samples for audio clip "hum". If you created the audio clip with AudioClip.Create, set the 'stream' argument to false, so you can access the data with 'AudioClip.GetData'. For a disk-based audio clip, change the load type to 'DecompressOnLoad', so you can access the data with 'AudioClip.GetData'.
+    UnityEngine.AudioClip:GetData (single[],int)
+    MXMortem.Sfx:MixLayer (single[],MXMortem.Sfx/Layer) (at Assets/MXMortem/Scripts/Sfx.cs:223)
+    MXMortem.Sfx:Cue (string) (at Assets/MXMortem/Scripts/Sfx.cs:199)
+    MXMortem.Enemy:Spawn (string,UnityEngine.Vector2Int,UnityEngine.Transform,string,bool) (at Assets/MXMortem/Scripts/Enemy.cs:186)
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+MXVOICE sal intro_vo
+MXVOICE sal intro_vo
+MXTOUR qf8 done
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(208,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(208,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2088,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-01T22:25:13.3234560-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+CLAUDETOOLS ready 2026-12-01T22:25:16.0094970-06:00
+CLAUDETOOLS ready 2026-12-01T22:25:16.0240510-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF8 boot cam=null rig=none renderers=0 lights=254
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+[Error] Can't get data from streamed samples for audio clip "hum". If you created the audio clip with AudioClip.Create, set the 'stream' argument to false, so you can access the data with 'AudioClip.GetData'. For a disk-based audio clip, change the load type to 'DecompressOnLoad', so you can access the data with 'AudioClip.GetData'.
+    UnityEngine.AudioClip:GetData (single[],int)
+    MXMortem.Sfx:MixLayer (single[],MXMortem.Sfx/Layer) (at Assets/MXMortem/Scripts/Sfx.cs:223)
+    MXMortem.Sfx:Cue (string) (at Assets/MXMortem/Scripts/Sfx.cs:199)
+    MXMortem.Enemy:Spawn (string,UnityEngine.Vector2Int,UnityEngine.Transform,string,bool) (at Assets/MXMortem/Scripts/Enemy.cs:186)
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+MXVOICE sal intro_vo
+MXVOICE sal intro_vo
+MXTOUR qf8 done
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(212,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(212,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Game.cs(2088,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-01T22:26:07.5407800-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+CLAUDETOOLS ready 2026-12-01T22:26:10.2008530-06:00
+CLAUDETOOLS ready 2026-12-01T22:26:10.2050550-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF8 boot cam=(0.00, -398.92, 0.27) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=256
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+[Error] Can't get data from streamed samples for audio clip "hum". If you created the audio clip with AudioClip.Create, set the 'stream' argument to false, so you can access the data with 'AudioClip.GetData'. For a disk-based audio clip, change the load type to 'DecompressOnLoad', so you can access the data with 'AudioClip.GetData'.
+    UnityEngine.AudioClip:GetData (single[],int)
+    MXMortem.Sfx:MixLayer (single[],MXMortem.Sfx/Layer) (at Assets/MXMortem/Scripts/Sfx.cs:223)
+    MXMortem.Sfx:Cue (string) (at Assets/MXMortem/Scripts/Sfx.cs:199)
+    MXMortem.Enemy:Spawn (string,UnityEngine.Vector2Int,UnityEngine.Transform,string,bool) (at Assets/MXMortem/Scripts/Enemy.cs:186)
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+MXVOICE sal intro_vo
+MXVOICE sal intro_vo
+MXTOUR qf8 done
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(213,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(213,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1449,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Game.cs(2088,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-01T22:27:03.8663610-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+CLAUDETOOLS ready 2026-12-01T22:27:06.5721900-06:00
+CLAUDETOOLS ready 2026-12-01T22:27:06.5756450-06:00
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF8 boot cam=(0.00, -398.92, 0.30) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=256
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+[Error] Can't get data from streamed samples for audio clip "hum". If you created the audio clip with AudioClip.Create, set the 'stream' argument to false, so you can access the data with 'AudioClip.GetData'. For a disk-based audio clip, change the load type to 'DecompressOnLoad', so you can access the data with 'AudioClip.GetData'.
+    UnityEngine.AudioClip:GetData (single[],int)
+    MXMortem.Sfx:MixLayer (single[],MXMortem.Sfx/Layer) (at Assets/MXMortem/Scripts/Sfx.cs:223)
+    MXMortem.Sfx:Cue (string) (at Assets/MXMortem/Scripts/Sfx.cs:199)
+    MXMortem.Enemy:Spawn (string,UnityEngine.Vector2Int,UnityEngine.Transform,string,bool) (at Assets/MXMortem/Scripts/Enemy.cs:186)
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+MXVOICE sal intro_vo
+MXTOUR qf8 done
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF8 boot cam=(0.00, -398.91, 0.09) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=256
+M2BODY snicker mx=Snickee authored=3.75 scale=1.00 drawn=3.75 measured=3.92
+MXFACE Snickee eye material rebuilt on 2 parts
+MXFACE Snickee eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+[Error] Can't get data from streamed samples for audio clip "hum". If you created the audio clip with AudioClip.Create, set the 'stream' argument to false, so you can access the data with 'AudioClip.GetData'. For a disk-based audio clip, change the load type to 'DecompressOnLoad', so you can access the data with 'AudioClip.GetData'.
+    UnityEngine.AudioClip:GetData (single[],int)
+    MXMortem.Sfx:MixLayer (single[],MXMortem.Sfx/Layer) (at Assets/MXMortem/Scripts/Sfx.cs:223)
+    MXMortem.Sfx:Cue (string) (at Assets/MXMortem/Scripts/Sfx.cs:199)
+    MXMortem.Enemy:Spawn (string,UnityEngine.Vector2Int,UnityEngine.Transform,string,bool) (at Assets/MXMortem/Scripts/Enemy.cs:186)
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.58 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.41 footY=0.38
+PLAYTEST opening cutscene skipped by QF5 (the VHS intro plays instead): True
+PLAYTEST part 1 start pos=(39, 55) enemies=10
+PLAYTEST part 1 step 0 'Power the hall shutter: charge your hands at the entrance socket (E), then press E at the shutter panel' flag=shutter_on state=play
+PLAYTEST part 1 step 1 'Open the Kabob Kitchen keypad door. Read the Founders' Day poster and the statue plaques' flag=door_kitchen state=play
+PLAYTEST part 1 step 2 'Kabob's pantry is locked until the show is ON AIR. Read the camera sheet and set the 3 feed dials at the control desk' flag=pantry_open state=play
+MXVOICE sal saldgs_13
+PLAYTEST part 1 step 3 'Find the red keycard in Kabob's pantry (hold E to pull it in). Throw a toy (Q) to distract Kabob' flag=card_red state=play
+PLAYTEST part 1 step 4 'The stage has no power. Crank the Theater's backup generator (E, then spin the mouse in circles). It's LOUD' flag=theater_gen state=play
+PLAYTEST part 1 step 5 'Fly the stage curtain: climb to the balcony and pull the CURTAIN RIG lever' flag=curtain_up state=play
+PLAYTEST cutscene START lights_out
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+PLAYTEST cutscene END lights_out after 14.8s, state=play
+M2FIT exceller mx=Exceller target=3.50 drawn=3.50 footY=0.53
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.50
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.60 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.41 footY=0.38
+PLAYTEST part 1 step 6 'Beat the memory board on the stage' flag=simon_done state=play
+PLAYTEST part 1 ended by its last step -> now part 2, standing at (71, 39)
+PLAYTEST part 2 start pos=(71, 39) enemies=13
+PLAYTEST part 2 step 0 'Find the MX mask backstage in the Theater' flag=got_mask state=play
+PLAYTEST part 2 step 1 'The Play Wing has no power. Crank all 4 generators: three in the POWER PLANT (east of the Daycare), and one up on the PLAZA catwalk (stairs or a grapple hook)' flag=plant_gens state=play
+PLAYTEST part 2 step 2 'Find 4 glowing power cells (Power Plant and Freight Depot) and slot them into the Plant's cell bank' flag=plant_bank state=play
+PLAYTEST part 2 step 3 'The Daycare nap room is locked. Play the toy memory game outside it (E) to open it - one of the toy parts is inside' flag=naproom_open state=play
+PLAYTEST part 2 step 4 'Wear the mask (M) and find 3 toy parts in the Daycare, MX Pups and Play Area. Don't run near the Pups' flag=parts_toybench state=play
+PLAYTEST part 2 step 5 'Build the Squeaky Bone at the toy bench in the Play Area (E)' flag=bone_built state=play
+STRIDE exceller MX_Walk_exceller spd=0.60 nat=1.82 rate=0.33 CLAMPED
+PLAYTEST part 2 step 6 'Fix the wiring panel in MX Pups to power the service lift' flag=wires_done state=play
+PLAYTEST bone thrown at Exceller -> cutscene=True
+PLAYTEST cutscene START exceller_down
+STRIDE exceller MX_Walk_exceller spd=1.40 nat=1.82 rate=0.77
+STRIDE exceller MX_Walk_exceller spd=1.40 nat=1.82 rate=0.77
+PLAYTEST cutscene END exceller_down after 16.6s, state=play
+PLAYTEST exceller_down=True exceller still hunting=False
+PLAYTEST part 2 step 7 'Exceller is hunting you! Throw the Squeaky Bone (Q) right at him - the Pups will swarm him' flag=exceller_down state=play
+PLAYTEST part 2 step 8 'Take the service lift down' flag= state=play
+PLAYTEST cutscene START lift_down
+M2BODY snicker mx=Snickee authored=3.75 scale=1.00 drawn=3.75 measured=3.92
+MXFACE Snickee eye material rebuilt on 2 parts
+MXFACE Snickee eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+PLAYTEST cutscene END lift_down after 3.7s, state=play
+M2FIT snicker mx=Snickee target=3.75 drawn=3.76 footY=0.53
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT hush mx=Hush target=3.30 drawn=3.33 footY=0.83
+M2FIT x mx=X target=3.60 drawn=3.60 footY=0.69
+M2FIT sudden mx=Sudden target=3.50 drawn=3.50 footY=0.55
+M2FIT omega mx=Omega090 target=4.60 drawn=4.58 footY=0.62
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.49
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT vellum mx=Vellum target=3.40 drawn=3.41 footY=0.38
+PLAYTEST finished part 2 -> now part 3 state=play moved 143.6m (lift=True)
+PLAYTEST part 3 start pos=(6, 49) enemies=18
+PLAYTEST part 3 step 0 'The storage catwalk has its own feed: climb the stairs and throw the STORAGE FEED breaker before you go looking for the green card' flag=storage_breaker state=play
+PLAYTEST part 3 step 1 'Get the green keycard from the Security Office in Storage (crawl through the kitchen vents)' flag=card_green state=play
+PLAYTEST part 3 step 2 'A stalled train blocks the MX Express tunnel. Set the 3 track switches at the west end of the platform from the route card' flag=track_switched state=play
+PLAYTEST part 3 step 3 'The east buffers panel feeds the catwalk: read the code off the yard note by the tracks, then enter it on the catwalk keypad' flag=express_breaker state=play
+PLAYTEST part 3 step 4 'The Innovation fuse is live: climb the catwalk on the east wall and throw the MASTER BREAKER (green card) before you pull the fuse' flag=innov_breaker state=play
+PLAYTEST part 3 step 5 'Restore power: find 2 fuses (Innovation and the MX Express tunnel) and put them in the fuse box in the Power room' flag=power_on state=play
+STRIDE hush MX_Jog_hush spd=3.60 nat=3.47 rate=1.04
+PLAYTEST part 3 step 6 'The fuses only run the lights. Crank all 4 generators in the GENERATOR HALL (south through the MX Express) to power the Innovation socket' flag=hall_gens state=play
+PLAYTEST part 3 step 7 'Charge your hands at the Innovation socket and carry the power to the Assembler plug in Production' flag=assembler_on state=play
+STRIDE hush MX_Jog_hush spd=3.60 nat=3.47 rate=1.04
+STRIDE x MX_Walk_x spd=0.60 nat=2.17 rate=0.28 CLAMPED
+PLAYTEST part 3 step 8 'The power core was shipped to the FREIGHT DEPOT vault (past the Power Plant). Magnet-drag the crate onto the yellow plate: HOLD E and look at it' flag=depot_crate state=play
+PLAYTEST part 3 step 9 'The depot catwalk carries the vault crane's power: set the three feeds to the manifest's settings' flag=depot_breaker state=play
+STRIDE hush MX_Jog_hush spd=3.60 nat=3.47 rate=1.04
+STRIDE x MX_Walk_x spd=2.10 nat=2.17 rate=0.97
+PLAYTEST part 3 step 10 'The cart is locked to the vault crane's hook. Pull the CRANE lever to release it' flag=crane_down state=play
+PLAYTEST part 3 step 11 'The core is on a high shelf. Drag the cart under it, jump on the cart and grab the core' flag=depot_cart state=play
+STRIDE x MX_Walk_x spd=0.60 nat=2.17 rate=0.28 CLAMPED
+PLAYTEST cutscene START omega_wakes
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=3.94
+PLAYTEST cutscene END omega_wakes after 15.9s, state=play
+STRIDE omega MX_Walk_omega spd=0.60 nat=2.51 rate=0.24 CLAMPED
+PLAYTEST part 3 step 12 'Bring the gear, spring and power core to the Assembler in Production and build the Lift Key' flag=liftkey_built state=play
+PLAYTEST part 3 step 13 'RUN! Get to the entrance and slam the shutter (hold E at the lever)' flag= state=play
+PLAYTEST chase was running at part end
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY x mx=X authored=3.60 scale=1.00 drawn=3.60 measured=4.17
+MXFACE X eye material rebuilt on 2 parts
+MXFACE X eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT exceller mx=Exceller target=3.50 drawn=3.50 footY=0.53
+M2FIT omega mx=Omega090 target=4.60 drawn=4.58 footY=0.62
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.50
+M2FIT hush mx=Hush target=3.30 drawn=3.30 footY=0.82
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT x mx=X target=3.60 drawn=3.60 footY=0.69
+M2FIT sudden mx=Sudden target=3.50 drawn=3.50 footY=0.55
+M2FIT vellum mx=Vellum target=3.40 drawn=3.41 footY=0.38
+PLAYTEST finished part 3 -> now part 4 state=play moved 0.0m (lift=False)
+PLAYTEST part 4 start pos=(39, 58) enemies=15
+PLAYTEST part 4 step 0 'Power the Classroom door: carry power from the Production socket to the door panel' flag=class_power state=play
+PLAYTEST part 4 step 1 'The classroom corridor is dead: climb the stairs at the east end and throw the CLASSROOM FEED breaker' flag=class_breaker state=play
+STRIDE teacher MX_Walk_teacher spd=0.60 nat=1.52 rate=0.39
+PLAYTEST part 4 step 2 'Solve today's lesson on the Classroom B chalkboard. The answers open Classroom A upstairs' flag=door_classA state=play
+PLAYTEST part 4 step 3 'Omega 030 hid the yellow keycard in the HOOK YARD booth (east of the Plaza). There's no floor over the sludge: RIGHT CLICK the yellow hooks and swing from hook to hook' flag=card_yellow state=play
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+PLAYTEST part 4 step 4 'The back of COLD STORAGE is frozen shut. Set the 3 thermostats by the entrance to the defrost chart' flag=freezer_thawed state=play
+PLAYTEST part 4 step 5 'The bridge lever has no power. Take the passage south of the booth to COLD STORAGE and crank the 2 generators, then climb the HOOK YARD catwalk for the third' flag=cold_gens state=play
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+PLAYTEST part 4 step 6 'Pull the BRIDGE LEVER in the booth to drop a bridge, then get back over the sludge' flag=yard_bridge state=play
+STRIDE echo MX_Walk_echo spd=0.60 nat=1.81 rate=0.33 CLAMPED
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+PLAYTEST part 4 step 7 'Open the Greenhouse (yellow door) and set the 3 sprinkler valves to match the plant tags' flag=valves_done state=play
+STRIDE hush MX_Jog_hush spd=3.60 nat=3.47 rate=1.04
+PLAYTEST part 4 step 8 'A secret door opened in the Greenhouse's north wall. Go through it' flag=ending_ready state=play
+PLAYTEST going through the secret door
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Vellum,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+[Warning] Game object with animator is inactive
+PLAYTEST ending phase -> intro at 0.0s  prompt='' fade=1.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> tube at 1.4s  prompt='' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> burst at 20.6s  prompt='' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+M2FIT omega mx=Omega090 target=4.60 drawn=4.60 footY=0.69
+VENTEXIT omega stage=0 clip=CS_ClimbUp t=0.02
+VENTEXIT omega stage=1 clip=CS_StandUp t=1.26
+VENTEXIT omega stage=2 clip=CS_Roar t=2.10
+VENTEXIT omega stage=3 done t=3.47
+PLAYTEST ending phase -> roar at 25.6s  prompt='' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> charge at 26.9s  prompt='RUN!' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> brawl at 28.9s  prompt='INTO THE VENT behind the tank!' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=none
+STRIDE teacher MX_Walk_teacher spd=0.60 nat=1.52 rate=0.39
+STRIDE echo MX_Walk_echo spd=0.60 nat=1.81 rate=0.33 CLAMPED
+PLAYTEST ending phase -> chase at 38.5s  prompt='RUN! Through the vent!' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> ride at 53.9s  prompt='' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> seek at 71.9s  prompt='Get to the lift!' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> buried at 88.1s  prompt='' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> descend at 91.3s  prompt='' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> leap at 94.6s  prompt='' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> grab at 95.6s  prompt='' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> qte at 99.2s  prompt='LASER HIM!   ( LEFT CLICK )' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST laser angle 0 head=(-676.77, -124.84, 281.48) cam=(-675.25, -128.09, 281.12) fwd=(-0.42, 0.90, 0.10)
+PLAYTEST ending phase -> omegafall at 99.7s  prompt='' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> drop at 100.6s  prompt='' fade=0.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST ending phase -> black at 102.4s  prompt='' fade=1.00 amb=RGBA(0.347, 0.367, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=False camParent=Player
+PLAYTEST reached THE END after the real ending, 109s
+PLAYTEST DONE deaths-blocked, total screenshots 67
+MXTOUR done 0

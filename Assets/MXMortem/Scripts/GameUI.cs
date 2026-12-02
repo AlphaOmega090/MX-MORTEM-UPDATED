@@ -413,14 +413,18 @@ namespace MXMortem
 
         // VHS look for the intro: scanlines, a rolling tracking band, PLAY/SP on-screen text and a tape counter
         static Texture2D vhsLines;
+        // QF8: the scanline texture on its own, so the title and the credits can use it without the OSD
+        static void MakeVhsLines()
+        {
+            if (vhsLines != null) return;
+            vhsLines = new Texture2D(1, 4, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Point };
+            vhsLines.SetPixels(new[] { new Color(0, 0, 0, 0.35f), new Color(0, 0, 0, 0f), new Color(0, 0, 0, 0f), new Color(0, 0, 0, 0.12f) });
+            vhsLines.Apply();
+        }
+
         void DrawVhsOverlay(float w, float h, float t)
         {
-            if (vhsLines == null)
-            {
-                vhsLines = new Texture2D(1, 4, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Point };
-                vhsLines.SetPixels(new[] { new Color(0, 0, 0, 0.35f), new Color(0, 0, 0, 0f), new Color(0, 0, 0, 0f), new Color(0, 0, 0, 0.12f) });
-                vhsLines.Apply();
-            }
+            MakeVhsLines();
             GUI.DrawTextureWithTexCoords(new Rect(0, 0, w, h), vhsLines, new Rect(0, 0, 1, h / 3f));
             float band = Mathf.Repeat(t * 0.09f, 1.3f) * h - 0.15f * h;            // slow rolling tracking band
             for (int i = 0; i < 6; i++)
@@ -435,6 +439,53 @@ namespace MXMortem
             Lbl(new Rect(w - 340, h - 90, 300, 40), "LIFE CO.  1991", osdR, new Color(0.55f, 1f, 0.6f, 0.6f));
         }
 
+        // QF8: the ending's tape-tear - torn bands, chromatic jitter and static, no words on screen
+        void DrawGlitch(float w, float h)
+        {
+            Box(new Rect(0, 0, w, h), Color.black);
+            float t = Time.unscaledTime;
+            DrawStatic(w, h, 0.22f + 0.22f * Mathf.PerlinNoise(t * 21f, 0.4f));
+            for (int i = 0; i < 9; i++)
+            {
+                float y = Mathf.Repeat(t * 0.9f + i * 0.13f, 1f) * h;
+                float tear = (Mathf.PerlinNoise(i * 3.1f, t * 12f) - 0.5f) * 110f;
+                Box(new Rect(tear, y, w, 6f + 20f * Mathf.PerlinNoise(i * 1.7f, t * 9f)), new Color(0.9f, 0.9f, 0.95f, 0.18f));
+                Box(new Rect(-tear, y + 4f, w, 3f), new Color(1f, 0.1f, 0.15f, 0.35f));
+                Box(new Rect(tear * 0.5f, y + 7f, w, 3f), new Color(0.15f, 0.7f, 1f, 0.3f));
+            }
+            Box(new Rect(0, 0, w, h), new Color(0, 0, 0, 0.55f));
+            // the last frame tearing: the wordmark ghosting red and cyan with the picture sliding out of it
+            float j = (Mathf.PerlinNoise(t * 13f, 0.2f) - 0.5f) * 60f;
+            var gb = new GUIStyle(sBig) { alignment = TextAnchor.MiddleCenter, fontSize = 64 };
+            Lbl(new Rect(w * 0.5f + j - 5f, h * 0.44f, w, 90), "MX MORTEM", gb, new Color(1f, 0.1f, 0.15f, 0.55f));
+            Lbl(new Rect(w * 0.5f - j + 5f, h * 0.44f, w, 90), "MX MORTEM", gb, new Color(0.15f, 0.7f, 1f, 0.45f));
+            Lbl(new Rect(w * 0.5f, h * 0.44f + Mathf.Sin(t * 37f) * 5f, w, 90), "MX MORTEM", gb, new Color(0.95f, 0.93f, 0.9f, 0.85f));
+        }
+
+        // QF8: the credits - the cast, then THIRD_PARTY_ASSETS.md line for line, scrolling up
+        void DrawCredits(float w, float h)
+        {
+            Box(new Rect(0, 0, w, h), new Color(0.012f, 0.008f, 0.016f));
+            if (vhsLines == null) MakeVhsLines();
+            if (vhsLines != null) GUI.DrawTextureWithTexCoords(new Rect(0, 0, w, h), vhsLines, new Rect(0, 0, 1, h / 3f));
+            var ctr = new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = false };
+            var head = new GUIStyle(sMid) { alignment = TextAnchor.MiddleCenter, fontSize = 26, wordWrap = false };
+            float y = h - creditsT * CreditSpeed;
+            for (int i = 0; i < CreditLines.Length; i++)
+            {
+                string ln = CreditLines[i];
+                if (ln.Length > 0 && y > -40f && y < h + 40f)
+                {
+                    bool big = ln.StartsWith("#") || ln == "MX MORTEM" || ln == "VOICE CAST" || ln == "THIRD-PARTY ASSETS" ||
+                               ln == "Animations: Mixamo (Adobe)" || ln == "Made with Unity" || ln == "a game by Adhi Paramkusham";
+                    Lbl(new Rect(w * 0.06f, y, w * 0.88f, 34), ln.TrimStart('#', ' '),
+                        big ? head : ctr, big ? new Color(0.95f, 0.2f, 0.24f) : new Color(0.9f, 0.87f, 0.82f));
+                }
+                y += CreditLineH;
+            }
+            Lbl(new Rect(0, h - 28, w, 22), "Esc to skip", sSmall, new Color(1f, 1f, 1f, 0.35f));
+        }
+
         void OnGUI()
         {
             Styles();
@@ -443,7 +494,12 @@ namespace MXMortem
             float w = VW, h = VH;
             switch (state)
             {
+                case "boot":
+                    Lbl(new Rect(0, h - 40, w, 24), "ENTER to skip", sCenter, new Color(1, 1, 1, 0.3f));
+                    return;
                 case "title": DrawTitle(w, h); return;
+                case "glitch": DrawGlitch(w, h); return;
+                case "credits": DrawCredits(w, h); return;
                 case "intro":
                     {
                         // SESSION QF4: the visuals follow intro_vo. The last pages tear and stutter from
@@ -491,7 +547,7 @@ namespace MXMortem
                             Lbl(new Rect(w * 0.15f + jx, h * 0.2f, w * 0.7f, h * 0.5f), txt, sMid, new Color(0.9f, 0.88f, 0.8f));
                         }
                         DrawVhsOverlay(w, h, t);
-                        Lbl(new Rect(0, h - 40, w, 24), "ENTER to skip", sCenter, new Color(1, 1, 1, 0.35f));
+                        Lbl(new Rect(0, h - 40, w, 24), "ENTER to skip to the title", sCenter, new Color(1, 1, 1, 0.35f));
                         return;
                     }
                 case "card": DrawCard(w, h); return;
@@ -548,25 +604,61 @@ namespace MXMortem
             if (fadeA > 0.001f) Box(new Rect(0, 0, w, h), new Color(0, 0, 0, fadeA));
         }
 
+        // SESSION QF8: the title menu. Resources/UI/title_bg.png already carries the MX MORTEM logo and
+        // Omega, so nothing is drawn over the art but the VHS flicker, three buttons bottom-left and the
+        // settings page when OPTIONS is open.
+        static Texture2D titleTex;
+        static GUIStyle menuStyle;
+
         void DrawTitle(float w, float h)
         {
-            Box(new Rect(0, 0, w, h), new Color(0, 0, 0, 0.85f));
-            float fl = Random.value < 0.03f ? 0.4f : 1f;
-            // purple-and-gold stage frame with the MX MORTEM wordmark (flickers now and then)
-            Box(new Rect(0, h * 0.1f, w, h * 0.3f), new Color(0.2f * fl, 0f, 0.3f * fl, 0.55f));
-            Box(new Rect(0, h * 0.1f, w, 3), BRAND_GOLD);
-            Box(new Rect(0, h * 0.4f - 3, w, 3), BRAND_GOLD);
-            Logo(w / 2 - 230 * 1.0f, h * 0.15f, 3.2f);
-            string tagline = MXData.Story != null && MXData.Story.ContainsKey("TAGLINE")
-                ? J.S(MXData.Story["TAGLINE"]) : "There was no fire.";
-            Lbl(new Rect(0, h * 0.18f + 80, w, 40), tagline, sCenter, new Color(0.85f, 0.8f, 0.7f));
-            Lbl(new Rect(w * 0.25f, h * 0.45f, w * 0.5f, 200),
-                "WASD move   Mouse look   Shift sprint   Space jump   Ctrl/C sneak & crawl\nE use   Hold E magnet hands   F flashlight   Left click laser\nQ throw toy   M mask   TAB cameras   Esc pause   U mute",
-                sCenter, new Color(0.7f, 0.7f, 0.7f));
-            Lbl(new Rect(0, h - 110, w, 40), "Press ENTER", sMid, new Color(1, 1, 1, 0.5f + 0.5f * Mathf.Sin(Time.time * 3f)));
+            Box(new Rect(0, 0, w, h), Color.black);
+            if (titleTex == null) titleTex = Resources.Load<Texture2D>("UI/title_bg");
+            if (titleTex != null)
+            {
+                // aspect-fill: the art covers the screen and is cropped, never stretched
+                float sa = (float)titleTex.width / Mathf.Max(1, titleTex.height), sr = w / h;
+                Rect r = sa > sr ? new Rect((w - h * sa) * 0.5f, 0, h * sa, h) : new Rect(0, (h - w / sa) * 0.5f, w, w / sa);
+                GUI.DrawTexture(r, titleTex, ScaleMode.StretchToFill, false);
+            }
+            // the tape is still running over it: scanlines, a slow rolling band and a faint flicker
+            if (vhsLines == null) MakeVhsLines();
+            if (vhsLines != null) GUI.DrawTextureWithTexCoords(new Rect(0, 0, w, h), vhsLines, new Rect(0, 0, 1, h / 3f));
+            float band = Mathf.Repeat(Time.unscaledTime * 0.07f, 1.3f) * h - 0.15f * h;
+            for (int i2 = 0; i2 < 5; i2++)
+                Box(new Rect(0, band + i2 * 6f, w, 2f + 2f * Mathf.PerlinNoise(i2, Time.unscaledTime * 4f)), new Color(1, 1, 1, 0.03f));
+            Box(new Rect(0, 0, w, h), new Color(0, 0, 0, 0.04f + 0.05f * Mathf.PerlinNoise(Time.unscaledTime * 7f, 1.7f)));
+
+            // OPTIONS: the pause menu's settings page, with BACK/RESUME returning to the menu
+            if (paused)
+            {
+                // OPTIONS opens the game's own settings page (its RESUME button is the way back to the menu)
+                Box(new Rect(0, 0, w, h), new Color(0.03f, 0f, 0.05f, 0.93f));
+                if (gfxOpen) DrawGfx(w, h); else DrawPause(w, h);
+                if (GUI.Button(new Rect(w - 210, h - 118, 195, 34), "BACK TO MENU", sBtn)) { paused = false; gfxOpen = false; }
+                Lbl(new Rect(0, h - 26, w, 22), "Esc to go back", sSmall, new Color(0.7f, 0.6f, 0.85f));
+                return;
+            }
+
+            if (menuStyle == null)
+                menuStyle = new GUIStyle(sBtn) { alignment = TextAnchor.MiddleLeft, fontSize = 26, wordWrap = false };
+            // the project runs on the Input System, so UnityEngine.Input throws; Event.current is the GUI mouse
+            Vector2 mp = GUI.matrix.inverse.MultiplyPoint3x4(Event.current.mousePosition);
+            float bx = w * 0.06f, by = h * 0.30f, bw = 300f, bh = 44f;
+            for (int i2 = 0; i2 < 3; i2++)
+            {
+                string nm = i2 == 0 ? "PLAY" : i2 == 1 ? "OPTIONS" : "CREDITS";
+                var rr = new Rect(bx, by + i2 * (bh + 12f), bw, bh);
+                bool over = rr.Contains(mp);
+                Box(rr, new Color(0.05f, 0.01f, 0.07f, over ? 0.85f : 0.55f));
+                Box(new Rect(rr.x, rr.y, 4, rr.height), over ? BRAND_GOLD : BRAND_RED);
+                Lbl(new Rect(rr.x + 18, rr.y, rr.width - 20, rr.height), nm, menuStyle, over ? Color.white : new Color(0.86f, 0.8f, 0.92f));
+                if (GUI.Button(rr, GUIContent.none, GUIStyle.none))
+                    menuAction = i2 == 0 ? "play" : i2 == 1 ? "options" : "credits";
+            }
+            Lbl(new Rect(bx, by + 3 * (bh + 12f) + 16f, 480, 24), "ENTER / click     LIFE CO.  1991", sSmall, new Color(0.75f, 0.65f, 0.88f, 0.85f));
         }
 
-        // the crank wheel, the tutorial hint and the grapple reticle
         void DrawMechUI(float w, float h)
         {
             if (state != "play") return;

@@ -73,7 +73,13 @@ namespace MXMortem
         public Player player;
         public Level level;
         public readonly List<Enemy> enemies = new List<Enemy>();
-        public string state = "title";   // title, intro, card, play, dead, cutscene, outro, end
+        // SESSION QF8: boot (the tape going into the VCR) -> intro (the tape picture) -> title (the menu)
+        // -> play. The ending is now glitch -> credits; there is no "THE END" screen any more.
+        public string state = "boot";    // boot, intro, title, card, play, dead, cutscene, outro, glitch, credits
+        public float creditsT, glitchT, bootT;
+        public string menuAction = "";   // a title-menu button was pressed; consumed on the next Update
+        float titleHum;                  // the quiet music-box note that plays over the menu
+        bool glitched;
         public string ui = "";           // note, keypad, simon, wires, tape, cams
         public bool paused;
         public int chapter;
@@ -97,6 +103,115 @@ namespace MXMortem
         public int docsGot, docsNeed;
         public float allasCallT;
         readonly List<KeyValuePair<string, KeyValuePair<Color, float>>> wakeNotes = new List<KeyValuePair<string, KeyValuePair<Color, float>>>();
+
+        // QF8: the credits scroll - the cast, then THIRD_PARTY_ASSETS.md line for line.
+        public static readonly string[] CreditLines =
+        {
+            "MX MORTEM",
+            "",
+            "a game by Adhi Paramkusham",
+            "",
+            "VOICE CAST",
+            "Aayush  -  Aagar",
+            "Arya  -  Snickee",
+            "Kaushal  -  Exceller",
+            "Saketh  -  Saldgs",
+            "Adhi  -  Omega 090",
+            "and friends",
+            "",
+            "THIRD-PARTY ASSETS",
+            "# Third-party assets in MX Mortem",
+            "",
+            "Everything below is used exactly as licensed. Nothing from the Project Playtime tutorial map",
+            "(`project-playtime-tutorial-map.zip`, `PP-M-*.zip`, `Omega3D/reference_pp/`) is included: those files",
+            "were reference only.",
+            "",
+            "## 3D models — collectables (`Assets/MXMortem/Resources/Collectables/`)",
+            "",
+            "CC BY 4.0 — credit required (from Sketchfab):",
+            "",
+            "| File | Title | Author | Source |",
+            "| --- | --- | --- | --- |",
+            "| SF_keycard_a.glb | Keycard | nuff3 | https://sketchfab.com/3d-models/a0033bf027364417a7777d98d03980e1 |",
+            "| SF_keycard_b.glb | Simple Keycard | hyrsh | https://sketchfab.com/3d-models/fd8d344f83394987aff12a30d91013fb |",
+            "| SF_vhs.glb | VHS Cassette | brianfox | https://sketchfab.com/3d-models/fc7d79e6ce5a463093e24925c7518c93 |",
+            "| SF_battery.glb | AA Battery | AspectStudio | https://sketchfab.com/3d-models/2a3d0e9dc5714963af14ce11fdcb7fbc |",
+            "| SF_powercell.glb | Sci Fi Power Cell | roger.soucy | https://sketchfab.com/3d-models/814eedf8b7b345948d733f4f923cbecf |",
+            "",
+            "License for the five above: <https://creativecommons.org/licenses/by/4.0/>",
+            "",
+            "CC0 — Poly Haven (<https://polyhaven.com>): `rubber_duck_toy`, `clipboard`, `office_notepads`,",
+            "`circuit_board` (each with its 1K diffuse / normal / arm textures).",
+            "",
+            "Made for MX Mortem (original work, no third-party licence): `MX_gear.glb`, `MX_spring.glb`,",
+            "`MX_fuse.glb`.",
+            "",
+            "## Audio (`Assets/MXMortem/Resources/Sounds/`)",
+            "",
+            "All sounds below are CC0 (public domain) — no attribution legally required, credited as thanks.",
+            "",
+            "Kenney (<https://kenney.nl>) — Sci-fi Sounds, Impact Sounds, Interface Sounds — CC0.",
+            "",
+            "Freesound.org (folder | sound id | author | title):",
+            "",
+            "| Folder | id | Author | Title |",
+            "| --- | --- | --- | --- |",
+            "| 01 | 537883 | colorsCrimsonTears | Monster roar |",
+            "| 01 | 261150 | Chobiboko | Roar.wav |",
+            "| 02 | 536761 | egomassive | Growl.ogg |",
+            "| 02 | 151215 | OwlStorm | Female Breathing Heavily (2) |",
+            "| 02 | 752375 | whirlproductions | Growl (reverb) |",
+            "| 03 | 505670 | Breviceps | Robot / Mech movement |",
+            "| 03 | 875419 | harrisonlace | Robotic Servo Short Arm Movement |",
+            "| 04 | 845047 | MalikArsYasakani | Retro-Styled Footsteps - Metal |",
+            "| 05 | 500412 | Fupicat | Scary High Pitched Ghost |",
+            "| 05 | 725223 | zombieallen | Metallic Horror Stinger |",
+            "| 05 | 725225 | zombieallen | Plucked Horror Stinger |",
+            "| 06 | 871722 | zawert | TRUBBLE - Horror Tension Drone |",
+            "| 07 | 718443 | Rudmer_Rotteveel | Metal_Hatch_Small_Open_01 |",
+            "| 07 | 718442 | Rudmer_Rotteveel | Metal_Hatch_Small_Fumble_Close_01 |",
+            "| 07 | 278138 | warrenXG | MetalScrapeLoop2 |",
+            "| 07 | 341280 | taure | metal soft scrape |",
+            "| 08 | 527422 | MPierluissi | Rope Zip Slow |",
+            "| 08 | 741357 | Mish7913 | Metal Clank (Hitting the Lid of the Pan) |",
+            "| 08 | 741356 | Mish7913 | Metal Clank (Wobbling) |",
+            "| 08 | 185596 | qubodup | Metal and Glass Foley |",
+            "| 09 | 844506 | Sadiquecat | Fork cling |",
+            "| 09 | 556420 | colorsCrimsonTears | Generator (Synthetic) |",
+            "| 11 | 790753 | JWS24 | Factory Ambience |",
+            "| 11 | 72091 | JoeDinesSound | Low Frequency Humming Noise |",
+            "| 12 | 406197 | kyles | door metal big heavy close |",
+            "| 12 | 445976 | Breviceps | Error signal 1 |",
+            "| 12 | 48980 | lunardrive | Metal door slam |",
+            "| 12 | 536422 | Rudmer_Rotteveel | Setting electronic timer 1 beep |",
+            "| 12 | 737753 | XavizardKnight | Creakier door handle opening and closing |",
+            "| 13 | 131599 | Echocinematics | Kill switch large breaker switch |",
+            "| 13 | 844243 | atp2-kh | Electric power on 1 |",
+            "| 13 | 844244 | atp2-kh | Electric failure high voltage power down 2 |",
+            "| 13 | 866662 | Hipoidogs | Vintage Edison bulb flicker warm up |",
+            "| 14 | 516080 | Marianna Emma | Carillon Happy Birthday music box |",
+            "| 15 | 220828 | El Wilk | Turning pages and flipping through pages |",
+            "| 16 | 21409 | GreySeraphim | Heart beat |",
+            "| 16 | 369017 | PatoBottos | Heartbeats 61 |",
+            "| chase | 155139 | Burning-Mir | Action music loop with dark ambient drones |",
+            "| chase | 534021 | LookIMadeAThing | Sci-fi ambient drone (8 second loop) |",
+            "| LMS | — | owner-supplied | Omega_LMS.mp3 (the character's theme, made for this game) |",
+            "",
+            "## Faces",
+            "",
+            "`Resources/Faces/*` — the MX face kits (eye discs with Blink / Wide / Slit shapes, Omega 030's goggle",
+            "lens screens and expression sheets) are the owner's own artwork, made for MX Mortem.",
+            "",
+            "`Resources/Sounds/mx_rain.wav` — Kavish's rain loop, made for this game.",
+            "",
+            "Animations: Mixamo (Adobe)",
+            "Made with Unity",
+            "",
+            "MX MORTEM",
+            "Thanks for playing."
+        };
+        public const float CreditSpeed = 64f, CreditLineH = 34f;
+        public float CreditScrollSeconds { get { return (CreditLines.Length * CreditLineH + 820f) / CreditSpeed; } }
 
         public void WakeNote(string kind)
         {
@@ -210,7 +325,10 @@ namespace MXMortem
             BuildPost();
             BuildOfficeDoor();
             StartChapter(0, false);
-            state = "title";
+            // SESSION QF8: the game opens on the 3D boot shot (cassette into the VCR, camera pushing
+            // into the screen), then the tape picture, then the title menu. The old instant title is gone.
+            state = "boot"; bootT = 0f;
+            Boot3D.Build(transform);
             if (PlayerPrefs.GetInt("mx_tour", 0) == 1) StartCoroutine(Tour());
         }
 
@@ -547,18 +665,48 @@ namespace MXMortem
 
         public void Shake(float a) { shake = Mathf.Max(shake, a); }
 
-        // A New Game opens on the VHS intro (intro_vo + pages + glitch + MX MORTEM title), then Part 1.
-        public void BeginNewGame()
+        // QF8: the boot shot is done - the tape picture (intro_vo + the INTRO pages + the 41.2 s glitch)
+        // now fills the screen, exactly like an in-game VHS TV.
+        public void BeginTape()
+        {
+            if (Boot3D.I != null) Boot3D.I.Stop();
+            if (player != null && player.cam != null) player.cam.enabled = true;
+            state = "intro"; introPage = 0; introVo = false; introT = 0f;
+        }
+
+        // QF8: kept for the editor test helper (Editor/ClaudeTools.cs), which opened the tape directly.
+        public void BeginNewGame() { BeginTape(); }
+
+        // QF8: every way out of the tape picture, the glitch and the credits lands on the title menu.
+        public void GoTitle()
+        {
+            state = "title"; paused = false; gfxOpen = false; menuAction = "";
+            creditsT = 0f; glitchT = 0f; titleHum = 0f;
+            if (Boot3D.I != null) Boot3D.I.Stop();
+            if (player != null && player.cam != null) player.cam.enabled = true;
+            MXVoice.SalStop();                      // the voiceover never talks over the menu
+            Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+        }
+
+        // QF8: PLAY - Part 1 exactly as New Game started it, minus the tape intro.
+        public void BeginGame()
         {
             saidLines.Clear();                      // a new run gets every line again
             StartChapter(0, false);
-            state = "intro"; introPage = 0; introVo = false; introT = 0f;
+            var c0 = J.D(MXData.Chapters[0]);
+            if (J.Has(c0, "start_cutscene")) StartCutscene(J.GS(c0, "start_cutscene"), "card");
+            else state = "play";
         }
+
+        // QF8: the ending's tape-tear, then the credits scroll.
+        public void EnterCredits() { state = "credits"; creditsT = 0f; glitchT = 0f; MXVoice.SalStop(); }
 
         // ---------------------------------------------------------------- update
         void Update()
         {
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
+            if (state != "boot" && Boot3D.I != null && Boot3D.I.cam != null && Boot3D.I.cam.enabled) Boot3D.I.Stop();
             TickFps();
             if (Inp.Down(K.U)) Sfx.SetMute(!Sfx.muted);
             bool lockCursor = (state == "play" && (ui == "" || (ui == "crank" && !CrankNeedsCursor())) && !paused) || state == "finale";
@@ -567,14 +715,27 @@ namespace MXMortem
 
             switch (state)
             {
+                case "boot":
+                    // QF8: the cassette goes into the VCR and the camera pushes into the glass; ENTER,
+                    // SPACE or a click skips the whole shot straight to the menu.
+                    if (player != null && player.cam != null && player.cam.enabled) player.cam.enabled = false;
+                    bootT += Time.unscaledDeltaTime;
+                    if (Boot3D.I != null) Boot3D.I.Tick(Time.unscaledDeltaTime);
+                    if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0)) { GoTitle(); return; }
+                    if (bootT > 4.2f || (Boot3D.I != null && Boot3D.I.done)) BeginTape();
+                    return;
                 case "title":
-                    if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0))
+                    if (paused) { if (Inp.Down(K.Esc)) { paused = false; gfxOpen = false; } return; }
+                    if (!string.IsNullOrEmpty(menuAction))
                     {
-                        // SESSION QF5: a New Game opens on the VHS intro (intro_vo, the pages, the dead
-                        // picture, the MX MORTEM title at 50.66 s) and only then drops into Part 1. The old
-                        // "opening" cutscene is kept in the story JSON but is no longer played.
-                        BeginNewGame();
+                        string act = menuAction; menuAction = "";
+                        if (act == "play") BeginGame();
+                        else if (act == "options") { paused = true; gfxOpen = false; }
+                        else if (act == "credits") EnterCredits();
+                        return;
                     }
+                    if (Time.unscaledTime > titleHum) { Sfx.Play("omega", 0.2f); titleHum = Time.unscaledTime + 9.5f; }
+                    if (Inp.Down(K.Enter) || Inp.Down(K.Space)) menuAction = "play";
                     return;
                 case "intro":
                     // SESSION QF4: the intro runs on intro_vo's own clock. The recording already carries its
@@ -589,17 +750,14 @@ namespace MXMortem
                         if (vt >= 0f) introT = Mathf.Max(introT, vt);
                         else introT += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
                     }
-                    if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0)) introT = INTRO_END + 1f;
+                    // QF8: the tape picture is a boot sequence - ENTER skips it, and at the "...welcome
+                    // toooo" stinger (50.66 s) it cuts hard to the title menu.
+                    if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0)) { GoTitle(); return; }
                     {
                         int np = Mathf.Max(1, J.L(MXData.Story["INTRO"]).Count);
                         introPage = Mathf.Clamp((int)(introT / (INTRO_GLITCH / np)), 0, np - 1);
                     }
-                    if (introT >= INTRO_END)
-                    {
-                        var c0 = J.D(MXData.Chapters[0]);
-                        StartChapter(0, J.Has(c0, "show_card"));
-                        if (J.Has(c0, "start_cutscene")) StartCutscene(J.GS(c0, "start_cutscene"), "card");
-                    }
+                    if (introT >= INTRO_TITLE) { GoTitle(); return; }
                     return;
                 case "card":
                     if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0)) state = "play";
@@ -623,8 +781,18 @@ namespace MXMortem
                     TickFinale(dt);
                     return;
 
+                case "glitch":
+                    // QF8: no "THE END" card - two and a half seconds of torn tape, then the credits.
+                    if (glitchT == 0f && !glitched) { glitched = true; Sfx.Play("scream", 0.9f, 0.55f); Sfx.Play("stinger", 1f, 0.5f); }
+                    glitchT += Time.unscaledDeltaTime;
+                    if (glitchT > 2.5f || Inp.Down(K.Esc) || Inp.Down(K.Enter)) { glitched = false; EnterCredits(); }
+                    return;
+                case "credits":
+                    creditsT += Time.unscaledDeltaTime;
+                    if (Inp.Down(K.Esc) || creditsT > CreditScrollSeconds) { ResetRun(); GoTitle(); }
+                    return;
                 case "end":
-                    if (Inp.Down(K.Enter)) { ResetRun(); StartChapter(0, false); state = "title"; }
+                    if (Inp.Down(K.Enter)) { ResetRun(); GoTitle(); }
                     return;
             }
             if (Inp.Down(K.Esc) || Inp.Down(K.P))
@@ -1947,7 +2115,7 @@ namespace MXMortem
                     if (cutAfter == "chase") BeginChase();
                     else if (cutAfter == "next") GoNext();
                     else if (cutAfter == "card") state = "play";
-                    else if (cutAfter == "end") state = "end";
+                    else if (cutAfter == "end") state = "glitch";
                     else if (cutAfter == "finale") StartFinale();
                     return;
                 }

@@ -190,7 +190,7 @@ namespace MXMortem
         {
             if (after == "chase") BeginChase();
             else if (after == "next") GoNext();
-            else if (after == "end") state = "end";
+            else if (after == "end") state = "glitch";
             else if (after == "finale") StartFinale();
         }
 
