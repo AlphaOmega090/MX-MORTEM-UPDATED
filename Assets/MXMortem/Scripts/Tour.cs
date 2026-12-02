@@ -263,12 +263,14 @@ namespace MXMortem
                 if (state != "play") { if (state == "cinema") EndCinema(); state = "play"; }
                 bool ok = PlayCinema(id, "play");
                 if (!ok) { Debug.Log("QF9 CUT " + id + " unavailable here (its actors only exist in its own scene) - no frames"); state = "play"; yield return PTWait(4); continue; }
-                yield return PTWait(12);
+                yield return PTWait(8);
                 Debug.Log("QF9 CUT " + id + " ok=" + ok + " total=" + cinTotalT.ToString("0.0") + " shots=" + (cin != null ? cin.Count : 0));
+                // QF9: start / middle / end of the whole cutscene, not the first two seconds of shot A
+                int step = Mathf.Max(8, Mathf.RoundToInt(cinTotalT * 0.4f * 60f));
                 Q9GrabFrom(player.cam, dir, "cut_" + id + "_1");
-                yield return PTWait(45);
+                yield return PTWait(step);
                 Q9GrabFrom(player.cam, dir, "cut_" + id + "_2");
-                yield return PTWait(60);
+                yield return PTWait(step);
                 Q9GrabFrom(player.cam, dir, "cut_" + id + "_3");
                 if (state == "cinema") EndCinema();
                 state = "play";
