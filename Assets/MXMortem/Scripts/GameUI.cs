@@ -1185,7 +1185,9 @@ namespace MXMortem
             Box(new Rect(x, y, 4, bh), BRAND_GOLD);
             Box(new Rect(x, y + bh - 2, bw, 2), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, 0.4f));
             Lbl(new Rect(x + 14, y + 6, 320, 22), "OBJECTIVES", new GUIStyle(sSmall) { font = sMid.font, fontSize = 17, wordWrap = false }, BRAND_GOLD);
-            float lw = bw * 0.52f, rx = x + bw * 0.58f, rw = bw * 0.38f;
+            // the right column used to stop 4% short of the panel edge, so completed-step sentences
+            // were truncated unusually early; give it that 5% and a slightly smaller line font.
+            float lw = bw * 0.52f, rx = x + bw * 0.57f, rw = bw * 0.43f;
             var cap = new GUIStyle(sSmall) { fontSize = 11, wordWrap = false };
             var body = new GUIStyle(sSmall) { fontSize = 14, wordWrap = true };
             Lbl(new Rect(x + 14, y + 22, lw, 18), "CURRENT", cap, new Color(0.75f, 0.68f, 0.9f));
@@ -1195,14 +1197,14 @@ namespace MXMortem
             Box(new Rect(rx - 13, y + 22, 1, bh - 36), new Color(1f, 1f, 1f, 0.10f));
             Lbl(new Rect(rx, y + 22, rw, 18), "DONE THIS CHAPTER", cap, new Color(0.75f, 0.68f, 0.9f));
             int total = 0, shown = 0; float ry = y + 40f;
-            var line = new GUIStyle(sSmall) { fontSize = 12, wordWrap = false };
+            var line = new GUIStyle(sSmall) { fontSize = 11, wordWrap = false };
             foreach (var o in J.L(J.Get(ch, "steps")))
                 if (Flag(J.GS(J.D(o), "flag"))) total++;
             foreach (var o in J.L(J.Get(ch, "steps")))
             {
                 var st = J.D(o);
                 if (!Flag(J.GS(st, "flag"))) continue;
-                string txt = FitLine(line, "[x] " + J.GS(st, "text"), rw - 20f);
+                string txt = FitLine(line, "[x] " + J.GS(st, "text"), rw - 12f);
                 Lbl(new Rect(rx, ry, rw, 16), txt, line, new Color(0.72f, 0.95f, 0.78f, 0.92f));
                 ry += 14f; shown++;
                 if (shown >= 3) break;

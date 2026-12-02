@@ -504,7 +504,9 @@ namespace MXMortem
                     L.Add(c);
                     // ...then shoves himself out, flips in the air and lands crouched
                     bool landed = false;
-                    var d = S(2.2f, op + look * 6.5f + side * 2f + Vector3.up * 1.4f, op + Vector3.up * 2.6f, op + look * 6f + side * 1.6f + Vector3.up * 1.2f, op + Vector3.up * 1.6f);
+                    // the old 6.5 m + 2 m side camera sat behind the staircase; use the clear line the
+                    // ceiling shot already has, lowered to the landing body (about 1.2 m up)
+                    var d = S(2.2f, op + look * 4.6f + side * 1.2f + Vector3.up * 2.2f, op + Vector3.up * 1.1f, op + look * 4.2f + side * 1.0f + Vector3.up * 1.9f, op + Vector3.up * 1.0f);
                     d.tick = k =>
                     {
                         if (om == null) return;
@@ -519,7 +521,8 @@ namespace MXMortem
                     };
                     L.Add(d);
                     // he roars at you
-                    var e = S(2.4f, op + look * 3.4f + Vector3.up * 1.0f, op + Vector3.up * 3.2f, op + look * 2.8f + Vector3.up * 0.9f, op + Vector3.up * 3.6f);
+                    // the roar used to aim at 3.2-3.6 m, so Omega's face (about 1.6 m) sat under the frame
+                    var e = S(2.4f, op + look * 3.4f + Vector3.up * 1.1f, op + Vector3.up * 1.7f, op + look * 2.8f + Vector3.up * 1.0f, op + Vector3.up * 1.8f);
                     e.who = "omega"; e.line = "Saldgs! Welcome back to the show.";
                     bool roared = false;
                     e.tick = k =>
