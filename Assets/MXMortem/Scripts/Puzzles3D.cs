@@ -120,7 +120,9 @@ namespace MXMortem
             // marquee with chasing bulbs
             MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 2.28f, 0.04f), new Vector3(1.7f, 0.45f, 0.22f), gold);
             MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 2.28f, -0.03f), new Vector3(1.56f, 0.33f, 0.2f), MX.Mat(new Color(0.75f, 0.08f, 0.12f), 0.5f));
-            MX.Text(t, new Vector3(0, 2.28f, -0.14f), "MEMORY MATCH!", new Color(1f, 0.88f, 0.35f), 0.022f, 96);
+            // SESSION QF10: cache boards carry their own name (the stage board keeps MEMORY MATCH!).
+            string head = J.GS(p.d, "title", "MEMORY MATCH!");
+            MX.Text(t, new Vector3(0, 2.28f, -0.14f), head, new Color(1f, 0.88f, 0.35f), head.Length > 14 ? 0.015f : 0.022f, 96);
             bulbOn = MX.Mat(new Color(1f, 0.9f, 0.55f), 0.5f, 3f);
             bulbOff = MX.Mat(new Color(0.35f, 0.3f, 0.2f), 0.5f);
             var bulbs = new List<Renderer>();

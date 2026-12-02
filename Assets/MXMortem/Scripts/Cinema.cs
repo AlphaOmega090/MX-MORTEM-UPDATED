@@ -489,12 +489,15 @@ namespace MXMortem
                     Enemy om = null;
                     Quaternion upright = Quaternion.LookRotation(look), hanging = upright * Quaternion.Euler(0, 0, 180f);
                     Vector3 side = Vector3.Cross(Vector3.up, look);
-                    var c = S(2.8f, op + look * 2.6f + side * 0.7f + Vector3.up * (ceil - 2.6f), op + Vector3.up * (ceil - 0.9f), op + look * 2.0f + side * 0.4f + Vector3.up * (ceil - 2.4f), op + Vector3.up * (ceil - 1.0f));
-                    c.on = () => { om = Actor("omega", op + Vector3.up * (ceil - 1.3f + 4.6f), look); om.transform.rotation = hanging; Sfx.Play("omega", 0.8f, 0.8f); };
+                    // QF10: the body used to hang entirely above the ceiling mesh, so the hole shot showed
+                    // an empty ceiling. Hang him from the lip instead: feet at the hole, head and torso
+                    // down in the room, which is what the camera (and the player) can actually see.
+                    var c = S(2.8f, op + look * 4.6f + side * 1.2f + Vector3.up * (ceil - 4.4f), op + Vector3.up * (ceil - 3.4f), op + look * 4.0f + side * 0.8f + Vector3.up * (ceil - 4.2f), op + Vector3.up * (ceil - 3.0f));
+                    c.on = () => { om = Actor("omega", op + Vector3.up * (ceil - 1.0f), look); om.transform.rotation = hanging; Sfx.Play("omega", 0.8f, 0.8f); };
                     c.tick = k =>
                     {
                         if (om == null) return;
-                        om.transform.position = op + Vector3.up * (ceil + 3.3f - Mathf.SmoothStep(0f, 0.25f, k));
+                        om.transform.position = op + Vector3.up * (ceil - 1.0f - Mathf.SmoothStep(0f, 0.25f, k));
                         om.transform.rotation = hanging * Quaternion.Euler(0, Mathf.Sin(k * 9f) * 25f * (1f - k), 0);
                         if (om.rig != null) { om.rig.SetRed(true); om.rig.Drive(0f, "linger", Time.deltaTime); om.rig.Express("hang"); }
                     };
@@ -506,8 +509,8 @@ namespace MXMortem
                     {
                         if (om == null) return;
                         float push = Mathf.Clamp01(k / 0.45f), flip = Mathf.Clamp01((k - 0.45f) / 0.4f);
-                        float y = Mathf.Lerp(ceil + 3.05f, ceil + 1.6f, push);
-                        if (flip > 0f) y = Mathf.Lerp(ceil + 1.6f, 0f, flip * flip);
+                        float y = Mathf.Lerp(ceil - 1.25f, ceil - 1.0f, push);
+                        if (flip > 0f) y = Mathf.Lerp(ceil - 1.0f, 0f, flip * flip);
                         om.transform.position = op + Vector3.up * y + look * flip * 0.8f;
                         om.transform.rotation = Quaternion.Slerp(hanging, upright, flip);
                         if (push < 1f && Mathf.Repeat(k * 6f, 1f) < 0.08f) Sfx.Play("slam", 0.5f, 1.4f);
