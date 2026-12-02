@@ -184,7 +184,10 @@ namespace MXMortem
             float total = 0f;
             foreach (var sh in cin) total += sh.d;
             total = Mathf.Max(0.2f, total);
-            float[] at = { 0.06f, 0.45f, 0.82f };
+            // omega_wakes: 6.3 s hanging out of the ceiling, 10.1 s landing, 11.8 s the roar.
+            // The generic fractions caught the assembler monitor and the final pull-back, where he is
+            // behind the camera. Every other scene uses the same opening/middle/end samples.
+            float[] at = id == "omega_wakes" ? new[] { 0.39f, 0.63f, 0.74f } : new[] { 0.06f, 0.45f, 0.82f };
             for (int s = 0; s < 3; s++)
             {
                 float t0 = Time.realtimeSinceStartup;
@@ -212,12 +215,16 @@ namespace MXMortem
                     if (vis) { inf++; names += "fighter@" + vp.x.ToString("0.00") + "," + vp.y.ToString("0.00") + " "; }
                 }
                 // cinActors only holds the enemies PlayCinema spawned. The return/lights_out scenes use
-                // MXs already in the level (statues, sleepers), so also count every MX body actually on
-                // screen, whether drawn by its Mixamo mesh or by its original rig.
+                // MXs already in the level (statues, sleepers), so also count every MX body whose renderer
+                // bounds centre lands in the viewport. This is a screen-space centre count, not an
+                // occlusion/visibility test: the images are the proof of what is on screen. Dedupe by
+                // root so an MX with both a Mixamo body and an old rig is not counted twice.
                 int worldInf = 0; string worldNames = "";
+                var seenMx = new HashSet<Transform>();
                 foreach (var bod in Object.FindObjectsByType<MXM2Body>())
                 {
                     if (bod == null || bod.body == null) continue;
+                    if (!seenMx.Add(bod.transform)) continue;
                     var wr = bod.body.GetComponentInChildren<Renderer>();
                     if (wr == null) continue;
                     var wvp = player.cam.WorldToViewportPoint(wr.bounds.center);
@@ -226,6 +233,7 @@ namespace MXMortem
                 foreach (var rig in Object.FindObjectsByType<OmegaRig>())
                 {
                     if (rig == null) continue;
+                    if (!seenMx.Add(rig.transform)) continue;
                     bool anyR = false; var wb = new Bounds();
                     foreach (var wr in rig.GetComponentsInChildren<Renderer>(true))
                     {
@@ -236,8 +244,8 @@ namespace MXMortem
                     var wvp = player.cam.WorldToViewportPoint(wb.center);
                     if (wvp.z > 0f && wvp.x > 0f && wvp.x < 1f && wvp.y > 0f && wvp.y < 1f) { worldInf++; worldNames += rig.gameObject.name + "@" + wvp.x.ToString("0.00") + "," + wvp.y.ToString("0.00") + " "; }
                 }
-                Debug.Log("QF10 CUT " + id + " shot" + (s + 1) + " actors=" + cinActors.Count + " inFrame=" + inf +
-                          " " + names + " worldInFrame=" + worldInf + " " + worldNames + " cinT=" + cinTotalT.ToString("0.0") + "/" + total.ToString("0.0"));
+                Debug.Log("QF10 CUT " + id + " shot" + (s + 1) + " actors=" + cinActors.Count + " centerInFrame=" + inf +
+                          " " + names + " worldCenterInViewport=" + worldInf + " " + worldNames + " cinT=" + cinTotalT.ToString("0.0") + "/" + total.ToString("0.0"));
             }
             if (state == "cinema") EndCinema();
             state = "play";
@@ -365,7 +373,7 @@ namespace MXMortem
                     Vector3 c = rend != null ? rend.bounds.center : bodyT.position + Vector3.up * 1.4f;
                     var vp = player.cam.WorldToViewportPoint(c);
                     bool vis = vp.z > 0f && vp.x > 0f && vp.x < 1f && vp.y > 0f && vp.y < 1f;
-                    Debug.Log("QF10 KILL " + kind + " shot" + (s + 1) + " state=" + state + " killActive=" + killActive + " scare=" + (scare != null) + " inFrame=" + vis +
+                    Debug.Log("QF10 KILL " + kind + " shot" + (s + 1) + " state=" + state + " killActive=" + killActive + " scare=" + (scare != null) + " centerInFrame=" + vis +
                               " vp=" + vp.ToString("0.00") + " bodyY=" + c.y.ToString("0.00") + " deadT=" + deadT.ToString("0.00"));
                     yield return PTWait(4);
                 }
@@ -403,7 +411,7 @@ namespace MXMortem
                 Vector3 c = rend != null ? rend.bounds.center : e.transform.position + Vector3.up * 1.4f;
                 var vp = player.cam.WorldToViewportPoint(c);
                 bool vis = vp.z > 0f && vp.x > 0f && vp.x < 1f && vp.y > 0f && vp.y < 1f;
-                Debug.Log("QF10 POSE " + clips[i] + " played=" + ok + " inFrame=" + vis + " vp=" + vp.ToString("0.00"));
+                Debug.Log("QF10 POSE " + clips[i] + " played=" + ok + " centerInFrame=" + vis + " vp=" + vp.ToString("0.00"));
             }
             enemies.Remove(e); Destroy(e.gameObject);
         }
