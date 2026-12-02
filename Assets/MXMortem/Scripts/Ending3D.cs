@@ -504,6 +504,10 @@ namespace MXMortem
             EBox(new Vector3(24f, 0.25f, 216f), new Vector3(6.8f, 0.5f, 0.5f), yel);                                         // a beam to jump
             MX.Text(eRoot, new Vector3(24f, 1.2f, 215.6f), "JUMP!", new Color(1f, 0.85f, 0.25f), 0.03f).transform.localRotation = Quaternion.identity;
             EBox(new Vector3(24f, 0.9f, 226f), new Vector3(2.6f, 1.8f, 1.6f), MX.Mat(new Color(0.3f, 0.3f, 0.33f), 0.4f, 0f, 0.6f));   // a fallen cabinet in the middle
+            // QF9: the corridor's side walls stop at z 239.15 and the fork's front wall starts at 240.4, so a
+            // sprint could slip out of the side there. Close both 1.25 m gaps flush with the tunnel walls.
+            EBox(new Vector3(20.5f, 3.5f, 239.8f), new Vector3(0.3f, 7f, 1.6f), tunW);
+            EBox(new Vector3(27.5f, 3.5f, 239.8f), new Vector3(0.3f, 7f, 1.6f), tunW);
 
             // ======================= 7. the fork: follow the blue light
             float wrongX = eLaneX < 24f ? 26.5f : 21.5f;

@@ -75,7 +75,285 @@ namespace MXMortem
         // 1x, the planted foot travels backwards at exactly the speed the clip was authored for; the
         // swing frames are the fast forward outliers, so the 80th percentile of the backward rates is
         // the stance value. This is the number the speed matcher needs, and it cannot be guessed.
-        IEnumerator MeasureStride(MXM2Body bod, Enemy e, string clip, System.Action<float> done)
+        // ================================================================ QF9 evidence
+        // A small camera that can be posed anywhere, so the close-ups do not carry the HUD.
+        Camera Q9Cam(out RenderTexture rt, out Texture2D px)
+        {
+            var go = new GameObject("qf9_cam");
+            var cam = go.AddComponent<Camera>();
+            cam.nearClipPlane = 0.02f; cam.farClipPlane = 260f;
+            cam.cullingMask &= ~(1 << ViewModel.LAYER);
+            EnablePost(cam);
+            rt = new RenderTexture(900, 900, 24);
+            px = new Texture2D(900, 900, TextureFormat.RGB24, false);
+            cam.targetTexture = rt;
+            var l = new GameObject("qf9_light").AddComponent<Light>();
+            l.type = LightType.Point; l.range = 18f; l.intensity = 6f; l.color = new Color(1f, 0.95f, 0.9f);
+            l.transform.SetParent(cam.transform, false);
+            l.transform.localPosition = new Vector3(0f, 1.2f, 1.2f);
+            return cam;
+        }
+
+        void Q9Grab(Camera cam, RenderTexture rt, Texture2D px, string dir, string nm)
+        {
+            cam.Render();
+            RenderTexture.active = rt;
+            px.ReadPixels(new Rect(0, 0, 900, 900), 0, 0); px.Apply();
+            RenderTexture.active = null;
+            System.IO.File.WriteAllBytes(System.IO.Path.Combine(dir, nm + ".png"), px.EncodeToPNG());
+        }
+
+        void Q9GrabFrom(Camera src, string dir, string nm)
+        {
+            if (src == null) return;
+            RenderTexture rt; Texture2D px; var cam = Q9Cam(out rt, out px);
+            cam.fieldOfView = src.fieldOfView;
+            cam.transform.position = src.transform.position;
+            cam.transform.rotation = src.transform.rotation;
+            Q9Grab(cam, rt, px, dir, nm);
+            cam.targetTexture = null; UnityEngine.Object.Destroy(rt); UnityEngine.Object.Destroy(px); UnityEngine.Object.Destroy(cam.gameObject);
+        }
+
+        // ---- 1. the start of the game: the return cutscene, every MX a statue
+        IEnumerator QF9Intro(string dir)
+        {
+            string Snap()
+            {
+                string t = "";
+                foreach (var e0 in enemies)
+                    if (e0 != null && e0.gameObject.activeInHierarchy)
+                        t += e0.kind + "=" + e0.transform.position.ToString("0.000") +
+                             "/head " + (e0.head != null ? e0.head.position.ToString("0.000") : "-") + "  ";
+                return t;
+            }
+            foreach (var e0 in enemies) if (e0 != null) e0.frozen = true;
+            StartCutscene("return", "card");
+            yield return PTWait(25);
+            Debug.Log("QF9 STILL A " + Snap());
+            yield return PTShot(dir, "intro_a");
+            // a real look at one of the frozen MXs, twice, three seconds apart
+            RenderTexture rti; Texture2D pxi; var cami = Q9Cam(out rti, out pxi);
+            Enemy pick = null;
+            foreach (var e0 in enemies) if (e0 != null && e0.kind == "kabob") { pick = e0; break; }
+            if (pick == null) foreach (var e0 in enemies) if (e0 != null) { pick = e0; break; }
+            if (pick != null)
+            {
+                Vector3 hp = pick.head != null ? pick.head.position : pick.transform.position + Vector3.up * 2f;
+                cami.fieldOfView = 34f;
+                cami.transform.position = hp + pick.transform.forward * 6f + Vector3.up * 0.4f;
+                cami.transform.LookAt(hp - Vector3.up * 0.3f);
+                Q9Grab(cami, rti, pxi, dir, "intro_mx_a");
+                byte[] a = pxi.EncodeToPNG();
+                yield return PTWait(180);
+                Q9Grab(cami, rti, pxi, dir, "intro_mx_b");
+                byte[] b = pxi.EncodeToPNG();
+                int diff = 0;
+                for (int i = 0; i < Mathf.Min(a.Length, b.Length); i++) if (a[i] != b[i]) diff++;
+                Debug.Log("QF9 STILL pixels_differ=" + diff + " of " + a.Length + " bytes (0 = frozen frame for frame)");
+            }
+            cami.targetTexture = null; UnityEngine.Object.Destroy(rti); UnityEngine.Object.Destroy(pxi); UnityEngine.Object.Destroy(cami.gameObject);
+            yield return PTWait(40);
+            Debug.Log("QF9 STILL B " + Snap());
+            yield return PTShot(dir, "intro_b");
+            // the first area, once the cutscene is over and the MXs are released
+            StartChapter(0, false);
+            for (int i = 0; i < 12; i++) yield return null;
+            if (state == "cinema") EndCinema();
+            state = "play";
+            yield return PTWait(40);
+            Q9GrabFrom(player.cam, dir, "intro_area");
+        }
+
+        // ---- 2. Omega 090's TV face, mapped onto the real glass
+        IEnumerator QF9Face(string dir)
+        {
+            Vector2Int bt; int cl;
+            if (!P2Clearest(new RectInt(0, 0, 0, 0), out bt, out cl)) { Debug.Log("QF9 face no floor"); yield break; }
+            Vector3 stage = MX.W(bt, level.FloorY(bt, 1) + 0.02f);
+            Vector3 fc = level.FaceVec(bt); if (fc.sqrMagnitude < 0.01f) fc = Vector3.forward;
+            var e = Enemy.Spawn("omega", bt, chRoot, null, false);
+            if (e == null) { Debug.Log("QF9 face no spawn"); yield break; }
+            e.enabled = false; e.stun = 0f; e.frozen = true;
+            e.transform.position = stage; e.transform.rotation = Quaternion.LookRotation(fc);
+            var bod = e.GetComponentInChildren<MXM2Body>();
+            for (int i = 0; i < 10; i++) yield return null;
+            RenderTexture rt; Texture2D px; var cam = Q9Cam(out rt, out px);
+            Transform head = e.head;
+            foreach (var expr in new[] { "calm", "angry", "demon", "static" })
+            {
+                MXFace.Set("Omega090", expr);
+                if (bod != null && bod.face != null) bod.face.Show(expr);
+                yield return PTWait(14);
+                Vector3 hp = head != null ? head.position : stage + Vector3.up * 3f;
+                Vector3 fwd = head != null ? head.forward : fc;
+                if (fwd.sqrMagnitude < 0.01f) fwd = fc;
+                // the glass itself: only renderers that hang off the head carry the face
+                Vector3 centre = hp; float size = 1.2f;
+                if (head != null)
+                {
+                    foreach (var r in head.GetComponentsInChildren<Renderer>())
+                    {
+                        if (r == null) continue;
+                        var b = r.bounds;
+                        if (b.size.x < 0.05f && b.size.y < 0.05f) continue;
+                        centre = b.center; size = Mathf.Max(0.35f, Mathf.Max(b.size.x, b.size.y));
+                        if (r.name.IndexOf("Screen", System.StringComparison.OrdinalIgnoreCase) >= 0) break;
+                    }
+                }
+                cam.fieldOfView = 30f;
+                cam.transform.position = centre + fwd * (size * 2.3f) + Vector3.up * 0.05f;
+                cam.transform.LookAt(centre);
+                Q9Grab(cam, rt, px, dir, "omega_face_" + expr);
+                Debug.Log("QF9 FACE " + expr + " cell=" + (bod != null && bod.face != null ? bod.face.screenCell : -99) +
+                          " head=" + hp.ToString("0.00"));
+            }
+            cam.targetTexture = null;
+            UnityEngine.Object.Destroy(rt); UnityEngine.Object.Destroy(px); UnityEngine.Object.Destroy(cam.gameObject);
+            enemies.Remove(e); UnityEngine.Object.Destroy(e.gameObject);
+        }
+
+        // ---- 3. the chase walls, run into at sprint speed with the real CharacterController
+        IEnumerator QF9Walls(string dir)
+        {
+            BuildEndingSet();
+            for (int i = 0; i < 6; i++) yield return null;
+            var probes = new[]
+            {
+                new object[] { "corridor_end",   new Vector3(24f,   0.2f, 231f), new Vector3(0, 0, 1) },
+                new object[] { "corridor_right", new Vector3(21f,   0.2f, 236f), new Vector3(1, 0, 0) },
+                new object[] { "corridor_left",  new Vector3(27f,   0.2f, 236f), new Vector3(-1, 0, 0) },
+                new object[] { "fork_rubble",    new Vector3(26.5f, 0.2f, 241.2f), new Vector3(0, 0, 1) },
+                new object[] { "fork_lane",      new Vector3(21.5f, 0.2f, 241.2f), new Vector3(0, 0, 1) },
+            };
+            foreach (var pr in probes)
+            {
+                string label = (string)pr[0];
+                Vector3 p0 = EO + (Vector3)pr[1];
+                Vector3 d = (Vector3)pr[2];
+                player.Teleport(p0);
+                for (int i = 0; i < 4; i++) yield return null;
+                float t0 = Time.realtimeSinceStartup;
+                while (Time.realtimeSinceStartup - t0 < 1.6f)
+                {
+                    player.cc.Move(d * 6f * Time.deltaTime);   // sprint, the same speed the player really runs
+                    yield return null;
+                }
+                Vector3 p1 = player.transform.position;
+                Debug.Log("QF9 WALL " + label + " from=" + p0.ToString("0.00") + " to=" + p1.ToString("0.00") +
+                          " travelled=" + Vector3.Distance(new Vector3(p0.x, 0, p0.z), new Vector3(p1.x, 0, p1.z)).ToString("0.00"));
+                // what is in front of the player now, and did the controller see it
+                RaycastHit h;
+                string hit = Physics.Raycast(p1 + Vector3.up * 1.2f, d, out h, 3f) ? h.collider.name + "@" + h.distance.ToString("0.00") : "none";
+                Debug.Log("QF9 WALL " + label + " ahead=" + hit);
+                yield return PTWait(6);
+                yield return PTShot(dir, "wall_" + label);
+            }
+        }
+
+        // ---- 4. every cutscene, start / middle / end
+        IEnumerator QF9Cuts(string dir)
+        {
+            // the 3D cutscenes (Cinema.cs builds these shot lists). Start / middle / end each.
+            string[] ids = { "return", "lights_out", "exceller_down", "lift_down", "omega_wakes", "shutter", "kabob_fight" };
+            foreach (var id in ids)
+            {
+                foreach (var e0 in enemies) if (e0 != null) e0.frozen = false;
+                if (state != "play") { if (state == "cinema") EndCinema(); state = "play"; }
+                bool ok = PlayCinema(id, "play");
+                yield return PTWait(12);
+                Debug.Log("QF9 CUT " + id + " ok=" + ok + " total=" + cinTotalT.ToString("0.0") + " shots=" + (cin != null ? cin.Count : 0));
+                Q9GrabFrom(player.cam, dir, "cut_" + id + "_1");
+                yield return PTWait(45);
+                Q9GrabFrom(player.cam, dir, "cut_" + id + "_2");
+                yield return PTWait(60);
+                Q9GrabFrom(player.cam, dir, "cut_" + id + "_3");
+                if (state == "cinema") EndCinema();
+                state = "play";
+                yield return PTWait(6);
+            }
+        }
+
+        // ---- 4b. the Kabob vs Omega brawl, from the real ending (its actors only exist there)
+        IEnumerator QF9Brawl(string dir)
+        {
+            StartEnding(0);
+            endAuto = true;
+            float t0 = Time.realtimeSinceStartup;
+            while (ePhase != "brawl" && Time.realtimeSinceStartup - t0 < 140f) yield return null;
+            Debug.Log("QF9 BRAWL phase=" + ePhase + " at " + (Time.realtimeSinceStartup - t0).ToString("0.0") + "s");
+            yield return PTWait(20);
+            yield return PTShot(dir, "brawl_1");
+            yield return PTWait(70);
+            yield return PTShot(dir, "brawl_2");
+            yield return PTWait(70);
+            yield return PTShot(dir, "brawl_3");
+            endAuto = false; Inp.autoE = false; Inp.autoClick = false; Inp.autoCtrl = false;
+        }
+
+        // ---- 5. a death from every MX: does anybody sink before the scare?
+        IEnumerator QF9Deaths(string dir)
+        {
+            string[] kinds = { "aagar", "kabob", "snicker", "vellum", "teacher", "hush", "echo", "tick",
+                               "exceller", "sudden", "allas", "omega", "pup" };
+            Vector2Int bt; int cl;
+            if (!P2Clearest(new RectInt(0, 0, 0, 0), out bt, out cl)) { Debug.Log("QF9 death no floor"); yield break; }
+            Vector3 stage = MX.W(bt, level.FloorY(bt, 1) + 0.02f);
+            float floorY = level.FloorY(bt, 1);
+            player.Teleport(stage + Vector3.forward * 4f);
+            foreach (var kind in kinds)
+            {
+                var e = Enemy.Spawn(kind, bt, chRoot, null, false);
+                if (e != null) { e.enabled = false; e.stun = 0f; e.frozen = false; e.transform.position = stage; }
+                yield return PTWait(6);
+                float my0 = e != null ? e.transform.position.y : 0f;
+                Die(kind, "test");
+                yield return PTWait(10);
+                float py = player.transform.position.y, ey = e != null ? e.transform.position.y : 0f;
+                Debug.Log("QF9 DEATH " + kind + " floor=" + floorY.ToString("0.00") + " playerY=" + py.ToString("0.00") +
+                          " mxY=" + my0.ToString("0.00") + "->" + ey.ToString("0.00") + " sinkP=" + (floorY - py).ToString("0.00"));
+                yield return PTShot(dir, "death_" + kind + "_1");
+                yield return PTWait(30);
+                yield return PTShot(dir, "death_" + kind + "_2");
+                yield return PTWait(90);
+                yield return PTShot(dir, "death_" + kind + "_3");
+                if (e != null) { enemies.Remove(e); UnityEngine.Object.Destroy(e.gameObject); }
+                yield return PTWait(20);
+            }
+        }
+
+        // ---- 6. foot slide: the stride each clip really covers against the table
+        IEnumerator QF9Slide(string dir)
+        {
+            string[] kinds = { "aagar", "kabob", "snicker", "vellum", "teacher", "hush", "echo", "tick",
+                               "exceller", "sudden", "allas", "omega", "pup" };
+            Vector2Int bt; int cl;
+            if (!P2Clearest(new RectInt(0, 0, 0, 0), out bt, out cl)) { Debug.Log("QF9 slide no floor"); yield break; }
+            Vector3 stage = MX.W(bt, level.FloorY(bt, 1) + 0.02f);
+            foreach (var kind in kinds)
+            {
+                var e = Enemy.Spawn(kind, bt, chRoot, null, false);
+                if (e == null) continue;
+                e.enabled = false; e.stun = 0f; e.frozen = false;
+                e.transform.position = stage;
+                var bod = e.GetComponentInChildren<MXM2Body>();
+                for (int i = 0; i < 8; i++) yield return null;
+                if (bod != null)
+                {
+                    float v = 0f;
+                    // QF9: a 15 s walk clip cannot show its stride in a 3.2 s window, so the slow ones get
+                    // a window longer than one full cycle
+                    float win = (kind == "vellum" || kind == "omega") ? 19f : 3.2f;
+                    yield return MeasureStride(bod, e, "Walk", x => v = x, win);
+                    float tbl = MXM2Body.Ref(bod.mx, "Walk", bod.height);
+                    Debug.Log("QF9 SLIDE " + kind + " walk measured=" + v.ToString("0.00") + " table=" + tbl.ToString("0.00") +
+                              " drift=" + (tbl > 0.01f ? ((v - tbl) / tbl * 100f).ToString("0") + "%" : "-"));
+                }
+                enemies.Remove(e); UnityEngine.Object.Destroy(e.gameObject);
+                yield return PTWait(4);
+            }
+        }
+
+        IEnumerator MeasureStride(MXM2Body bod, Enemy e, string clip, System.Action<float> done, float window = 3.2f)
         {
             if (bod == null || bod.anim == null || bod.footL == null || e == null) { done(0f); yield break; }
             MXM2Body.forceState = clip;
@@ -97,7 +375,7 @@ namespace MXMortem
             // 1.7 on one run and 3.3 on the next). Two steps per cycle is what every Mixamo locomotion
             // clip is authored as, so the ground speed is 2 * range / clip length.
             float zMin = 999f, zMax = -999f, t0 = Time.time;
-            while (Time.time - t0 < 3.2f)
+            while (Time.time - t0 < window)
             {
                 yield return null;
                 Vector3 fwd = e.transform.forward; fwd.y = 0f;
@@ -2843,6 +3121,42 @@ namespace MXMortem
                 yield return PTWait(35);
                 yield return PTShot(q8dir, "ending_glitch");
                 Debug.Log("MXTOUR qf8 done");
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#endif
+                yield break;
+            }
+            if (only == "qf9")
+            {
+                // SESSION QF9: intro stills, Omega's TV face, the chase walls, every cutscene, every death,
+                // and the stride each walk clip really covers. Sub-run comes in extra: a / face / walls /
+                // cuts / deaths / slide.
+                string q9dir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour/qf9");
+                System.IO.Directory.CreateDirectory(q9dir);
+                string what = string.IsNullOrEmpty(extra) ? "a" : extra.Trim();
+                StartChapter(0, false);
+                for (int i = 0; i < 8; i++) yield return null;
+                if (state == "cinema") EndCinema();
+                state = "play"; animTest = true; dormantFlag = null;
+                // QF8 leaves the player camera off during the boot shot; the tour starts inside boot, so
+                // every full-screen frame here would otherwise be a black screen behind the HUD.
+                if (Boot3D.I != null) Boot3D.I.Stop();
+                if (player != null && player.cam != null) player.cam.enabled = true;
+                if (player != null) player.flashOn = true;      // the factory is dark and the flashlight is off by default at spawn
+                level.blackout = false; level.RelightNow();
+                // the chapter opens with the power off, so evidence frames need daylight to read at all
+                RenderSettings.ambientLight = new Color(0.62f, 0.6f, 0.64f);
+                RenderSettings.fog = false;
+                foreach (var e0 in enemies) if (e0 != null) { e0.stun = 0f; }
+                yield return null;
+                if (what == "a") yield return QF9Intro(q9dir);
+                else if (what == "face") yield return QF9Face(q9dir);
+                else if (what == "walls") yield return QF9Walls(q9dir);
+                else if (what == "cuts") yield return QF9Cuts(q9dir);
+                else if (what == "deaths") yield return QF9Deaths(q9dir);
+                else if (what == "slide") yield return QF9Slide(q9dir);
+                else if (what == "brawl") yield return QF9Brawl(q9dir);
+                Debug.Log("MXTOUR qf9 " + what + " done");
 #if UNITY_EDITOR
                 UnityEditor.EditorApplication.isPlaying = false;
 #endif

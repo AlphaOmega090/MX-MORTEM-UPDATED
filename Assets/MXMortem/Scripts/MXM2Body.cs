@@ -63,15 +63,17 @@ namespace MXMortem
             // the clip's own length. X is the one worth naming - it used to read a 4.28 m/s "walk" and a
             // 3.51 m/s "run" because the old method took the peak of the left ankle's swing; measured
             // properly its walk covers 1.82 m/s and its run 3.37, which is what the clips actually do.
-            Set("Aagar", 2.57f, 3.38f); Set("Allas", 1.96f, 4.05f); Set("Echo", 0.42f, 4.73f);
-            Set("Exceller", 1.99f, 7.41f); Set("Hush", 1.57f, 1.59f); Set("Kabob", 2.14f, 3.20f);
+            // QF9: the qf9 slide check re-measured every walk against the table; three were off by more
+            // than 10% (Hush +25%, Sudden -34%, Echo +15%), which is the skate you can see on the floor.
+            Set("Aagar", 2.57f, 3.38f); Set("Allas", 1.96f, 4.05f); Set("Echo", 0.48f, 4.73f);
+            Set("Exceller", 1.99f, 7.41f); Set("Hush", 1.96f, 1.59f); Set("Kabob", 2.14f, 3.20f);
             // QF5: re-measured on the borrowed upright clips (mxchase omega): his walk covers 1.75 m/s
             // and his run 3.46 at anim.speed 1 (the old 0.73/4.73 belonged to the crouched clips). His
             // speed matcher now animates at 1.07/1.75 = 0.61 plant, instead of sliding 0.9 m a step.
             // QF7: the walk is Vellum's now (15.13 s loop) - the speed matcher re-measures it at runtime
-            Set("Omega090", 1.75f, 4.30f); Set("Snickee", 0.89f, 3.42f); Set("Sudden", 1.64f, 7.49f);
+            Set("Omega090", 1.80f, 4.30f); Set("Snickee", 0.89f, 3.42f); Set("Sudden", 1.08f, 7.49f);
             Set("Omega030", 0.48f, 3.01f); Set("Tick", 1.00f, 2.68f); Set("X", 1.82f, 3.37f);
-            Set("Vellum", 1.55f, 1.63f);
+            Set("Vellum", 2.02f, 1.63f);
         }
         static void Set(string mx, float walk, float run)
         {
@@ -96,7 +98,11 @@ namespace MXMortem
             //   Walk  Vellum   2.5 deg (was Allas 10.0, his own Walk 30.1 - the qf7 shots looked hunched)
             //   Run   Omega030 21.2 deg (was 21.2 too on this metric; every Mixamo run leans 21-32, so the
             //                        "run under 18" target is not reachable with any clip in the sweep)
-            { "Omega090", "Idle=Snickee,Walk=Vellum,Run=Omega030" },
+            // QF9: Vellum's Walk covers only 0.19 m/s at 1x (a 15 s catwalk), so at 1.75 m/s Omega's legs
+            // needed 9x playback and clamped dead at 4.2 - a skate you can see. Allas walks 2.02 m/s and
+            // matches him at 0.87x, and Vellum takes the same clip for the same reason.
+            { "Omega090", "Idle=Snickee,Walk=Allas,Run=Omega030" },
+            { "Vellum", "Walk=Allas" },
             // Vellum: her own Look clip was in her Idle slot and turned her head 32 degrees off the camera
             // (lean 28.8 deg). Omega 030 is the other female rig - her idle stands at 10.3 deg and her run
             // at 21.3, so Vellum borrows those two and keeps her own Walk (6.3 deg, the best walk measured)
@@ -187,6 +193,9 @@ namespace MXMortem
         }
 
         public static bool forceMeasure;   // the tour plays a clip at 1x, to read the feet without the AI
+
+        // QF9: the table value the speed matcher is using for this MX and state (for the slide check)
+        public static float Ref(string mx, string state, float h) { return RefSpeed(mx, state, h); }
 
         public static void RegisterStride(string mx, string clip, float metresPerSecond)
         {
@@ -476,6 +485,15 @@ namespace MXMortem
                         }
                     }
                 }
+            }
+            // QF9: a frozen MX holds one frame of Idle - the animator is stopped outright, so not even the
+            // idle breathing (or a cutscene clip) moves it. This has to come before the cutscene path.
+            if (enemy == null) enemy = GetComponentInParent<Enemy>();
+            if (enemy != null && enemy.frozen)
+            {
+                if (clip != "Idle") { anim.Play("Idle", 0, 0f); clip = "Idle"; }
+                anim.speed = 0f;
+                return;
             }
             // SESSION QF: while a cutscene clip plays through the override controller, the state machine
             // must not crossfade over it

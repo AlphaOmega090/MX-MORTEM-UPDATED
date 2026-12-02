@@ -438,6 +438,33 @@ namespace MXMortem
         }
 
         // ---------------------------------------------------------------- 090 TV cells (the 4x4 expression grid)
+        // QF9: the screen mesh is not necessarily UV 0..1 - the real 090 tube has its own UV island. The
+        // cell is mapped through the mesh's own UV rectangle so one atlas cell covers exactly that glass.
+        static readonly System.Collections.Generic.Dictionary<Mesh, Vector4> uvRects = new System.Collections.Generic.Dictionary<Mesh, Vector4>();
+        static Vector4 UvRect(Renderer r)
+        {
+            Mesh m = null;
+            var smr = r as SkinnedMeshRenderer;
+            if (smr != null) m = smr.sharedMesh;
+            else { var mf = r.GetComponent<MeshFilter>(); if (mf != null) m = mf.sharedMesh; }
+            if (m == null) return new Vector4(0f, 0f, 1f, 1f);
+            Vector4 q;
+            if (uvRects.TryGetValue(m, out q)) return q;
+            var uv = m.uv;
+            if (uv == null || uv.Length == 0) return new Vector4(0f, 0f, 1f, 1f);
+            float x0 = 9f, y0 = 9f, x1 = -9f, y1 = -9f;
+            foreach (var v in uv)
+            {
+                if (v.x < x0) x0 = v.x; if (v.x > x1) x1 = v.x;
+                if (v.y < y0) y0 = v.y; if (v.y > y1) y1 = v.y;
+            }
+            q = new Vector4(x0, y0, x1, y1);
+            uvRects[m] = q;
+            Debug.Log("QF9 UV " + r.name + " uv=" + x0.ToString("0.000") + "," + y0.ToString("0.000") + " .. " +
+                      x1.ToString("0.000") + "," + y1.ToString("0.000") + " mesh=" + m.name);
+            return q;
+        }
+
         void Screen(string face)
         {
             if (screens.Count == 0) return;
@@ -469,17 +496,29 @@ namespace MXMortem
                     m.mainTexture = t;
                     if (m.HasProperty("_BaseMap")) m.SetTexture("_BaseMap", t);
                     if (m.HasProperty("_EmissionMap")) { m.SetTexture("_EmissionMap", t); m.EnableKeyword("_EMISSION"); }
-                    // one cell only, never the whole sheet
+                    // one cell only, never the whole sheet, fitted to the mesh's own UV rectangle
                     float cols = useStatic ? 1f : 4f, rows = useStatic ? 1f : 4f;
-                    m.mainTextureScale = new Vector2(1f / cols, 1f / rows);
-                    m.mainTextureOffset = new Vector2(col / cols, 1f - (row + 1f) / rows);
-                    if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", new Color(1f, 1f, 1f) * (2.2f * tint));
+                    var q = UvRect(r);
+                    float uw = Mathf.Max(1e-4f, q.z - q.x), uh = Mathf.Max(1e-4f, q.w - q.y);
+                    float cw = 1f / cols, chh = 1f / rows;
+                    float cx = useStatic ? 0f : col * cw, cy = useStatic ? 0f : 1f - (row + 1f) * chh;
+                    var scl = new Vector2(cw / uw, chh / uh);
+                    var off = new Vector2(cx - q.x * scl.x, cy - q.y * scl.y);
+                    m.mainTextureScale = scl;
+                    m.mainTextureOffset = off;
+                    // URP reads _BaseMap's own ST, not _MainTex_ST, so both have to be set
+                    if (m.HasProperty("_BaseMap")) { m.SetTextureScale("_BaseMap", scl); m.SetTextureOffset("_BaseMap", off); }
+                    if (m.HasProperty("_MainTex")) { m.SetTextureScale("_MainTex", scl); m.SetTextureOffset("_MainTex", off); }
+                    if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", new Color(1f, 1f, 1f) * (0.85f * tint));
                     if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", new Color(tint, tint, tint));
                 }
                 r.materials = mats;
             }
             lastExpr = face;
         }
+
+        // QF9: set the TV cell immediately (the tour photographs it; a frozen MX would ignore the queue)
+        public void Show(string expr) { ScreenFromExpr(expr); }
 
         void ScreenFromExpr(string expr)
         {
@@ -499,6 +538,7 @@ namespace MXMortem
         {
             if (dt <= 0f) dt = 0.016f;
             enemy = e;
+            if (e != null && e.frozen) return;   // QF9: no blink, no jaw, no cell change on a frozen MX
             /* ---- the AI state, and what the eyes should do about it ---- */
             // QF3: clamped, because a long frame (the tour encoding a 900 px PNG) handed dt of over a second
             // and ate the whole scare timer, so the scare frame came out as a chase face.

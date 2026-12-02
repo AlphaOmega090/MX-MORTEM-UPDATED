@@ -2115,6 +2115,7 @@ namespace MXMortem
                     if (cutAfter == "chase") BeginChase();
                     else if (cutAfter == "next") GoNext();
                     else if (cutAfter == "card") state = "play";
+                    if (state == "play") foreach (var e0 in enemies) if (e0 != null) e0.frozen = false;   // QF9: the show is over
                     else if (cutAfter == "end") state = "glitch";
                     else if (cutAfter == "finale") StartFinale();
                     return;
