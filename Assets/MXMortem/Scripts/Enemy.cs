@@ -50,6 +50,10 @@ namespace MXMortem
         MXProfile prof;
         float SmoothAnim(float real, float dt) { animSpd = Mathf.Lerp(animSpd, real, 1f - Mathf.Exp(-dt * 8f)); return animSpd < 0.05f ? 0f : animSpd; }
 
+        // QF9: an MX on show at the start of the game is a statue: the Idle pose, no drift, no blink, no
+        // head turn, until the chapter-0 cutscene ends or it gets close enough to notice the player.
+        public bool frozen;
+
         // can it walk in a straight line from p to tile t? (lets it cut corners smoothly instead of zigzagging tile to tile)
         bool Straight(Vector3 p, Vector3Int w)
         {
@@ -135,6 +139,8 @@ namespace MXMortem
             go.transform.position = MX.W(Pathfinder.NearestWalkable(tile));
             var e = go.AddComponent<Enemy>();
             e.kind = kind;
+            // QF9: on show at the start of the game, every MX is a statue until the return cutscene ends
+            e.frozen = Game.I != null && Game.I.chapter == 0;
             e.target = go.transform.position;
             e.lastPos = go.transform.position;
             e.prevFacing = go.transform.forward;
@@ -229,6 +235,17 @@ namespace MXMortem
         public void Tick(float dt)
         {
             dbgTicks++;
+            if (frozen)
+            {
+                if (rig != null) { rig.frozen = true; rig.asleep = true; }
+                if (head != null) head.localRotation = Quaternion.identity;
+                // released the moment it notices: close, awake and not hiding
+                bool near = P != null && !P.hidden && G.state != "cutscene" &&
+                            Vector3.Distance(transform.position, P.transform.position) < 7f;
+                if (near) frozen = false;
+                else return;
+            }
+            if (rig != null) rig.frozen = false;
             if (rig != null) { rig.asleep = sleeping; rig.stunned = stun > 0f; rig.friendly = G.MXsDormant; }
             if (G.MXsDormant) { grace = 6f; return; }   // nobody is switched on until the memory game on the stage is beaten
             grace -= dt;

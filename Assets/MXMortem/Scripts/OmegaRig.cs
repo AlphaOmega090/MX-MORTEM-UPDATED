@@ -24,6 +24,7 @@ namespace MXMortem
 
         Texture2D calmTex, redTex, crackTex, atlas, scareAtlas;
         public bool asleep;
+        public bool frozen;   // QF9: the whole rig is held still (start of the game)
         Transform jaw; Quaternion jawRest; float jawOpen;
         public float jawForce = -1f;
         public Vector3 hitRecoil;                // set by the death fight each frame            // the death fight drives the jaw: 0 = shut, 1.8 = gaping
@@ -1362,6 +1363,7 @@ if (r.name.StartsWith("Screen")) continue;
 
         void Update()
         {
+            if (frozen) return;   // QF9: nothing moves on a frozen MX - no blink, no jaw, no idle sway
             float dt = Time.deltaTime;
             if (oneShotT > 0f) oneShotT -= dt;
             bool wantPose = (asleep || friendly) && !scared && oneShotT <= 0f && hasRest;
