@@ -227,6 +227,10 @@ namespace MXMortem
 
         public static RectInt Area(string name)
         {
+            // the HUD can ask for an area before the first part has loaded its data (cold play, a
+            // domain reload while a tour is running): load on demand instead of throwing every frame
+            if (MXData.Map == null) MXData.Load();
+            if (MXData.Map == null) return new RectInt(0, 0, 0, 0);
             var a = J.D(MXData.Map["areas"]);
             if (!J.Has(a, name)) return new RectInt(0, 0, 0, 0);
             var l = J.L(a[name]);

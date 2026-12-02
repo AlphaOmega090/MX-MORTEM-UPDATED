@@ -464,6 +464,9 @@ namespace MXMortem
             chaseMode = false; trapDone = false; allasCallT = 0f; scareArea = "";
             officeShut = false; officePower = 100f; officeVisitT = 30f; officeWarn = "";
             ui = ""; msg = ""; sub = "";
+            // SESSION QF10: every chapter starts with a fresh objective notification and the 8 s
+            // controls introduction (which only ever plays in Part 1).
+            objT = 0f; objLast = ""; objForce = true; hudPlayT = 0f;
             ResetVellumEncounter();
             // A part can only start once the factory exists. Awake builds it, but the reference lives in a
             // serialized field, so a cold domain (Enter Play Mode with reload disabled) or an interrupted
@@ -616,6 +619,9 @@ namespace MXMortem
             if (string.IsNullOrEmpty(f) || Flag(f)) return;
             flags[f] = true;
             if (IsRunWideFlag(f)) persistentFlags.Add(f);
+            // SESSION QF10: a cache puzzle pays out the moment its flag is set, once.
+            foreach (var p in puzzles)
+                if (p != null && J.GS(p.d, "flag") == f && J.Has(p.d, "give")) { GiveReward(J.GS(p.d, "give")); break; }
             UpdatePDoors(false);
             foreach (var o in J.L(J.Get(ch, "steps")))
                 if (J.GS(J.D(o), "flag") == f && !chaseMode) { checkpoint = SaveCheckpoint(); break; }
@@ -625,7 +631,13 @@ namespace MXMortem
         {
             var steps = J.L(J.Get(ch, "steps"));
             for (int i = 0; i < steps.Count; i++)
-                if (!Flag(J.GS(J.D(steps[i]), "flag"))) return i;
+            {
+                var st = J.D(steps[i]);
+                // SESSION QF10: optional cache puzzles are objectives the pause menu lists, but they
+                // are never the HUD's current objective and never hold the chapter up.
+                if (J.GI(st, "optional") != 0) continue;
+                if (!Flag(J.GS(st, "flag"))) return i;
+            }
             return steps.Count;
         }
 
@@ -642,6 +654,33 @@ namespace MXMortem
         }
 
         public void Say(string s, float t = 3f) { msg = s; msgT = t; msgCol = Color.white; }
+
+        // SESSION QF10: what a solved optional cache hands over
+        void GiveReward(string kind)
+        {
+            switch (kind)
+            {
+                case "battery":
+                    player.battery = 100f; player.laserShots = Player.LASER_MAX;
+                    Say("Cache: a charged battery. Flashlight and laser topped up.", 4f);
+                    break;
+                case "toy":
+                    toys++;
+                    Say("Cache: a spare squeaky toy. Press Q to throw it.", 4f);
+                    break;
+                case "fuse":
+                    fuses++;
+                    Say("Cache: a spare fuse (" + fuses + ").", 4f);
+                    break;
+                case "tape":
+                    int tapeMax = J.L(J.Get(ch, "tapes")).Count;
+                    if (tapes < tapeMax) tapes++;
+                    else { player.battery = 100f; }
+                    Say("Cache: a spare VHS tape for the collection.", 4f);
+                    break;
+            }
+            Sfx.Play("chime", 1f);
+        }
 
         // QF4: a line with its own colour (tape speakers keep their colour in the HUD subtitle too)
         public void SayC(string s, float t, Color c) { msg = s; msgT = t; msgCol = c; }

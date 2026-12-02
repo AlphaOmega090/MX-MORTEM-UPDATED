@@ -190,10 +190,13 @@ namespace MXMortem
                 ChaseBulbs(mq, bl, 0.17f);
             }
 
-            // ---------------- the stage curtain under the balcony: flown out by the CURTAIN RIG lever (flag curtain_up)
+            // ---------------- the stage curtain: flown out by the CURTAIN RIG lever (flag curtain_up).
+            // SESSION QF10: it used to hang across the whole proscenium and turned the stage into a red
+            // wall. It is the one curtain the puzzle needs, so it stays, but it now hangs against the
+            // stage's back wall, out of the walking space, and the stage opening is clear.
             {
                 stageCurtain = new GameObject("stage_curtain").transform; stageCurtain.SetParent(th, false);
-                stageCurtain.position = new Vector3(xStage + 0.9f, 5.4f, zc);
+                stageCurtain.position = new Vector3(xE - 1.0f, 5.4f, zc);
                 Box(stageCurtain, new Vector3(0, -2.1f, 0), new Vector3(0.2f, 4.2f, depth - 1.2f), velvet);
                 for (int i = 0; i < 22; i++) Box(stageCurtain, new Vector3(-0.12f, -2.1f, -depth * 0.5f + 1.2f + i * (depth - 2.4f) / 21f), new Vector3(0.12f, 4.2f, 0.25f), velvetDk);
                 Box(stageCurtain, new Vector3(-0.14f, -4.15f, 0), new Vector3(0.1f, 0.12f, depth - 1.2f), gold);

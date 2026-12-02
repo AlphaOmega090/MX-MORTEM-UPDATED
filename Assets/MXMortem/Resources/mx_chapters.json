@@ -382,6 +382,32 @@
     "need": "theater_gen",
     "label": "CURTAIN RIG",
     "done": "Counterweights drop. The stage curtain flies out and the stage lights swing round!"
+   },
+   {
+    "type": "simon",
+    "id": "qf10_lights",
+    "tile": [
+     53,
+     39
+    ],
+    "flag": "qf10_lights",
+    "rounds": [
+     3,
+     3
+    ],
+    "need": "theater_gen",
+    "title": "FOLLOW-SPOT BOARD",
+    "give": "battery"
+   },
+   {
+    "type": "clue",
+    "id": "qf10_lights_clue",
+    "tile": [
+     54,
+     39
+    ],
+    "title": "Follow-spot board",
+    "text": "FOLLOW-SPOT BOARD\n\nThe cue only runs while the theater generator is on.\nWatch the four lamps, then press them back in the same order.\nA wrong pad restarts the cue; it never locks you out.\n\nFinish the cue and the board releases a charged battery."
    }
   ],
   "items": [
@@ -690,6 +716,22 @@
       42
      ]
     ]
+   },
+   {
+    "text": "Optional cache: copy the follow-spot light cue on the theater board (E) to top up your battery",
+    "flag": "qf10_lights",
+    "at": [
+     54,
+     39
+    ],
+    "reach": [
+     [
+      54,
+      39
+     ]
+    ],
+    "optional": true,
+    "name": "Follow-spot board"
    }
   ],
   "events": [
@@ -941,6 +983,31 @@
     ],
     "title": "Nap room door",
     "text": "NAP TIME!\nThe nap room only opens for children who can sing the Sleepy Song.\nPress the toy buttons in the order they light up.\n\n- Miss Vellum"
+   },
+   {
+    "type": "simon",
+    "id": "qf10_musicbox",
+    "tile": [
+     84,
+     13
+    ],
+    "flag": "qf10_musicbox",
+    "rounds": [
+     3,
+     4
+    ],
+    "title": "SING-ALONG BOX",
+    "give": "toy"
+   },
+   {
+    "type": "clue",
+    "id": "qf10_musicbox_clue",
+    "tile": [
+     85,
+     13
+    ],
+    "title": "Toy music box",
+    "text": "SING-ALONG BOX\n\nThe toy keys play the tune it wants back.\nPress the four keys in the order they light.\nA wrong key ends the tune and it starts again - nothing locks.\n\nFinish the song and a spare squeaky toy drops out."
    }
   ],
   "items": [
@@ -1354,6 +1421,22 @@
       33
      ]
     ]
+   },
+   {
+    "text": "Optional cache: play the Daycare sing-along box in the order the toy keys light (E) for a squeaky toy",
+    "flag": "qf10_musicbox",
+    "at": [
+     85,
+     13
+    ],
+    "reach": [
+     [
+      85,
+      13
+     ]
+    ],
+    "optional": true,
+    "name": "Sing-along box"
    }
   ],
   "events": [
@@ -1920,6 +2003,28 @@
     ],
     "title": "Vault manifest",
     "text": "DEPOT CATWALK - FEED MANIFEST\n\nThree feeds run the vault crane. Set them to the manifest:\n\nFEED 1 - 2\nFEED 2 - 3\nFEED 3 - 1\n\nEach turn of a feed is one stop further."
+   },
+   {
+    "type": "wires",
+    "id": "qf10_fusewires",
+    "tile": [
+     130,
+     10
+    ],
+    "flag": "qf10_fusewires",
+    "n": 4,
+    "give": "fuse",
+    "label": "SPARE FUSE BOX"
+   },
+   {
+    "type": "clue",
+    "id": "qf10_fusewires_clue",
+    "tile": [
+     129,
+     10
+    ],
+    "title": "Spare fuse box",
+    "text": "SPARE FUSE BOX WIRING\n\nTurn each wire tile until the live feed runs from the left edge to the right edge.\nA broken feed is not a failure: turn the tiles again.\n\nThe box holds a spare fuse for the Power room."
    }
   ],
   "items": [
@@ -2436,6 +2541,22 @@
       58
      ]
     ]
+   },
+   {
+    "text": "Optional cache: fix the spare fuse box wiring in the Power Plant (E) for a spare fuse",
+    "flag": "qf10_fusewires",
+    "at": [
+     129,
+     10
+    ],
+    "reach": [
+     [
+      129,
+      10
+     ]
+    ],
+    "optional": true,
+    "name": "Fuse box wiring"
    }
   ],
   "events": [
@@ -3065,6 +3186,28 @@
     "flag": "class_breaker",
     "label": "CLASSROOM FEED",
     "done": "The breaker bites and the corridor lights come up. Classroom A's keypad has power."
+   },
+   {
+    "type": "keypad",
+    "id": "qf10_cachelock",
+    "tile": [
+     31,
+     13
+    ],
+    "flag": "qf10_cachelock",
+    "code": "1349",
+    "label": "CACHE LOCK",
+    "give": "tape"
+   },
+   {
+    "type": "clue",
+    "id": "qf10_cachelock_clue",
+    "tile": [
+     30,
+     13
+    ],
+    "title": "Cache lock",
+    "text": "CACHE LOCK\n\nFour digits. The gold statues in the Hall of MX carry the star numbers.\nThis lock wants the four oldest stars by number, lowest first:\n\nSNICKEE (1), TICK (3), KABOB (4), HUSH (9).\n\nWrong codes only buzz the lock and wake anything nearby. Try again."
    }
   ],
   "items": [
@@ -3522,6 +3665,22 @@
       2
      ]
     ]
+   },
+   {
+    "text": "Optional cache: open the Greenhouse cache lock with the four star numbers (E) for a VHS tape",
+    "flag": "qf10_cachelock",
+    "at": [
+     30,
+     13
+    ],
+    "reach": [
+     [
+      30,
+      13
+     ]
+    ],
+    "optional": true,
+    "name": "Cache lock"
    }
   ],
   "events": [

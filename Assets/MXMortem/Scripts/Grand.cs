@@ -918,35 +918,16 @@ namespace MXMortem
             var mq = new GameObject("marquee").transform; mq.SetParent(th, false);
             mq.position = new Vector3(fx - 0.27f, H - 1.0f, zc); mq.rotation = Quaternion.Euler(0, 90f, 0);
             MX.Text(mq, Vector3.zero, "~  THE MX SHOW  ~", new Color(1f, 0.82f, 0.3f), 0.09f, 96);
-            bool realCurtain = Has("curtain");
-            if (realCurtain)
-            {
-                float ch = H - 2.2f - SH;
-                foreach (float z in new[] { zN - 2.2f, zS + 2.2f })
-                    FitBox("curtain", th, new Vector3(fx + 0.8f, SH, z), Quaternion.Euler(0, CURTAIN_TURN, 0), new Vector3(0.35f, ch, 3.2f), false);
-                FitBox("curtain", th, new Vector3(155.4f, 0f, zc), Quaternion.Euler(0, CURTAIN_TURN, 0), new Vector3(0.3f, H, depth), false);
-            }
-            // the main red curtains, drawn open to both sides, with a scalloped valance
-            for (int side = 0; side < 2 && !realCurtain; side++)
-            {
-                float z0 = side == 0 ? zN - 1.6f : zS + 1.6f, dir = side == 0 ? -1f : 1f;
-                for (int i = 0; i < 9; i++)
-                {
-                    var f = Cyl(th, new Vector3(fx + 0.8f, SH + (H - 2.2f - SH) * 0.5f, z0 + dir * i * 0.32f), new Vector3(0.36f, (H - 2.2f - SH) * 0.5f, 0.26f), i % 2 == 0 ? velvet : velvetDk);
-                }
-                Ball(th, new Vector3(fx + 0.6f, SH + 2.2f, z0 + dir * 1.4f), new Vector3(0.25f, 0.5f, 0.25f), gold);
-            }
+            // SESSION QF10: this hall used to hang four curtain models - one 16 m curtain across the
+            // entire back wall, two 12.6 m side drapes, and the CURTAIN RIG curtain across the whole
+            // proscenium. Together they read as a red wall and hid the stage. Only the rig curtain is
+            // kept (GrandUp now hangs it against the back wall, out of the walking space); the stage
+            // opening stays clear so the seats can see the stage and the memory board.
+            // a scalloped valance still dresses the top of the proscenium
             for (int i = 0; i < 18; i++)
             {
                 float z = zN - 0.6f - i * (depth - 1.2f) / 17f;
                 Ball(th, new Vector3(fx + 0.6f, H - 2.2f, z), new Vector3(0.3f, 0.8f, 1.8f), velvet);
-            }
-            // back curtain (deep purple with stars) and side wings
-            if (!realCurtain) Box(th, new Vector3(155.6f, H * 0.5f, zc), new Vector3(0.1f, H, depth), MX.Mat(new Color(0.12f, 0.03f, 0.2f), 0.2f));
-            for (int i = 0; i < 40; i++)
-            {
-                var rnd = new System.Random(i * 13 + 1);
-                Ball(th, new Vector3(155.1f, SH + 1f + (float)rnd.NextDouble() * (H - SH - 3f), zN - 1f - (float)rnd.NextDouble() * (depth - 2f)), Vector3.one * 0.12f, MX.Mat(new Color(1f, 0.9f, 0.5f), 0.5f, 2.5f));
             }
             // stage spotlights: these come on when the Theater generator runs
             foreach (var sp in new[] { new Vector2(55f, 37f), new Vector2(55f, 48f), new Vector2(64f, 37f), new Vector2(64f, 48f) })

@@ -3131,6 +3131,32 @@ namespace MXMortem
 #endif
                 yield break;
             }
+            if (only == "qf10")
+            {
+                // SESSION QF10: the center room, the objective UI, the new puzzles, every cutscene and
+                // every chase wall. Sub-run comes in extra: room / walk / ui / puzzles / cuts / walls.
+                string q10dir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour/qf10");
+                System.IO.Directory.CreateDirectory(q10dir);
+                string what = string.IsNullOrEmpty(extra) ? "room" : extra.Trim();
+                StartChapter(part, false);
+                for (int i = 0; i < 8; i++) yield return null;
+                if (state == "cinema") EndCinema();
+                state = "play"; animTest = true; dormantFlag = null;
+                if (Boot3D.I != null) Boot3D.I.Stop();
+                if (player != null && player.cam != null) player.cam.enabled = true;
+                if (player != null) player.flashOn = true;
+                level.blackout = false; level.RelightNow();
+                RenderSettings.ambientLight = new Color(0.62f, 0.6f, 0.64f);
+                RenderSettings.fog = false;
+                foreach (var e0 in enemies) if (e0 != null) { e0.stun = 0f; }
+                yield return null;
+                yield return QF10(q10dir, what);
+                Debug.Log("MXTOUR qf10 " + what + " done");
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#endif
+                yield break;
+            }
             if (only == "qf9")
             {
                 // SESSION QF9: intro stills, Omega's TV face, the chase walls, every cutscene, every death,

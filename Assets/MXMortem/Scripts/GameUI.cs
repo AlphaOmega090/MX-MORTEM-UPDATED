@@ -19,6 +19,7 @@ namespace MXMortem
         // wiring
         int wn, wsr, wer;
         int[,] wtiles;
+        readonly Dictionary<Vector2Int, int> wireSolve = new Dictionary<Vector2Int, int>();   // QF10 test: the rotation each path tile needs
         readonly HashSet<Vector2Int> wlit = new HashSet<Vector2Int>();
         float wwon = -1f;
         // camera monitor
@@ -162,7 +163,9 @@ namespace MXMortem
 
         void SimonPress(int i)
         {
-            if (simonPhase != "input") return;
+            // QF10: Puzzles3D clears uiPuzzle every frame after ticking the board; the board itself
+            // stays in simonP. Reading uiPuzzle here crashed on the frame a round completed.
+            if (simonPhase != "input" || simonP == null) return;
             simonLit = i;
             simonLitT = 0.25f;
             Sfx.Play("tone" + i, 0.6f);
@@ -180,7 +183,7 @@ namespace MXMortem
             if (simonPos >= simonSeq.Count)
             {
                 simonRound++;
-                var rounds = J.L(J.Get(uiPuzzle.d, "rounds"));
+                var rounds = J.L(J.Get(simonP.d, "rounds"));
                 if (simonRound >= Mathf.Max(1, rounds.Count)) { simonPhase = "won"; simonT = 0.9f; simonMsg = "PERFECT!"; Sfx.Play("chime", 1f); }
                 else { simonPhase = "next"; simonT = 0.8f; simonMsg = "Nice!"; }
             }
@@ -230,6 +233,7 @@ namespace MXMortem
                 for (int x = 0; x < n; x++) path.Add(new Vector2Int(x, wsr));
             }
             wtiles = new int[n * n, 2];
+            wireSolve.Clear();
             for (int i = 0; i < n * n; i++) { wtiles[i, 0] = Random.Range(0, 2); wtiles[i, 1] = Random.Range(0, 4); }
             for (int i = 0; i < path.Count; i++)
             {
@@ -247,6 +251,7 @@ namespace MXMortem
                 }
                 wtiles[c.y * n + c.x, 0] = tp;
                 wtiles[c.y * n + c.x, 1] = (solve + Random.Range(1, 4)) % 4;
+                wireSolve[c] = solve;
             }
             wer = path[path.Count - 1].y;
             WiresTrace();
@@ -318,6 +323,12 @@ namespace MXMortem
         // text settings (pause menu): size of subtitles/messages/objective, and switches to hide them
         public float textScale = 0.8f;
         public bool subsOn = true, objOn = true, hintsOn = true;
+        // SESSION QF10: the objective is a 5 s notification now, not a permanent bar. The controls
+        // line is an 8 s introduction at the start of the game. Both reset with every chapter.
+        const float OBJ_SHOW = 5f;
+        float objT, hudPlayT;
+        string objLast = "";
+        bool objForce = true;
         GUIStyle SubStyle() { return new GUIStyle(sCenter) { fontSize = Mathf.RoundToInt(20 * textScale) }; }
         float SubH() { return Mathf.Max(22f, 30f * textScale); }
 
@@ -829,8 +840,22 @@ namespace MXMortem
             foreach (var lv in levers)
                 if (!lv.done && lv.prog > 0f) { Box(new Rect(w / 2 - 100, h * 0.66f, 200, 10), new Color(0, 0, 0, 0.6f)); Box(new Rect(w / 2 - 100, h * 0.66f, 200 * lv.prog / lv.hold, 10), Color.yellow); }
 
+            // SESSION QF10: the objective bar used to sit at the bottom of the screen for the whole
+            // game. It now fades in for ~5 s when the objective changes (or a chapter starts) and then
+            // fades out; the controls line shows for ~8 s at the start of the game only. When neither
+            // is showing, subtitles drop into the space they leave, so nothing covers stamina, the
+            // tool strip or the laser ammo.
+            hudPlayT += Time.deltaTime;
+            string obj = Objective();
+            if (!objOn) { objT = 0f; objLast = obj; objForce = false; }
+            else if (objForce || obj != objLast) { objLast = obj; objT = OBJ_SHOW; objForce = false; }
+            float objA = objT > 0f ? Mathf.Clamp01((OBJ_SHOW - objT) / 0.35f) * Mathf.Clamp01(objT / 0.6f) : 0f;
+            if (objT > 0f) objT -= Time.deltaTime;
+            bool ctrlOn = hintsOn && chapter == 0 && hudPlayT < 8.5f;
+            float ctrlA = ctrlOn ? Mathf.Clamp01(hudPlayT / 0.4f) * Mathf.Clamp01((8.5f - hudPlayT) / 0.8f) : 0f;
+
             // subtitles and messages
-            float baseY = objOn ? h - 78 : (hintsOn ? h - 40 : h - 14);
+            float baseY = objA > 0.01f ? h - 78 : (ctrlA > 0.01f ? h - 40 : h - 14);
             if (subsOn && msgT > 0f && msg != "") { baseY -= SubH(); Lbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubH()), msg, SubStyle(), new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT))); }
             if (subsOn && subT > 0f && sub != "")
             {
@@ -838,19 +863,18 @@ namespace MXMortem
                 Color sc = MXData.KindColor(subWho);
                 Lbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubH()), MXData.Name(subWho) + ": " + sub, SubStyle(), new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
             }
-            if (objOn)
+            if (objA > 0.01f)
             {
-                string obj = Objective();
                 var objStyle = new GUIStyle(sText) { alignment = TextAnchor.MiddleLeft, wordWrap = false, fontSize = Mathf.RoundToInt(19 * Mathf.Min(1f, textScale + 0.1f)) };
                 float ow = Mathf.Min(w - 150, objStyle.CalcSize(new GUIContent(obj)).x + 150);
-                Box(new Rect(10, h - 70, ow, 32), new Color(0.06f, 0.02f, 0.09f, 0.65f));
-                Box(new Rect(10, h - 70, 112, 32), BRAND_PURPLE);
-                Box(new Rect(10, h - 40, ow, 2), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, 0.6f));
-                Lbl(new Rect(18, h - 70, 110, 32), "OBJECTIVE", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false, font = sMid.font }, BRAND_GOLD);
-                Lbl(new Rect(132, h - 70, ow - 130, 32), obj, objStyle, new Color(1f, 0.93f, 0.7f));
+                Box(new Rect(10, h - 70, ow, 32), new Color(0.06f, 0.02f, 0.09f, 0.65f * objA));
+                Box(new Rect(10, h - 70, 112, 32), new Color(BRAND_PURPLE.r, BRAND_PURPLE.g, BRAND_PURPLE.b, objA));
+                Box(new Rect(10, h - 40, ow, 2), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, 0.6f * objA));
+                Lbl(new Rect(18, h - 70, 110, 32), "OBJECTIVE", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false, font = sMid.font }, new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, objA));
+                Lbl(new Rect(132, h - 70, ow - 130, 32), obj, objStyle, new Color(1f, 0.93f, 0.7f, objA));
             }
             Lbl(new Rect(w * 0.5f - 260, 8, 520, 22), "LIFE CO.  -  TOYS THAT LOVE YOU BACK", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = false }, new Color(0.8f, 0.6f, 1f, 0.35f));
-            if (hintsOn) Lbl(new Rect(16, h - 34, w - 32, 22), "WASD move | Shift sprint | Space jump | Ctrl sneak | E use | F light | 1/2/3 switch tool | Hold E magnet | R-click grapple | Click laser | Q throw | M mask | TAB cams | Esc pause", sSmall, new Color(0.7f, 0.7f, 0.7f, 0.8f));
+            if (ctrlA > 0.01f) Lbl(new Rect(16, h - 34, w - 32, 22), "WASD move | Shift sprint | Space jump | Ctrl sneak | E use | F light | 1/2/3 switch tool | Hold E magnet | R-click grapple | Click laser | Q throw | M mask | TAB cams | Esc pause", sSmall, new Color(0.7f, 0.7f, 0.7f, 0.8f * ctrlA));
 
             switch (ui)
             {
@@ -1082,7 +1106,7 @@ namespace MXMortem
         {
             Box(new Rect(0, 0, w, h), new Color(0.03f, 0.0f, 0.05f, 0.97f));
             Logo(w / 2 - 100, h * 0.045f, 1.4f);
-            Lbl(new Rect(0, h * 0.045f + 50, w, 28), "PAUSED  -  SETTINGS", sMid, new Color(0.85f, 0.8f, 0.95f));
+            Lbl(new Rect(0, h * 0.045f + 50, w, 28), "PAUSED  -  SETTINGS & OBJECTIVES", sMid, new Color(0.85f, 0.8f, 0.95f));
             Box(new Rect(w * 0.5f - 70, h * 0.045f + 82, 140, 3), BRAND_GOLD);
 
             float colW = 300f, lx = w * 0.5f - colW - 34f, rx = w * 0.5f + 34f;
@@ -1135,7 +1159,70 @@ namespace MXMortem
             if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by + 42, bw, 34), "Restart part", tb))
             { paused = false; PlayerPrefs.Save(); Time.timeScale = 1f; StartChapter(chapter, true); }
             if (GUI.Button(new Rect(w * 0.5f - 130, by + 86, 260, 40), "RESUME", sBtn)) { paused = false; gfxOpen = false; PlayerPrefs.Save(); }
+            DrawObjectives(w, h);
             Lbl(new Rect(0, h - 28, w, 22), "Esc to resume   -   LIFE CO. reminds you: never wake a sleeping MX.", sSmall, new Color(0.7f, 0.6f, 0.85f));
+        }
+
+        // SESSION QF10: the pause menu's OBJECTIVES section. Everything it shows comes from the chapter
+        // JSON already loaded into MXData, so it works in the WebGL build where there is no file access.
+        // trim a single line to the column it is drawn in; the completed-step texts are full
+        // sentences and used to run off the right edge of the pause panel
+        static string FitLine(GUIStyle st, string s, float maxW)
+        {
+            if (st == null || maxW <= 8f || string.IsNullOrEmpty(s)) return s;
+            if (st.CalcSize(new GUIContent(s)).x <= maxW) return s;
+            while (s.Length > 4 && st.CalcSize(new GUIContent(s + "...")).x > maxW) s = s.Substring(0, s.Length - 1);
+            return s + "...";
+        }
+
+        void DrawObjectives(float w, float h)
+        {
+            // sits just under the RESUME button (which ends at about 536) and just above the footer
+            float x = w * 0.04f, bw = w * 0.92f, y = h - 182f, bh = 148f;
+            if (y < h * 0.58f) return;   // a very short window: leave the settings alone
+            Box(new Rect(x, y, bw, bh), new Color(0.055f, 0.015f, 0.08f, 0.92f));
+            Box(new Rect(x, y, 4, bh), BRAND_GOLD);
+            Box(new Rect(x, y + bh - 2, bw, 2), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, 0.4f));
+            Lbl(new Rect(x + 14, y + 6, 320, 22), "OBJECTIVES", new GUIStyle(sSmall) { font = sMid.font, fontSize = 17, wordWrap = false }, BRAND_GOLD);
+            float lw = bw * 0.52f, rx = x + bw * 0.58f, rw = bw * 0.38f;
+            var cap = new GUIStyle(sSmall) { fontSize = 11, wordWrap = false };
+            var body = new GUIStyle(sSmall) { fontSize = 14, wordWrap = true };
+            Lbl(new Rect(x + 14, y + 22, lw, 18), "CURRENT", cap, new Color(0.75f, 0.68f, 0.9f));
+            Lbl(new Rect(x + 14, y + 38, lw - 8, 32), Objective(), body, new Color(1f, 0.93f, 0.7f));
+            Lbl(new Rect(x + 14, y + 72, lw, 18), "HINT", cap, new Color(0.75f, 0.68f, 0.9f));
+            Lbl(new Rect(x + 14, y + 86, lw - 8, 28), J.GS(ch, "tip"), new GUIStyle(sSmall) { fontSize = 12, wordWrap = true }, new Color(0.62f, 0.85f, 1f));
+            Box(new Rect(rx - 13, y + 22, 1, bh - 36), new Color(1f, 1f, 1f, 0.10f));
+            Lbl(new Rect(rx, y + 22, rw, 18), "DONE THIS CHAPTER", cap, new Color(0.75f, 0.68f, 0.9f));
+            int total = 0, shown = 0; float ry = y + 40f;
+            var line = new GUIStyle(sSmall) { fontSize = 12, wordWrap = false };
+            foreach (var o in J.L(J.Get(ch, "steps")))
+                if (Flag(J.GS(J.D(o), "flag"))) total++;
+            foreach (var o in J.L(J.Get(ch, "steps")))
+            {
+                var st = J.D(o);
+                if (!Flag(J.GS(st, "flag"))) continue;
+                string txt = FitLine(line, "[x] " + J.GS(st, "text"), rw - 20f);
+                Lbl(new Rect(rx, ry, rw, 16), txt, line, new Color(0.72f, 0.95f, 0.78f, 0.92f));
+                ry += 14f; shown++;
+                if (shown >= 3) break;
+            }
+            if (total == 0) Lbl(new Rect(rx, ry, rw, 16), "Nothing yet - this chapter has just started.", line, new Color(0.8f, 0.78f, 0.9f, 0.8f));
+            else if (total > 3) Lbl(new Rect(rx, ry, rw, 16), "+" + (total - 3) + " more completed", cap, new Color(0.72f, 0.95f, 0.78f, 0.8f));
+            // QF10: the optional cache puzzles, solved or still waiting
+            string optLine = "";
+            foreach (var o in J.L(J.Get(ch, "steps")))
+            {
+                var st = J.D(o);
+                if (J.GI(st, "optional") == 0) continue;
+                string nm = J.GS(st, "name");
+                if (nm == "") { nm = J.GS(st, "text"); if (nm.Length > 26) nm = nm.Substring(0, 25) + ".."; }
+                optLine += (optLine == "" ? "" : "    ") + (Flag(J.GS(st, "flag")) ? "[x] " : "[ ] ") + nm;
+            }
+            if (optLine != "")
+            {
+                var opt = new GUIStyle(sSmall) { fontSize = 11, wordWrap = false };
+                Lbl(new Rect(x + 14, y + 120, bw - 28, 16), FitLine(opt, "OPTIONAL CACHES   " + optLine, bw - 32f), opt, new Color(0.78f, 0.8f, 0.95f, 0.9f));
+            }
         }
         // one labelled slider: the name on the left, its value on the right, the bar underneath
         float SetRow(float x, float y, float wdt, string label, float val, float lo, float hi, string fmt, System.Action<float> apply)
