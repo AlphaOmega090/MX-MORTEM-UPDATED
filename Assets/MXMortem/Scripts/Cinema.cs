@@ -240,7 +240,9 @@ namespace MXMortem
                 {
                     var ex = J.T(MXData.Map["exit"]);
                     Vector2 ent = new Vector2(ex.x + 0.5f, ex.y);
-                    var a = S(5f, V(ent.x, ent.y - 1.6f, 1.6f), V(ent.x, ent.y + 1f, 1.9f), V(ent.x, ent.y - 2.0f, 1.7f), V(ent.x, ent.y + 1f, 2.1f));
+                    // QF10: the old shot sat 1.6 m inside the exit and stared at the closed door (a flat blue wall).
+                    // Now it starts at the door and walks inward, looking down the entrance hall.
+                    var a = S(5f, V(ent.x, ent.y - 0.9f, 1.7f), V(ent.x, ent.y - 12f, 1.9f), V(ent.x, ent.y - 5.5f, 1.75f), V(ent.x, ent.y - 16f, 2.1f));
                     a.cap = "LIFE CO.  -  11:58 PM";
                     a.on = () => { Sfx.Play("drone", 0.5f); Sfx.Play("door", 0.6f); };
                     L.Add(a);

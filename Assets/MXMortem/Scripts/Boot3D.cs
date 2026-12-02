@@ -16,7 +16,7 @@ public class Boot3D : MonoBehaviour
     bool playedIn, playedClunk, logged;
     Transform tape, screen;
     Light lamp;
-    readonly Vector3 tapeFrom = new Vector3(-0.62f, 1.06f, 0.02f);
+    readonly Vector3 tapeFrom = new Vector3(-0.42f, 1.0f, 0.0f);
     readonly Vector3 tapeTo = new Vector3(0f, 0.858f, 0.50f);
 
     void Awake()
@@ -117,18 +117,25 @@ public class Boot3D : MonoBehaviour
         var vhs = Resources.Load<GameObject>("Collectables/SF_vhs");
         if (vhs != null)
         {
-            var g = Instantiate(vhs);
-            g.name = "boot_tape";
-            g.transform.SetParent(root, false);
-            g.transform.localPosition = tapeFrom;
-            g.transform.rotation = Quaternion.Euler(-18f, -26f, 0f);
-            var b = new Bounds(g.transform.localPosition, Vector3.one);
-            foreach (var r in g.GetComponentsInChildren<Renderer>())
-                if (r.enabled) { b = r.bounds; break; }
-            float s = Mathf.Max(0.0001f, Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z)));
-            g.transform.localScale = Vector3.one * (0.2f / s);
+            // QF10: size and centre the cassette from ALL its renderers with the rotation reset, and hang it
+            // under a holder at the centre, so the mesh pivot (off to one side) can't pull it out of frame.
+            var holder = new GameObject("boot_tape");
+            holder.transform.SetParent(root, false);
+            var g = Instantiate(vhs, holder.transform);
+            g.transform.localPosition = Vector3.zero; g.transform.localRotation = Quaternion.identity; g.transform.localScale = Vector3.one;
             foreach (var c in g.GetComponentsInChildren<Collider>()) Destroy(c);
-            tape = g.transform;
+            var rs = g.GetComponentsInChildren<Renderer>();
+            Bounds Bnd() { bool any = false; var bb = new Bounds(holder.transform.position, Vector3.zero); foreach (var r in rs) { if (!any) { bb = r.bounds; any = true; } else bb.Encapsulate(r.bounds); } return bb; }
+            var b = Bnd();
+            float s = Mathf.Max(0.0001f, Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z)));
+            float k = 0.2f / s;                                   // longest edge = 20 cm, a real cassette
+            g.transform.localScale = Vector3.one * k;
+            var b2 = Bnd();
+            g.transform.position += holder.transform.position - b2.center;   // mesh centre on the holder
+            holder.transform.localPosition = tapeFrom;
+            holder.transform.rotation = Quaternion.Euler(-18f, -26f, 0f);
+            Debug.Log("QF10 boot tape bounds=" + b.size.ToString("0.000") + " scale=" + k.ToString("0.0000"));
+            tape = holder.transform;
         }
         else
         {
@@ -183,7 +190,8 @@ public class Boot3D : MonoBehaviour
         if (tape != null && tape.gameObject.activeSelf)
         {
             float ti = Mathf.Clamp01((t - 0.25f) / 1.15f);
-            tape.localPosition = Vector3.Lerp(tapeFrom, tapeTo, ti * ti);
+            float te = ti * ti * (3f - 2f * ti);   // QF10: smoothstep - the old ti*ti left it far to the left until the last moment
+            tape.localPosition = Vector3.Lerp(tapeFrom, tapeTo, te);
             tape.rotation = Quaternion.Euler(Mathf.Lerp(-18f, 0f, ti), Mathf.Lerp(-26f, 0f, ti), 0f);
             if (ti >= 1f) tape.gameObject.SetActive(false);
         }
