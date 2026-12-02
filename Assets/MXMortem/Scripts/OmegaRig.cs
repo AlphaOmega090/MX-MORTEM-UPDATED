@@ -1,5 +1,4 @@
-// MX Mortem - Omega 090's real 3D model (made in Blender) with Mixamo animations played through Unity's Humanoid retargeting.
-// Falls back to the old primitive placeholder if the model files are missing from Resources/Omega.
+// MX Mortem - loads the MX rigs with Unity Humanoid retargeting and compatible model fallbacks.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -22,21 +21,27 @@ namespace MXMortem
         public Transform head;
         Renderer screenR;
         Material screenM;
-        Texture2D calmTex, redTex, crackTex, atlas;
+
+        Texture2D calmTex, redTex, crackTex, atlas, scareAtlas;
         public bool asleep;
         Transform jaw; Quaternion jawRest; float jawOpen;
         public float jawForce = -1f;
         public Vector3 hitRecoil;                // set by the death fight each frame            // the death fight drives the jaw: 0 = shut, 1.8 = gaping
         public bool HasJaw { get { return jaw != null; } }   // Aagar's opening mouth
-        public bool reaching;        // Aagar: one arm stretched out, grabbing for you while he runs
+        public bool reaching;        // Right arm reaches for the player.
         public Vector3 reachTarget;
-        float reachW;
+        public bool reachingLeft;
+        public Vector3 reachTargetLeft;
+        float reachW, reachLeftW;
         public bool friendly;   // on display / not switched on yet: stands tall and still, smiling (like Huggy in the lobby)
         HumanPoseHandler hph;
         HumanPose restPose;
-        bool posed, hasRest;
+        bool posed, hasRest, posedWithIdle;
         Transform meshT;
         Vector3 meshHome;
+        float pendingModelHeight;
+
+
         float footY;   // height of the lowest foot bone above his feet origin in the bind pose
         int face = -1, rest, jsI;
         readonly List<int> seq = new List<int>();
@@ -46,6 +51,9 @@ namespace MXMortem
         // Expressive horror poses: retargeted Humanoid muscles layered on top of whatever clip is playing.
         Expression expr; float exprW, exprPhase;
         HumanPose exprPose; float[] exprMuscles;
+        bool killPoseLayer;
+        float killMotionScale = 1f;
+        string killClip = "";
 
         PlayableGraph graph;
         AnimationMixerPlayable mix;
@@ -63,20 +71,64 @@ namespace MXMortem
         public static Transform Build(Transform parent, float scale, string kind = "omega")
         {
             // the other MXs built from turnaround sheets: model + texture name, and height in metres
-            string other = kind == "aagar" ? "Aagar" : kind == "kabob" ? "Kabob" : kind == "teacher" ? "Omega030" : kind == "snicker" ? "Snickee" : SheetName(kind);
+            string other = kind == "aagar" ? "Aagar" : kind == "kabob" ? "Kabob" : kind == "teacher" ? "Omega030" : kind == "snicker" ? "Snickee" : kind == "vellum" ? "Vellum" : SheetName(kind);
             bool dog = other != null;
-            float height = kind == "aagar" ? 3.4f : kind == "kabob" ? 2.75f : kind == "teacher" ? 3.75f : kind == "snicker" ? 3.75f : SheetHeight(kind, HEIGHT);   // Omega 030 7 ft   // Aagar 11 ft, Kabob 9 ft
-            var prefab = Resources.Load<GameObject>(dog ? "Omega/" + other + "_Rigged" : "Omega/Omega090_Rigged");
+            float height = kind == "aagar" ? 3.4f : kind == "kabob" ? 3.8f : kind == "teacher" ? 3.3f : kind == "snicker" ? 3.75f : SheetHeight(kind, HEIGHT);   // Omega 030 7 ft   // Aagar 11 ft, Kabob ~12.5 ft
+            string modelName = kind == "omega" ? "Omega090" : (other ?? "Omega090");
+            string prefabPath = "Omega/FinalModels/" + modelName + "_Gameplay_Rigged";
+            string loadedModelPath;
+            GameObject prefab;
+            if (kind == "omega")
+                prefab = LoadHumanoidPrefab(prefabPath, out loadedModelPath, "Omega/Omega090_Rigged", "Omega/Omega090_New_Rigged");
+            else if (kind == "teacher")
+                prefab = LoadHumanoidPrefab(prefabPath, out loadedModelPath, "Omega/Omega030_User_Final_Rigged", "Omega/Omega030_Final_Rigged", "Omega/Omega030_V3_Rigged", "Omega/Omega030_Rigged");
+            else if (dog)
+                prefab = LoadHumanoidPrefab(prefabPath, out loadedModelPath, "Omega/" + other + "_Final_Rigged", "Omega/" + other + "_Rigged");
+            else
+                prefab = LoadHumanoidPrefab(prefabPath, out loadedModelPath, "Omega/Omega090_Rigged");
+            // If no imported FBX passes Humanoid validation, still show the authored mesh
+            // in its imported pose. This avoids replacing missing characters with primitives.
+            if (prefab == null)
+            {
+                string[] rawPaths = { prefabPath, "Omega/" + modelName + "_Final_Rigged", "Omega/" + modelName + "_Rigged" };
+                foreach (var rawPath in rawPaths)
+                {
+                    prefab = Resources.Load<GameObject>(rawPath);
+                    if (prefab == null) continue;
+                    loadedModelPath = rawPath;
+                    break;
+                }
+            }
+            // Omega 090 and Omega 030: their rigged FBX arrives with every skin torn (the raw
+            // prefab measures 2 cm, and posing it draws hundreds of metres of cloth), which left
+            // Omega 030's podium empty and draped a blue sheet across the hall. Their FINAL models
+            // are intact, so the show uses those instead of a broken rig.
+            bool fromFinal = false;
+            // (only when the rigged FINAL model didn't load: the static sculpt can't animate)
+            if ((kind == "omega" || kind == "teacher") && loadedModelPath != prefabPath)
+            {
+                var finalPrefab = Resources.Load<GameObject>("FinalMXModels/FINAL_" + (kind == "omega" ? "090" : "Omega_030") + "_MODEL");
+                if (finalPrefab != null)
+                {
+                    prefab = finalPrefab;
+                    loadedModelPath = "FinalMXModels/FINAL_" + (kind == "omega" ? "090" : "Omega_030") + "_MODEL";
+                    fromFinal = true;
+                }
+                else Debug.LogWarning("RIG " + kind + ": FINAL model missing, falling back to the torn rig");
+            }
             if (prefab == null) return null;
             bool still = parent != null && parent.name == "omega_cutout"; // the cardboard standee doesn't move
 
-            var root = new GameObject("model_omega").transform;
+            var root = new GameObject(kind == "vellum" ? "FINAL Vellum MODEL" : "model_omega").transform;
             root.SetParent(parent, false);
             root.localScale = Vector3.one * scale;
-            var inst = Instantiate(prefab, root, false);
-            inst.name = "omega_mesh";
+            var modelHolder = new GameObject("model_fit").transform;
+            modelHolder.SetParent(root, false);
+            var inst = Instantiate(prefab, modelHolder, false);
+            NormalizeImportedModel(inst);
+            inst.name = kind == "vellum" ? "Vellum_Final_Rigged" : "omega_mesh";
 
-            var an = inst.GetComponent<Animator>();
+            var an = inst.GetComponentInChildren<Animator>(true);
             if (an == null) an = inst.AddComponent<Animator>();
             an.applyRootMotion = false;
             an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
@@ -91,7 +143,7 @@ namespace MXMortem
                     Vector3 f = root.InverseTransformDirection(lt.position - lf.position);
                     f.y = 0f;
                     if (f.sqrMagnitude > 1e-8f)
-                        inst.transform.localRotation = Quaternion.Euler(0, Vector3.SignedAngle(f, Vector3.forward, Vector3.up), 0) * inst.transform.localRotation;
+                        modelHolder.localRotation = Quaternion.Euler(0, Vector3.SignedAngle(f, Vector3.forward, Vector3.up), 0) * modelHolder.localRotation;
                 }
             }
 
@@ -105,18 +157,45 @@ namespace MXMortem
             rig.calmTex = Resources.Load<Texture2D>("Omega/omega_screen");
             rig.redTex = Resources.Load<Texture2D>("Omega/omega_screen_red");
             rig.crackTex = Resources.Load<Texture2D>("Omega/omega_cracks");
-            rig.atlas = Resources.Load<Texture2D>(kind == "teacher" ? "Omega/omega030_face_atlas" : "Omega/omega_face_atlas");   // Omega 030 has her own face sheet
-            var bodyTex = Resources.Load<Texture2D>(dog ? "Omega/" + other + "_BaseColor" : "Omega/Omega090_BaseColor");
+            rig.atlas = Resources.Load<Texture2D>(kind == "teacher" ? "Omega/omega030_face_atlas" : kind == "omega" ? "Omega/omega_face_expression_grid" : "Omega/omega_face_atlas");   // Omega 030 has her own face sheet; Omega 090 uses the supplied 4x4 expression grid
+            if (kind == "omega") rig.scareAtlas = Resources.Load<Texture2D>("Omega/omega_jumpscare_faces");
+            string bodyTexturePath = kind == "omega" ? "Omega/Omega090_BaseColor" : kind == "teacher" ? "Omega/Omega030_User_BaseColor" : dog ? "Omega/" + other + "_Final_BaseColor" : "Omega/Omega090_BaseColor";
+            loadedModelPath = loadedModelPath ?? "";   // a prefab loaded straight from Resources reports no path
+            if (loadedModelPath != prefabPath)
+            {
+                if (loadedModelPath != null && loadedModelPath.StartsWith("Omega/Smooth/"))
+                    bodyTexturePath = "Omega/Smooth/" + (kind == "omega" ? "Omega090" : other) + "_BaseColor";
+                else if (kind == "omega") bodyTexturePath = loadedModelPath.Contains("Omega090_New") ? "Omega/Omega090_New_BaseColor" : "Omega/Omega090_BaseColor";
+                else if (kind == "teacher") bodyTexturePath = loadedModelPath.Contains("Omega030_V3") ? "Omega/Omega030_V3_BaseColor" : loadedModelPath.EndsWith("Omega030_Rigged") ? "Omega/Omega030_BaseColor" : loadedModelPath.EndsWith("Omega030_User_Final_Rigged") ? "Omega/Omega030_User_BaseColor" : "Omega/Omega030_Final_BaseColor";
+                else if (dog) bodyTexturePath = "Omega/" + other + "_BaseColor";
+            }
+            if (loadedModelPath != null && loadedModelPath.StartsWith("Omega/FinalModels/"))
+                bodyTexturePath = kind == "teacher" ? "Omega/Omega030_User_BaseColor" : kind == "omega" ? "Omega/Omega090_Final_BaseColor" : "Omega/" + other + "_Final_BaseColor";
+            var bodyTex = Resources.Load<Texture2D>(bodyTexturePath);
+            // the re-rigged FINAL models carry their own texture (Omega3D/rig: exported beside the FBX)
+            if (loadedModelPath != null && loadedModelPath == prefabPath)
+            {
+                var own = Resources.Load<Texture2D>("Omega/FinalModels/" + modelName + "_Gameplay_BaseColor");
+                if (own != null) bodyTex = own;
+            }
+            // Keep 030 textured if an older project copy only contains one of her
+            // alternate exported atlases.
+            if (bodyTex == null && kind == "teacher")
+                bodyTex = Resources.Load<Texture2D>("Omega/Omega030_V3_BaseColor") ?? Resources.Load<Texture2D>("Omega/Omega030_BaseColor");
             var lit = Shader.Find("Universal Render Pipeline/Lit");
             if (lit == null) lit = Shader.Find("Standard");
             var bodyM = new Material(lit);
-            bodyM.SetColor("_BaseColor", Color.white);
-            bodyM.color = Color.white;
+            bodyM.SetColor("_BaseColor", kind == "snicker" ? new Color(0.84f, 0.84f, 0.84f) : kind == "exceller" ? new Color(0.92f, 0.92f, 0.92f) : Color.white);
+            bodyM.color = bodyM.GetColor("_BaseColor");
             if (bodyTex != null) { bodyM.SetTexture("_BaseMap", bodyTex); bodyM.mainTexture = bodyTex; }
-            bodyM.SetFloat("_Smoothness", kind == "teacher" ? 0.04f : 0.22f);   // Omega 030: matte, so her black hair stays black
-            bodyM.SetFloat("_Glossiness", 0.22f);
+            float smooth = (kind == "teacher" || kind == "snicker" || kind == "exceller") ? 0.05f : 0.22f;
+            bodyM.SetFloat("_Smoothness", smooth);   // matte cloth/fur prevents blown-out highlights and keeps dark hair dark
+            bodyM.SetFloat("_Glossiness", smooth);
+            // the FINAL models are double-sided (thin sleeves, hoods, skirts, hair): draw both sides or they show holes
+            if (bodyM.HasProperty("_Cull")) { bodyM.SetFloat("_Cull", 0f); bodyM.doubleSidedGI = true; }
             foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
             {
+                if (fromFinal) continue;   // the FINAL model brings its own materials
                 if (r.name.StartsWith("Screen"))
                 {
                     rig.screenR = r;
@@ -141,20 +220,62 @@ namespace MXMortem
                 }
             }
 
+            // The FINAL art is one static mesh with the face painted into its texture and no rig to
+            // hang a screen on, so the animated face is a quad laid over the front of the tube.
+            if (kind == "omega") rig.faceAnim = Resources.Load<Texture2D>("Omega/omega090_face_atlas_anim");
+            if (fromFinal && kind == "omega") BuildFinalScreen(rig, inst);
+
             // Omega 090: a slimmer waist and belly, like the turnaround sheet (the generated mesh came out pot-bellied)
             // (the slimmer waist and the cut-away underarm webbing are now baked into Omega090_Rigged.fbx itself)
 
-            // size: exactly 8 ft (times scale), feet on the floor, hips centred
-            var b = MeasureBounds(inst);
-            if (b.size.y > 0.001f) inst.transform.localScale *= height * root.lossyScale.y / b.size.y;
-            b = MeasureBounds(inst);
+            // size: exactly 8 ft (times scale), feet on the floor, hips centred.
+            // Measure the posed skin through the renderers, not the bind-pose mesh bounds: a rig
+            // whose bones did not take the pose reports a small mesh while drawing hundreds of
+            // metres of cloth (that stray skin was the "blue wall" crossing the hall).
+            HideTornRenderers(inst, kind);
+            var bind = MeasureBounds(inst);
+            var posed = DeformedBounds(inst);
+            // Only trust the posed bounds when they disagree wildly with the bind pose; every rig
+            // that builds correctly keeps the size it always had.
+            bool posedWins = posed.size.y > 0.001f && (posed.size.y > bind.size.y * 3f || posed.size.y < bind.size.y * 0.34f);
+            var b = posedWins ? posed : bind;
+            if (b.size.y > 0.001f) modelHolder.localScale *= height * root.lossyScale.y / b.size.y;
+            b = posedWins ? DeformedBounds(inst) : MeasureBounds(inst);
             var hips = an.isHuman ? an.GetBoneTransform(HumanBodyBones.Hips) : null;
-            Vector3 c = hips != null ? hips.position : b.center;
+            bool hipsValid = hips != null && Vector2.Distance(new Vector2(hips.position.x, hips.position.z), new Vector2(b.center.x, b.center.z)) < 0.35f * Mathf.Max(0.1f, b.size.y);
+            Vector3 c = hipsValid ? hips.position : b.center;
             Vector3 off = root.InverseTransformVector(new Vector3(c.x, b.min.y, c.z) - root.position);
-            inst.transform.localPosition -= off;
+            modelHolder.localPosition -= off;
 
             // a soft glow from the screen
             rig.head = an.isHuman ? an.GetBoneTransform(HumanBodyBones.Head) : null;
+            if (!fromFinal && kind == "omega") BuildAnchorScreen(rig, inst, root, height * Mathf.Abs(root.lossyScale.y));   // after the model is scaled to his height
+            // The updated Omega090 FBX combines its TV shell into the main skinned mesh and no longer
+            // exports the separate renderer named "Screen" used by the older model. Add a small
+            // emissive face panel to the humanoid head so the existing expression atlas still animates.
+            if (kind == "omega" && rig.screenR == null && rig.head != null)
+            {
+                float modelH = Mathf.Max(0.1f, MeasureBounds(inst).size.y);
+                float faceW = modelH * 0.19f, faceH = modelH * 0.145f;
+                var face = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                face.name = "Screen_Expression_Panel";
+                Object.Destroy(face.GetComponent<Collider>());
+                face.transform.SetParent(rig.head, false);
+                face.transform.localPosition = new Vector3(0f, faceH * 0.06f, faceH * 0.58f);
+                face.transform.localRotation = Quaternion.identity;
+                Vector3 headScale = rig.head.lossyScale;
+                face.transform.localScale = new Vector3(faceW / Mathf.Max(0.001f, headScale.x), faceH / Mathf.Max(0.001f, headScale.y), 1f);
+                rig.screenR = face.GetComponent<Renderer>();
+                rig.screenR.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                var faceShader = Shader.Find("Universal Render Pipeline/Unlit");
+                if (faceShader == null) faceShader = Shader.Find("Unlit/Texture");
+                rig.screenM = new Material(faceShader);
+                rig.screenM.name = "Omega090_Expression_Screen";
+                rig.screenM.SetTexture("_BaseMap", rig.atlas);
+                rig.screenM.mainTexture = rig.atlas;
+                if (rig.screenM.HasProperty("_BaseColor")) rig.screenM.SetColor("_BaseColor", Color.white);
+                rig.screenR.sharedMaterial = rig.screenM;
+            }
             if (rig.screenR != null)
             {
                 var gl = new GameObject("screen_glow").AddComponent<Light>();
@@ -172,13 +293,134 @@ namespace MXMortem
                 rig.hph = new HumanPoseHandler(an.avatar, an.transform);
                 rig.hph.GetHumanPose(ref rig.restPose);   // the bind pose: legs straight, feet on the floor
                 rig.hasRest = true;
-                rig.meshT = inst.transform;
-                rig.meshHome = inst.transform.localPosition;
+                rig.meshT = modelHolder;
+                rig.meshHome = modelHolder.localPosition;
                 rig.footY = height * root.lossyScale.y * 0.025f;   // ankle/toe joints sit just above the soles
+                rig.pendingModelHeight = height * root.lossyScale.y;
+
             }
             foreach (var tr in inst.GetComponentsInChildren<Transform>(true)) if (tr.name == "Jaw") { rig.jaw = tr; rig.jawRest = tr.localRotation; }
             if (!still) rig.InitGraph();
+            rig.StartCoroutine(rig.FitModelAfterPose());
             return rig.head != null ? rig.head : root;
+        }
+
+internal static void RebindSkinsToHumanoid(GameObject instance, Animator animator)
+        {
+            if (instance == null || animator == null || !animator.isHuman || animator.avatar == null) return;
+            var humanoidBones = new Dictionary<string, Transform>();
+            foreach (HumanBodyBones bodyBone in System.Enum.GetValues(typeof(HumanBodyBones)))
+            {
+                if (bodyBone == HumanBodyBones.LastBone) continue;
+                var mapped = animator.GetBoneTransform(bodyBone);
+                if (mapped != null) humanoidBones[mapped.name] = mapped;
+            }
+            foreach (var skin in instance.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                var bones = skin.bones;
+                bool changed = false;
+                for (int i = 0; i < bones.Length; i++)
+                {
+                    if (bones[i] != null && humanoidBones.TryGetValue(bones[i].name, out var mapped) && mapped != bones[i])
+                    {
+                        bones[i] = mapped;
+                        changed = true;
+                    }
+                }
+                if (changed) skin.bones = bones;
+                if (skin.rootBone != null && humanoidBones.TryGetValue(skin.rootBone.name, out var root) && skin.rootBone != root)
+                    skin.rootBone = root;
+            }
+        }
+
+        public static void NormalizeImportedModel(GameObject instance)
+        {
+            if (instance == null) return;
+            foreach (var tr in instance.GetComponentsInChildren<Transform>(true))
+            {
+                var s = tr.localScale;
+                if (s.x > 50f && s.x < 150f && s.y > 50f && s.y < 150f && s.z > 50f && s.z < 150f &&
+                    Mathf.Abs(s.x - s.y) < 0.01f && Mathf.Abs(s.y - s.z) < 0.01f)
+                    tr.localScale = s * 0.01f;
+            }
+        }
+
+
+        internal static GameObject LoadHumanoidPrefab(string primaryPath, params string[] fallbackPaths)
+        {
+            return LoadHumanoidPrefab(primaryPath, out _, fallbackPaths);
+        }
+
+        static readonly HumanBodyBones[] REQUIRED_HUMANOID_BONES =
+        {
+            HumanBodyBones.Hips, HumanBodyBones.Spine, HumanBodyBones.Head,
+            HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand,
+            HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand,
+            HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot,
+            HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot
+        };
+        static readonly HumanBodyBones[] REQUIRED_SKINNED_LIMB_BONES =
+        {
+            HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm,
+            HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm,
+            HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg,
+            HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg
+        };
+
+        static bool HasCompleteHumanoid(GameObject prefab, Animator animator)
+        {
+            if (prefab == null || animator == null || !animator.isHuman || animator.avatar == null || !animator.avatar.isValid)
+                return false;
+
+            foreach (var bone in REQUIRED_HUMANOID_BONES)
+                if (animator.GetBoneTransform(bone) == null) return false;
+
+            var skins = prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            if (skins.Length == 0) return false;
+
+            // Build a set of all bone names in every skin on this prefab.
+            // Some FBX exports bind the SkinnedMeshRenderer to a "Candidate" rig whose
+            // Transform instances differ from the ones the Humanoid avatar maps, so a
+            // direct reference comparison (skinBone == target) incorrectly rejects valid
+            // models. Comparing by name is reliable because Unity enforces unique bone
+            // names within a single FBX armature.
+            var skinBoneNames = new HashSet<string>();
+            foreach (var skin in skins)
+            {
+                if (skin.bones == null) continue;
+                foreach (var b in skin.bones)
+                    if (b != null) skinBoneNames.Add(b.name);
+            }
+
+            foreach (var bodyBone in REQUIRED_SKINNED_LIMB_BONES)
+            {
+                var target = animator.GetBoneTransform(bodyBone);
+                if (target == null || !skinBoneNames.Contains(target.name)) return false;
+            }
+            return true;
+        }
+
+        internal static GameObject LoadHumanoidPrefab(string primaryPath, out string selectedPath, params string[] fallbackPaths)
+        {
+            selectedPath = null;
+            var candidates = new List<string> { primaryPath };
+            if (fallbackPaths != null) candidates.AddRange(fallbackPaths);
+            foreach (string path in candidates)
+            {
+                var prefab = Resources.Load<GameObject>(path);
+                if (prefab == null) continue;
+                var candidateAnimator = prefab.GetComponentInChildren<Animator>(true);
+                if (!HasCompleteHumanoid(prefab, candidateAnimator))
+                {
+                    Debug.LogWarning("Skipping MX model at Resources/" + path + ": its Humanoid Avatar or skinned limbs are incomplete.");
+                    continue;
+                }
+                selectedPath = path;
+                if (path != primaryPath)
+                    Debug.LogWarning("Using MX model fallback at Resources/" + path + " because " + primaryPath + " has no valid Humanoid Avatar.");
+                return prefab;
+            }
+            return null;
         }
 
         // standing tall and still: arms hanging relaxed at his sides, elbows soft, head tilted down at the visitors with a friendly lean
@@ -191,6 +433,120 @@ namespace MXMortem
             { "Chest Front-Back", 0.04f }
             };
 
+        public static void SetInactivePose(Animator animator, string kind = "")
+        {
+            if (animator == null || !animator.isHuman || animator.avatar == null) return;
+            // Disable before writing the pose; disabling afterward can restore the imported bind pose.
+            animator.enabled = false;
+            var handler = new HumanPoseHandler(animator.avatar, animator.transform);
+            var pose = new HumanPose();
+            handler.GetHumanPose(ref pose);
+            if (pose.muscles != null)
+            {
+                pose.muscles = (float[])pose.muscles.Clone();
+                for (int i = 0; i < HumanTrait.MuscleCount && i < pose.muscles.Length; i++)
+                {
+                    float value;
+                    if (POSE.TryGetValue(HumanTrait.MuscleName[i], out value)) pose.muscles[i] = value;
+                }
+                handler.SetHumanPose(ref pose);
+            }
+            handler.Dispose();
+            float upperOut = kind == "teacher" ? 0.48f : 0.36f;
+            float lowerOut = kind == "teacher" ? 0.26f : 0.16f;
+            RelaxArm(animator, HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, -1f, upperOut, lowerOut);
+            RelaxArm(animator, HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, 1f, upperOut, lowerOut);
+
+            // Keep this operation idempotent: it is also used to settle imported FBXs
+            // after their first disabled-Animator frame. Direct bone rotations here
+            // compound every time the pose is applied and twist the arms out of place.
+        }
+
+        // Gallery statues keep the pose they are handed: the animator is off, so these bone
+        // rotations are the last word. Each MX gets one small signature gesture, so the hall of
+        // mascots reads as a line of characters instead of one repeated stand.
+        public static void StatueGesture(GameObject inst, string kind)
+        {
+            if (inst == null) return;
+            Animator an = null;
+            foreach (var a in inst.GetComponentsInChildren<Animator>(true))
+                if (a != null && a.isHuman && a.avatar != null) { an = a; break; }
+            if (an == null) return;
+            var t = an.transform;
+            switch (kind)
+            {
+                case "aagar":   // one paw up, waving at the door
+                    AimArm(an, true, t.up * 0.62f + t.right * 0.72f - t.forward * 0.15f, t.up * 0.95f + t.right * 0.18f - t.forward * 0.12f);
+                    TiltHead(an, -7f);
+                    break;
+                case "kabob":   // arms open wide, welcoming the visitors in
+                    AimArm(an, false, t.up * 0.15f - t.right * 0.9f + t.forward * 0.1f, t.up * 0.5f - t.right * 0.75f + t.forward * 0.3f);
+                    AimArm(an, true, t.up * 0.15f + t.right * 0.9f + t.forward * 0.1f, t.up * 0.5f + t.right * 0.75f + t.forward * 0.3f);
+                    break;
+                case "hush":    // a finger to the lips, hands lifted to the chest
+                    AimArm(an, false, t.up * -0.1f - t.right * 0.35f + t.forward * 0.6f, t.up * 0.85f + t.right * 0.35f + t.forward * 0.3f);
+                    AimArm(an, true, t.up * -0.1f + t.right * 0.35f + t.forward * 0.6f, t.up * 0.85f - t.right * 0.35f + t.forward * 0.3f);
+                    TiltHead(an, 6f);
+                    break;
+                case "tick":    // one arm flung out, head cocked
+                    AimArm(an, true, t.up * 0.1f + t.right * 0.95f, t.up * 0.55f + t.right * 0.8f);
+                    AimArm(an, false, t.up * -0.85f - t.right * 0.3f, t.up * -0.9f - t.right * 0.2f + t.forward * 0.2f);
+                    TiltHead(an, -9f);
+                    break;
+                case "pup":     // small and hopeful, both hands held out
+                    AimArm(an, false, t.up * -0.1f - t.right * 0.3f + t.forward * 0.9f, t.up * 0.3f - t.right * 0.2f + t.forward * 0.9f);
+                    AimArm(an, true, t.up * -0.1f + t.right * 0.3f + t.forward * 0.9f, t.up * 0.3f + t.right * 0.2f + t.forward * 0.9f);
+                    break;
+            }
+        }
+
+        // Turns one arm so the upper arm and forearm point the given way (directions are world
+        // space, so they follow whichever way the exhibit faces).
+        static void AimArm(Animator animator, bool right, Vector3 upperDir, Vector3 foreDir)
+        {
+            var upper = animator.GetBoneTransform(right ? HumanBodyBones.RightUpperArm : HumanBodyBones.LeftUpperArm);
+            var lower = animator.GetBoneTransform(right ? HumanBodyBones.RightLowerArm : HumanBodyBones.LeftLowerArm);
+            var hand = animator.GetBoneTransform(right ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand);
+            if (upper == null || lower == null || hand == null) return;
+            Vector3 from = lower.position - upper.position;
+            if (from.sqrMagnitude < 0.0001f || upperDir.sqrMagnitude < 0.0001f) return;
+            upper.rotation = Quaternion.FromToRotation(from, upperDir.normalized * from.magnitude) * upper.rotation;
+            from = hand.position - lower.position;
+            if (from.sqrMagnitude < 0.0001f || foreDir.sqrMagnitude < 0.0001f) return;
+            lower.rotation = Quaternion.FromToRotation(from, foreDir.normalized * from.magnitude) * lower.rotation;
+        }
+
+        static void TiltHead(Animator animator, float deg)
+        {
+            var head = animator.GetBoneTransform(HumanBodyBones.Head);
+            if (head == null) return;
+            head.rotation = Quaternion.AngleAxis(deg, animator.transform.forward) * head.rotation;
+        }
+
+        static void RelaxArm(Animator animator, HumanBodyBones upperBone, HumanBodyBones lowerBone, HumanBodyBones handBone, float side, float upperOut = 0.36f, float lowerOut = 0.16f)
+        {
+            var upper = animator.GetBoneTransform(upperBone);
+            var lower = animator.GetBoneTransform(lowerBone);
+            var hand = animator.GetBoneTransform(handBone);
+            if (upper == null || lower == null || hand == null) return;
+
+            Vector3 shoulder = upper.position;
+            Vector3 elbow = lower.position;
+            Vector3 wrist = hand.position;
+            Vector3 upperFrom = elbow - shoulder;
+            Vector3 forearmFrom = wrist - elbow;
+            if (upperFrom.sqrMagnitude < 0.0001f || forearmFrom.sqrMagnitude < 0.0001f) return;
+
+            Vector3 upperTo = (-animator.transform.up * 0.92f + animator.transform.right * side * upperOut).normalized * upperFrom.magnitude;
+            upper.rotation = Quaternion.FromToRotation(upperFrom, upperTo) * upper.rotation;
+
+            elbow = lower.position;
+            wrist = hand.position;
+            forearmFrom = wrist - elbow;
+            Vector3 forearmTo = (-animator.transform.up * 0.94f + animator.transform.forward * 0.20f + animator.transform.right * side * lowerOut).normalized * forearmFrom.magnitude;
+            lower.rotation = Quaternion.FromToRotation(forearmFrom, forearmTo) * lower.rotation;
+        }
+
         void FriendlyPose()
         {
             if (hph == null) return;
@@ -202,6 +558,15 @@ namespace MXMortem
                 if (POSE.TryGetValue(HumanTrait.MuscleName[i], out v)) hp.muscles[i] = v;
             }
             hph.SetHumanPose(ref hp);
+            // Imported final rigs keep their shoulders close to the bind-pose T or fold arms across the chest.
+            // Align the actual arm bones to a relaxed hang, with extra side clearance for Omega 030's skirt.
+            if (anim != null && anim.isHuman)
+            {
+                float upperOut = who == "teacher" ? 0.48f : 0.36f;
+                float lowerOut = who == "teacher" ? 0.26f : 0.16f;
+                RelaxArm(anim, HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, -1f, upperOut, lowerOut);
+                RelaxArm(anim, HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, 1f, upperOut, lowerOut);
+            }
             // feet flat on the pedestal, not floating
             if (meshT != null)
             {
@@ -268,6 +633,16 @@ namespace MXMortem
                 LA, -0.68f, RA, -0.68f, LF, 0.02f, RF, 0.02f, LS, 0.12f, RS, 0.12f,
                 "Left Arm Twist In-Out", -0.15f, "Right Arm Twist In-Out", 0.15f,
                 "Head Tilt Left-Right", 0.14f, "Spine Front-Back", -0.06f);
+            expressions["vellum_bow"] = P("vellum_bow", 0.08f, 0.9f,
+                LA, -0.5f, RA, -0.5f, LF, 0.18f, RF, 0.18f, LS, 0.55f, RS, 0.55f,
+                "Spine Front-Back", 0.58f, "Chest Front-Back", 0.42f, "Head Nod Down-Up", 0.78f);
+            expressions["vellum_wave"] = P("vellum_wave", 0.12f, 1f,
+                LA, -0.5f, RA, 0.9f, LF, 0.12f, RF, 0.68f, LS, 0.22f, RS, 0.12f,
+                "Right Hand Down-Up", 0.62f, "Right Hand Twist In-Out", 0.4f, "Head Tilt Left-Right", 0.12f);
+            expressions["vellum_cross"] = P("vellum_cross", 0.08f, 0.9f,
+                LA, -0.12f, RA, -0.12f, LF, 0.72f, RF, 0.72f, LS, 0.72f, RS, 0.72f,
+                "Left Arm Twist In-Out", 0.45f, "Right Arm Twist In-Out", -0.45f,
+                "Chest Front-Back", 0.12f, "Head Tilt Left-Right", -0.1f);
             expressions["lurch"] = P("lurch", 0.5f, 1.25f,
                 LA, 0.12f, RA, -0.3f, LF, 0.85f, RF, -0.28f, LS, 0.28f, RS, 0.65f,
                 "Chest Front-Back", 0.45f, "Spine Front-Back", 0.3f, "Head Nod Down-Up", -0.22f);
@@ -280,8 +655,9 @@ namespace MXMortem
                 LA, 1f, RA, 1f, LF, 0.12f, RF, 0.12f, LS, 0.22f, RS, 0.22f,
                 LH, 0.45f, RH, 0.45f, "Head Nod Down-Up", 0.42f, "Chest Front-Back", -0.18f);
             expressions["reach"] = P("reach", 0.75f, 1.35f,
-                LA, 0.42f, RA, 0.42f, LF, 1f, RF, 1f, LS, 0.04f, RS, 0.04f,
-                LH, -0.4f, RH, -0.4f, "Chest Front-Back", 0.42f, "Head Nod Down-Up", 0.3f,
+                LA, -0.62f, RA, -0.62f, LF, 1f, RF, 1f, LS, 0.12f, RS, 0.12f,
+                LH, -0.25f, RH, -0.25f, "Left Arm Twist In-Out", -0.12f, "Right Arm Twist In-Out", 0.12f,
+                "Chest Front-Back", 0.35f, "Head Nod Down-Up", 0.3f,
                 "Left Index 1 Stretched", 0.8f, "Right Index 1 Stretched", 0.8f);
             expressions["claw"] = P("claw", 1f, 1.8f,
                 LA, 0.72f, RA, 0.72f, LF, 0.75f, RF, 0.75f, LS, 0.72f, RS, 0.72f,
@@ -299,9 +675,16 @@ namespace MXMortem
                 LA, 0.78f, RA, 0.78f, LF, 0.62f, RF, 0.62f, LS, 0.7f, RS, 0.7f,
                 LH, 0.7f, RH, 0.7f, "Head Nod Down-Up", -0.85f, "Neck Nod Down-Up", -0.3f,
                 "Chest Front-Back", -0.35f, "Spine Front-Back", -0.12f);
+            // Omega's heavy hoodie distorts when both shoulders flare wide; keep the scream folded
+            // forward with elbows low so the face stays aggressive without stretching the hem.
+            expressions["kill_scream"] = P("kill_scream", 0.65f, 1.6f,
+                LA, -0.52f, RA, -0.52f, LF, 0.8f, RF, 0.8f, LS, 0.2f, RS, 0.2f,
+                LH, 0.35f, RH, 0.35f, "Left Arm Twist In-Out", -0.1f, "Right Arm Twist In-Out", 0.1f,
+                "Head Nod Down-Up", -0.85f, "Neck Nod Down-Up", -0.3f,
+                "Chest Front-Back", -0.25f, "Spine Front-Back", -0.1f);
             expressions["lunge"] = P("lunge", 0.9f, 1.6f,
-                LA, 0.35f, RA, 0.35f, LF, 1f, RF, 1f, LS, 0.08f, RS, 0.08f,
-                "Left Arm Twist In-Out", -0.45f, "Right Arm Twist In-Out", 0.45f,
+                LA, -0.5f, RA, -0.5f, LF, 1f, RF, 1f, LS, 0.16f, RS, 0.16f,
+                "Left Arm Twist In-Out", -0.2f, "Right Arm Twist In-Out", 0.2f,
                 "Chest Front-Back", 0.62f, "Spine Front-Back", 0.45f, "Head Nod Down-Up", -0.28f);
             expressions["grab"] = P("grab", 0.65f, 1.5f,
                 LA, 0.2f, RA, 0.2f, LF, 1f, RF, 1f, LS, 0.45f, RS, 0.45f,
@@ -310,8 +693,8 @@ namespace MXMortem
                 "Left Index 1 Stretched", -0.85f, "Right Index 1 Stretched", -0.85f,
                 "Chest Front-Back", 0.35f);
             expressions["point"] = P("point", 0.22f, 1f,
-                RA, 0.3f, RF, 1f, RS, 0.03f, RH, -0.25f,
-                LA, 0.75f, LF, 0.1f, LS, 0.55f, "Chest Twist Left-Right", -0.35f,
+                RA, -0.5f, RF, 1f, RS, 0.12f, RH, -0.25f,
+                LA, -0.58f, LF, 0.12f, LS, 0.5f, "Chest Twist Left-Right", -0.2f,
                 "Head Tilt Left-Right", 0.22f);
             expressions["hang"] = P("hang", 0.2f, 0.8f,
                 LA, -0.85f, RA, -0.85f, LF, -0.1f, RF, -0.1f, LS, 0.15f, RS, 0.15f,
@@ -335,11 +718,18 @@ namespace MXMortem
         public void Express(string name)
         {
             if (string.IsNullOrEmpty(name)) name = "clear";
+            if (name == "clear") { killPoseLayer = false; killMotionScale = 1f; killClip = ""; }
             InitExpressions();
             Expression e;
             if (!expressions.TryGetValue(name, out e)) return;
             if (expr != e && (name == "whip" || name == "scream" || name == "lunge" || name == "point")) exprPhase = Random.Range(0f, 6f);
             expr = e;
+        }
+        public void ExpressKill(string name, float motionScale = 1f)
+        {
+            killPoseLayer = true;
+            killMotionScale = Mathf.Clamp(motionScale, 0.35f, 1.5f);
+            Express(name);
         }
         public string ExpressName { get { return expr != null ? expr.name : ""; } }
 
@@ -363,6 +753,7 @@ namespace MXMortem
             hph.GetHumanPose(ref exprPose);
             float t = Time.time * (expr != null ? expr.speed : 1f) + exprPhase;
             float sh = expr != null ? expr.shake * exprW : 0f;
+            if (killPoseLayer) sh = Mathf.Min(sh, 0.14f); // preserve a little tremor without letting the arms thrash
             // a stepped Perlin component makes the small movements click like servos instead of breathing smoothly
             float step = (Mathf.PerlinNoise(Mathf.Floor(t * 7f) * 0.31f, exprPhase) - 0.5f) * 2f;
             for (int i = 0; i < exprMuscles.Length; i++)
@@ -373,7 +764,127 @@ namespace MXMortem
                 target = Mathf.Clamp(target + j, -1f, 1f);
                 exprMuscles[i] = Mathf.Lerp(exprMuscles[i], target, exprW);
             }
+            if (killPoseLayer)
+            {
+                ApplyKillFollowThrough(t, exprW * killMotionScale);
+                if (who == "omega") LimitOmegaKillArmSpread();
+            }
             hph.SetHumanPose(ref exprPose);
+        }
+
+        void LimitOmegaKillArmSpread()
+        {
+            // Keep the hoodie from being pulled into the armpits by extreme retargeted arm abduction.
+            LimitKillMuscle("Left Arm In-Out", -0.42f, 0.42f);
+            LimitKillMuscle("Right Arm In-Out", -0.42f, 0.42f);
+        }
+
+        void LimitKillMuscle(string name, float min, float max)
+        {
+            int i = MI(name);
+            if (i >= 0 && i < exprMuscles.Length) exprMuscles[i] = Mathf.Clamp(exprMuscles[i], min, max);
+        }
+
+        void ApplyKillFollowThrough(float t, float weight)
+        {
+            // Distinct cadence for each MX; the authored kill clip remains the main action.
+            float rate = 2.2f, phase = 0f, style = 1f, side = 1f;
+            switch (who)
+            {
+                case "omega": rate = 1.7f; phase = 0.2f; style = 1.15f; side = 1f; break;
+                case "teacher": rate = 3.2f; phase = 1.4f; style = 0.78f; side = -1f; break;
+                case "kabob": rate = 2.1f; phase = 0.8f; style = 1.05f; side = 1f; break;
+                case "exceller": rate = 2.8f; phase = 2.2f; style = 0.95f; side = -1f; break;
+                case "snicker": rate = 4f; phase = 0.35f; style = 1.2f; side = 1f; break;
+                case "x": rate = 5.4f; phase = 1f; style = 0.82f; side = -1f; break;
+                case "echo": rate = 2.35f; phase = 2.5f; style = 0.88f; side = -1f; break;
+                case "hush": rate = 1.45f; phase = 1.3f; style = 0.7f; side = 1f; break;
+                case "tick": rate = 4.8f; phase = 2.9f; style = 0.92f; side = -1f; break;
+                case "sudden": rate = 2.65f; phase = 0.1f; style = 1.15f; side = 1f; break;
+                case "aagar": rate = 3.1f; phase = 1.8f; style = 1.12f; side = -1f; break;
+            }
+            float cycle = t * rate + phase;
+            float wave = Mathf.Sin(cycle);
+            float counter = Mathf.Sin(cycle * 0.72f + 1.1f);
+            float impact = Mathf.Max(0f, Mathf.Sin(cycle * 1.65f + 0.35f));
+            bool bite = killClip.Contains("bite");
+            bool grab = killClip.Contains("grab") || killClip.Contains("pin");
+            bool strike = killClip.Contains("punch") || killClip.Contains("impale") || killClip.Contains("stab") || killClip.Contains("charge") || killClip.Contains("leap");
+            bool drop = killClip.Contains("throw") || killClip.Contains("drop") || killClip.Contains("smash");
+            bool stomp = killClip.Contains("stomp") || killClip.Contains("punt");
+            bool lift = killClip.Contains("lift") || killClip.Contains("squeeze");
+            bool glitch = killClip.Contains("glitch");
+            bool watch = killClip.Contains("watch") || killClip.Contains("glare");
+            bool lunge = killClip.Contains("roar") || killClip.Contains("scream") || killClip.Contains("laserface") || killClip.Contains("neckbreak");
+            float spine = wave * 0.065f, twist = counter * 0.06f * side;
+            float left = Mathf.Sin(cycle - 0.9f) * 0.09f;
+            float right = Mathf.Sin(cycle + 0.9f) * 0.09f;
+            float dropY = 0f;
+            if (grab) { spine += 0.42f + impact * 0.12f; dropY = -0.07f - impact * 0.035f; left += 0.18f + impact * 0.12f; right += 0.16f + impact * 0.1f; }
+            else if (bite) { spine += 0.48f + impact * 0.14f; twist += 0.1f * side; dropY = -0.08f - impact * 0.04f; left += 0.14f; right += 0.14f; }
+            else if (strike) { spine += 0.5f + impact * 0.16f; twist += impact * 0.16f * side; dropY = -0.075f - impact * 0.04f; left += 0.12f + impact * 0.12f; right += 0.12f + impact * 0.12f; }
+            else if (drop) { spine += 0.36f + impact * 0.12f; dropY = -0.12f - impact * 0.06f; left += 0.2f; right += 0.16f; }
+            else if (stomp) { spine += 0.32f + impact * 0.14f; dropY = -0.1f - impact * 0.12f; left += 0.22f + impact * 0.14f; right += 0.18f + impact * 0.1f; }
+            else if (lift) { spine += 0.26f + impact * 0.08f; dropY = -0.04f + Mathf.Abs(wave) * 0.035f; left += impact * 0.14f; right += Mathf.Max(0f, -wave) * 0.14f; }
+            else if (glitch)
+            {
+                float snap = Mathf.Sin(Mathf.Floor(cycle * 3f) * 2.17f + phase);
+                spine += 0.3f + snap * 0.1f; dropY = -0.05f; twist += snap * 0.12f * side;
+                left += snap * 0.1f; right -= snap * 0.09f;
+            }
+            else if (lunge)
+            {
+                spine += 0.38f + impact * 0.12f; dropY = -0.06f - impact * 0.035f;
+                left += 0.14f + impact * 0.08f; right += 0.14f + impact * 0.08f;
+            }
+            else if (watch) { spine = 0.3f + Mathf.Max(0f, impact) * 0.08f; twist = counter * 0.035f * side; dropY = -0.045f; left += 0.1f; right += 0.1f; }
+            float w = Mathf.Clamp(weight * style, 0f, 1.35f);
+            float pelvisShift = wave * (watch ? 0.018f : 0.04f) + counter * 0.015f;
+            exprPose.bodyPosition += transform.right * pelvisShift * w + transform.forward * spine * 0.22f * w + transform.up * (Mathf.Clamp(dropY, -0.045f, 0.025f) + Mathf.Sin(cycle * 0.5f) * 0.008f) * w;
+            // Keep the lunge in the spine/chest muscles. Rotating the whole humanoid tips its legs off the floor.
+            exprPose.bodyRotation = exprPose.bodyRotation * Quaternion.Euler(Mathf.Clamp(spine * 18f * w, -8f, 12f), twist * 70f * w, counter * 1.2f * side * w);
+            OffsetKillMuscle("Spine Front-Back", spine * w);
+            OffsetKillMuscle("Chest Front-Back", spine * 0.65f * w);
+            OffsetKillMuscle("Chest Twist Left-Right", twist * w);
+            OffsetKillMuscle("Left Upper Leg Front-Back", Mathf.Clamp(left * 0.2f, -0.06f, 0.06f) * w);
+            OffsetKillMuscle("Right Upper Leg Front-Back", Mathf.Clamp(right * 0.2f, -0.06f, 0.06f) * w);
+            float kneeFlex = (grab || bite || strike || drop || stomp || lift || watch || glitch || lunge) ? 0.06f + impact * 0.05f : 0.025f;
+            OffsetKillMuscle("Left Lower Leg Stretch", kneeFlex * w);
+            OffsetKillMuscle("Right Lower Leg Stretch", kneeFlex * w);
+            OffsetKillMuscle("Left Foot Up-Down", Mathf.Max(0f, left) * 0.5f * w);
+            OffsetKillMuscle("Right Foot Up-Down", Mathf.Max(0f, right) * 0.5f * w);
+
+            float leftArmUp = 0f, rightArmUp = 0f, leftArmFwd = 0f, rightArmFwd = 0f;
+            if (strike)
+            {
+                if (side > 0f) { rightArmFwd = 0.55f + impact * 0.35f; leftArmUp = -0.12f; leftArmFwd = -0.18f; }
+                else { leftArmFwd = 0.55f + impact * 0.35f; rightArmUp = -0.12f; rightArmFwd = -0.18f; }
+            }
+            else if (grab || bite)
+            {
+                leftArmUp = bite ? 0.12f : -0.08f; rightArmUp = leftArmUp;
+                leftArmFwd = bite ? 0.42f : 0.58f; rightArmFwd = leftArmFwd;
+            }
+            else if (lift)
+            {
+                leftArmUp = 0.38f + Mathf.Abs(wave) * 0.18f; rightArmUp = leftArmUp;
+                leftArmFwd = 0.2f; rightArmFwd = 0.2f;
+            }
+            else if (stomp || drop)
+            {
+                leftArmUp = 0.12f + impact * 0.16f; rightArmUp = leftArmUp;
+                leftArmFwd = -0.12f; rightArmFwd = -0.12f;
+            }
+            OffsetKillMuscle("Left Arm Down-Up", leftArmUp * w);
+            OffsetKillMuscle("Right Arm Down-Up", rightArmUp * w);
+            OffsetKillMuscle("Left Arm Front-Back", leftArmFwd * w);
+            OffsetKillMuscle("Right Arm Front-Back", rightArmFwd * w);
+        }
+
+        void OffsetKillMuscle(string name, float amount)
+        {
+            int i = MI(name);
+            if (i >= 0) exprMuscles[i] = Mathf.Clamp(exprMuscles[i] + amount, -1f, 1f);
         }
 
         float LowestFoot()
@@ -398,7 +909,9 @@ namespace MXMortem
                 case "tick": return "Tick";
                 case "x": return "X";
                 case "echo": return "Echo";
+                case "snicker": return "Snickee";
                 case "sudden": return "Sudden";
+                case "vellum": return "Vellum";
             }
             return null;
         }
@@ -412,7 +925,9 @@ namespace MXMortem
                 case "tick": return 3.2f;
                 case "x": return 3.6f;
                 case "echo": return 3.2f;
+                case "snicker": return 3.75f;
                 case "sudden": return 3.5f;
+                case "vellum": return 3.4f;
             }
             return def;
         }
@@ -422,26 +937,34 @@ namespace MXMortem
         {
             string nm = kind == "pup" ? "Pup" : kind == "secbot" ? "Secbot" : null;
             if (nm == null) return null;
-            var prefab = Resources.Load<GameObject>("Omega/" + nm + "_Rigged");
+            string finalPath = "Omega/FinalModels/" + nm + "_Gameplay_Static";
+            var prefab = Resources.Load<GameObject>(finalPath);
+            bool useSmooth = false;
+            bool useFinal = prefab != null;
+            if (!useFinal) prefab = Resources.Load<GameObject>("Omega/" + nm + "_Static") ?? Resources.Load<GameObject>("Omega/" + nm + "_Final_Rigged");
             if (prefab == null) return null;
             var root = new GameObject("model_" + kind).transform;
             root.SetParent(parent, false);
             root.localScale = Vector3.one * scale;
             var inst = Instantiate(prefab, root, false);
+            NormalizeImportedModel(inst);
             inst.name = kind + "_mesh";
             if (kind == "pup") inst.transform.localRotation = Quaternion.Euler(0, -90f, 0) * inst.transform.localRotation;   // the dog was modelled side-on
-            var tex = Resources.Load<Texture2D>("Omega/" + nm + "_BaseColor");
-            var lit = Shader.Find("Universal Render Pipeline/Lit");
-            if (lit == null) lit = Shader.Find("Standard");
-            var m = new Material(lit);
-            m.SetColor("_BaseColor", Color.white); m.color = Color.white;
-            if (tex != null) { m.SetTexture("_BaseMap", tex); m.mainTexture = tex; }
-            m.SetFloat("_Smoothness", kind == "secbot" ? 0.45f : 0.2f);
-            foreach (var r in inst.GetComponentsInChildren<Renderer>())
+            if (!useFinal)
             {
-                var mats = new Material[r.sharedMaterials.Length];
-                for (int i = 0; i < mats.Length; i++) mats[i] = m;
-                r.sharedMaterials = mats;
+                var tex = Resources.Load<Texture2D>(useSmooth ? "Omega/Smooth/" + nm + "_BaseColor" : "Omega/" + nm + "_Final_BaseColor");
+                var lit = Shader.Find("Universal Render Pipeline/Lit");
+                if (lit == null) lit = Shader.Find("Standard");
+                var m = new Material(lit);
+                m.SetColor("_BaseColor", Color.white); m.color = Color.white;
+                if (tex != null) { m.SetTexture("_BaseMap", tex); m.mainTexture = tex; }
+                m.SetFloat("_Smoothness", kind == "secbot" ? 0.45f : 0.2f);
+                foreach (var r in inst.GetComponentsInChildren<Renderer>())
+                {
+                    var mats = new Material[r.sharedMaterials.Length];
+                    for (int i = 0; i < mats.Length; i++) mats[i] = m;
+                    r.sharedMaterials = mats;
+                }
             }
             float height = kind == "pup" ? 1.0f : 2.4f;
             var b = MeasureBounds(inst);
@@ -452,9 +975,9 @@ namespace MXMortem
             var head = new GameObject("head").transform;
             head.SetParent(root, false);
             head.position = new Vector3(b.center.x, b.min.y + b.size.y * 0.8f, b.center.z);
-            if (kind == "secbot")
+            if (kind == "secbot" && !useFinal)
             {
-                // the sensor eye: glows cyan, and the enemy code flashes it red when the bot raises the alarm
+                // Preserve the final model's authored eye; the legacy mesh needs a generated sensor core.
                 var core = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 Destroy(core.GetComponent<Collider>());
                 core.name = "core";
@@ -466,15 +989,76 @@ namespace MXMortem
             return head;
         }
 
-        static Bounds MeasureBounds(GameObject g)
+        // The bounds the camera actually sees: SkinnedMeshRenderer.bounds follows the deformed skin,
+        // while sharedMesh.bounds stays at the bind pose.
+        public static Bounds DeformedBounds(GameObject g)
+        {
+            var b = new Bounds(g.transform.position, Vector3.zero);
+            bool any = false;
+            foreach (var r in g.GetComponentsInChildren<Renderer>(true))
+            {
+                if (!r.enabled || r.name.StartsWith("Screen")) continue;
+                if (!any) { b = r.bounds; any = true; }
+                else b.Encapsulate(r.bounds);
+            }
+            return b;
+        }
+
+        // An imported rig can carry a stray, torn skin beside the real body: one renderer spans a
+        // couple of hundred metres and paints a sheet across the level. Hide anything far larger
+        // than the smallest renderer in the same model; the real body stays untouched.
+        public static void HideTornRenderers(GameObject g, string kind)
+        {
+            var all = g.GetComponentsInChildren<Renderer>(true);
+            var rl = new List<Renderer>();
+            foreach (var r0 in all) if (!r0.name.StartsWith("Screen")) rl.Add(r0);   // a face screen is small on purpose
+            var rs = rl.ToArray();
+            if (rs.Length < 2) return;
+            var dims = new float[rs.Length];
+            for (int i = 0; i < rs.Length; i++)
+            {
+                var s = rs[i].bounds.size;
+                dims[i] = Mathf.Max(s.x, Mathf.Max(s.y, s.z));
+            }
+            var sorted = (float[])dims.Clone();
+            System.Array.Sort(sorted);
+            float body = sorted[(sorted.Length - 1) / 2];   // the small half, so one huge skin cannot raise it
+            if (body <= 0.001f) return;
+            for (int i = 0; i < rs.Length; i++)
+            {
+                if (dims[i] <= body * 6f) continue;
+                rs[i].enabled = false;
+                Debug.LogWarning("RIG " + kind + ": hid a torn skin " + rs[i].name + " (" + rs[i].bounds.size.ToString("F1") + ", body " + body.ToString("F2") + ")");
+            }
+        }
+
+public static Bounds MeasureBounds(GameObject g)
         {
             var rs = g.GetComponentsInChildren<Renderer>(true);
             var b = new Bounds(g.transform.position, Vector3.zero);
             bool any = false;
             foreach (var r in rs)
             {
-                if (r.name.StartsWith("Screen")) continue;
-                if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+                if (r.name.StartsWith("Screen") || !r.gameObject.activeInHierarchy) continue;
+if (r.name.StartsWith("Screen")) continue;
+                var smr = r as SkinnedMeshRenderer;
+                if (smr != null)
+                {
+                    var lb = smr.sharedMesh != null ? smr.sharedMesh.bounds : smr.localBounds;
+                    for (int x = -1; x <= 1; x += 2)
+                    for (int y = -1; y <= 1; y += 2)
+                    for (int z = -1; z <= 1; z += 2)
+                    {
+                        var corner = smr.transform.TransformPoint(lb.center + Vector3.Scale(lb.extents, new Vector3(x, y, z)));
+                        if (!any) { b = new Bounds(corner, Vector3.zero); any = true; }
+                        else b.Encapsulate(corner);
+                    }
+                }
+                else
+                {
+                    if (!any) { b = r.bounds; any = true; }
+                    else b.Encapsulate(r.bounds);
+                }
             }
             return b;
         }
@@ -499,14 +1083,19 @@ namespace MXMortem
             foreach (var n in new[] { "Roar", "Attack" })
                 foreach (var c in Resources.LoadAll<AnimationClip>("Omega/Anims/MX_" + n + "_" + who))
                     if (!c.name.StartsWith("__preview__")) { idx[n] = clips.Count; clips.Add(c); break; }
+            foreach (var c in Resources.LoadAll<AnimationClip>("Omega/Anims/Kill/" + who))
+            {
+                if (c.name.StartsWith("__preview__")) continue;
+                string cn = c.name; int bar = cn.LastIndexOf('|'); if (bar >= 0) cn = cn.Substring(bar + 1);
+                if (!idx.ContainsKey(cn)) { idx[cn] = clips.Count; clips.Add(c); }
+            }
             foreach (var n in MXCLIPS)
                 if (!idx.ContainsKey("MX_" + n))
                 foreach (var c in Resources.LoadAll<AnimationClip>("Omega/Anims/MX_" + n))
                     if (!c.name.StartsWith("__preview__")) { idx["MX_" + n] = clips.Count; clips.Add(c); break; }
-            if (true)   // Omega too: his old Run clip leaps with tucked legs, so he walks and sprints like the rest
+            // Omega too: his old Run clip leaps with tucked legs, so he walks and sprints like the rest
             {
                 // Quaternius Universal Animation Library (UAL1 + UAL2 in Resources/Omega/Anims): calm moves for most MXs, zombie moves for the creepy ones
-                bool creep = kind2 == "creep";
                 // creature / animatronic feel, not zombies: a heavy deliberate walk, a lunging sprint when chasing,
                 // a still idle (the head tracking and the hunch below do the rest)
                 var map = new[] { "Walk", "Walk_Loop", "Idle", "Idle_Loop", "Jog", "Sprint_Loop", "Creep", "Crouch_Fwd_Loop" };
@@ -664,6 +1253,23 @@ namespace MXMortem
             oneShotT = Mathf.Min(maxTime, p.GetAnimationClip().length / Mathf.Max(0.01f, speed) - 0.1f);
         }
 
+        public void PlayKill(string n, float speed, float dur)
+        {
+            killClip = n ?? "";
+            if (!idx.ContainsKey(n)) return;
+            cur = idx[n];
+            var p = ps[cur];
+            p.SetTime(0);
+            p.SetSpeed(speed);
+            oneShotT = Mathf.Max(0.1f, dur);
+            if (w != null && mix.IsValid())
+            {
+                float sum = 0f;
+                for (int i = 0; i < w.Length; i++) { w[i] = i == cur ? 1f : w[i] * 0.15f; sum += w[i]; }
+                for (int i = 0; i < w.Length; i++) mix.SetInputWeight(i, sum > 0f ? w[i] / sum : 0f);
+            }
+        }
+
         // called every frame by Enemy.Animate
         public void Drive(float spd, string state, float dt)
         {
@@ -741,12 +1347,27 @@ namespace MXMortem
             float dt = Time.deltaTime;
             if (oneShotT > 0f) oneShotT -= dt;
             bool wantPose = (asleep || friendly) && !scared && oneShotT <= 0f && hasRest;
-            if (wantPose != posed)
+            if (wantPose)
             {
-                posed = wantPose;
-                if (anim != null) anim.enabled = !posed;   // no animation at all while he's inactive: he doesn't move
+                if (!posed)
+                {
+                    posed = true;
+                    // These imported humanoid idle clips report retargeting warnings and
+                    // leave several custom rigs with scattered or missing-looking limbs.
+                    // Hold a relaxed pose on each rig instead of applying another skeleton's
+                    // idle frame.
+                    posedWithIdle = false;
+                    if (graph.IsValid()) graph.Stop();
+                    if (anim != null) anim.enabled = false;
+                    if (meshT != null) meshT.localPosition = meshHome;
+                }
+            }
+            else if (posed)
+            {
+                posed = false;
+                if (anim != null && !anim.enabled) anim.enabled = true;
+                if (graph.IsValid() && !graph.IsPlaying()) graph.Play();
                 if (meshT != null) meshT.localPosition = meshHome;
-                if (posed) FriendlyPose();
             }
             if (w != null && mix.IsValid())   // the graph is gone after a script reload in Play mode
             {
@@ -754,7 +1375,8 @@ namespace MXMortem
                 for (int i = 0; i < w.Length; i++) { w[i] = Mathf.MoveTowards(w[i], i == cur ? 1f : 0f, dt * 2.6f); sum += w[i]; }
                 for (int i = 0; i < w.Length; i++) mix.SetInputWeight(i, sum > 0f ? w[i] / sum : 0f);
             }
-            if (screenM != null && atlas != null) AnimateFace(dt);
+            if (screenM != null && faceAnim != null) AnimateFaceAnim(dt);
+            else if (screenM != null && atlas != null) AnimateFace(dt);
             else if (screenM != null && (red || scared))
             {
                 // no face atlas: just jitter the red screen
@@ -927,23 +1549,365 @@ namespace MXMortem
             return Random.value < 0.06f ? 56 : Pick(46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 58, 59, 60);
         }
 
+        // The FINAL 090 model is a single static mesh: the TV face is baked into its texture and
+        // there are no bones to hang a screen on. The expression atlas therefore gets its own quad
+        // over the front of the tube, sized from the head geometry itself (the art is authored
+        // Z-up, so the head is the top of the model at the lowest Z).
+        static void BuildFinalScreen(OmegaRig rig, GameObject inst)
+        {
+            var mf = inst.GetComponentInChildren<MeshFilter>(true);
+            if (mf == null || mf.sharedMesh == null || rig.atlas == null) return;
+            var vs = mf.sharedMesh.vertices;
+            Bounds mb = mf.sharedMesh.bounds;
+            // the TV box under the antenna: the top tenth to the top quarter of the model. Using a
+            // taller band would catch the shoulders and the outstretched arms (they are far wider).
+            float top = mb.min.z;
+            float bandTop = top + mb.size.z * 0.10f, bandBottom = top + mb.size.z * 0.25f;
+            float xMin = float.MaxValue, xMax = float.MinValue, yMax = float.MinValue, zMin = float.MaxValue, zMax = float.MinValue;
+            foreach (var v in vs)
+            {
+                if (v.z < bandTop || v.z > bandBottom) continue;
+                if (v.x < xMin) xMin = v.x;
+                if (v.x > xMax) xMax = v.x;
+                if (v.y > yMax) yMax = v.y;
+                if (v.z < zMin) zMin = v.z;
+                if (v.z > zMax) zMax = v.z;
+            }
+            if (xMax <= xMin || zMax <= zMin) return;
+            var quad = new GameObject("Screen_Expression_Panel", typeof(MeshFilter), typeof(MeshRenderer));
+            quad.GetComponent<MeshFilter>().sharedMesh = CurvedScreenMesh();
+            quad.transform.SetParent(mf.transform, false);
+            // the art faces mesh +Y, so the panel sits just proud of the tube face and looks out of it
+            quad.transform.localPosition = new Vector3((xMin + xMax) * 0.5f, yMax + mb.size.y * 0.004f, (zMin + zMax) * 0.5f);
+            quad.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+            quad.transform.localScale = new Vector3((xMax - xMin) * 0.62f, (zMax - zMin) * 0.56f, 1f);
+            var sh = Shader.Find("Universal Render Pipeline/Unlit");
+            if (sh == null) sh = Shader.Find("Unlit/Texture");
+            var m = new Material(sh);
+            m.name = "Omega090_Expression_Screen";
+            m.SetTexture("_BaseMap", rig.atlas);
+            m.mainTexture = rig.atlas;
+            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", Color.white);
+            if (m.HasProperty("_Cull")) m.SetInt("_Cull", 0);   // a tube face reads from both sides
+            var r = quad.GetComponent<Renderer>();
+            r.sharedMaterial = m;
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            rig.screenR = r;
+            rig.screenM = m;
+            rig.face = -1;      // make the first SetFace write the atlas window
+            rig.SetFace(2);     // start on the relaxed smile; the animation takes over from there
+
+            // The TV casing is repainted purple/black with magenta, red and cyan glitch blocks in the
+            // texture itself; the tube face stays as it was, because the panel covers it.
+            var headTex = Resources.Load<Texture2D>("Omega/Omega090_TVHead_BaseColor");
+            if (headTex != null)
+                foreach (var rend in inst.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (rend == rig.screenR) continue;
+                    var mat = rend.material;
+                    // the glTF importer's shader graph names its slot "baseColorTexture", so match by name
+                    foreach (var prop in mat.GetTexturePropertyNames())
+                        if (prop.IndexOf("basemap", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            prop.IndexOf("maintex", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            prop.IndexOf("basecolor", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                            mat.SetTexture(prop, headTex);
+                }
+        }
+
+        // ---------------------------------------------------------------- Omega 090's animated TV face
+        // Every frame of Adhi's three 09'** sheets (expressions, faces, mouth animation), cut into one atlas
+        // (Resources/Omega/omega090_face_atlas_anim.png, 17 x 20 cells, 339 faces) and played as flipbooks.
+        public Texture2D faceAnim;
+        public int FaceCell { get { return faCell; } }
+        public Renderer ScreenRenderer { get { return screenR; } }
+        public string FaceState { get { return faLast; } }
+        const int FA_COLS = 17, FA_ROWS = 20;
+        static int[] R(int a, int b) { var r = new int[b - a + 1]; for (int i = 0; i < r.Length; i++) r[i] = a + i; return r; }
+        static int[] Cat(params int[][] p) { var l = new List<int>(); foreach (var x in p) l.AddRange(x); return l.ToArray(); }
+        // updated 090 sheet: six faces per mood, plus extras (6 box eyes, 7 tilted, 14 teeth grin, 15 static)
+        static readonly int[] FA_HAPPY = R(0, 5), FA_SAD = R(8, 13), FA_ANGRY = R(16, 21), FA_ANGRY_RED = { 21, 22, 23 },
+            FA_SCARED = R(24, 29), FA_CONFUSED = R(32, 37), FA_SURPRISED = R(40, 47), FA_EXCITED = R(48, 53), FA_PLAYFUL = Cat(R(56, 61), new[] { 7 }),
+            FA_NEUTRAL = Cat(R(64, 69), new[] { 6 }), FA_CREEPY = Cat(R(72, 77), new[] { 14 }), FA_GLITCH = Cat(R(80, 85), new[] { 15 }), FA_TRANSFORMED = R(88, 93),
+            F_NORMAL = R(96, 111), F_CALM = R(112, 127), F_PLAYFUL = R(128, 143), F_EXCITED = R(144, 151), F_LAUGH = R(152, 159),
+            F_CONFUSED = R(160, 167), F_WINK = R(168, 175), F_SCARED = R(176, 183), F_SHOCKED = R(184, 191), F_ANGRY = R(192, 199),
+            F_SAD = R(200, 207), F_EVIL = R(208, 215), F_EVILGLITCH = R(216, 223), F_STATIC = R(224, 228),
+            M_SLIDE = R(239, 248), M_CLOSE = R(249, 257), M_OPEN = R(258, 267), M_SMILE = R(268, 275),
+            M_HORROR = Cat(R(276, 286), R(293, 303)), M_CLOSEUP = R(287, 292), M_TALK = R(304, 314), M_LAUGH = R(315, 321),
+            M_GLITCH = R(322, 333), M_EXTRA = R(334, 338);
+        readonly List<int> fq = new List<int>();
+        readonly List<float> fd = new List<float>();
+        float fqT, faBlinkT = 2.5f, faMoodT = 4f, faGlitchT = 9f;
+        string faLast = "";
+        int faCell = -1;
+
+        void FaQ(int[] cells, float fps, bool pingpong = false, float holdLast = 0f, int times = 1)
+        {
+            for (int k = 0; k < times; k++)
+            {
+                for (int i = 0; i < cells.Length; i++) { fq.Add(cells[i]); fd.Add(1f / fps); }
+                if (pingpong) for (int i = cells.Length - 2; i > 0; i--) { fq.Add(cells[i]); fd.Add(1f / fps); }
+            }
+            if (holdLast > 0f && fq.Count > 0) fd[fd.Count - 1] += holdLast;
+        }
+        void FaHold(int cell, float t) { fq.Add(cell); fd.Add(t); }
+        int[] Rev(int[] a) { var r = (int[])a.Clone(); System.Array.Reverse(r); return r; }
+        int Any(int[] a) { return a[Random.Range(0, a.Length)]; }
+
+        void AnimateFaceAnim(float dt)
+        {
+            // what he is doing right now decides which film plays
+            string st = scared ? "kill" : stunned ? "stunned" : asleep ? "sleep" : (red || mode == "chase") ? "hunt"
+                      : talkT > 0f ? "talk" : friendly ? "display" : mode == "search" ? "search" : "idle";
+            if (talkT > 0f) talkT -= dt;
+            if (st != faLast)
+            {
+                // transitions are the good part: the slow grin-into-fangs when he spots you, and back again
+                fq.Clear(); fd.Clear(); fqT = 0f;
+                if (st == "hunt" && faLast != "kill") FaQ(M_HORROR, 24f, false, 0.25f);
+                else if (faLast == "hunt" && st != "kill") FaQ(Rev(M_HORROR), 34f);
+                else if (st == "kill") FaQ(M_CLOSEUP, 30f);
+                else if (st == "stunned") FaQ(F_STATIC, 20f);
+                faLast = st;
+            }
+            fqT -= dt;
+            if (fqT > 0f) return;
+            if (fq.Count == 0)
+            {
+                switch (st)
+                {
+                    case "kill":   // flickering horror: transformed, red-eyed, glitching close-ups
+                        { float r = Random.value; if (r < 0.4f) FaQ(FA_TRANSFORMED, 22f); else if (r < 0.7f) FaQ(F_EVIL, 20f); else if (r < 0.85f) FaQ(M_CLOSEUP, 24f, true); else FaQ(F_EVILGLITCH, 26f); }
+                        break;
+                    case "stunned":
+                        { float r = Random.value; FaQ(r < 0.35f ? FA_GLITCH : r < 0.55f ? FA_SCARED : r < 0.8f ? M_GLITCH : F_STATIC, 16f); }
+                        break;
+                    case "sleep":
+                        FaQ(F_CALM, 3f, true);
+                        break;
+                    case "hunt":   // the evil grin, red eyes now and then, a glitch flicker
+                        {
+                            float r = Random.value;
+                            if (r < 0.3f) FaQ(F_EVIL, 9f, true);
+                            else if (r < 0.55f) FaQ(Cat(FA_ANGRY, FA_ANGRY_RED), 8f, true);
+                            else if (r < 0.85f) FaQ(FA_TRANSFORMED, 10f, true);
+                            else FaQ(F_EVILGLITCH, 18f);
+                        }
+                        break;
+                    case "talk":
+                        FaQ(M_TALK, 14f, true);
+                        break;
+                    case "display":
+                        { float r = Random.value; if (r < 0.6f) FaQ(F_NORMAL, 5f, true, 1.5f); else if (r < 0.8f) { FaQ(M_SMILE, 14f, false, 1.2f); FaQ(Rev(M_SMILE), 14f); } else FaQ(F_WINK, 10f, false, 0.6f); }
+                        break;
+                    case "search":
+                        { float r = Random.value; if (r < 0.35f) FaQ(F_CONFUSED, 7f, true, 0.4f); else if (r < 0.75f) FaQ(FA_CONFUSED, 7f, true, 0.5f); else if (r < 0.88f) FaQ(FA_CREEPY, 6f, true, 0.5f); else FaQ(F_SHOCKED, 12f, false, 0.4f); }
+                        break;
+                    default:   // idle / patrol: a calm face that breathes, blinks, and swings into moods
+                        {
+                            faMoodT -= 1f; faGlitchT -= 1f;
+                            if (faGlitchT <= 0f) { faGlitchT = Random.Range(7f, 14f); var gl = new[] { M_GLITCH, FA_GLITCH, F_STATIC }; FaQ(gl[Random.Range(0, gl.Length)], 22f); break; }
+                            if (faMoodT <= 0f)
+                            {
+                                faMoodT = Random.Range(3f, 7f);
+                                float q = Random.value;
+                                if (q < 0.22f) FaQ(FA_CREEPY, 4f, true, 1.2f);                                          // the unsettling stare
+                                else if (q < 0.3f) FaQ(FA_PLAYFUL, 8f, true, 0.6f);
+                                else if (q < 0.36f) FaQ(FA_EXCITED, 8f, true, 0.5f);
+                                else if (q < 0.45f) { FaQ(M_SMILE, 12f, false, 1.4f); FaQ(Rev(M_SMILE), 12f); }        // a slow smile
+                                else if (q < 0.57f) FaQ(F_PLAYFUL, 9f, true, 0.5f);
+                                else if (q < 0.67f) FaQ(M_LAUGH, 12f, true, 0f, 2);
+                                else if (q < 0.75f) FaQ(F_WINK, 10f, false, 0.6f);
+                                else if (q < 0.85f) FaQ(FA_HAPPY, 8f, true, 0.6f);
+                                else if (q < 0.93f) { FaQ(M_SLIDE, 16f); FaQ(M_CLOSE, 16f); }                           // mouth sweeps across the screen
+                                else FaQ(Random.value < 0.5f ? F_SAD : FA_SAD, 5f, true, 0.8f);
+                                break;
+                            }
+                            faBlinkT -= 1f;
+                            if (faBlinkT <= 0f) { faBlinkT = Random.Range(2f, 5f); FaHold(114, 0.09f); FaHold(116, 0.07f); }
+                            FaQ(Random.value < 0.5f ? F_NORMAL : FA_NEUTRAL, 6f, true, Random.Range(0.6f, 1.6f));
+                        }
+                        break;
+                }
+            }
+            int c = fq[0]; float d = fd[0]; fq.RemoveAt(0); fd.RemoveAt(0);
+            fqT = d;
+            SetCell(c);
+        }
+
+        void SetCell(int c)
+        {
+            if (c == faCell || screenM == null) return;
+            faCell = c;
+            const float inset = 0.0015f;
+            var tiling = new Vector2(1f / FA_COLS - inset * 2f, 1f / FA_ROWS - inset * 2f);
+            var off = new Vector2((c % FA_COLS) / (float)FA_COLS + inset, 1f - (c / FA_COLS + 1) / (float)FA_ROWS + inset);
+            screenM.SetTexture("_BaseMap", faceAnim);
+            screenM.SetTexture("_EmissionMap", faceAnim);
+            screenM.SetTextureScale("_BaseMap", tiling); screenM.SetTextureOffset("_BaseMap", off);
+            screenM.SetTextureScale("_EmissionMap", tiling); screenM.SetTextureOffset("_EmissionMap", off);
+        }
+
+        // The re-rigged FINAL 090 carries a "ScreenAnchor_a<aspect>" marker on its head bone, at the front of the TV.
+        // The face panel hangs there, so it turns and bobs with his head.
+        // a 1x1 panel facing -Z like Unity's Quad, its edges curved back by 1 unit (scaled by localScale.z)
+        static Mesh curvedScreen;
+        static Mesh CurvedScreenMesh()
+        {
+            if (curvedScreen != null) return curvedScreen;
+            const int nx = 16, ny = 12;
+            var v = new Vector3[(nx + 1) * (ny + 1)]; var uv = new Vector2[v.Length]; var tri = new int[nx * ny * 6];
+            for (int j = 0, k = 0; j <= ny; j++)
+                for (int i = 0; i <= nx; i++, k++)
+                {
+                    float u = i / (float)nx, w = j / (float)ny, x = u * 2f - 1f, y = w * 2f - 1f;
+                    v[k] = new Vector3(u - 0.5f, w - 0.5f, 0.5f * (x * x + y * y));
+                    uv[k] = new Vector2(u, w);
+                }
+            for (int j = 0, t = 0; j < ny; j++)
+                for (int i = 0; i < nx; i++)
+                {
+                    int a = j * (nx + 1) + i;
+                    tri[t++] = a; tri[t++] = a + nx + 1; tri[t++] = a + 1;
+                    tri[t++] = a + 1; tri[t++] = a + nx + 1; tri[t++] = a + nx + 2;
+                }
+            curvedScreen = new Mesh { name = "CurvedScreen", vertices = v, uv = uv, triangles = tri };
+            curvedScreen.RecalculateNormals(); curvedScreen.RecalculateBounds();
+            return curvedScreen;
+        }
+
+        static void BuildAnchorScreen(OmegaRig rig, GameObject inst, Transform root, float worldHeight)
+        {
+            // preferred: the TV's own front glass, cut out of the model as "Screen_TV" with the face mapped across it,
+            // so the face IS the screen (exact shape, curve and corners), not a panel stuck on in front
+            foreach (var sr in inst.GetComponentsInChildren<Renderer>(true))
+            {
+                if (!sr.name.StartsWith("Screen_TV")) continue;
+                var lit = Shader.Find("Universal Render Pipeline/Lit");
+                var gm = new Material(lit != null ? lit : Shader.Find("Standard")) { name = "Omega090_TV_Glass" };
+                var ft = rig.faceAnim != null ? rig.faceAnim : rig.atlas;
+                gm.SetTexture("_BaseMap", ft); gm.mainTexture = ft;
+                gm.SetColor("_BaseColor", new Color(0.18f, 0.18f, 0.2f));   // dark glass where the face isn't lit
+                gm.SetFloat("_Smoothness", 0.88f); gm.SetFloat("_Glossiness", 0.88f); gm.SetFloat("_Metallic", 0f);
+                gm.EnableKeyword("_EMISSION");
+                gm.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+                gm.SetTexture("_EmissionMap", ft); gm.SetColor("_EmissionColor", Color.white * 1.35f);
+                if (gm.HasProperty("_Cull")) gm.SetFloat("_Cull", 0f);
+                sr.sharedMaterials = new[] { gm };
+                sr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                rig.screenR = sr; rig.screenM = gm; rig.face = -1;
+                Debug.Log("RIG omega screen: the face plays on the TV glass itself (" + sr.name + ")");
+                return;
+            }
+            Transform anchor = null;
+            foreach (var t in inst.GetComponentsInChildren<Transform>(true)) if (t.name.StartsWith("ScreenAnchor")) { anchor = t; break; }
+            if (anchor == null) { Debug.LogWarning("RIG omega: no ScreenAnchor on the rigged model"); return; }
+            // exported free-standing at the TV's front (bone-parented markers don't survive FBX); the model is still in
+            // its bind pose here, so hang it on the head bone now and it will turn with his head from then on
+            if (rig.head != null) anchor.SetParent(rig.head, true);
+            // the marker's name carries the screen's shape: _a<width/height> and _w<width as a fraction of his height>
+            // (an FBX empty's scale doesn't survive the trip from Blender reliably, so the size is never read from it)
+            float aspect = 1.6f, wFrac = 0.15f;
+            foreach (var part in anchor.name.Split('_'))
+            {
+                if (part.Length > 1 && part[0] == 'a') float.TryParse(part.Substring(1), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out aspect);
+                if (part.Length > 1 && part[0] == 'w') float.TryParse(part.Substring(1), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out wFrac);
+            }
+            var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            quad.name = "Screen_Expression_Panel";
+            Object.Destroy(quad.GetComponent<Collider>());
+            quad.transform.SetParent(anchor, false);
+            float wWorld = wFrac * worldHeight;
+            quad.transform.rotation = Quaternion.LookRotation(-root.forward, root.up);
+            var ps = anchor.lossyScale;
+            // world size wanted / the anchor's own world scale (whatever the FBX import gave it)
+            quad.transform.localScale = Vector3.one;
+            var q = quad.transform.lossyScale;
+            quad.transform.localScale = new Vector3(wWorld / Mathf.Max(1e-5f, Mathf.Abs(q.x)), wWorld / aspect / Mathf.Max(1e-5f, Mathf.Abs(q.y)), 1f);
+            Debug.Log("RIG omega screen: " + anchor.name + " width " + wWorld.ToString("0.00") + " m  anchor(local to root)=" + root.InverseTransformPoint(anchor.position).ToString("F2") + " height=" + worldHeight.ToString("0.00") + " headBone=" + (rig.head != null ? root.InverseTransformPoint(rig.head.position).ToString("F2") : "none"));
+            quad.transform.position = anchor.position + root.forward * 0.004f * wWorld;
+            // the TV glass bows out ~4 mm (model scale) at its middle: bend the panel the same way so its edges sit on the glass
+            var qs = quad.transform.localScale; float bow = 0.006f / 1.054f * worldHeight;
+            quad.transform.localScale = new Vector3(qs.x, qs.y, bow / Mathf.Max(1e-5f, Mathf.Abs(q.z)));
+            var sh = Shader.Find("Universal Render Pipeline/Unlit");
+            if (sh == null) sh = Shader.Find("Unlit/Texture");
+            var m = new Material(sh);
+            m.name = "Omega090_Expression_Screen";
+            var tex = rig.faceAnim != null ? rig.faceAnim : rig.atlas;
+            m.SetTexture("_BaseMap", tex); m.mainTexture = tex;
+            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", Color.white);
+            if (m.HasProperty("_Cull")) m.SetInt("_Cull", 0);
+            var r = quad.GetComponent<Renderer>();
+            r.sharedMaterial = m;
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            rig.screenR = r; rig.screenM = m;
+            rig.face = -1;
+        }
+
         void SetFace(int f)
         {
             if (f == face) return;
             face = f;
             const float inset = 0.002f;
-            const int COLS = 8, ROWS = 9;
+            bool omegaGrid = atlas != null && atlas.name == "omega_face_expression_grid";
+            bool useScareAtlas = omegaGrid && scared && f >= 64 && scareAtlas != null;
+            Texture2D activeAtlas = useScareAtlas ? scareAtlas : atlas;
+            if (useScareAtlas) f = (f - 64) % 4;
+            else if (omegaGrid) f = MapOmegaGridFace(f);
+            int COLS = omegaGrid ? 4 : 8, ROWS = useScareAtlas ? 1 : omegaGrid ? 4 : 9;
             var tiling = new Vector2(1f / COLS - inset * 2f, 1f / ROWS - inset * 2f);
             var off = new Vector2((f % COLS) / (float)COLS + inset, 1f - (f / COLS + 1) / (float)ROWS + inset);
+            screenM.SetTexture("_BaseMap", activeAtlas);
+            screenM.SetTexture("_EmissionMap", activeAtlas);
             screenM.SetTextureScale("_BaseMap", tiling);
             screenM.SetTextureOffset("_BaseMap", off);
+            screenM.SetTextureScale("_EmissionMap", tiling);
+            screenM.SetTextureOffset("_EmissionMap", off);
+        }
+
+        static int MapOmegaGridFace(int f)
+        {
+            if (f >= 64) return (f & 1) == 0 ? 14 : 15; // corrupted grin / open fanged mouth
+            if (f >= 46 && f <= 63) return (f & 1) == 0 ? 2 : 3; // eye direction and glance variations
+            if (f >= 16 && f <= 19) return (f & 1) == 0 ? 14 : 15;
+            switch (f)
+            {
+                case 6: case 31: return 6;      // talking / open smile
+                case 7: case 43: return 3;      // wink / playful glance
+                case 8: case 29: case 30: return 4; // happy
+                case 10: case 34: return 8;     // sad
+                case 11: case 35: case 41: case 42: return 9; // crying
+                case 12: case 13: case 26: case 27: return 11; // angry
+                case 15: case 20: case 21: case 22: case 28: case 38: return 12; // startled / glitch
+                case 17: case 19: case 36: return 15; // sharp-toothed scare
+                case 32: return 5;              // laughing
+                case 33: case 39: case 40: return 10; // uncertain
+                case 37: return 1;              // blink
+                default: return 2;              // relaxed smile
+            }
+        }
+
+        System.Collections.IEnumerator FitModelAfterPose()
+        {
+            yield return new WaitForEndOfFrame();
+            yield return new WaitForEndOfFrame();
+            if (meshT == null) yield break;
+
+            // Build() sets the authored height from the imported bind-pose bounds. Do not
+            // rescale from animated renderer bounds here: a first-frame pose can stretch
+            // hats, clothing, and skin bounds, which used to shrink or distort the whole MX.
+            float low = LowestFoot();
+            if (low == float.MaxValue) low = MeasureBounds(meshT.gameObject).min.y;
+            if (low != float.MaxValue)
+                meshT.position += Vector3.up * (transform.position.y + footY - low);
+            meshHome = meshT.localPosition;
         }
 
         void LateUpdate()
         {
+
             ApplyExpression();   // act with the whole body first; head/jaw/recoil layer on top below
             // looks around when searching for you
-            float target = mode == "search" ? Mathf.Sin(Time.time * 2f) * 50f : 0f;
+            float target = mode == "search" ? Mathf.Sin(Time.time * 2f) * (isOmega ? 30f : 50f) : 0f;   // 090's TV head has cables down his chest: smaller turns
             headYaw = Mathf.Lerp(headYaw, target, Time.deltaTime * 4f);
             if (head != null && graph.IsValid() && Mathf.Abs(headYaw) > 0.1f) head.rotation = Quaternion.AngleAxis(headYaw, transform.up) * head.rotation;
             DampHips();
@@ -956,13 +1920,14 @@ namespace MXMortem
                 jaw.localRotation = jawRest;
                 if (jawOpen > 0.001f) jaw.rotation = Quaternion.AngleAxis(32f * jawOpen + (scared ? Mathf.Sin(Time.time * 40f) * 2.5f : 0f), transform.right) * jaw.rotation;
             }
-            // reach out for the player: bend the right arm, on top of the run animation, so the hand points at you
-            reachW = Mathf.MoveTowards(reachW, reaching && !posed ? 1f : 0f, Time.deltaTime * 3f);
-            if (reachW > 0.01f && anim != null && anim.isHuman && anim.enabled)
+            // Reach with the arm or arms assigned by this MX kill beat.
+            reachW = Mathf.MoveTowards(reachW, reaching && !posed ? 1f : 0f, Time.deltaTime * 4f);
+            reachLeftW = Mathf.MoveTowards(reachLeftW, reachingLeft && !posed ? 1f : 0f, Time.deltaTime * 4f);
+            if (anim != null && anim.isHuman && anim.enabled)
             {
-                float grab = 0.92f + 0.08f * Mathf.Sin(Time.time * 9f);   // the fingers twitch as he grabs
-                AimBone(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, reachW * 0.95f);
-                AimBone(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, reachW * grab);
+                float grab = 0.96f + 0.04f * Mathf.Sin(Time.time * 9f);
+                if (reachW > 0.01f) AimArm(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, reachTarget, reachW * grab);
+                if (reachLeftW > 0.01f) AimArm(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, reachTargetLeft, reachLeftW * grab);
             }
             Animatronic();
             // punches you land in the death fight snap its head and chest back (x = pitch back, y = turn, degrees)
@@ -974,6 +1939,9 @@ namespace MXMortem
                 if (nk != null) nk.rotation = Quaternion.AngleAxis(hitRecoil.x * 0.35f, back) * Quaternion.AngleAxis(hitRecoil.y * 0.35f, up) * nk.rotation;
                 if (hd != null) hd.rotation = Quaternion.AngleAxis(hitRecoil.x * 0.4f, back) * Quaternion.AngleAxis(hitRecoil.y * 0.45f, up) * Quaternion.AngleAxis(hitRecoil.z, transform.forward) * hd.rotation;
             }
+            // Apply the inactive pose after Unity's Animator/PlayableGraph evaluation. Applying it in
+            // Update lets the newly imported rig's bind-pose animation overwrite it later that frame.
+            if (posed && hasRest && !posedWithIdle) FriendlyPose();
         }
 
         // ANIMATRONIC: the body doesn't move smoothly - it holds a pose, then snaps to the next one, like old servos
@@ -1047,10 +2015,10 @@ namespace MXMortem
         }
 
         // the head (and neck) turn to follow you when you're near, on top of whatever walk or idle is playing.
-        // The creepy ones (Tick, Sudden, Hush) also jolt their heads now and then.
+        // The head and neck follow the player with a damped spring.
         public float headSmooth = 0.3f;
         float lookYawV, lookPitchV, snapT; bool snapDone;
-        float lookW, lookYaw, lookPitch, twitchT = 2f, twitchYaw, twitchPitch, twitchRoll;
+        float lookW, lookYaw, lookPitch;
         Transform neckB; bool neckLooked;
         void TrackPlayer()
         {
@@ -1068,7 +2036,7 @@ namespace MXMortem
                 {
                     float near = Mathf.InverseLerp(16f, 6f, dist);
                     wantW = mode == "chase" ? 1f : Mathf.Lerp(0.35f, 0.9f, near);
-                    yaw = Mathf.Clamp(y, -50f, 50f);
+                    yaw = Mathf.Clamp(y, isOmega ? -30f : -50f, isOmega ? 30f : 50f);
                     pitch = Mathf.Clamp(-Mathf.Atan2(d.y, new Vector2(d.x, d.z).magnitude) * Mathf.Rad2Deg, -20f, 25f);
                 }
             }
@@ -1080,34 +2048,67 @@ namespace MXMortem
             lookW = Mathf.MoveTowards(lookW, wantW * 0.8f, dt * (snapT > 0f ? 6f : 1.2f));
             lookYaw = Mathf.SmoothDamp(lookYaw, yaw, ref lookYawV, smooth);
             lookPitch = Mathf.SmoothDamp(lookPitch, pitch, ref lookPitchV, smooth);
-            // twitches
-            if (false)
-            {
-                twitchT -= dt;
-                if (twitchT < 0f)
-                {
-                    twitchT = Random.Range(0.8f, 3.5f);
-                    twitchYaw = Random.Range(-18f, 18f); twitchPitch = Random.Range(-10f, 12f); twitchRoll = Random.Range(-28f, 28f);
-                }
-                float k = Mathf.Clamp01(dt * 7f);
-                twitchYaw = Mathf.Lerp(twitchYaw, 0f, k); twitchPitch = Mathf.Lerp(twitchPitch, 0f, k); twitchRoll = Mathf.Lerp(twitchRoll, 0f, k);
-            }
-            else { twitchYaw = twitchPitch = twitchRoll = 0f; }
-            float ty = lookYaw * lookW + twitchYaw, tp = lookPitch * lookW + twitchPitch;
-            if (Mathf.Abs(ty) + Mathf.Abs(tp) + Mathf.Abs(twitchRoll) < 0.05f) return;
+            float ty = lookYaw * lookW, tp = lookPitch * lookW;
+            if (Mathf.Abs(ty) + Mathf.Abs(tp) < 0.05f) return;
             var q = Quaternion.AngleAxis(ty, transform.up) * Quaternion.AngleAxis(tp, transform.right);
-            var qr = Quaternion.AngleAxis(twitchRoll, transform.forward);
             if (neckB != null && neckB != head) neckB.rotation = Quaternion.Slerp(Quaternion.identity, q, 0.4f) * neckB.rotation;
-            head.rotation = qr * Quaternion.Slerp(Quaternion.identity, q, neckB != null ? 0.6f : 1f) * head.rotation;
+            head.rotation = Quaternion.Slerp(Quaternion.identity, q, neckB != null ? 0.6f : 1f) * head.rotation;
         }
 
-        void AimBone(HumanBodyBones a, HumanBodyBones b, float w)
+        void AimArm(HumanBodyBones upperBone, HumanBodyBones lowerBone, HumanBodyBones handBone, Vector3 target, float weight)
         {
-            var ta = anim.GetBoneTransform(a); var tb = anim.GetBoneTransform(b);
-            if (ta == null || tb == null) return;
-            Vector3 cur = tb.position - ta.position, want = reachTarget - ta.position;
-            if (cur.sqrMagnitude < 1e-6f || want.sqrMagnitude < 1e-6f) return;
-            ta.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(cur, want), w) * ta.rotation;
+            var upper = anim.GetBoneTransform(upperBone);
+            var lower = anim.GetBoneTransform(lowerBone);
+            var hand = anim.GetBoneTransform(handBone);
+            if (upper == null || lower == null || hand == null) return;
+
+            Vector3 shoulder = upper.position;
+            Vector3 elbow = lower.position;
+            Vector3 wrist = hand.position;
+            float upperLength = Vector3.Distance(shoulder, elbow);
+            float lowerLength = Vector3.Distance(elbow, wrist);
+            Vector3 toTarget = target - shoulder;
+            float rawDistance = toTarget.magnitude;
+            if (upperLength < 0.001f || lowerLength < 0.001f || rawDistance < 0.001f) return;
+
+            Vector3 direction = toTarget / rawDistance;
+            float distance = Mathf.Clamp(rawDistance, Mathf.Abs(upperLength - lowerLength) + 0.005f, upperLength + lowerLength - 0.005f);
+            Vector3 bend = elbow - shoulder;
+            bend = Vector3.ProjectOnPlane(bend, direction);
+            if (bend.sqrMagnitude < 0.0001f) bend = Vector3.ProjectOnPlane(transform.right, direction);
+            if (bend.sqrMagnitude < 0.0001f) bend = Vector3.ProjectOnPlane(transform.up, direction);
+            bend.Normalize();
+
+            float along = (upperLength * upperLength - lowerLength * lowerLength + distance * distance) / (2f * distance);
+            float height = Mathf.Sqrt(Mathf.Max(0f, upperLength * upperLength - along * along));
+            Vector3 desiredElbow = shoulder + direction * along + bend * height;
+            Vector3 upperFrom = lower.position - upper.position;
+            Vector3 upperTo = desiredElbow - shoulder;
+            if (upperFrom.sqrMagnitude > 0.0001f && upperTo.sqrMagnitude > 0.0001f)
+                upper.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(upperFrom, upperTo), Mathf.Clamp01(weight)) * upper.rotation;
+
+            Vector3 lowerFrom = hand.position - lower.position;
+            Vector3 lowerTo = target - lower.position;
+            if (lowerFrom.sqrMagnitude > 0.0001f && lowerTo.sqrMagnitude > 0.0001f)
+                lower.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(lowerFrom, lowerTo), Mathf.Clamp01(weight)) * lower.rotation;
+        }
+    }
+
+    // Imported humanoid FBXs can evaluate their bind pose once on the first frame even
+    // after their Animator is disabled. Re-apply the statue pose after that evaluation.
+    public sealed class MXInactivePoseSettle : MonoBehaviour
+    {
+        public string kind = "";
+        Animator animator;
+        int frames = 3;
+        bool applied;
+
+        void Awake() { animator = GetComponent<Animator>(); }
+
+        void LateUpdate()
+        {
+            if (!applied && animator != null) { OmegaRig.SetInactivePose(animator, kind); applied = true; }
+            if (--frames <= 0) Destroy(this);
         }
     }
 }

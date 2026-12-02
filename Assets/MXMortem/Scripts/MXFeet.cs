@@ -13,7 +13,7 @@ namespace MXMortem
     {
         public OmegaRig rig;
         public string who = "";
-        public MXProfile prof;
+        [System.NonSerialized] public MXProfile prof;
         float seed;
         Animator anim;
         Transform root, lThigh, lKnee, lFoot, rThigh, rKnee, rFoot, chest, model;

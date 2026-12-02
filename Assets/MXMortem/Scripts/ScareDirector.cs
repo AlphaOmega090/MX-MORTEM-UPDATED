@@ -227,6 +227,7 @@ namespace MXMortem
             // early while dead, so it has to be applied here (this also fixes the existing fight).
             if (sHitStop > 0f) { sHitStop -= Time.unscaledDeltaTime; Time.timeScale = Mathf.Clamp(sHitStop / 0.08f, 0.06f, 1f); }
             else Time.timeScale = 1f;
+            if (killActive) { TickKill(t); return; }
             if (sIntro)
             {
                 if (mimicMode) TickMimic(t);

@@ -60,14 +60,14 @@ namespace MXMortem
             QualitySettings.globalTextureMipmapLimit = gfxQuality == 0 ? 1 : 0;   // half-size textures on Low
             QualitySettings.lodBias = gfxQuality == 0 ? 0.6f : gfxQuality == 1 ? 1f : 1.5f;
             // point/spot light shadows are the most expensive thing in the factory: off on Low, only the closest on Medium
-            foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None))
+            foreach (var l in FindObjectsByType<Light>())
             {
                 if (l.type == LightType.Directional) continue;
                 if (gfxQuality == 0) l.shadows = LightShadows.None;
                 else if (gfxQuality == 1 && l.shadows == LightShadows.Soft) l.shadows = LightShadows.Hard;
             }
             // post effects (film grain, bloom, etc.)
-            foreach (var cam in FindObjectsByType<Camera>(FindObjectsSortMode.None))
+            foreach (var cam in FindObjectsByType<Camera>())
             {
                 var cd = cam.GetUniversalAdditionalCameraData();
                 if (cd != null) cd.renderPostProcessing = gfxQuality >= 1;

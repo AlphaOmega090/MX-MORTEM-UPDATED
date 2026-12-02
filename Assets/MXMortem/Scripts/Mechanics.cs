@@ -22,7 +22,7 @@ namespace MXMortem
     public partial class Game
     {
         public readonly List<HookPt> hookPts = new List<HookPt>();
-        public HookPt aimHook;
+        [System.NonSerialized] public HookPt aimHook;
         readonly List<RectInt> sludge = new List<RectInt>();
         readonly List<KeyValuePair<GameObject, string>> flagPlatforms = new List<KeyValuePair<GameObject, string>>();
         readonly List<Transform> sludgeSurf = new List<Transform>();
@@ -52,7 +52,6 @@ namespace MXMortem
             Sfx.Play(genBtns[i] ? "tone2" : "buzz", 0.5f, genBtns[i] ? 1.2f : 1f);
         }
         public float crankA, crankSpinV;
-        bool eUsed;                    // an E press already used this frame (tape station)
         float heavySfxT;
 
         // tutorial
@@ -292,7 +291,7 @@ namespace MXMortem
                         return cells > 0 ? "E: slot in a power cell (" + f + "/" + n + ")" : "Power cells: " + f + "/" + n + " - find more cells";
                     }
                 case "lever": return Flag(J.GS(p.d, "flag")) ? "" : "E: pull the " + J.GS(p.d, "label", "lever").ToLower();
-                case "heavy": return Flag(J.GS(p.d, "flag")) ? "" : "HOLD E + look at it: magnet-drag the " + J.GS(p.d, "label", "crate").ToLower();
+                case "heavy": return Flag(J.GS(p.d, "flag")) ? "" : ViewModel.Need(ViewModel.Tool.Magnet, "HOLD E + look at it: magnet-drag the " + J.GS(p.d, "label", "crate").ToLower());
             }
             return "";
         }
@@ -338,10 +337,17 @@ namespace MXMortem
             }
         }
 
+        // the landings under the yellow hooks are perches over the sludge: the hooks carry you from one to the next
+        bool HookPerch(Vector2Int t)
+        {
+            foreach (var hp in hookPts)
+                if (MX.Tile(hp.land) == t) return true;
+            return false;
+        }
+
         // ================================================================ every frame while playing
         void MechTick(float dt)
         {
-            eUsed = false;
             if (state == "play" && fadeA > 0f) fadeA = Mathf.Max(0f, fadeA - dt * 0.6f);
             var cam = player.cam.transform;
             // platforms that appear with a flag (bridges)
@@ -352,11 +358,11 @@ namespace MXMortem
             {
                 var pt = MX.Tile(player.transform.position);
                 foreach (var r in sludge)
-                    if (r.Contains(pt)) { Sfx.Play("whoosh", 1f, 0.5f); Die("allas", "You fell into the mxm sludge."); return; }
+                    if (r.Contains(pt) && !HookPerch(pt)) { Sfx.Play("whoosh", 1f, 0.5f); Die("allas", "You fell into the mxm sludge."); return; }
             }
             // which hook the crosshair is on
             aimHook = null;
-            if (ui == "" && player.hasGrapple && !player.grappling && !player.hidden && player.grappleCd <= 0f)
+            if (ui == "" && player.hasGrapple && ViewModel.Sel(ViewModel.Tool.Grapple) && !player.grappling && !player.hidden && player.grappleCd <= 0f)
             {
                 float best = 11f;
                 foreach (var hp in hookPts)
@@ -377,7 +383,7 @@ namespace MXMortem
                     float pulse = hp == aimHook ? 3.5f + Mathf.Sin(Time.time * 12f) : (usable ? 1.4f : 0.2f);
                     hp.glow.sharedMaterial = MX.Mat(hp == aimHook ? new Color(0.4f, 1f, 0.5f) : new Color(1f, 0.8f, 0.2f), 0.5f, pulse);
                 }
-            if (aimHook != null && ui == "" && Inp.MouseDown(1))
+            if (aimHook != null && ui == "" && Inp.MouseDown(1) && ViewModel.Sel(ViewModel.Tool.Grapple))
             {
                 player.StartGrapple(aimHook.anchor, aimHook.land);
             }
@@ -521,9 +527,9 @@ namespace MXMortem
             "Hold SHIFT to sprint",
             "CTRL to sneak",
             "SPACE to jump",
-            "Grab your gear from the bench: laser, grappling hook and magnet hands",
-            "LEFT CLICK: fire the laser cutter (it stuns MXs for a few seconds)",
-            "Swing up to the balcony with the grappling hook (H = handbook)",
+            "Grab your gear from the bench: press 1 magnet, 2 hook, 3 laser to fit one",
+            "Press 3 for the laser, then LEFT CLICK: it stuns MXs for a few seconds",
+            "Press 2 for the hook, then swing up to the balcony (H = handbook)",
         };
 
         void TutNext() { tutStep++; tutT = 0f; tutFrom = player.transform.position; if (tutStep < TUT.Length) Sfx.Play("chime", 0.4f, 1.6f); }
@@ -545,7 +551,7 @@ namespace MXMortem
                 case 6: if (player.laserCd > 0f) TutNext(); break;
                 case 7: if (!player.grappling && player.transform.position.y > 1.9f) TutNext(); break;   // swung up onto the balcony
             }
-            if (tutT > (tutStep >= 5 ? 90f : 12f)) TutNext();   // never get stuck on a hint
+            if (tutT > 6f) TutNext();   // a hint hides after ~6 s whether or not the action was done
         }
     }
 }

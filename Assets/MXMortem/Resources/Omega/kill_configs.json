@@ -1,0 +1,117 @@
+{
+  "snicker": {
+    "length": 6.4,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.4, "clip": "MX_Kill_snicker_roar", "clipSpeed": 1.0, "action": "scream", "camera": "head", "vfx": "echo", "audio": "scream", "line": "", "shake": 0.5, "fov": 10, "tint": [0.25, 0.0, 0.0, 0.18], "next": 1 },
+      { "at": 1.4, "dur": 1.6, "clip": "MX_Kill_snicker_punch", "clipSpeed": 1.2, "action": "stagger", "camera": "head", "vfx": "flash", "audio": "slam", "line": "", "shake": 2.0, "fov": -6, "tint": [0.55, 0.0, 0.0, 0.3], "next": 2 },
+      { "at": 3.0, "dur": 1.4, "clip": "MX_Kill_snicker_punch", "clipSpeed": 1.25, "action": "stagger", "camera": "head", "vfx": "flash", "audio": "slam", "line": "", "shake": 2.2, "fov": -8, "tint": [0.6, 0.0, 0.0, 0.35], "next": 3 },
+      { "at": 4.4, "dur": 2.0, "clip": "MX_Kill_snicker_smash", "clipSpeed": 1.0, "action": "fall", "camera": "floor", "vfx": "black", "audio": "stomp", "line": "", "shake": 2.4, "fov": -14, "tint": [0, 0, 0, 0.95], "next": -1 }
+    ]
+  },
+  "kabob": {
+    "length": 5.8,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.8, "clip": "MX_Kill_kabob_grab", "clipSpeed": 1.0, "action": "limp", "camera": "lift", "attach": "torso", "vfx": "", "audio": "whoosh", "line": "", "shake": 0.6, "fov": 6, "tint": [0.15, 0.02, 0.02, 0.12], "next": 1 },
+      { "at": 1.8, "dur": 2.0, "clip": "MX_Kill_kabob_bite", "clipSpeed": 1.0, "action": "scream", "camera": "mouth", "attach": "head", "vfx": "", "audio": "bite", "line": "", "shake": 1.2, "fov": 14, "tint": [0.35, 0.0, 0.0, 0.25], "next": 2 },
+      { "at": 3.8, "dur": 2.0, "clip": "MX_Kill_kabob_bite", "clipSpeed": 0.8, "action": "limp", "camera": "mouth", "attach": "head", "vfx": "black", "audio": "slam", "line": "", "shake": 0.8, "fov": 18, "tint": [0, 0, 0, 0.92], "next": -1 }
+    ]
+  },
+  "omega": {
+    "length": 9.6,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.4, "clip": "MX_Kill_omega_neckgrab", "clipSpeed": 1.0, "action": "limp", "camera": "lift", "attach": "neck", "vfx": "", "audio": "whoosh", "line": "", "shake": 0.7, "fov": 8, "tint": [0.2, 0.0, 0.0, 0.15], "next": 1 },
+      { "at": 1.4, "dur": 1.2, "clip": "MX_Kill_omega_laserface", "clipSpeed": 1.0, "action": "scream", "camera": "head", "attach": "neck", "vfx": "flash", "audio": "zap", "line": "", "shake": 1.0, "fov": 6, "tint": [0.7, 0.1, 0.1, 0.3], "next": 2 },
+      { "at": 2.6, "dur": 0.8, "clip": "MX_Kill_omega_drop", "clipSpeed": 1.0, "action": "fall", "camera": "fall", "vfx": "", "audio": "slam", "line": "", "shake": 1.2, "fov": -4, "tint": [0.2, 0, 0, 0.2], "next": 3 },
+      { "at": 3.4, "dur": 1.2, "clip": "MX_Kill_omega_leggrab", "clipSpeed": 1.0, "action": "crawl", "camera": "floor", "vfx": "", "audio": "", "line": "", "shake": 0.3, "fov": -6, "tint": [0.15, 0, 0, 0.15], "next": 4 },
+      { "at": 4.6, "dur": 1.0, "clip": "MX_Kill_omega_leggrab", "clipSpeed": 1.2, "action": "crawl", "camera": "slide", "attach": "leg", "vfx": "", "audio": "whoosh", "line": "", "shake": 0.8, "fov": -8, "tint": [0.25, 0, 0, 0.2], "next": 5 },
+      { "at": 5.6, "dur": 1.0, "clip": "MX_Kill_omega_stomp_leg", "clipSpeed": 1.0, "action": "stagger", "camera": "floor", "attach": "leg", "vfx": "flash", "audio": "stomp", "line": "", "shake": 2.0, "fov": -10, "tint": [0.45, 0, 0, 0.3], "next": 6 },
+      { "at": 6.6, "dur": 1.0, "clip": "MX_Kill_omega_catch_punch", "clipSpeed": 1.0, "action": "punch", "camera": "head", "vfx": "", "audio": "slam", "line": "", "shake": 1.0, "fov": 4, "tint": [0.3, 0, 0, 0.2], "next": 7 },
+      { "at": 7.6, "dur": 1.0, "clip": "MX_Kill_omega_twist_arm", "clipSpeed": 1.0, "action": "scream", "camera": "head", "vfx": "", "audio": "creak", "line": "", "shake": 1.2, "fov": -2, "tint": [0.35, 0, 0, 0.25], "next": 8 },
+      { "at": 8.6, "dur": 1.0, "clip": "MX_Kill_omega_neckbreak", "clipSpeed": 1.0, "action": "limp", "camera": "head", "attach": "head", "vfx": "black", "audio": "slam", "line": "", "shake": 1.8, "fov": -12, "tint": [0, 0, 0, 0.95], "next": -1 }
+    ]
+  },
+  "teacher": {
+    "length": 7.2,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.4, "clip": "MX_Kill_teacher_pushdown", "clipSpeed": 1.0, "action": "push", "camera": "fall", "vfx": "", "audio": "slam", "line": "", "shake": 1.2, "fov": -6, "tint": [0.2, 0, 0, 0.18], "next": 1 },
+      { "at": 1.4, "dur": 1.4, "clip": "MX_Kill_teacher_stab_body", "clipSpeed": 1.0, "action": "stagger", "camera": "floor", "vfx": "flash", "audio": "stab", "line": "", "shake": 1.4, "fov": -4, "tint": [0.45, 0, 0, 0.3], "next": 2 },
+      { "at": 2.8, "dur": 1.2, "clip": "MX_Kill_teacher_glare", "clipSpeed": 1.0, "action": "scream", "camera": "floor", "vfx": "", "audio": "creak", "line": "", "shake": 0.4, "fov": 4, "tint": [0.25, 0, 0, 0.2], "next": 3 },
+      { "at": 4.0, "dur": 1.4, "clip": "MX_Kill_teacher_stab_face", "clipSpeed": 1.0, "action": "fall", "camera": "floor", "attach": "head", "vfx": "flash", "audio": "stab", "line": "", "shake": 1.8, "fov": -8, "tint": [0.5, 0, 0, 0.4], "next": 4 },
+      { "at": 5.4, "dur": 1.8, "clip": "MX_Kill_teacher_stab_face", "clipSpeed": 0.7, "action": "limp", "camera": "floor", "vfx": "black", "audio": "slam", "line": "", "shake": 0.5, "fov": -12, "tint": [0, 0, 0, 0.95], "next": -1 }
+    ]
+  },
+  "x": {
+    "length": 6.8,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.2, "clip": "MX_Kill_x_charge", "clipSpeed": 1.2, "action": "stagger", "camera": "head", "vfx": "", "audio": "whoosh", "line": "", "shake": 0.9, "fov": 12, "tint": [0.2, 0, 0, 0.15], "next": 1 },
+      { "at": 1.2, "dur": 1.4, "clip": "MX_Kill_x_grab_neck", "clipSpeed": 1.0, "action": "limp", "camera": "head", "attach": "neck", "vfx": "", "audio": "slam", "line": "", "shake": 1.0, "fov": 8, "tint": [0.25, 0, 0.05, 0.2], "next": 2 },
+      { "at": 2.6, "dur": 2.0, "clip": "MX_Kill_x_glitch", "clipSpeed": 1.0, "action": "scream", "camera": "head", "attach": "neck", "vfx": "glitch", "audio": "glitch", "line": "", "shake": 1.3, "fov": 14, "tint": [0.2, 0, 0.15, 0.25], "next": 3 },
+      { "at": 4.6, "dur": 2.2, "clip": "MX_Kill_x_glitch", "clipSpeed": 0.7, "action": "limp", "camera": "head", "attach": "neck", "vfx": "black", "audio": "static", "line": "", "shake": 0.6, "fov": -6, "tint": [0, 0, 0, 0.95], "next": -1 }
+    ]
+  },
+  "aagar": {
+    "length": 7.0,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.2, "clip": "MX_Kill_aagar_leap", "clipSpeed": 1.15, "action": "stagger", "camera": "head", "vfx": "", "audio": "roar", "line": "", "shake": 1.2, "fov": 12, "tint": [0.2, 0, 0, 0.15], "next": 1 },
+      { "at": 1.2, "dur": 1.4, "clip": "MX_Kill_aagar_pin", "clipSpeed": 1.0, "action": "push", "camera": "floor", "attach": "torso", "vfx": "", "audio": "slam", "line": "", "shake": 1.6, "fov": -8, "tint": [0.3, 0, 0, 0.25], "next": 2 },
+      { "at": 2.6, "dur": 1.4, "clip": "MX_Kill_aagar_bite", "clipSpeed": 1.0, "action": "push", "camera": "floor", "attach": "head", "vfx": "", "audio": "bite", "line": "", "shake": 1.2, "fov": -4, "tint": [0.35, 0, 0, 0.25], "next": 3 },
+      { "at": 4.0, "dur": 1.4, "clip": "MX_Kill_aagar_bite", "clipSpeed": 1.1, "action": "scream", "camera": "mouth", "attach": "head", "vfx": "flash", "audio": "rip", "line": "", "shake": 1.8, "fov": 10, "tint": [0.5, 0, 0, 0.4], "next": 4 },
+      { "at": 5.4, "dur": 1.6, "clip": "MX_Kill_aagar_bite", "clipSpeed": 0.8, "action": "limp", "camera": "mouth", "attach": "head", "vfx": "black", "audio": "bite", "line": "", "shake": 0.8, "fov": 14, "tint": [0, 0, 0, 0.95], "next": -1 }
+    ]
+  },
+  "exceller": {
+    "length": 6.4,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.6, "clip": "MX_Kill_exceller_impale", "clipSpeed": 1.0, "action": "stagger", "camera": "head", "vfx": "flash", "audio": "stab", "line": "", "shake": 1.6, "fov": -6, "tint": [0.5, 0, 0, 0.3], "next": 1 },
+      { "at": 1.6, "dur": 1.4, "clip": "MX_Kill_exceller_impale", "clipSpeed": 0.8, "action": "scream", "camera": "head", "vfx": "", "audio": "creak", "line": "", "shake": 0.8, "fov": 4, "tint": [0.35, 0, 0, 0.25], "next": 2 },
+      { "at": 3.0, "dur": 1.8, "clip": "MX_Kill_exceller_bite", "clipSpeed": 1.0, "action": "limp", "camera": "mouth", "attach": "head", "vfx": "black", "audio": "bite", "line": "", "shake": 1.6, "fov": 12, "tint": [0, 0, 0, 0.9], "next": 3 },
+      { "at": 4.8, "dur": 1.6, "clip": "MX_Kill_exceller_bite", "clipSpeed": 0.7, "action": "limp", "camera": "mouth", "vfx": "black", "audio": "slam", "line": "", "shake": 0.4, "fov": -8, "tint": [0, 0, 0, 0.95], "next": -1 }
+    ]
+  },
+  "sudden": {
+    "length": 7.2,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.4, "clip": "MX_Kill_sudden_lift", "clipSpeed": 1.0, "action": "limp", "camera": "lift", "attach": "torso", "vfx": "", "audio": "whoosh", "line": "", "shake": 0.6, "fov": 8, "tint": [0.15, 0, 0, 0.12], "next": 1 },
+      { "at": 1.4, "dur": 1.8, "clip": "MX_Kill_sudden_squeeze", "clipSpeed": 1.0, "action": "scream", "camera": "lift", "attach": "torso", "vfx": "", "audio": "creak", "line": "", "shake": 1.4, "fov": 4, "tint": [0.35, 0, 0, 0.25], "next": 2 },
+      { "at": 3.2, "dur": 1.2, "clip": "MX_Kill_sudden_throw", "clipSpeed": 1.1, "action": "fall", "camera": "fall", "vfx": "", "audio": "whoosh", "line": "", "shake": 1.2, "fov": -8, "tint": [0.2, 0, 0, 0.2], "next": 3 },
+      { "at": 4.4, "dur": 1.2, "clip": "MX_Kill_sudden_stomp", "clipSpeed": 1.0, "action": "limp", "camera": "floor", "vfx": "flash", "audio": "stomp", "line": "", "shake": 2.2, "fov": -12, "tint": [0.4, 0, 0, 0.35], "next": 4 },
+      { "at": 5.6, "dur": 1.6, "clip": "MX_Kill_sudden_stomp", "clipSpeed": 0.7, "action": "limp", "camera": "floor", "vfx": "black", "audio": "slam", "line": "", "shake": 0.6, "fov": -14, "tint": [0, 0, 0, 0.95], "next": -1 }
+    ]
+  },
+  "hush": {
+    "length": 7.8,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.4, "clip": "MX_Kill_hush_grab", "clipSpeed": 1.0, "action": "stagger", "camera": "head", "attach": "torso", "vfx": "", "audio": "whoosh", "line": "", "shake": 0.8, "fov": 6, "tint": [0.2, 0, 0, 0.15], "next": 1 },
+      { "at": 1.4, "dur": 1.2, "clip": "MX_Kill_hush_punt", "clipSpeed": 1.0, "action": "fall", "camera": "fall", "vfx": "flash", "audio": "slam", "line": "", "shake": 2.0, "fov": -10, "tint": [0.35, 0, 0, 0.25], "next": 2 },
+      { "at": 2.6, "dur": 2.6, "clip": "MX_Kill_hush_watch", "clipSpeed": 0.8, "action": "limp", "camera": "floor", "vfx": "echo", "audio": "", "line": "", "shake": 0.15, "fov": -4, "tint": [0.25, 0, 0, 0.3], "next": 3 },
+      { "at": 5.2, "dur": 2.6, "clip": "MX_Kill_hush_watch", "clipSpeed": 0.6, "action": "limp", "camera": "floor", "vfx": "black", "audio": "", "line": "", "shake": 0.05, "fov": -8, "tint": [0, 0, 0, 0.95], "next": -1 }
+    ]
+  },
+  "echo": {
+    "length": 5.8,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.8, "clip": "MX_Kill_echo_grab", "clipSpeed": 1.0, "action": "limp", "camera": "lift", "attach": "torso", "vfx": "", "audio": "whoosh", "line": "", "shake": 0.6, "fov": 6, "tint": [0.15, 0.02, 0.02, 0.12], "next": 1 },
+      { "at": 1.8, "dur": 2.0, "clip": "MX_Kill_echo_bite", "clipSpeed": 1.0, "action": "scream", "camera": "mouth", "attach": "head", "vfx": "", "audio": "bite", "line": "", "shake": 1.2, "fov": 14, "tint": [0.35, 0.0, 0.0, 0.25], "next": 2 },
+      { "at": 3.8, "dur": 2.0, "clip": "MX_Kill_echo_bite", "clipSpeed": 0.8, "action": "limp", "camera": "mouth", "attach": "head", "vfx": "black", "audio": "slam", "line": "", "shake": 0.8, "fov": 18, "tint": [0, 0, 0, 0.92], "next": -1 }
+    ]
+  },
+  "tick": {
+    "length": 5.4,
+    "start": 0,
+    "beats": [
+      { "at": 0.0, "dur": 1.4, "clip": "MX_Kill_tick_grab", "clipSpeed": 1.1, "action": "stagger", "camera": "head", "attach": "torso", "vfx": "", "audio": "whoosh", "line": "", "shake": 0.7, "fov": 6, "tint": [0.2, 0, 0, 0.15], "next": 1 },
+      { "at": 1.4, "dur": 2.2, "clip": "MX_Kill_tick_bite", "clipSpeed": 1.0, "action": "scream", "camera": "mouth", "attach": "head", "vfx": "", "audio": "bite", "line": "", "shake": 1.4, "fov": 10, "tint": [0.35, 0, 0, 0.35], "next": 2 },
+      { "at": 3.6, "dur": 1.8, "clip": "MX_Kill_tick_bite", "clipSpeed": 0.7, "action": "limp", "camera": "mouth", "vfx": "black", "audio": "slam", "line": "", "shake": 0.4, "fov": -8, "tint": [0, 0, 0, 0.95], "next": -1 }
+    ]
+  }
+}

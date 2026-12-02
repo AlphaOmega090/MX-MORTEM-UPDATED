@@ -13,7 +13,9 @@ namespace MXMortem
             public Item it;
             public Transform root, mascot;
             public Renderer screen, tapeIn;
-            public TextMesh title, body, osd;
+            public TextMesh title, body, osd, who;
+            public int tapeId, part, indexInPart, partTotal, totalChars;
+            public bool voiced;   // QF4: this tape has a recording in Voice/
             public Material scrM;
             public List<string> lines = new List<string>();
             public string name;
@@ -58,10 +60,14 @@ namespace MXMortem
             q.GetComponent<Renderer>().sharedMaterial = tv.scrM;
             q.transform.localRotation = Quaternion.identity;
             tv.screen = q.GetComponent<Renderer>();
-            tv.title = MX.Text(scr, new Vector3(0, 0.11f * k, -0.004f), "", new Color(1f, 0.85f, 0.3f), 0.0075f * k, 64);
-            tv.body = MX.Text(scr, new Vector3(0, -0.04f * k, -0.004f), "", Color.white, 0.0052f * k, 64);
-            tv.osd = MX.Text(scr, new Vector3(-0.15f * k, 0.165f * k, -0.004f), "", new Color(0.6f, 1f, 0.6f), 0.0042f * k, 64);
+            tv.title = MX.Text(scr, new Vector3(0, 0.13f * k, -0.004f), "", new Color(1f, 0.85f, 0.3f), 0.013f * k, 64);
+            tv.body = MX.Text(scr, new Vector3(0, 0.1f * k, -0.004f), "", Color.white, 0.008f * k, 64);
+            tv.body.anchor = TextAnchor.UpperCenter;   // QF4: the captions grow DOWN from under the name
+            tv.osd = MX.Text(scr, new Vector3(-0.19f * k, 0.17f * k, -0.004f), "", new Color(0.6f, 1f, 0.6f), 0.0075f * k, 64);
             tv.osd.anchor = TextAnchor.MiddleLeft;
+            // QF4: the speaker's name sits on its own line so it can carry its own colour
+            tv.who = MX.Text(scr, new Vector3(-0.19f * k, 0.15f * k, -0.004f), "", Color.white, 0.008f * k, 64);
+            tv.who.anchor = TextAnchor.UpperLeft;
             // a little Omega mascot in the corner of the recording (his happy TV face)
             if (omegaAtlas == null) omegaAtlas = Resources.Load<Texture2D>("Omega/omega_face_atlas");
             if (omegaAtlas != null)
@@ -82,9 +88,34 @@ namespace MXMortem
             var d = J.L(J.Get(tp, it.id.ToString()));
             tv.name = d.Count > 0 ? J.S(d[0]) : "VHS";
             string text = d.Count > 1 ? J.S(d[1]) : "";
+            // QF4: only the first sentence of a paragraph carries "GOODMAN:" in the text, so the speaker is
+            // carried forward onto the rest of that paragraph - otherwise the name (and its colour) would
+            // vanish for every follow-on line of the conversation.
+            string carry = "";
             foreach (var para in text.Split('\n'))
-                foreach (var sent in SplitSentences(para))
-                    if (sent.Trim().Length > 0) tv.lines.Add(sent.Trim());
+            {
+                foreach (var sent0 in SplitSentences(para))
+                {
+                    string sent = sent0.Trim();
+                    if (sent.Length == 0) continue;
+                    int cc = sent.IndexOf(':');
+                    if (cc > 0 && IsSpeaker(sent.Substring(0, cc)))
+                    {
+                        carry = sent.Substring(0, cc);
+                        tv.lines.Add(sent);
+                    }
+                    else if (carry != "" && !sent.StartsWith("(") && !sent.StartsWith("\u2014") && !sent.StartsWith("-"))
+                        tv.lines.Add(carry + ": " + sent);
+                    else
+                        tv.lines.Add(sent);
+                }
+            }
+            // QF4: the nine tapes run 1-2 / 3-4 / 5-6 / 7-9, so the counter is per part, not run-wide
+            tv.tapeId = it.id;
+            tv.part = TapePart(it.id);
+            tv.indexInPart = it.id - TapeFirst(tv.part) + 1;
+            tv.partTotal = tv.part >= 4 ? 3 : 2;
+            for (int i = 0; i < tv.lines.Count; i++) tv.totalChars += tv.lines[i].Length;
             SetScreen(tv, new Color(0.05f, 0.08f, 0.35f), 1.4f);
             tv.osd.text = "STOP";
             foreach (var r in root.GetComponentsInChildren<Collider>()) Destroy(r);
@@ -98,7 +129,9 @@ namespace MXMortem
             carriedTapes.Remove(tv.it.id);
             tv.tapeIn.gameObject.SetActive(true);
             Sfx.At("tape", tv.root.position, 0.9f);
-            Say("You slide tape #" + tv.it.id + " into the VCR... (" + tapes + "/" + J.L(J.Get(ch, "tapes")).Count + ")", 2.5f);
+            tv.voiced = MXVoice.TapeHasVoice(tv.tapeId);
+            if (tv.voiced) MXVoice.Tape(tv.tapeId, tv.root);   // the recording plays from the VCR itself
+            Say("You slide VHS " + tv.tapeId + " into the VCR... (" + tv.indexInPart + "/" + tv.partTotal + ")", 2.5f);
         }
 
         static List<string> SplitSentences(string s)
@@ -157,7 +190,9 @@ namespace MXMortem
                         tv.it.taken = true; collectedItems.Add(tv.it.key); tapes++;
                         tv.tapeIn.gameObject.SetActive(false);
                         Sfx.At("tape", tv.root.position, 0.9f);
-                        Say("A tape slides into the VCR... (" + tapes + "/" + J.L(J.Get(ch, "tapes")).Count + ")", 2.5f);
+                        tv.voiced = MXVoice.TapeHasVoice(tv.tapeId);
+                        if (tv.voiced) MXVoice.Tape(tv.tapeId, tv.root);
+                        Say("A tape slides into the VCR... (" + tv.indexInPart + "/" + tv.partTotal + ")", 2.5f);
                     }
                     else
                     {   // idle: a slow blue screen pulse to draw you in
@@ -199,18 +234,80 @@ namespace MXMortem
                         continue;
                     }
                     string ln = tv.lines[tv.line];
-                    tv.lineT = 2.2f + ln.Length * 0.05f;
-                    tv.title.text = "";
-                    tv.body.text = Wrap(ln, 30);
-                    Say(ln, tv.lineT);   // subtitles at the bottom of your screen too
+                    // QF4: a voiced tape's subtitles are spread over the recording in proportion to how many
+                    // characters each line has; the silent tapes keep their reading speed.
+                    if (tv.voiced && tv.totalChars > 0)
+                        tv.lineT = Mathf.Max(0.7f, (MXVoice.TapeLength(tv.tapeId) - 4f) * ln.Length / tv.totalChars);
+                    else
+                        tv.lineT = 2.2f + ln.Length * 0.05f;
+                    ShowTapeLine(tv, ln);
                 }
                 // a warm, slightly flickering picture with rolling VHS lines
-                float fl = 1.25f + Mathf.Sin(tv.t * 37f) * 0.05f + (Random.value < 0.03f ? -0.4f : 0f);
+                float fl = 0.85f + Mathf.Sin(tv.t * 37f) * 0.04f + (Random.value < 0.03f ? -0.3f : 0f);
                 SetScreen(tv, Color.Lerp(new Color(0.12f, 0.05f, 0.22f), new Color(0.2f, 0.1f, 0.3f), Mathf.PingPong(tv.t * 0.3f, 1f)), fl);
                 // stop playing if you walk far away; it picks up where it left off when you come back
                 Vector3 dd = tv.root.position - player.transform.position; dd.y = 0;
                 if (dd.magnitude > 14f) tv.lineT += dt;
             }
+        }
+
+        // ---------------------------------------------------------------- QF4 subtitle styling
+        // speaker names keep their colour (OMEGA purple, GOODMAN cold white-blue, HART amber), stage
+        // directions are italic grey, and lines that open with a dash are plain white.
+        static int TapePart(int id) { return id <= 2 ? 1 : id <= 4 ? 2 : id <= 6 ? 3 : 4; }
+        static int TapeFirst(int part) { return part == 1 ? 1 : part == 2 ? 3 : part == 3 ? 5 : 7; }
+
+        static bool IsSpeaker(string s)
+        {
+            if (s.Length < 2 || s.Length > 22) return false;
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (char.IsLower(c)) return false;
+                if (!char.IsLetterOrDigit(c) && c != ' ' && c != '.' && c != '\'' && c != '-') return false;
+            }
+            return true;
+        }
+
+        static Color SpeakerColor(string who)
+        {
+            string w = who.Trim().ToUpperInvariant();
+            if (w == "OMEGA") return MXData.KindColor("omega");
+            if (w == "GOODMAN" || w == "LY" || w == "DR GOODMAN") return new Color(0.78f, 0.9f, 1f);   // cold white-blue
+            if (w == "HART") return new Color(1f, 0.72f, 0.28f);                                        // amber
+            return Color.white;
+        }
+
+        void ShowTapeLine(TapeTV tv, string ln)
+        {
+            tv.title.text = "";
+            tv.who.text = "";
+            tv.body.fontStyle = FontStyle.Normal;
+            string who = "", rest = ln;
+            int c = ln.IndexOf(':');
+            if (c > 0 && IsSpeaker(ln.Substring(0, c)))
+            {
+                who = ln.Substring(0, c);
+                rest = ln.Substring(c + 1).TrimStart();
+            }
+            Color col = Color.white;
+            if (who != "")
+            {
+                col = SpeakerColor(who);
+                tv.who.text = who + ":";
+                tv.who.color = col;
+                tv.body.color = Color.white;
+            }
+            else
+            {
+                string s = ln.TrimStart();
+                if (s.StartsWith("(")) { col = new Color(0.62f, 0.62f, 0.66f); tv.body.fontStyle = FontStyle.Italic; }
+                tv.body.color = col;
+            }
+            tv.body.text = Wrap(rest, 24);
+            // the bottom-of-screen subtitle keeps the same colour, so the two read as one voice
+            string plain = who != "" ? who + ": " + rest : rest;
+            SayC(plain, tv.lineT, col);
         }
 
         // a Life Co. employee keycard on a lanyard clip

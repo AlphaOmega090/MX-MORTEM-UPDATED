@@ -12,13 +12,13 @@ namespace MXMortem
             if (kind == "omega" && over == null)
             {
                 var oh = OmegaRig.Build(parent, scale);
-                if (oh != null) return oh;
+                if (oh != null) return Swapped(parent, "omega", oh, scale);
             }
             // Aagar (the beagle) has a real rigged model too, on Omega's skeleton
             if ((kind == "aagar" || kind == "kabob" || kind == "teacher" || kind == "snicker" || OmegaRig.SheetName(kind) != null) && over == null)
             {
                 var ah = OmegaRig.Build(parent, scale, kind);
-                if (ah != null) return ah;
+                if (ah != null) return Swapped(parent, kind, ah, scale);
             }
             if ((kind == "pup" || kind == "secbot") && over == null)
             {
@@ -225,6 +225,15 @@ namespace MXMortem
                     break;
             }
             return head;
+        }
+
+        // SESSION M2: hand the MX its Mixamo body. The OmegaRig that was just built stays as the
+        // invisible puppet (logic, colliders, nav, cutscene poses); what you see is the Mixamo rig,
+        // and the transform returned to the callers is the one on the visible head.
+        static Transform Swapped(Transform parent, string kind, Transform builtHead, float scale = 1f)
+        {
+            var bod = MXM2Body.Attach(parent, parent != null ? parent.GetComponentInChildren<OmegaRig>() : null, builtHead, kind, scale);
+            return bod != null && bod.head != null ? bod.head : builtHead;
         }
 
         static void Eyes(Transform head, Material m, float x, float y, float z, float size)

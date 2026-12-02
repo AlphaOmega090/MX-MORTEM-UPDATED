@@ -43,7 +43,9 @@ namespace MXMortem
             MakeTextures();
             var root = new GameObject("WallDecor").transform;
             root.SetParent(parent, false);
-            BuildBands(root, slots);
+            // The painted lower band and its hazard twin are gone. They were drawn per wall
+            // face with no regard for the opening they sat in, so the strips read as a blue
+            // (and a black) wall cutting through the gallery instead of a skirting.
             var used = new HashSet<Vector2Int>();
             foreach (var s in slots)
             {
@@ -71,8 +73,8 @@ namespace MXMortem
                 {
                     switch (pick)
                     {
-                        case 0: case 1: SafetyPoster(d, h); break;
-                        case 2: case 3: case 4: WorkerPoster(d, h); break;
+                        case 0: case 1: Pipes(d, h + 31); break;
+                        case 2: case 3: case 4: Clock(d, h + 17); break;
                         case 5: Pipes(d, h); break;
                         case 6: Extinguisher(d); break;
                         case 7: VentGrate(d); break;
@@ -83,8 +85,8 @@ namespace MXMortem
                 {
                     switch (pick)
                     {
-                        case 0: case 1: case 2: MascotPoster(d, h); break;
-                        case 3: case 4: case 5: WorkerPoster(d, h); break;
+                        case 0: case 1: case 2: Clock(d, h + 11); break;
+                        case 3: case 4: case 5: Portrait(d, h + 23); break;
                         case 6: Clock(d, h); break;
                         case 7: Portrait(d, h); break;
                         case 8: CrayonDrawings(d, h); break;
@@ -93,44 +95,6 @@ namespace MXMortem
                 }
             }
             StaticBatchingUtility.Combine(root.gameObject);
-        }
-
-        // ---------------------------------------------------------------- painted lower wall band + trim (like Playtime Co.)
-        static void BuildBands(Transform root, List<Level.WallSlot> slots)
-        {
-            var groups = new Dictionary<int, List<Level.WallSlot>>();
-            foreach (var s in slots)
-            {
-                if (s.theme == 19 || s.theme == 17) continue;
-                int key = INDUSTRIAL.Contains(s.theme) ? -1 : s.theme % BAND.Length;
-                if (!groups.ContainsKey(key)) groups[key] = new List<Level.WallSlot>();
-                groups[key].Add(s);
-            }
-            foreach (var kv in groups)
-            {
-                bool ind = kv.Key < 0;
-                var verts = new List<Vector3>(); var norms = new List<Vector3>(); var uvs = new List<Vector2>(); var tris = new List<int>();
-                var trimV = new List<Vector3>(); var trimN = new List<Vector3>(); var trimT = new List<int>();
-                foreach (var s in kv.Value)
-                {
-                    Vector3 side = new Vector3(s.dir.y, 0, s.dir.x) * MX.S * 0.5f;
-                    Vector3 o = s.pos + s.normal * 0.015f;
-                    float top = ind ? 0.35f : 1.05f;
-                    AddQuad(verts, norms, uvs, tris, o - side, o + side, o + side + Vector3.up * top, o - side + Vector3.up * top, s.normal, ind);
-                    Vector3 o2 = s.pos + s.normal * 0.03f;
-                    AddQuad(trimV, trimN, null, trimT, o2 - side + Vector3.up * top, o2 + side + Vector3.up * top, o2 + side + Vector3.up * (top + 0.08f), o2 - side + Vector3.up * (top + 0.08f), s.normal, false);
-                }
-                Material bandM;
-                if (ind)
-                {
-                    bandM = new Material(MX.Mat(Color.white, 0.3f));
-                    bandM.SetTexture("_BaseMap", hazard[0]);
-                    bandM.mainTexture = hazard[0];
-                }
-                else bandM = MX.Mat(BAND[kv.Key] * 0.85f, 0.35f);
-                MakeMesh(root, "Band", verts, norms, uvs, tris, bandM);
-                MakeMesh(root, "Trim", trimV, trimN, null, trimT, ind ? MX.Mat(new Color(0.15f, 0.15f, 0.17f), 0.4f) : MX.Mat(new Color(0.95f, 0.92f, 0.85f), 0.4f));
-            }
         }
 
         static void AddQuad(List<Vector3> v, List<Vector3> n, List<Vector2> uv, List<int> t, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 nrm, bool stripes)

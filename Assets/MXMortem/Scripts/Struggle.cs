@@ -47,7 +47,7 @@ namespace MXMortem
             return fights.TryGetValue(kind, out var ff) ? ff : (fights.TryGetValue("omega", out var fo) ? fo : new Fight());
         }
 
-        public float SCARE_LEN { get { return (sFight != null ? sFight.len : 3.8f) + sIntroLen; } }
+        public float SCARE_LEN { get { return js != null ? js.Length : (sFight != null ? sFight.len : 3.8f) + sIntroLen; } }
         public float sKnock { get { return sFight != null ? sFight.knock : 1.8f; } }
         public float sFlash, sDark;     // read by DrawDeath
 
@@ -190,7 +190,7 @@ namespace MXMortem
             sF = cam.forward; sF.y = 0f; if (sF.sqrMagnitude < 0.01f) sF = player.transform.forward; sF.Normalize();
             sRight = Vector3.Cross(Vector3.up, sF);
             sAim = cam.forward;
-            player.ViewModel(false);
+            player.ShowArms(false);
 
             scare.transform.SetParent(chRoot != null ? chRoot : null, true);
             scare.transform.position = sP0 + sF * 2.4f;
@@ -686,6 +686,7 @@ namespace MXMortem
 
         void StruggleEnd()
         {
+            KillCleanup();
             if (sArms != null) { Destroy(sArms.gameObject); sArms = null; sL = sR = null; }
             if (sLight != null) { Destroy(sLight.gameObject); sLight = null; }
             foreach (var p in sPack) if (p != null) Destroy(p.gameObject);

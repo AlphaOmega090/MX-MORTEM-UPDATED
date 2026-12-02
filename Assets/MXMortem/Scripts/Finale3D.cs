@@ -143,6 +143,7 @@ namespace MXMortem
                 {
                     exitMsgT = 3f;
                     Say(J.GS(ch, "exit_locked", "The lift has no power."), 3f);
+                    SalLine("saldgs_14", 0.9f);   // QF4: waiting for a lift
                     Sfx.Play("buzz", 0.4f);
                 }
                 return;
@@ -427,7 +428,7 @@ namespace MXMortem
         OmegaRig finRig;
         Vector3 finO = new Vector3(-320f, -120f, 0f);
         string finPhase = "";
-        float finT, phaseT, cageV, hangY, omegaVy, camPitch, camRoll, fallV, coverVy;
+        float finT, phaseT, cageV, hangY, omegaVy, camPitch, camRoll, fallV;
         Vector3 zipFrom, coverV;
         bool zipping, zipped, grabbed;
         readonly List<Light> finFlicker = new List<Light>();
@@ -653,7 +654,7 @@ namespace MXMortem
                     else
                     {
                         Sfx.Play("slam", 1f, 0.7f); Sfx.Play("stinger", 1f); Shake(0.9f);
-                        coverV = new Vector3(Random.Range(-1.5f, 1.5f), 2.5f, 9f); coverVy = 0f;
+                        coverV = new Vector3(Random.Range(-1.5f, 1.5f), 2.5f, 9f);
                         finPrompt = "THE LIFT!  Turn around and HOLD E on the blue magnet plate";
                         Phase("emerge");
                     }

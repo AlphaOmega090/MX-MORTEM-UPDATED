@@ -277,41 +277,245 @@ namespace MXMortem
         }
 
         // ================================================================ gold statues made from the real MX models
+        // The Hall of MX is a theme-park hall, so no two exhibits are staged the same way. Each
+        // MX gets its own plinth (round drum, stepped marble, plain block, slim column), its own
+        // quarter turn and lean, and one small gold motif at its feet: a balloon, a stack of
+        // daycare blocks, a ball. The heights step up to Omega 090, who stands tallest on the
+        // round drum; Omega 030 is smaller than him, the way the show floor shows them.
+        struct Stage
+        {
+            public float yaw, lean, height, baseH, baseW, dx, dz;
+            public int plinth;   // 0 marble block, 1 round drum, 2 stepped marble, 3 slim column
+            public int motif;    // 0 none, 1 balloon, 2 toy blocks, 3 ball
+        }
+
+        static Stage StageOf(string kind)
+        {
+            switch (kind)
+            {
+                // the first MX: tallest exhibit in the hall, dead centre, round drum
+                case "omega":    return new Stage { height = 4.35f, baseH = 1.25f, baseW = 3.0f, plinth = 1 };
+                // Omega 030 is smaller than 090 and looks back over her shoulder toward the door
+                case "teacher":  return new Stage { yaw = 26f, lean = -1.5f, height = 3.3f, baseH = 1.0f, baseW = 1.6f, plinth = 2, motif = 2, dx = 0.12f, dz = -0.1f };
+                case "snicker":  return new Stage { yaw = -22f, lean = 1.2f, height = 3.5f, baseH = 1.2f, baseW = 1.4f, plinth = 1, motif = 1 };
+                case "exceller": return new Stage { yaw = 16f, lean = 1.2f, height = 3.15f, baseH = 0.8f, baseW = 1.5f, plinth = 3, motif = 3, dx = -0.14f };
+                case "kabob":    return new Stage { yaw = -28f, lean = 1.0f, height = 3.6f, baseH = 1.0f, baseW = 1.7f, plinth = 0, motif = 2, dz = 0.12f };
+                case "aagar":    return new Stage { yaw = 20f, lean = -1.8f, height = 2.9f, baseH = 0.7f, baseW = 1.55f, plinth = 2, motif = 1 };
+                case "hush":     return new Stage { yaw = -14f, lean = 0f, height = 3.2f, baseH = 1.05f, baseW = 1.35f, plinth = 3, motif = 3 };
+                case "tick":     return new Stage { yaw = 30f, lean = 1.8f, height = 2.75f, baseH = 0.6f, baseW = 1.3f, plinth = 0, motif = 2, dx = 0.16f };
+                case "pup":      return new Stage { yaw = -34f, lean = 0f, height = 2.1f, baseH = 0.55f, baseW = 1.2f, plinth = 1, motif = 3, dz = -0.12f };
+                default:         return new Stage { height = 3.2f, baseH = 0.9f, baseW = 1.5f, plinth = 0, motif = 1 };
+            }
+        }
+
         public static void Statue(Transform p, Vector2Int t, string kind)
         {
             Mats();
             bool omega = kind == "omega";
             var lv = Level.I;
-            // Omega's statue stands in the middle of a 2x2 block; the others face into the hall
+            var s = StageOf(kind);
+            // Omega's statue stands in the middle of a 2x2 block; the others face into the hall,
+            // each turned and nudged a little differently so the gallery is not a row of copies
             if (omega) { p.position += new Vector3(MX.S * 0.5f, 0, -MX.S * 0.5f); p.rotation = Quaternion.Euler(0, 180f, 0); }
-            else p.rotation = lv.FaceOpen(t);
-            float baseW = omega ? 3.2f : 1.5f, baseH = omega ? 1.1f : 0.9f;
-            // marble plinth, gold rims, name plaque
-            Box(p, new Vector3(0, 0.12f, 0), new Vector3(baseW + 0.3f, 0.24f, baseW + 0.3f), MX.Mat(new Color(0.15f, 0.13f, 0.16f), 0.6f));
-            Box(p, new Vector3(0, baseH * 0.5f + 0.2f, 0), new Vector3(baseW, baseH, baseW), marble);
-            Box(p, new Vector3(0, baseH + 0.22f, 0), new Vector3(baseW + 0.1f, 0.06f, baseW + 0.1f), gold);
-            Box(p, new Vector3(0, 0.27f, 0), new Vector3(baseW + 0.08f, 0.05f, baseW + 0.08f), gold);
-            var plate = new GameObject("plaque").transform; plate.SetParent(p, false); plate.localPosition = new Vector3(0, baseH * 0.55f + 0.2f, baseW * 0.5f + 0.01f);
+            else p.rotation = lv.FaceOpen(t) * Quaternion.Euler(0, s.yaw, 0);
+            if (s.dx != 0f || s.dz != 0f) p.position += p.rotation * new Vector3(s.dx, 0f, s.dz);
+            float top = Plinth(p, s);
+            Plaque(p, s, omega, kind);
+            Motif(p, s, top);
+            if (kind == "") return;
+            var holder = new GameObject("statue_" + kind).transform;
+            holder.SetParent(p, false);
+            holder.localPosition = new Vector3(0, top, 0);
+            holder.localRotation = Quaternion.Euler(s.lean, 0f, 0f);
+            // The exhibits are the real MX characters. GoldModel bakes the posed rig into
+            // static meshes, so the silhouette is the authored model with none of the
+            // skinned-mesh stretching; the blocky project mesh is only a last resort.
+            if (!GoldModel(holder, kind, s.height, omega))
+            {
+                Debug.LogWarning("STATUE " + kind + " fell back to the project mesh (see the warning above)");
+                MXModel.Build(kind, holder, 0.75f, gold);   // fallback: the old blocky statue
+            }
+            // a warm spotlight hung at the exhibit's own height
+            var sl = new GameObject("statue_spot").AddComponent<Light>();
+            sl.transform.SetParent(p, false);
+            sl.transform.localPosition = new Vector3(0, top + s.height * 1.1f + 1.4f, s.baseW * 0.5f + 1.8f);
+            sl.transform.LookAt(p.position + Vector3.up * (top + s.height * 0.55f));
+            sl.type = LightType.Spot; sl.spotAngle = omega ? 46f : 36f; sl.range = omega ? 14f : 10f; sl.intensity = omega ? 9f : 5f;
+            sl.color = new Color(1f, 0.88f, 0.65f); sl.shadows = LightShadows.None;
+        }
+
+        // Each exhibit stands on its own kind of plinth, all of them gold trimmed. Returns the
+        // height of the surface the statue stands on.
+        static float Plinth(Transform p, Stage s)
+        {
+            // dark stone footing under every plinth, flush with the hall floor
+            Box(p, new Vector3(0, 0.1f, 0), new Vector3(s.baseW + 0.3f, 0.2f, s.baseW + 0.3f), MX.Mat(new Color(0.15f, 0.13f, 0.16f), 0.6f));
+            float y0 = 0.2f, h = Mathf.Max(0.2f, s.baseH - y0);
+            switch (s.plinth)
+            {
+                case 1:   // round drum with gold rims, for the show pieces
+                    Cyl(p, new Vector3(0, y0 + h * 0.5f, 0), new Vector3(s.baseW, h * 0.5f, s.baseW), marble);
+                    Cyl(p, new Vector3(0, s.baseH, 0), new Vector3(s.baseW + 0.14f, 0.03f, s.baseW + 0.14f), gold);
+                    Cyl(p, new Vector3(0, y0 + 0.06f, 0), new Vector3(s.baseW + 0.16f, 0.05f, s.baseW + 0.16f), gold);
+                    break;
+                case 2:   // a wide step, then the narrower block the statue stands on
+                    {
+                        float lowH = h * 0.4f, upW = s.baseW * 0.86f;
+                        Box(p, new Vector3(0, y0 + lowH * 0.5f, 0), new Vector3(s.baseW + 0.3f, lowH, s.baseW + 0.3f), marble);
+                        Box(p, new Vector3(0, y0 + lowH + (h - lowH) * 0.5f, 0), new Vector3(upW, h - lowH, upW), marble);
+                        Box(p, new Vector3(0, s.baseH + 0.03f, 0), new Vector3(upW + 0.1f, 0.06f, upW + 0.1f), gold);
+                        Box(p, new Vector3(0, y0 + lowH + 0.03f, 0), new Vector3(s.baseW + 0.32f, 0.06f, s.baseW + 0.32f), gold);
+                    }
+                    break;
+                case 3:   // slim column with a square cap, for the smaller exhibits
+                    {
+                        float shaft = s.baseW * 0.52f;
+                        Cyl(p, new Vector3(0, y0 + (h - 0.14f) * 0.5f, 0), new Vector3(shaft, (h - 0.14f) * 0.5f, shaft), marble);
+                        Box(p, new Vector3(0, s.baseH - 0.07f, 0), new Vector3(s.baseW, 0.14f, s.baseW), marble);
+                        Box(p, new Vector3(0, s.baseH + 0.02f, 0), new Vector3(s.baseW + 0.08f, 0.04f, s.baseW + 0.08f), gold);
+                    }
+                    break;
+                default:  // the plain marble block the gallery always had
+                    Box(p, new Vector3(0, y0 + h * 0.5f, 0), new Vector3(s.baseW, h, s.baseW), marble);
+                    Box(p, new Vector3(0, s.baseH + 0.03f, 0), new Vector3(s.baseW + 0.1f, 0.06f, s.baseW + 0.1f), gold);
+                    Box(p, new Vector3(0, y0 + 0.03f, 0), new Vector3(s.baseW + 0.08f, 0.06f, s.baseW + 0.08f), gold);
+                    break;
+            }
+            return s.baseH + 0.06f;
+        }
+
+        // The name plate. On a flat plinth it sits on the front face; a round drum or a slim
+        // column has no flat face to mount it on, so those exhibits get a small gold sign on a
+        // post in front of them instead.
+        static void Plaque(Transform p, Stage s, bool omega, string kind)
+        {
+            float w = Mathf.Clamp(s.baseW * 0.66f, 0.8f, 1.15f);
+            var plate = new GameObject("plaque").transform;
+            plate.SetParent(p, false);
+            if (s.plinth == 1 || s.plinth == 3)
+            {
+                float zf = s.baseW * 0.5f + 0.34f;
+                Cyl(p, new Vector3(0, 0.17f, zf), new Vector3(0.08f, 0.17f, 0.08f), gold);
+                plate.localPosition = new Vector3(0, 0.5f, zf);
+            }
+            else plate.localPosition = new Vector3(0, s.baseH * (s.plinth == 2 ? 0.66f : 0.56f), (s.plinth == 2 ? s.baseW * 0.43f : s.baseW * 0.5f) + 0.012f);
             plate.localRotation = Quaternion.Euler(0, 180f, 0);
-            Box(plate, Vector3.zero, new Vector3(baseW * 0.7f, 0.32f, 0.02f), gold);
+            Box(plate, Vector3.zero, new Vector3(w, 0.3f, 0.02f), gold);
             var ptxt = MX.Text(plate, new Vector3(0, 0, -0.02f), omega ? "MX 090  -  THE FIRST" : MXData.Name(kind).ToUpper(), new Color(0.15f, 0.08f, 0.02f), omega ? 0.018f : 0.016f, 64);
             // shrink the words until they fit inside the gold plate
             var tr = ptxt.GetComponent<Renderer>();
-            for (int i = 0; i < 12 && tr != null && Mathf.Max(tr.bounds.size.x, tr.bounds.size.z) > baseW * 0.62f; i++) ptxt.characterSize *= 0.88f;
-            if (kind == "") return;
-            float height = omega ? 4.4f : 2.3f;
-            var holder = new GameObject("statue_" + kind).transform;
-            holder.SetParent(p, false);
-            holder.localPosition = new Vector3(0, baseH + 0.25f, 0);
-            if (!GoldModel(holder, kind, height, omega))
-                MXModel.Build(kind, holder, 0.75f, gold);   // fallback: the old blocky statue
-            // a warm spotlight on each statue
-            var sl = new GameObject("statue_spot").AddComponent<Light>();
-            sl.transform.SetParent(p, false);
-            sl.transform.localPosition = new Vector3(0, omega ? 8.0f : 5.2f, omega ? 4f : 2.6f);
-            sl.transform.LookAt(p.position + Vector3.up * (baseH + height * 0.55f));
-            sl.type = LightType.Spot; sl.spotAngle = omega ? 45f : 38f; sl.range = 12f; sl.intensity = omega ? 9f : 5f;
-            sl.color = new Color(1f, 0.88f, 0.65f); sl.shadows = LightShadows.None;
+            for (int i = 0; i < 12 && tr != null && Mathf.Max(tr.bounds.size.x, tr.bounds.size.z) > w * 0.86f; i++) ptxt.characterSize *= 0.88f;
+        }
+
+        // One small gold theme-park prop beside each exhibit's feet: a balloon on a string, a
+        // stack of toy blocks from the daycare, or a ball. A few pieces only, so the hall still
+        // reads as a memorial rather than a toy shop.
+        static void Motif(Transform p, Stage s, float top)
+        {
+            if (s.motif == 0) return;
+            var at = new Vector3(s.baseW * 0.32f, 0f, s.baseW * 0.2f);
+            switch (s.motif)
+            {
+                case 1:   // a gold balloon on a thin string
+                    Cyl(p, at + Vector3.up * (top + 0.55f), new Vector3(0.02f, 0.55f, 0.02f), MX.Mat(new Color(0.95f, 0.92f, 0.85f), 0.4f));
+                    Ball(p, at + Vector3.up * (top + 1.24f) + new Vector3(0.06f, 0f, 0.04f), new Vector3(0.32f, 0.4f, 0.32f), gold);
+                    break;
+                case 2:   // two daycare blocks, one stacked on the other
+                    Box(p, at + Vector3.up * (top + 0.11f), Vector3.one * 0.22f, gold).transform.localRotation = Quaternion.Euler(0, 12f, 0);
+                    Box(p, at + Vector3.up * (top + 0.33f) + new Vector3(0.05f, 0f, 0.03f), Vector3.one * 0.2f, gold).transform.localRotation = Quaternion.Euler(0, -22f, 0);
+                    break;
+                default:  // a gold ball
+                    Ball(p, at + Vector3.up * (top + 0.16f), Vector3.one * 0.32f, gold);
+                    break;
+            }
+        }
+
+        // ---------------------------------------------------------------- posing the exhibits
+        // The FINAL MX art is authored in a T-pose, which reads as a scarecrow when a row of
+        // statues faces the visitors. A statue is baked static art with no bones, so its pose is
+        // bent into a copy of the mesh: everything beyond the shoulder joint is turned about that
+        // joint with a soft seam, leaving the hands and props attached. Each MX gets its own arm
+        // angles, so one waves at the door, the next keeps its arms down, and Omega 090 stands
+        // with a fist raised as the first of them.
+        struct Arms { public float left, right; }   // degrees, positive lifts the arm
+        static Arms ArmsOf(string kind)
+        {
+            switch (kind)
+            {
+                case "omega":    return new Arms { left = -26f, right = 22f };    // the first MX, chest out, arms a little open
+                case "teacher":  return new Arms { left = -58f, right = -36f };   // hands down, the strict one
+                case "snicker":  return new Arms { left = -54f, right = 26f };    // waving at the door
+                case "exceller": return new Arms { left = -40f, right = -40f };   // a gentle spread
+                default:         return new Arms { left = -48f, right = -48f };
+            }
+        }
+
+        static float Axis(Vector3 v, int i) { return i == 0 ? v.x : i == 1 ? v.y : v.z; }
+        static Vector3 Swap(Vector3 v, int i, float a) { if (i == 0) v.x = a; else if (i == 1) v.y = a; else v.z = a; return v; }
+
+        static void BendArms(GameObject inst, string kind)
+        {
+            var pose = ArmsOf(kind);
+            if (Mathf.Approximately(pose.left, 0f) && Mathf.Approximately(pose.right, 0f)) return;
+            foreach (var mf in inst.GetComponentsInChildren<MeshFilter>(true))
+            {
+                var src = mf.sharedMesh;
+                if (src == null || !src.isReadable) continue;
+                var v = src.vertices;
+                var n = src.normals;
+                if (v.Length == 0) continue;
+                // The FINAL art is authored Z-up with the feet at one end of the tallest axis, so
+                // the bend works along the mesh's own axes rather than assuming Unity's Y-up.
+                Vector3 size = src.bounds.size;
+                int aUp = size.x >= size.y && size.x >= size.z ? 0 : (size.y >= size.z ? 1 : 2);
+                int aSide = aUp == 0 ? (size.y >= size.z ? 1 : 2) : (aUp == 1 ? (size.x >= size.z ? 0 : 2) : (size.x >= size.y ? 0 : 1));
+                float loUp = float.MaxValue, hiUp = float.MinValue, reach = 0f;
+                foreach (var q in v)
+                {
+                    float u = Axis(q, aUp);
+                    loUp = Mathf.Min(loUp, u); hiUp = Mathf.Max(hiUp, u);
+                    reach = Mathf.Max(reach, Mathf.Abs(Axis(q, aSide)));
+                }
+                float height = hiUp - loUp;
+                if (height < 0.05f || reach < height * 0.22f) continue;   // not arms-out art
+                // the arms reach out at shoulder height: the widest vertex is the hand, and it
+                // says which end of the tall axis the head is on
+                float handUp = 0f, widest = 0f;
+                foreach (var q in v) { float x = Mathf.Abs(Axis(q, aSide)); if (x > widest) { widest = x; handUp = Axis(q, aUp); } }
+                bool upPositive = (handUp - loUp) / height > 0.5f;
+                // Only the arm band is bent: the feet and hips are wider than the torso and used to
+                // be caught by a plain sideways test, which dragged them into flat gold slabs.
+                float shoulder = reach * 0.4f, seam = Mathf.Max(0.01f, reach * 0.2f), band = height * 0.3f;
+                var copy = Object.Instantiate(src);
+                copy.name = src.name + "_posed";
+                for (int i = 0; i < v.Length; i++)
+                {
+                    var q = v[i];
+                    float ax = Mathf.Abs(Axis(q, aSide));
+                    if (ax <= shoulder || Mathf.Abs(Axis(q, aUp) - handUp) > band) continue;
+                    float w = Mathf.Clamp01((ax - shoulder) / seam);
+                    w = w * w * (3f - 2f * w);                           // soft seam so the shoulder does not crease
+                    bool right = Axis(q, aSide) >= 0f;
+                    float rad = (right ? pose.right : -pose.left) * w * Mathf.Deg2Rad;
+                    float cs = Mathf.Cos(rad), sn = Mathf.Sin(rad);
+                    float x = Axis(q, aSide) - (right ? shoulder : -shoulder);
+                    float y = upPositive ? Axis(q, aUp) - handUp : handUp - Axis(q, aUp);
+                    q = Swap(q, aSide, x * cs - y * sn + (right ? shoulder : -shoulder));
+                    float y2 = x * sn + y * cs;
+                    q = Swap(q, aUp, upPositive ? handUp + y2 : handUp - y2);
+                    v[i] = q;
+                    if (n != null && n.Length == v.Length)
+                    {
+                        float nx = Axis(n[i], aSide), ny = upPositive ? Axis(n[i], aUp) : -Axis(n[i], aUp);
+                        float rx = nx * cs - ny * sn, ry = nx * sn + ny * cs;
+                        n[i] = Swap(Swap(n[i], aSide, rx), aUp, upPositive ? ry : -ry);
+                    }
+                }
+                copy.vertices = v;
+                if (n != null && n.Length == v.Length) copy.normals = n;
+                copy.RecalculateBounds();
+                mf.sharedMesh = copy;
+            }
         }
 
         public static readonly List<PlayableGraph> statueGraphs = new List<PlayableGraph>();
@@ -325,39 +529,183 @@ namespace MXMortem
                 if (!cl.name.StartsWith("__preview__") && (name == "" || cl.name.EndsWith(name))) { poseClips[key] = cl; return cl; }
             return null;
         }
+        // The FINAL_<name>_MODEL art ships as a glb (glTFast imports it). These are the
+        // authored models the MXs are meant to be shown as, in Resources/FinalMXModels.
+        static string FinalName(string kind)
+        {
+            switch (kind)
+            {
+                case "snicker": return "Snickee";
+                case "teacher": return "Omega_030";
+                case "exceller": return "Exceller";
+                default: return null;
+            }
+        }
+        // The pod exhibits show the same characters as the gallery. Snicker, teacher and
+        // exceller only exist intact as their FINAL_<name>_MODEL glb; their rigged FBX is torn
+        // (hundreds of metres of stray skin, which is what sliced slabs across the hall).
+        public static bool FinalExhibit(Transform parent, string kind, float height)
+        {
+            string fin = FinalName(kind);
+            if (fin == null) return false;
+            var prefab = Resources.Load<GameObject>("FinalMXModels/FINAL_" + fin + "_MODEL");
+            if (prefab == null) return false;
+            var inst = Object.Instantiate(prefab, parent, false);
+            inst.name = "final_" + kind;
+            BendArms(inst, kind);   // the show floor shows the same posed characters as the gallery
+            var b = OmegaRig.MeasureBounds(inst);
+            if (b.size.y > 0.05f) inst.transform.localScale *= height / b.size.y;
+            b = OmegaRig.MeasureBounds(inst);
+            inst.transform.position += new Vector3(parent.position.x - b.center.x, parent.position.y - b.min.y, parent.position.z - b.center.z);
+            return true;
+        }
 
+        // The show floor keeps the gallery's order: Omega 090 is the big exhibit, Omega 030
+        // stands a head shorter than him, and the rest sit between them.
+        public static float ExhibitHeight(string kind)
+        {
+            return kind == "omega" ? 3.7f : kind == "teacher" ? 2.95f : kind == "kabob" ? 3.45f : kind == "snicker" ? 3.3f : 3.2f;
+        }
         static bool GoldModel(Transform holder, string kind, float height, bool omega)
         {
+            // Snicker, teacher and exceller: their rigged FBX arrives torn (a 12 m and a 27 m
+            // skin, which is what left those plinths empty), so the gallery shows the FINAL model.
+            string fin = FinalName(kind);
+            if (fin != null)
+            {
+                var final = Resources.Load<GameObject>("FinalMXModels/FINAL_" + fin + "_MODEL");
+                if (final != null)
+                {
+                    var fx = Object.Instantiate(final, holder, false);
+                    fx.name = "gold_" + kind;
+                    foreach (var an in fx.GetComponentsInChildren<Animator>(true)) { an.speed = 0f; an.applyRootMotion = false; an.Update(0.05f); an.Update(0f); }
+                    BendArms(fx, kind);
+                    if (Place(holder, fx, height, kind))
+                    {
+                        Debug.LogWarning("STATUE " + kind + ": displayed from the FINAL " + fin + " model");
+                        return true;
+                    }
+                }
+                else Debug.LogWarning("STATUE " + kind + ": FINAL model missing (FinalMXModels/FINAL_" + fin + "_MODEL)");
+            }
             string nm = kind == "omega" ? "Omega090" : kind == "aagar" ? "Aagar" : kind == "kabob" ? "Kabob" : kind == "teacher" ? "Omega030" : kind == "snicker" ? "Snickee"
                       : kind == "pup" ? "Pup" : kind == "secbot" ? "Secbot" : OmegaRig.SheetName(kind);
-            if (nm == null) return false;
-            var prefab = Resources.Load<GameObject>("Omega/" + nm + "_Rigged");
-            if (prefab == null) return false;
+            if (nm == null) { Debug.LogWarning("STATUE " + kind + ": no rig name known"); return false; }
+            string modelPath = "Omega/FinalModels/" + nm + ((kind == "pup" || kind == "secbot") ? "_Gameplay_Static" : "_Gameplay_Rigged");
+            string legacyPath = "Omega/" + nm + ((kind == "pup" || kind == "secbot") ? "_Static" : "_Rigged");
+            GameObject prefab;
+            if (kind == "omega")
+                prefab = OmegaRig.LoadHumanoidPrefab(modelPath, legacyPath, "Omega/Omega090_Rigged", "Omega/Omega090_New_Rigged");
+            else if (kind == "teacher")
+                prefab = OmegaRig.LoadHumanoidPrefab(modelPath, legacyPath, "Omega/Omega030_User_Final_Rigged", "Omega/Omega030_Final_Rigged", "Omega/Omega030_V3_Rigged", "Omega/Omega030_Rigged");
+            else if (kind == "pup" || kind == "secbot")
+                prefab = Resources.Load<GameObject>(modelPath) ?? Resources.Load<GameObject>(legacyPath) ?? Resources.Load<GameObject>("Omega/" + nm + "_Final_Rigged");
+            else
+                prefab = OmegaRig.LoadHumanoidPrefab(modelPath, legacyPath, "Omega/" + nm + "_Final_Rigged", "Omega/" + nm + "_Rigged");
+            // Gold displays are static. If the humanoid checklist rejects an imported rig,
+            // still use the authored mesh as a frozen exhibit instead of an empty plinth.
+            if (prefab == null)
+                prefab = Resources.Load<GameObject>(modelPath) ?? Resources.Load<GameObject>(legacyPath)
+                    ?? Resources.Load<GameObject>("Omega/" + nm + "_Final_Rigged") ?? Resources.Load<GameObject>("Omega/" + nm + "_Rigged");
+            if (prefab == null) { Debug.LogWarning("STATUE " + kind + ": no rigged prefab could be loaded for " + nm); return false; }
             var inst = Object.Instantiate(prefab, holder, false);
+            OmegaRig.NormalizeImportedModel(inst);
             inst.name = "gold_" + kind;
             if (kind == "pup") inst.transform.localRotation = Quaternion.Euler(0, -90f, 0) * inst.transform.localRotation;
-            // strike a pose: Omega mid-roar, the others with folded arms (proud founders)
-            var an = inst.GetComponent<Animator>();
-            if (an != null && an.avatar != null && an.avatar.isHuman)
+            // Apply the project-authored relaxed arms-at-sides pose to each transferred rig.
+            // This avoids T-posing while keeping hands clear of torsos, badges, and dresses.
+            // Imported FBXs can contain more than one Animator. Pose every humanoid
+            // rig before measuring or scaling so hidden child rigs cannot keep
+            // animating their skin into the long spikes seen on the gallery statues.
+            var animators = inst.GetComponentsInChildren<Animator>(true);
+            bool humanoid = animators.Length == 0;   // static props have no rig to pose
+            foreach (var an in animators)
             {
-                var clip = omega ? PoseClip("Omega_Roar", "") : PoseClip("UAL2", "Idle_FoldArms_Loop");
-                if (clip != null)
+                if (an == null) continue;
+                an.applyRootMotion = false;
+                if (an.isHuman && an.avatar != null) humanoid = true;
+                // The skin only collapses without a state to evaluate: an Animator that is
+                // merely switched off leaves these imported bones uninitialised (measured
+                // (0.01, 0.02, 0.00)), which is what turned exhibits into gold slivers. Hold
+                // the rig on the first frame of its idle state instead, with time stopped, so
+                // the exhibit stands posed and nothing moves.
+                if (an.runtimeAnimatorController != null)
                 {
-                    an.applyRootMotion = false;
-                    an.Rebind();
-                    var gph = PlayableGraph.Create("statue_pose");
-                    var o = AnimationPlayableOutput.Create(gph, "pose", an);
-                    var cp = AnimationClipPlayable.Create(gph, clip);
-                    cp.SetTime(clip.length * (omega ? 0.45f : 0.3f));
-                    cp.SetSpeed(0);
-                    o.SetSourcePlayable(cp);
-                    gph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
-                    gph.Play();
-                    gph.Evaluate(0f);
-                    statueGraphs.Add(gph);   // kept alive: the statue holds its pose
-                    an.cullingMode = AnimatorCullingMode.CullCompletely;
+                    an.speed = 0f;
+                    an.Play(0, 0, 0f);
+                    // one small step writes the state's pose into the bones; frame zero alone
+                    // leaves some imported rigs collapsed
+                    an.Update(0.05f);
+                    an.Update(0f);
                 }
+                else an.enabled = false;
             }
+            // A rig that is not humanoid keeps the imported bind pose (arms straight out), so
+            // freezing it would bake a T-pose exhibit. Prefer the project mesh in that case.
+            if (!humanoid && inst.GetComponentInChildren<SkinnedMeshRenderer>(true) != null)
+            {
+                Debug.LogWarning("STATUE " + kind + ": rig has no humanoid avatar, so it cannot be posed (would bake a T-pose)");
+                Object.Destroy(inst); return false;
+            }
+            // Freeze the posed skin into static meshes. A frozen Animator still leaves an
+            // imported skin open to bind-pose stretching (the long spikes that used to tear
+            // across the gallery), while a baked snapshot keeps the authored silhouette and
+            // has no bones left to go wrong. Baked parts stay under the renderer's own
+            // transform, so no matrix maths is involved.
+            // The skinned renderer draws these rigs correctly, while snapshotted geometry
+            // (BakeMesh) came out torn, so the exhibit keeps its rig frozen on frame one.
+            // Take the animator out of the picture once its frame is written, so the gesture below
+            // is the pose the exhibit keeps. Disabling an Animator normally writes the bind pose
+            // back over the bones (the T-poses the gallery used to show), unless that is off.
+            foreach (var an in inst.GetComponentsInChildren<Animator>(true))
+            {
+                if (an == null) continue;
+                an.speed = 0f;
+                an.applyRootMotion = false;
+                an.writeDefaultValuesOnDisable = false;
+                an.enabled = false;
+            }
+            OmegaRig.StatueGesture(inst, kind);
+            if (Place(holder, inst, height, kind)) return true;
+            return GameplayRigModel(holder, height, kind);
+        }
+
+        // Exhibits are built the way the game builds every other MX: OmegaRig.Build, with the
+        // same prefab, textures, avatar and idle state. Some of the authored rigs only stand up
+        // under that builder (the raw prefab arrives collapsed), so this is the path for them.
+        // The unit is then handed to Place, which gilds it and freezes it on its first pose.
+        static bool GameplayRigModel(Transform holder, float height, string kind)
+        {
+            var rig = OmegaRig.Build(holder, 1f, kind);
+            if (rig == null) return false;
+            Transform top = rig;
+            while (top.parent != null && top.parent != holder) top = top.parent;
+            if (top.parent != holder)
+            {
+                Debug.LogWarning("STATUE " + kind + ": gameplay rig did not attach under the exhibit");
+                return false;
+            }
+            var behaviour = top.GetComponent<OmegaRig>();
+            if (behaviour != null) behaviour.enabled = false;   // no idle ticks, no face animation
+            foreach (var an in top.GetComponentsInChildren<Animator>(true))
+            {
+                an.speed = 0f;
+                an.applyRootMotion = false;
+                an.Update(0.05f);   // write a posed frame, then hold it
+                an.Update(0f);
+            }
+            if (Place(holder, top.gameObject, height, kind))
+            {
+                Debug.LogWarning("STATUE " + kind + ": displayed through the gameplay rig builder");
+                return true;
+            }
+            return false;
+        }
+
+        // Gold material, statue height, feet on the plinth. Rejects geometry that is stretched
+        // or collapsed, which is how a broken rig is recognised before it reaches the gallery.
+        static bool Place(Transform holder, GameObject inst, float height, string kind)
+        {
             var gm = MX.Mat(new Color(0.95f, 0.72f, 0.25f), 0.78f, 0.1f, 0.7f);
             foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
             {
@@ -365,28 +713,21 @@ namespace MXMortem
                 for (int i = 0; i < ms.Length; i++) ms[i] = gm;
                 r.sharedMaterials = ms;
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
-                if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = false;
+                // The statues are frozen, but their skin still needs updating after
+                // they leave the camera frustum and come back into view.
+                if (r is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = true;
             }
-            // scale to the statue height, feet on the plinth
             var rs = inst.GetComponentsInChildren<Renderer>(true);
-            if (rs.Length == 0) return true;
-            var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
-            float k = height / Mathf.Max(0.1f, b.size.y);
-            inst.transform.localScale *= k;
-            b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
-            float footY = b.min.y;
-            // the mesh bounds still describe the bind pose: stand the statue on its posed feet instead
-            if (an != null && an.avatar != null && an.avatar.isHuman)
+            if (rs.Length == 0) { Debug.LogWarning("STATUE " + kind + ": model contains no renderers"); Object.Destroy(inst); return false; }
+            var b = OmegaRig.MeasureBounds(inst);
+            if (b.size.y < 0.1f || b.size.x > b.size.y * 2.2f || b.size.z > b.size.y * 2.2f)
             {
-                float best = float.MaxValue;
-                foreach (var hb in new[] { HumanBodyBones.LeftToes, HumanBodyBones.RightToes })
-                { var tr = an.GetBoneTransform(hb); if (tr != null) best = Mathf.Min(best, tr.position.y - height * 0.025f); }
-                if (best == float.MaxValue)
-                    foreach (var hb in new[] { HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot })
-                    { var tr = an.GetBoneTransform(hb); if (tr != null) best = Mathf.Min(best, tr.position.y - height * 0.06f); }
-                if (best != float.MaxValue) footY = best;
+                Debug.LogWarning("STATUE " + kind + ": geometry is stretched (" + b.size + "), rejecting it");
+                Object.Destroy(inst); return false;
             }
-            inst.transform.position += new Vector3(holder.position.x - b.center.x, holder.position.y - footY, holder.position.z - b.center.z);
+            inst.transform.localScale *= height / Mathf.Max(0.1f, b.size.y);
+            b = OmegaRig.MeasureBounds(inst);
+            inst.transform.position += new Vector3(holder.position.x - b.center.x, holder.position.y - b.min.y, holder.position.z - b.center.z);
             return true;
         }
 
@@ -398,8 +739,13 @@ namespace MXMortem
             var root = new GameObject("Grand").transform;
             root.SetParent(lv.transform, false);
             Theater(lv, root);
+            GrandUp.Theater(lv, root);
             Kitchen(lv, root);
             LobbyExtras(lv, root);
+            GrandUp.Production(lv, root);
+            GrandUp.LobbyRig(lv, root);
+            GrandUp.Entrance(lv, root);
+            GrandUp.Wings(lv, root);
             YardSpill(lv, root);
         }
 
@@ -620,7 +966,8 @@ namespace MXMortem
             // two crystal chandeliers over the seats
             foreach (float cx in new[] { 58f, 65f })
             {
-                var ch = new GameObject("chandelier").transform; ch.SetParent(th, false); ch.position = T(cx, 42.5f, H - 2.4f);
+                float chY = Mathf.Min(H - 2.4f, 10.5f); var ch = new GameObject("chandelier").transform; ch.SetParent(th, false); ch.position = T(cx, 42.5f, chY);
+                Cyl(ch, new Vector3(0, (H - chY) * 0.5f, 0), new Vector3(0.04f, (H - chY) * 0.5f, 0.04f), gold);   // a long chain to the tall ceiling
                 Cyl(ch, new Vector3(0, 1.2f, 0), new Vector3(0.05f, 1.2f, 0.05f), gold);
                 Cyl(ch, Vector3.zero, new Vector3(2.2f, 0.06f, 2.2f), gold);
                 Cyl(ch, new Vector3(0, -0.5f, 0), new Vector3(1.3f, 0.05f, 1.3f), gold);
@@ -671,6 +1018,7 @@ namespace MXMortem
         public static void TickStage(bool on, float dt)
         {
             foreach (var l in stageLights) if (l != null) l.intensity = Mathf.MoveTowards(l.intensity, on ? 14f : 0f, dt * 8f);
+            GrandUp.Tick(on, dt);
         }
 
         static void Kitchen(Level lv, Transform root)
@@ -686,7 +1034,7 @@ namespace MXMortem
             fm.SetTextureScale("_BaseMap", new Vector2(21f, 19f)); fm.mainTextureScale = new Vector2(21f, 19f);
             var fl = Box(k, T(12f, 50f, 0.008f), new Vector3(21 * MX.S, 0.01f, 19 * MX.S), fm);
             // red-and-white tiled band round the walls and big menu boards over the back counter
-            float zN = -41 * MX.S, zS = -60 * MX.S, xW = 2 * MX.S, xE = 23 * MX.S;
+            float zN = -41 * MX.S, zS = -60 * MX.S, xW = 2 * MX.S;
             string[] menu = { "KABOB WRAP  $3", "MX MEAL  $5", "FRIES  $1", "SODA  $1" };
             for (int i = 0; i < 4; i++)
             {
@@ -722,18 +1070,23 @@ namespace MXMortem
             {
                 float a = i / 10f * Mathf.PI * 2f;
                 var bn = new GameObject("banner").transform; bn.SetParent(lb, false);
-                bn.position = c + new Vector3(1f + Mathf.Cos(a) * 9.5f, H - 2.6f, Mathf.Sin(a) * 9.5f);
+                const float bannerHeight = 2.2f;
+                float bannerY = Mathf.Min(H - bannerHeight * 0.5f - 0.25f, 7.0f);   // long cords from the tall roof
+                bn.position = c + new Vector3(1f + Mathf.Cos(a) * 9.5f, bannerY, Mathf.Sin(a) * 9.5f);
                 bn.rotation = Quaternion.LookRotation(new Vector3(-Mathf.Cos(a), 0, -Mathf.Sin(a))) * Quaternion.Euler(0, 180f, 0);
-                Box(bn, Vector3.zero, new Vector3(1.6f, 3.6f, 0.04f), MX.Mat(MXData.KindColor(who[i]) * 0.9f, 0.2f));
-                Box(bn, new Vector3(0, 1.85f, 0), new Vector3(1.8f, 0.1f, 0.1f), gold);
-                Box(bn, new Vector3(0, 1.85f + 0.8f, 0), new Vector3(0.02f, 1.6f, 0.02f), black);
+                Box(bn, Vector3.zero, new Vector3(1.1f, bannerHeight, 0.04f), MX.Mat(MXData.KindColor(who[i]) * 0.9f, 0.2f));
+                float top = bannerHeight * 0.5f;
+                Box(bn, new Vector3(0, top, 0), new Vector3(1.25f, 0.1f, 0.1f), gold);
+                float cord = Mathf.Max(0f, H - (bannerY + top + 0.05f));
+                if (cord > 0.05f) Box(bn, new Vector3(0, top + 0.05f + cord * 0.5f, 0), new Vector3(0.02f, cord, 0.02f), black);
                 foreach (float side in new[] { -1f, 1f })
                 {
                     var t = MX.Text(bn, new Vector3(0, 0.2f, side * 0.03f), MXData.Name(who[i]).ToUpper().Replace(" ", "\n"), Color.white, 0.035f, 64);
                     if (side > 0) t.transform.localRotation = Quaternion.Euler(0, 180f, 0);
                 }
             }
-            var ch = new GameObject("lobby_chandelier").transform; ch.SetParent(lb, false); ch.position = T(39f, 25f, H - 1.6f);
+            float lcy = Mathf.Min(H - 1.6f, 10.6f); var ch = new GameObject("lobby_chandelier").transform; ch.SetParent(lb, false); ch.position = T(39f, 25f, lcy);
+            Cyl(ch, new Vector3(0, (H - lcy) * 0.5f, 0), new Vector3(0.05f, (H - lcy) * 0.5f, 0.05f), gold);
             Cyl(ch, Vector3.zero, new Vector3(4f, 0.08f, 4f), gold);
             Cyl(ch, new Vector3(0, 0.8f, 0), new Vector3(0.05f, 0.8f, 0.05f), gold);
             for (int i = 0; i < 20; i++)

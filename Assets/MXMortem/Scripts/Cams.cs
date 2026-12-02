@@ -68,7 +68,7 @@ namespace MXMortem
             var go = new GameObject("SecurityCam");
             secCam = go.AddComponent<Camera>();
             secCam.fieldOfView = 78f; secCam.nearClipPlane = 0.1f; secCam.farClipPlane = 120f;
-            secCam.cullingMask = ~(1 << NOCAM_LAYER);
+            secCam.cullingMask = ~(1 << NOCAM_LAYER) & ~(1 << ViewModel.LAYER);   // never the held arms
             secCam.clearFlags = CameraClearFlags.SolidColor; secCam.backgroundColor = Color.black;
             secRT = new RenderTexture(640, 360, 24); secRT.filterMode = FilterMode.Bilinear;
             secCam.targetTexture = secRT;

@@ -5,7 +5,7 @@ Shader "MX/TextDepth"
     SubShader
     {
         Tags { "Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent" }
-        Lighting Off Cull Off ZWrite Off ZTest LEqual
+        Lighting Off Cull Back ZWrite Off ZTest LEqual
         Blend SrcAlpha OneMinusSrcAlpha
         Pass
         {

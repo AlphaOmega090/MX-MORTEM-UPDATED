@@ -2,10 +2,11 @@
  "TITLE": "MX MORTEM",
  "TAGLINE": "There was no fire.",
  "INTRO": [
-  "February 4th, 1991.\nThe founders of Life Co. died in a fire in the Tech department.\nTheir son, Saldgs, never forgot the day they said they'd come home early.",
-  "Years later he learned the truth. There was no fire.\nHis uncle Ly murdered them, because they refused to turn people into robots.\nLy's serum, mxm, turns flesh into metal.",
-  "A man named Samuel helped Saldgs expose him... then hid inside the MX Kabob chef suit\nand let Ly fuse him into it. Samuel became KABOB. Ly's first living MX, OMEGA 090, was already awake.",
-  "Saldgs burned the lab down. Neither Ly's body nor Samuel's was ever found.\nLife Co. called it an accident, and the factory never closed."
+  "Welcome to Life Co.\nA company known around the world for technology that strives to improve the future.",
+  "However, our company's roots, as everyone knows, do not begin with the technology we produce...\nbut with our entertainment. The joy we have created since the Great Depression.",
+  "What started as a small show, MC Adventures, became little areas around the country that brought the characters to life, so kids could be immersed...\nall the way to the Grand Opening of the Life Co. Factory.",
+  "It is now the beating heart of our technological advances,\nand the heart of our love and compassion for our adoring characters,\nwhere kids can see their favorite characters come to life glitching life life glitch…",
+  "…welcome toooooo"
  ],
  "NAMES": {
   "omega": "OMEGA 090",
@@ -21,6 +22,7 @@
   "exceller": "EXCELLER",
   "allas": "ALLAS",
   "sudden": "SUDDEN",
+  "vellum": "VELLUM",
   "guard": "GUARD",
   "secbot": "SECURITY BOT",
   "ly": "LY",
@@ -92,6 +94,11 @@
    0.8,
    0.8,
    0.75
+  ],
+  "vellum": [
+   0.62,
+   0.72,
+   0.88
   ],
   "guard": [
    0.55,
@@ -302,55 +309,39 @@
  },
  "TAPES": {
   "1": [
-   "VHS 01 - MC Adventures, Episode 1",
-   "\"Hi friends! I'm Allas, and this is MC ADVENTURES!\"\n\n(A pink-and-white MX waves at the camera.)\n\"Every MX here was built with love by Life Co.\nWell... almost every MX.\""
+   "VHS 01 - Log 281: Project 2010",
+   "Log 281. Project 2010, or as we nicknamed him, the Angelic Demon.\nDr Ly Goodman here. Since the “accident” with Dr Hart, I have taken over these logs.\nProject 2010 shows remarkable agility and speed in the recent tests we performed on it.\nUnknown whether it was the increase in MXM that was given to him, or if he is testing our boundaries, as he has… caused some incidents.\nIt became official: Project 2010, the Angelic Demon, will now be referred to as the character from that crappy show. MX Omega 090.\nStupid how they suddenly trust these wild… things out there with the children.\nGranted, they seem less agitated and aggressive towards children. They appear to be aggressive towards employees and staff instead, mainly those they remember being there during their… “transformation into something greater.”\nAnyway, I am sidetracking.\nProject 2010, though released as another entertainment piece, should not be left unchecked.\nSure, Project 8012, the Hassler, MX Omega 030 they call her, now has two priorities: keeping 2010 in check, and making sure the kids steer clear of our… work.\nYet we will continue with 2010. Recent scientists are worried about Omega’s… attempted escape.\nBut rest assured, the situation is under control… for now."
   ],
   "2": [
-   "VHS 02 - Maintenance Log",
-   "We upgraded Aagar's microphones. He hears everything now.\nEverything.\n\nIf he's close, hide, and do not breathe.\nTick loves a warm light. If you hear ticking, turn your flashlight off."
-  ],
-  "3": [
-   "VHS 03 - The Founders",
+   "VHS 02 - The Founders",
    "(Home video. A man and a woman laugh in an office.)\n\n\"Allas is the only one we'll ever make this way, Ly.\nNo shortcuts. No people. Promise me.\"\n\n(Off camera, someone doesn't answer.)"
   ],
+  "3": [
+   "VHS 03 - Project 5912, The Jester",
+   "Project 5912, the Jester. Quite the energetic one.\nThey really are making these things Entertainment Puppets now, like they were made that way.\nThe public and the low-paid employees may be dumb enough to believe it despite the rumors, especially about the other past locations. But deep down, everyone involved knows it’s risky to put these things out there.\nHowever, the company needs security. Our competitors are aware of our goals, and no doubt they will try to break in. And of course, if they do…\nLet’s just say they’ll have quite the surprise when they come.\nHonestly, it’s pure faith that the company is able to keep this up, after Craig ran this company into the ground with his obsession with… restoring the things he lost. He became quite the nuisance. And further than that…\nWhat? WHAT DO YOU MEAN HE’S GONE?\n(END OF LOG.)"
+  ],
   "4": [
-   "VHS 04 - Kabob's Kitchen",
-   "Today's recipe: something that runs!\n\nRemember kids, a Kabob in a rage is a Kabob you can't outrun.\nKeep out of his sight and he cools down."
+   "VHS 04 - Security Review",
+   "— Security and technology for keeping the MXs must increase and beef up. Honestly, how did you manage to do this?\n— Sir, with all due respect, we had no idea it would…\n— With all due respect, these are creatures with high IQs. We didn’t make these things to have pea-sized brains. We needed them to be smart. How does one even commit such idiotologies?\n— Dr Goodman, we assure you this will not happen.\n— It better not. The last thing we need is the public realizing that they are real. That what happened before has happened again.\n— Bribing the government, the police, and bending the law is not cheap. So make sure it doesn’t happen again.\n— Or else… you know what happened to our beloved Dr Hartley, correct? Or do I need to remind you?\n— No, sir.\n— Good."
   ],
   "5": [
-   "VHS 05 - Subject Notes",
-   "Unit: SNICKEE, the MC Adventures comedy sidekick.\nmxm dose: 40 ml. Upgrade: complete.\nHe was built to make the kids laugh. Now he laughs at everything. Even when nobody is there.\n\nHush only moves when nobody is looking at him. Keep your eyes on him."
+   "VHS 05 - Goodman & Hart",
+   "GOODMAN: Hart. How are you?\nHART: Eager. I hear my idea for the new initiative went through with the higher-ups. Including you.\nGOODMAN: Well, it was a fascinating idea, I believe. Especially since you managed to create an even more perfected MX than me. Congrats.\nHART: I feel like you are not here for that. Are you, Ly?\nGOODMAN: Well, of course damn not. Hart… what happened at the train tracks was your fault.\nHART: You can’t possibly believe that I had anything to do with—\nGOODMAN: Hart, we all saw him. Project 2189 went directly into the ride. Twenty casualties. And we had to kill some random low-paid worker to make it seem like he was a spy trying to sabotage us.\nHART: MX SUDDEN had some aggressive behavior during his… interview. I believed it was best for the company’s interest to let that creature cool down.\nGOODMAN: By killing innocent bystanders?\nHART: If it was the way to go, sure.\nGOODMAN: Unbelievable. You don’t understand the jeopardy we’re in if this gets out.\nHART: Honestly, I don’t care. Everything this company is, is because of me.\nGOODMAN: Watch your mouth, Hart. Things tend to get rough with cocky attitudes.\nHART: Oh, spare the drama. You know I am the very person who carried this project. I am deeper in this project than any damn scientist has ever been in this facility.\nGOODMAN: Just like Willow Craig.\nHART: DO NOT COMPARE ME TO THAT PSYCHO.\nGOODMAN: Well, I am stating the facts, Hart. Remember how he went out… by his own…\nHART: I am done here, Ly. Good day."
   ],
   "6": [
-   "VHS 06 - The Fire, Police Report",
-   "Two bodies were expected in the ruins of the experimental lab.\nNone were found.\n\nCase closed by order of Life Co. The factory reopened the next week."
-  ],
-  "7": [
-   "VHS 07 - Samuel",
+   "VHS 06 - Samuel",
    "\"If you're watching this, Saldgs... I'm sorry.\nI told Ly you were coming. I WANTED the suit.\nI wanted to live forever on TV.\n\nIt hurts more than he said it would.\nIf any part of me is left in there... I'll make it up to you. Watch the kitchen.\"\n- S."
   ],
+  "7": [
+   "VHS 07 - Log 159: Interview with Project 2010",
+   "GOODMAN: Goodman’s log 159. An interview with Life Co.’s first and “perfected” MX, Project 2010.\nGOODMAN: Hey there, Omega. Long time no—\nOMEGA: Ly… you made a big mistake.\nGOODMAN: It appears Project 2010 is still a bit dizzy after his little fiasco earlier. Omega, why don’t we have a talk? Creator to creation.\nOMEGA: You didn’t create nothing… and you will still be punished for this.\nGOODMAN: Right. Well, I don’t have time for this crap, so let’s get down to business, shall we? Project 2991. MX X. What’s wrong between the two of you? You two had an incident in your containment process.\nOMEGA: …\nGOODMAN: What? Nothing to say? Hmm.\n(Goodman mutes the speaker into 090’s room.)\nGOODMAN: It appears our star MX is catching on to what the MXM is doing to them. He is learning the effects of the serum, and…\nOMEGA: I can hear you… You can’t hide anything from me, Ly.\nGOODMAN: What the h—\nOMEGA: Now, now, Ly. This is switched to animatronic mode. A SAFE PLACE FOR K-K-KIDS!\nGOODMAN: That’s enough of you, Omega.\nOMEGA: Are you running? Hiding behind those big bolted doors? They won’t hide you. They won’t keep you away from your demise. Your death. …ME.\n(The interview room shuts.)\nGOODMAN: He managed to hack into our systems. I didn’t think he would get that far. We need to be careful."
+  ],
   "8": [
-   "VHS 08 - Unit X, Test Log",
-   "Unit X was made from what was left after Omega.\nIt copies other units, and it copies people.\n\nIt calls Ly 'father'. Ly does not answer."
-  ],
-  "9": [
-   "VHS 09 - The 090 Suit",
-   "Unit 090 is the first living MX.\nThe man inside chose it. He still talks about episodes that never aired.\n\nDo not let him near the Founders' son."
-  ],
-  "10": [
-   "VHS 10 - Ly's Voice Memo",
+   "VHS 08 - Ly's Voice Memo",
    "\"Saldgs thinks the fire ended it. Fire is how this STARTED.\nmxm does not burn, boy. It hardens.\n\nAnd so did I.\""
   ],
-  "11": [
-   "VHS 11 - Echo",
-   "Echo was a tracking test. It follows where you have been, not where you are.\nIf it is close behind you, keep moving."
-  ],
-  "12": [
-   "VHS 12 - Showtime",
-   "The theater stage was built for MC Adventures live shows.\nThe MX units still perform there every day, to empty seats."
-  ],
-  "13": [
-   "VHS 13 - Allas",
+  "9": [
+   "VHS 09 - Allas",
    "\"Saldgs, it's me. Allas. Your parents made me.\nI'm the only one here who isn't... made of somebody.\n\nLy wants that to change. Please hurry.\""
   ]
  },
@@ -766,6 +757,66 @@
     "scene": "eyes",
     "text": "RUN."
    }
+  ]
+ },
+ "INTRO_OLD": [
+  "February 4th, 1991.\nThe founders of Life Co. died in a fire in the Tech department.\nTheir son, Saldgs, never forgot the day they said they'd come home early.",
+  "Years later he learned the truth. There was no fire.\nHis uncle Ly murdered them, because they refused to turn people into robots.\nLy's serum, mxm, turns flesh into metal.",
+  "A man named Samuel helped Saldgs expose him... then hid inside the MX Kabob chef suit\nand let Ly fuse him into it. Samuel became KABOB. Ly's first living MX, OMEGA 090, was already awake.",
+  "Saldgs burned the lab down. Neither Ly's body nor Samuel's was ever found.\nLife Co. called it an accident, and the factory never closed."
+ ],
+ "TAPES_OLD": {
+  "1": [
+   "VHS 01 - MC Adventures, Episode 1",
+   "\"Hi friends! I'm Allas, and this is MC ADVENTURES!\"\n\n(A pink-and-white MX waves at the camera.)\n\"Every MX here was built with love by Life Co.\nWell... almost every MX.\""
+  ],
+  "2": [
+   "VHS 02 - Maintenance Log",
+   "We upgraded Aagar's microphones. He hears everything now.\nEverything.\n\nIf he's close, hide, and do not breathe.\nTick loves a warm light. If you hear ticking, turn your flashlight off."
+  ],
+  "3": [
+   "VHS 03 - The Founders",
+   "(Home video. A man and a woman laugh in an office.)\n\n\"Allas is the only one we'll ever make this way, Ly.\nNo shortcuts. No people. Promise me.\"\n\n(Off camera, someone doesn't answer.)"
+  ],
+  "4": [
+   "VHS 04 - Kabob's Kitchen",
+   "Today's recipe: something that runs!\n\nRemember kids, a Kabob in a rage is a Kabob you can't outrun.\nKeep out of his sight and he cools down."
+  ],
+  "5": [
+   "VHS 05 - Subject Notes",
+   "Unit: SNICKEE, the MC Adventures comedy sidekick.\nmxm dose: 40 ml. Upgrade: complete.\nHe was built to make the kids laugh. Now he laughs at everything. Even when nobody is there.\n\nHush only moves when nobody is looking at him. Keep your eyes on him."
+  ],
+  "6": [
+   "VHS 06 - The Fire, Police Report",
+   "Two bodies were expected in the ruins of the experimental lab.\nNone were found.\n\nCase closed by order of Life Co. The factory reopened the next week."
+  ],
+  "7": [
+   "VHS 07 - Samuel",
+   "\"If you're watching this, Saldgs... I'm sorry.\nI told Ly you were coming. I WANTED the suit.\nI wanted to live forever on TV.\n\nIt hurts more than he said it would.\nIf any part of me is left in there... I'll make it up to you. Watch the kitchen.\"\n- S."
+  ],
+  "8": [
+   "VHS 08 - Unit X, Test Log",
+   "Unit X was made from what was left after Omega.\nIt copies other units, and it copies people.\n\nIt calls Ly 'father'. Ly does not answer."
+  ],
+  "9": [
+   "VHS 09 - The 090 Suit",
+   "Unit 090 is the first living MX.\nThe man inside chose it. He still talks about episodes that never aired.\n\nDo not let him near the Founders' son."
+  ],
+  "10": [
+   "VHS 10 - Ly's Voice Memo",
+   "\"Saldgs thinks the fire ended it. Fire is how this STARTED.\nmxm does not burn, boy. It hardens.\n\nAnd so did I.\""
+  ],
+  "11": [
+   "VHS 11 - Echo",
+   "Echo was a tracking test. It follows where you have been, not where you are.\nIf it is close behind you, keep moving."
+  ],
+  "12": [
+   "VHS 12 - Showtime",
+   "The theater stage was built for MC Adventures live shows.\nThe MX units still perform there every day, to empty seats."
+  ],
+  "13": [
+   "VHS 13 - Allas",
+   "\"Saldgs, it's me. Allas. Your parents made me.\nI'm the only one here who isn't... made of somebody.\n\nLy wants that to change. Please hurry.\""
   ]
  }
 }

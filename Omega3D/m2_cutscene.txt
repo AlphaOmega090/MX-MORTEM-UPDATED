@@ -1,0 +1,23 @@
+M2 CUTSCENE IMPORT 2026-12-01T10:51:20.2621050-06:00
+copied=20
+CS_Agony.fbx  clips=1  humanoid  own avatar
+CS_Bow.fbx  clips=1  humanoid  own avatar
+CS_ClimbUp.fbx  clips=1  humanoid  own avatar
+CS_Crawl.fbx  clips=1  humanoid  own avatar
+CS_Dance.fbx  clips=1  humanoid  own avatar
+CS_Dying.fbx  clips=1  humanoid  own avatar
+CS_FallBack.fbx  clips=1  humanoid  own avatar
+CS_Grab.fbx  clips=1  humanoid  own avatar
+CS_HitReact.fbx  clips=1  humanoid  own avatar
+CS_JumpDown.fbx  clips=1  humanoid  own avatar
+CS_KnockedDown.fbx  clips=1  humanoid  own avatar
+CS_LookAround.fbx  clips=1  humanoid  own avatar
+CS_Lunge.fbx  clips=1  humanoid  own avatar
+CS_Point.fbx  clips=1  humanoid  own avatar
+CS_Roar.fbx  clips=1  humanoid  own avatar
+CS_StandUp.fbx  clips=1  humanoid  own avatar
+CS_Stumble.fbx  clips=1  humanoid  own avatar
+CS_Turn180.fbx  clips=1  humanoid  own avatar
+CS_WakeUp.fbx  clips=1  humanoid  own avatar
+CS_Wave.fbx  clips=1  humanoid  own avatar
+READY 20  FAILED 0

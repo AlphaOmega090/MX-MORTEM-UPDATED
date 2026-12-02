@@ -2,6 +2,7 @@
 // Plays every part in order: goes to each objective, completes it, lets the cutscenes play, takes real screenshots
 // (with the HUD) into Omega3D/tour/pt_*.png and logs everything as PLAYTEST lines in the Editor log.
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MXMortem
@@ -52,6 +53,15 @@ namespace MXMortem
                 for (int si = 0; si < steps.Count; si++)
                 {
                     var st = J.D(steps[si]);
+                    // the utility pack: fit the module this step is about before playing it
+                    if (ViewModel.I != null)
+                    {
+                        string txt = J.GS(st, "text").ToLowerInvariant();
+                        var want = ViewModel.Tool.Magnet;
+                        if (txt.Contains("hook") || txt.Contains("grapple") || txt.Contains("swing")) want = ViewModel.Tool.Grapple;
+                        else if (txt.Contains("laser") || txt.Contains("stun")) want = ViewModel.Tool.Laser;
+                        ViewModel.I.SelectNow(want);
+                    }
                     string flag = J.GS(st, "flag");
                     var at = Pathfinder.NearestWalkable(J.T(st["at"]));
                     player.Teleport(MX.W(at, 0.05f));
@@ -114,6 +124,7 @@ namespace MXMortem
         IEnumerator PTEnding(string dir)
         {
             // THE ENDING: through the secret door, then the autopilot plays it like a player would
+            if (ViewModel.I != null) ViewModel.I.SelectNow(ViewModel.Tool.Magnet);
             PT("going through the secret door");
             StartEnding(0);
             endAuto = true;
@@ -203,5 +214,7 @@ namespace MXMortem
             animTest = false;
             PT("PERSIST DONE");
         }
+
+
     }
 }

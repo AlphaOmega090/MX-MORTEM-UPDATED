@@ -133,9 +133,13 @@ namespace MXMortem
         public static int[,] Theme;   // [x, y]
         public static Dictionary<Vector2Int, string> Props = new Dictionary<Vector2Int, string>();
 
+        // Domain reload is off in the editor: drop cached JSON each time Play starts so edits are picked up.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetCache() { Map = null; Story = null; Chapters = null; Grid = null; Theme = null; Props.Clear(); }
+
         public static void Load()
         {
-            if (Map != null) return;
+            if (Map != null && Story != null && Chapters != null && Grid != null && Theme != null) return;
             Map = J.D(MiniJson.Parse(Resources.Load<TextAsset>("mx_map").text));
             Chapters = J.L(MiniJson.Parse(Resources.Load<TextAsset>("mx_chapters").text));
             Story = J.D(MiniJson.Parse(Resources.Load<TextAsset>("mx_story").text));
@@ -190,14 +194,14 @@ namespace MXMortem
     public static class MX
     {
         public const float S = 2f;          // metres per map tile
-        public const float WALL_H = 6.0f;   // room height (tall factory: the MXs and Omega stand upright)
+        public const float WALL_H = 7.5f;   // room height (tall factory: the MXs and Omega stand upright)
         public const float VENT_H = 1.45f;   // crawl vent height
 
         public static readonly string[] SEE_THROUGH_MASKS = { "omega", "teacher", "exceller", "echo" };
 
         public static readonly Dictionary<string, string> HOME_OF = new Dictionary<string, string> {
             {"kabob", "kitchen"}, {"aagar", "hall"}, {"tick", "theater"}, {"snicker", "storage"},
-            {"x", "production"}, {"exceller", "playwing"}, {"echo", "plaza"}, {"sudden", "express"} };
+            {"x", "production"}, {"exceller", "playwing"}, {"echo", "plaza"}, {"sudden", "express"}, {"vellum", "daycare"} };
         // Hush, Omega 090, Omega 030, the Pups, guards and corrupted Allas roam everywhere
 
         public static readonly Dictionary<string, string> PART_NAMES = new Dictionary<string, string> {

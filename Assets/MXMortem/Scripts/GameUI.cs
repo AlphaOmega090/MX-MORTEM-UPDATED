@@ -59,6 +59,11 @@ namespace MXMortem
                     for (int i = 0; i < 4; i++) if (Inp.Down(K.N1 + i)) SimonPress(i);
                     SimonTick(dt);
                     break;
+                case "vellum":
+                    if (Inp.Down(K.Up)) VellumSubmitGesture(0);
+                    else if (Inp.Down(K.Right)) VellumSubmitGesture(1);
+                    else if (Inp.Down(K.Down)) VellumSubmitGesture(2);
+                    break;
                 case "wires":
                     if (wwon >= 0f)
                     {
@@ -89,8 +94,9 @@ namespace MXMortem
                 if (keyEntry == J.GS(p.d, "code"))
                 {
                     Sfx.Play("chime", 1f);
-                    SetFlag("door_" + J.GS(p.d, "door"));
-                    Say("Correct! The door unlocks.", 2.5f);
+                    string kf = J.GS(p.d, "flag");
+                    if (!string.IsNullOrEmpty(kf)) { SetFlag(kf); Say("Correct! The panel unlocks.", 2.5f); }
+                    else { SetFlag("door_" + J.GS(p.d, "door")); Say("Correct! The door unlocks.", 2.5f); }
                     CloseUI();
                     return;
                 }
@@ -337,37 +343,37 @@ namespace MXMortem
         static readonly Color BRAND_RED = new Color(0.9f, 0.13f, 0.18f), BRAND_PURPLE = new Color(0.42f, 0.0f, 0.62f),
                               BRAND_CYAN = new Color(0.35f, 0.95f, 1f), BRAND_GOLD = new Color(1f, 0.8f, 0.3f);
 
-        // the player's meters: five slim bars along the bottom of the screen. They fade back when full and idle,
-        // and light up while they're being used or running low.
-        readonly float[] stripLast = new float[5]; readonly float[] stripAlpha = { 0.35f, 0.35f, 0.35f, 0.35f, 0.35f };
+        // the utility pack: the selected module and its own meter only, small, bottom centre
         void DrawStatStrip(float w, float h)
         {
-            string ropeLbl = "GRAPPLE"; float rope = player.grappleCd > 0f ? 1f - player.grappleCd / 0.35f : 1f; bool ropeActive = false;
-            if (player.grappling) { rope = 1f - Mathf.Clamp01(player.RopeLen / Mathf.Max(1f, player.RopeMax)); ropeLbl = "ROPE"; ropeActive = true; }
-            else if (aimHook != null) { rope = 1f - Mathf.Clamp01(Vector3.Distance(player.cam.transform.position, aimHook.anchor) / Player.GRAPPLE_RANGE); ropeLbl = "IN RANGE"; ropeActive = true; }
-            var bars = new[] {
-                new { l = player.exhausted ? "OUT OF BREATH" : "SPRINT", f = player.stamina / 100f, c = player.exhausted ? new Color(1f, 0.45f, 0.15f) : new Color(0.35f, 0.82f, 1f), on = player.sprinting },
-                new { l = "POWER", f = player.battery / 100f, c = new Color(1f, 0.85f, 0.25f), on = false },
-                new { l = player.magnetTired ? "MAGNET HOT" : "MAGNET", f = player.magnetStr / 100f, c = player.magnetTired ? new Color(1f, 0.35f, 0.2f) : new Color(0.4f, 0.6f, 1f), on = player.magnet },
-                new { l = ropeLbl, f = rope, c = new Color(1f, 0.8f, 0.25f), on = ropeActive },
-                new { l = player.laserCd > 0f ? "LASER" : "LASER READY", f = 1f - player.laserCd / 4f, c = new Color(1f, 0.3f, 0.3f), on = player.laserCd > 0f },
-            };
-            float bw = 104f, gap = 18f, total = bars.Length * bw + (bars.Length - 1) * gap;
-            float x = w * 0.5f - total * 0.5f, y = h - 92f;
-            var ls = new GUIStyle(sSmall) { fontSize = 10, wordWrap = false, alignment = TextAnchor.LowerLeft };
-            for (int i = 0; i < bars.Length; i++)
+            if (ViewModel.I == null || player == null) return;
+            var vm = ViewModel.I;
+            var chip = new GUIStyle(sSmall) { fontSize = 11, alignment = TextAnchor.MiddleCenter, wordWrap = false };
+            float cw = 92f, gap = 6f;
+            float x = w * 0.5f - (cw * 3f + gap * 2f) * 0.5f, y = h - 124f;
+            for (int i = 1; i <= 3; i++)
             {
-                var b = bars[i]; float f = Mathf.Clamp01(b.f);
-                bool loud = b.on || f < 0.98f || Mathf.Abs(f - stripLast[i]) > 0.0005f;
-                stripLast[i] = f;
-                stripAlpha[i] = Mathf.MoveTowards(stripAlpha[i], loud ? 1f : 0.35f, Time.deltaTime * (loud ? 6f : 1.2f));
-                float a = stripAlpha[i];
-                bool low = f < 0.2f && i != 3;
-                float bx = x + i * (bw + gap);
-                Lbl(new Rect(bx, y - 15, bw + 40, 14), b.l, ls, new Color(1f, 1f, 1f, 0.75f * a));
-                Box(new Rect(bx, y, bw, 5), new Color(0f, 0f, 0f, 0.55f * a));
-                Box(new Rect(bx, y, bw * f, 5), new Color(b.c.r, b.c.g, b.c.b, a));
-                if (low) Box(new Rect(bx - 1, y - 1, bw + 2, 7), new Color(1f, 0.15f, 0.1f, 0.35f * a * (0.5f + 0.5f * Mathf.Sin(Time.time * 8f))));
+                bool on = (int)vm.tool == i;
+                var r = new Rect(x + (i - 1) * (cw + gap), y, cw, 18f);
+                Box(r, on ? new Color(0.10f, 0.06f, 0.14f, 0.85f) : new Color(0.04f, 0.03f, 0.06f, 0.4f));
+                if (on) Box(new Rect(r.x, r.yMax - 2f, cw, 2f), BRAND_GOLD);
+                Lbl(r, i + "  " + (i == 1 ? "MAGNET" : i == 2 ? "GRAPPLE" : "LASER"), chip, on ? new Color(1f, 0.93f, 0.7f) : new Color(1f, 1f, 1f, 0.32f));
+            }
+            float mw = 190f;
+            var mr = new Rect(w * 0.5f - mw * 0.5f, y + 22f, mw, 6f);
+            if (vm.tool == ViewModel.Tool.Laser)
+            {
+                float cwid = mr.width / Player.LASER_MAX;
+                for (int i = 0; i < Player.LASER_MAX; i++)
+                {
+                    bool lit = i < player.laserShots;
+                    Box(new Rect(mr.x + i * cwid, mr.y, cwid - 6f, mr.height), lit ? new Color(1f, 0.32f, 0.24f, 0.95f) : new Color(1f, 1f, 1f, 0.12f));
+                }
+            }
+            else
+            {
+                Box(mr, new Color(0f, 0f, 0f, 0.55f));
+                Box(new Rect(mr.x, mr.y, mr.width * Mathf.Clamp01(vm.Meter()), mr.height), vm.MeterColor());
             }
         }
 
@@ -394,6 +400,17 @@ namespace MXMortem
             Lbl(new Rect(x + 52 * scale, y, 200 * scale, 30 * scale), "MORTEM", big, Color.white);
         }
 
+        // QF4: dead-tape static for the end of the intro - cheap grey bands, no shader, WebGL-safe
+        void DrawStatic(float w, float h, float a)
+        {
+            for (int i = 0; i < 80; i++)
+            {
+                float y = Mathf.Repeat(i * 41.3f / h + Time.unscaledTime * 3f, 1f) * h;
+                float g = 0.12f + 0.42f * Mathf.PerlinNoise(i * 0.73f, Time.unscaledTime * 9f);
+                Box(new Rect(0, y, w, 2f + 7f * Mathf.PerlinNoise(i * 1.31f, Time.unscaledTime * 6f)), new Color(g, g, g, a));
+            }
+        }
+
         void OnGUI()
         {
             Styles();
@@ -405,9 +422,43 @@ namespace MXMortem
                 case "title": DrawTitle(w, h); return;
                 case "intro":
                     {
+                        // SESSION QF4: the visuals follow intro_vo. The last pages tear and stutter from
+                        // 41.2 s, the picture dies to static at 50.2 s, and MX MORTEM slams in at 50.66 s.
                         Box(new Rect(0, 0, w, h), Color.black);
+                        float t = introT;
+                        if (t >= INTRO_STATIC)
+                        {
+                            DrawStatic(w, h, 1f);
+                            if (t >= INTRO_TITLE)
+                            {
+                                float k = Mathf.Clamp01((t - INTRO_TITLE) / 0.12f);          // the slam: 1.75x down to 1x
+                                float sc = Mathf.Lerp(1.75f, 1f, k * k);
+                                var big = new GUIStyle(sBig) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(sBig.fontSize * sc) };
+                                Lbl(new Rect(0, h * 0.4f, w, 100), "MX MORTEM", big, Color.white);
+                                Box(new Rect(w * 0.5f - 150f * sc, h * 0.4f + 64f * sc, 300f * sc, 5), BRAND_RED);
+                            }
+                            return;
+                        }
                         var pages = J.L(MXData.Story["INTRO"]);
-                        if (introPage < pages.Count) Lbl(new Rect(w * 0.15f, h * 0.2f, w * 0.7f, h * 0.5f), J.S(pages[introPage]), sMid, new Color(0.9f, 0.88f, 0.8f));
+                        string txt = introPage < pages.Count ? J.S(pages[introPage]) : "";
+                        if (t >= INTRO_GLITCH)
+                        {
+                            // screen tear: chromatic ghosts, a stuttering line, torn bands sliding down
+                            float j = 1f - Mathf.Clamp01((t - INTRO_GLITCH) / (INTRO_STATIC - INTRO_GLITCH));
+                            int n = Mathf.Abs(Mathf.FloorToInt(t * 9f)) % 6;
+                            string cut = txt;
+                            if (n == 2 && cut.Length > 8) cut = cut.Substring(0, cut.Length / 2) + cut.Substring(cut.Length / 2);
+                            if (n == 4) cut = cut.Replace("o", "0");
+                            Lbl(new Rect(w * 0.15f + 3, h * 0.2f, w * 0.7f, h * 0.5f), cut, sMid, new Color(0.9f, 0.1f, 0.15f, 0.55f * j));
+                            Lbl(new Rect(w * 0.15f - 3, h * 0.2f, w * 0.7f, h * 0.5f), cut, sMid, new Color(0.2f, 0.7f, 1f, 0.45f * j));
+                            Lbl(new Rect(w * 0.15f, h * 0.2f + Mathf.Sin(t * 41f) * 6f, w * 0.7f, h * 0.5f), cut, sMid, new Color(0.9f, 0.88f, 0.8f));
+                            for (int i = 0; i < 5; i++)
+                            {
+                                float y = Mathf.Repeat(t * 0.37f + i * 0.19f, 1f) * h;
+                                Box(new Rect(0, y, w, 2 + i), new Color(1f, 1f, 1f, 0.1f * j));
+                            }
+                        }
+                        else if (introPage < pages.Count) Lbl(new Rect(w * 0.15f, h * 0.2f, w * 0.7f, h * 0.5f), txt, sMid, new Color(0.9f, 0.88f, 0.8f));
                         Lbl(new Rect(0, h - 80, w, 30), "Press ENTER", sCenter, new Color(1, 1, 1, 0.5f + 0.5f * Mathf.Sin(Time.time * 3f)));
                         return;
                     }
@@ -428,22 +479,18 @@ namespace MXMortem
                     {
                         Box(new Rect(0, 0, w, h), Color.black);
                         Lbl(new Rect(0, h * 0.2f, w, 70), "THE END", sBig, new Color(0.85f, 0.1f, 0.12f));
-                        if (true)
-                        {
-                            Lbl(new Rect(0, h * 0.36f, w, 40), "MX MORTEM", sMid, new Color(1f, 0.6f, 0.8f));
-                            Lbl(new Rect(w * 0.15f, h * 0.48f, w * 0.7f, 100), "Saldgs fell into the dark beneath Life Co.\nAllas got what she wanted. Somewhere far below, a TV screen flickers back on.", sCenter, new Color(0.9f, 0.88f, 0.8f));
-                        }
-                        else
-                        {
-                            Lbl(new Rect(0, h * 0.36f, w, 40), "Ending: " + (Flag("allas_saved") ? "SAVED ALLAS" : "LEFT ALLAS BEHIND"), sMid, new Color(1f, 0.6f, 0.8f));
-                            Lbl(new Rect(w * 0.15f, h * 0.48f, w * 0.7f, 100), "Neither Ly nor Omega was ever stopped.", sCenter, new Color(0.9f, 0.88f, 0.8f));
-                        }
+                        Lbl(new Rect(0, h * 0.36f, w, 40), "MX MORTEM", sMid, new Color(1f, 0.6f, 0.8f));
+                        Lbl(new Rect(w * 0.15f, h * 0.48f, w * 0.7f, 100), "Saldgs fell into the dark beneath Life Co.\nAllas got what she wanted. Somewhere far below, a TV screen flickers back on.", sCenter, new Color(0.9f, 0.88f, 0.8f));
                         Lbl(new Rect(0, h - 70, w, 30), "Thanks for playing MX MORTEM.  ENTER to return to the title.", sCenter, Color.gray);
                         return;
                     }
             }
-            if (state != "dead") DrawHUD(w, h);   // no HUD while an MX is killing you
-            DrawMechUI(w, h);
+            if (!paused)
+            {
+                if (state != "dead") DrawHUD(w, h);   // no HUD while an MX is killing you
+                if (ui == "vellum") DrawVellumWheel(w, h);
+                DrawMechUI(w, h);
+            }
             if (fadeA > 0.001f) Box(new Rect(0, 0, w, h), new Color(0, 0, 0, fadeA));
             if (state == "dead") DrawDeath(w, h);
             if (paused) { if (gfxOpen) { Box(new Rect(0, 0, w, h), new Color(0.03f, 0.0f, 0.05f, 0.9f)); DrawGfx(w, h); } else DrawPause(w, h); }
@@ -459,7 +506,7 @@ namespace MXMortem
                 Color sc = MXData.KindColor(subWho);
                 Lbl(new Rect(w * 0.1f, h - 150, w * 0.8f, SubH()), MXData.Name(subWho) + ": " + sub, SubStyle(), new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
             }
-            if (subsOn && msgT > 0f) Lbl(new Rect(w * 0.1f, h - 110, w * 0.8f, SubH()), msg, SubStyle(), new Color(1f, 1f, 1f, Mathf.Clamp01(msgT)));
+            if (subsOn && msgT > 0f) Lbl(new Rect(w * 0.1f, h - 110, w * 0.8f, SubH()), msg, SubStyle(), new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT)));
             if (finPrompt != "")
             {
                 float a = 0.65f + 0.35f * Mathf.Sin(Time.unscaledTime * 8f);
@@ -478,7 +525,9 @@ namespace MXMortem
             Box(new Rect(0, h * 0.1f, w, 3), BRAND_GOLD);
             Box(new Rect(0, h * 0.4f - 3, w, 3), BRAND_GOLD);
             Logo(w / 2 - 230 * 1.0f, h * 0.15f, 3.2f);
-            Lbl(new Rect(0, h * 0.18f + 80, w, 40), J.S(MXData.Story["TAGLINE"]), sCenter, new Color(0.85f, 0.8f, 0.7f));
+            string tagline = MXData.Story != null && MXData.Story.ContainsKey("TAGLINE")
+                ? J.S(MXData.Story["TAGLINE"]) : "There was no fire.";
+            Lbl(new Rect(0, h * 0.18f + 80, w, 40), tagline, sCenter, new Color(0.85f, 0.8f, 0.7f));
             Lbl(new Rect(w * 0.25f, h * 0.45f, w * 0.5f, 200),
                 "WASD move   Mouse look   Shift sprint   Space jump   Ctrl/C sneak & crawl\nE use   Hold E magnet hands   F flashlight   Left click laser\nQ throw toy   M mask   TAB cameras   Esc pause   U mute",
                 sCenter, new Color(0.7f, 0.7f, 0.7f));
@@ -658,7 +707,7 @@ namespace MXMortem
 
             // subtitles and messages
             float baseY = objOn ? h - 78 : (hintsOn ? h - 40 : h - 14);
-            if (subsOn && msgT > 0f && msg != "") { baseY -= SubH(); Lbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubH()), msg, SubStyle(), new Color(1, 1, 1, Mathf.Clamp01(msgT))); }
+            if (subsOn && msgT > 0f && msg != "") { baseY -= SubH(); Lbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubH()), msg, SubStyle(), new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT))); }
             if (subsOn && subT > 0f && sub != "")
             {
                 baseY -= SubH() + 4f;
@@ -675,9 +724,9 @@ namespace MXMortem
                 Box(new Rect(10, h - 40, ow, 2), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, 0.6f));
                 Lbl(new Rect(18, h - 70, 110, 32), "OBJECTIVE", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false, font = sMid.font }, BRAND_GOLD);
                 Lbl(new Rect(132, h - 70, ow - 130, 32), obj, objStyle, new Color(1f, 0.93f, 0.7f));
-                Lbl(new Rect(w - 420, h - 66, 404, 22), "LIFE CO.  -  TOYS THAT LOVE YOU BACK", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleRight, wordWrap = false }, new Color(0.8f, 0.6f, 1f, 0.35f));
             }
-            if (hintsOn) Lbl(new Rect(16, h - 34, w - 32, 22), "WASD move | Shift sprint | Space jump | Ctrl sneak | E use | Hold E magnet | F light | Click laser | R-click grapple | Q throw | M mask | TAB cams | Esc pause", sSmall, new Color(0.7f, 0.7f, 0.7f, 0.8f));
+            Lbl(new Rect(w * 0.5f - 260, 8, 520, 22), "LIFE CO.  -  TOYS THAT LOVE YOU BACK", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = false }, new Color(0.8f, 0.6f, 1f, 0.35f));
+            if (hintsOn) Lbl(new Rect(16, h - 34, w - 32, 22), "WASD move | Shift sprint | Space jump | Ctrl sneak | E use | F light | 1/2/3 switch tool | Hold E magnet | R-click grapple | Click laser | Q throw | M mask | TAB cams | Esc pause", sSmall, new Color(0.7f, 0.7f, 0.7f, 0.8f));
 
             switch (ui)
             {
@@ -826,8 +875,16 @@ namespace MXMortem
             if (Random.value < 0.02f) Box(new Rect(bez.x + 4, bez.y + 4, bez.width - 8, bez.height - 8), new Color(0.7f, 1f, 0.8f, 0.05f));
         }
 
+        // temporary: render the HUD at a forced virtual size, so the settings page can be checked at 16:9 and 16:10
+
         void DrawDeath(float w, float h)
         {
+            if (js != null && deadT < SCARE_LEN)
+            {
+                if (js.Flash > 0f) Box(new Rect(0, 0, w, h), new Color(0.72f, 0f, 0f, Mathf.Clamp01(js.Flash * 0.6f)));
+                if (js.Black > 0f) Box(new Rect(0, 0, w, h), new Color(0, 0, 0, Mathf.Clamp01(js.Black)));
+                return;
+            }
             if (deadT < SCARE_LEN)
             {
                 // Exceller's darkness, your wounds (blood, claw marks, the red closing in), a flash on every hit, then the fade at the kill
@@ -836,6 +893,7 @@ namespace MXMortem
                 DrawHurt(w, h);
                 float fade = Mathf.Clamp01((deadT - (SCARE_LEN - 0.3f)) / 0.3f);
                 Box(new Rect(0, 0, w, h), new Color(0.55f, 0, 0, Mathf.Max(sFlash * 0.55f, fade * 0.97f)));
+                if (killWhite > 0f) Box(new Rect(0, 0, w, h), new Color(1f, 1f, 1f, Mathf.Clamp01(killWhite * 0.9f)));
                 return;
             }
             Box(new Rect(0, 0, w, h), new Color(0.05f, 0, 0, 0.95f));
@@ -843,8 +901,9 @@ namespace MXMortem
             Lbl(new Rect(0, h * 0.12f + 80, w, 40), deathWhy, sMid, Color.white);
             if (sBeat != null && !string.IsNullOrEmpty(sBeat.move))
                 Lbl(new Rect(0, h * 0.12f + 118, w, 30), sBeat.move, new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = true }, new Color(0.9f, 0.55f, 0.55f, 0.85f));
-            var dd = J.D(MXData.Story["DEATH"]);
-            if (J.Has(dd, deathKind))
+            var story = MXData.Story;
+            var dd = story != null && story.ContainsKey("DEATH") ? J.D(story["DEATH"]) : null;
+            if (dd != null && J.Has(dd, deathKind))
             {
                 var info = J.D(dd[deathKind]);
                 Lbl(new Rect(0, h * 0.36f, w, 40), "\"" + J.GS(info, "quote") + "\"", sMid, MXData.KindColor(deathKind));
@@ -858,31 +917,106 @@ namespace MXMortem
             Lbl(new Rect(0, h - 80, w, 30), "Press R to retry from the last checkpoint", sCenter, new Color(1, 1, 1, 0.5f + 0.5f * Mathf.Sin(Time.time * 3f)));
         }
 
+        // ================================================================ settings (Esc)
+        // every control applies the moment it moves and is written to PlayerPrefs right away
+        public int quality = 1;
+
+        void ApplyQuality(int q, bool save)
+        {
+            quality = Mathf.Clamp(q, 0, 2);
+            if (quality == 0)       // Low: no shadows, no AA, one light - the WebGL-safe preset
+            { QualitySettings.shadows = ShadowQuality.Disable; QualitySettings.antiAliasing = 0; QualitySettings.pixelLightCount = 1; QualitySettings.shadowDistance = 14f; }
+            else if (quality == 1)  // Medium
+            { QualitySettings.shadows = ShadowQuality.HardOnly; QualitySettings.antiAliasing = 0; QualitySettings.pixelLightCount = 2; QualitySettings.shadowDistance = 30f; }
+            else                    // High
+            { QualitySettings.shadows = ShadowQuality.All; QualitySettings.antiAliasing = 2; QualitySettings.pixelLightCount = 4; QualitySettings.shadowDistance = 55f; }
+            if (save) PlayerPrefs.SetInt("mx_qual", quality);
+        }
+
+        void ResetSettings()
+        {
+            player.sensitivity = 0.46f; player.invertY = false; player.fov = 72f;
+            brightness = 1f; textScale = 0.8f;
+            Sfx.master = 1f; Sfx.music = 1f; Sfx.sfx = 1f; Sfx.ApplyVolumes();
+            subsOn = true; objOn = true; hintsOn = true;
+            ApplyQuality(1, false);
+            PlayerPrefs.SetFloat("mx_sens", 0.46f); PlayerPrefs.SetFloat("mx_fov", 72f);
+            PlayerPrefs.SetFloat("mx_bright", 1f); PlayerPrefs.SetFloat("mx_text", 0.8f);
+            PlayerPrefs.SetFloat("mx_vol", 1f); PlayerPrefs.SetFloat("mx_volm", 1f); PlayerPrefs.SetFloat("mx_vols", 1f);
+            PlayerPrefs.SetInt("mx_invy", 0); PlayerPrefs.SetInt("mx_qual", 1);
+            PlayerPrefs.SetInt("mx_subs", 1); PlayerPrefs.SetInt("mx_obj", 1); PlayerPrefs.SetInt("mx_hints", 1);
+            PlayerPrefs.Save();
+        }
+
         void DrawPause(float w, float h)
         {
-            Box(new Rect(0, 0, w, h), new Color(0.03f, 0.0f, 0.05f, 0.82f));
-            Logo(w / 2 - 110, h * 0.12f, 1.6f);
-            Lbl(new Rect(0, h * 0.12f + 56, w, 30), "PAUSED", sMid, new Color(0.85f, 0.8f, 0.95f));
-            var lab = new GUIStyle(sCenter) { wordWrap = false };
-            Lbl(new Rect(0, h * 0.25f, w, 30), "Mouse sensitivity: " + player.sensitivity.ToString("0.0"), lab, Color.white);
-            float ns = GUI.HorizontalSlider(new Rect(w / 2 - 170, h * 0.25f + 34, 340, 20), player.sensitivity, 0.3f, 6f);
-            Lbl(new Rect(0, h * 0.34f, w, 30), "Brightness: " + Mathf.RoundToInt(brightness * 100f) + "%", lab, Color.white);
-            float nb = GUI.HorizontalSlider(new Rect(w / 2 - 170, h * 0.34f + 34, 340, 20), brightness, 0.5f, 2f);
-            Lbl(new Rect(0, h * 0.43f, w, 30), "Text size: " + Mathf.RoundToInt(textScale * 100f) + "%", lab, Color.white);
-            float nt = GUI.HorizontalSlider(new Rect(w / 2 - 170, h * 0.43f + 34, 340, 20), textScale, 0.6f, 1.4f);
-            if (Mathf.Abs(nt - textScale) > 0.001f) { textScale = nt; PlayerPrefs.SetFloat("mx_text", nt); }
-            var tb = new GUIStyle(sBtn) { fontSize = 16 };
-            float ty = h * 0.52f;
-            if (GUI.Button(new Rect(w / 2 - 255, ty, 165, 38), "Subtitles: " + (subsOn ? "ON" : "OFF"), tb)) { subsOn = !subsOn; PlayerPrefs.SetInt("mx_subs", subsOn ? 1 : 0); }
-            if (GUI.Button(new Rect(w / 2 - 82, ty, 165, 38), "Objective: " + (objOn ? "ON" : "OFF"), tb)) { objOn = !objOn; PlayerPrefs.SetInt("mx_obj", objOn ? 1 : 0); }
-            if (GUI.Button(new Rect(w / 2 + 91, ty, 165, 38), "Controls: " + (hintsOn ? "ON" : "OFF"), tb)) { hintsOn = !hintsOn; PlayerPrefs.SetInt("mx_hints", hintsOn ? 1 : 0); }
-            if (Mathf.Abs(ns - player.sensitivity) > 0.001f) { player.sensitivity = ns; PlayerPrefs.SetFloat("mx_sens", ns); }
-            if (Mathf.Abs(nb - brightness) > 0.001f) { brightness = nb; PlayerPrefs.SetFloat("mx_bright", nb); }
-            if (GUI.Button(new Rect(w / 2 - 120, h * 0.58f + 0, 240, 44), "Graphics", sBtn)) gfxOpen = true;
-            if (GUI.Button(new Rect(w / 2 - 120, h * 0.62f + 14, 240, 44), "Resume", sBtn)) { paused = false; gfxOpen = false; PlayerPrefs.Save(); }
-            if (GUI.Button(new Rect(w / 2 - 120, h * 0.62f + 64, 240, 44), "Restart part", sBtn)) { paused = false; PlayerPrefs.Save(); Time.timeScale = 1f; StartChapter(chapter, true); }
-            Lbl(new Rect(0, h - 60, w, 30), "Esc to resume   -   LIFE CO. reminds you: never wake a sleeping MX.", sSmall, new Color(0.7f, 0.6f, 0.85f));
+            Box(new Rect(0, 0, w, h), new Color(0.03f, 0.0f, 0.05f, 0.97f));
+            Logo(w / 2 - 100, h * 0.045f, 1.4f);
+            Lbl(new Rect(0, h * 0.045f + 50, w, 28), "PAUSED  -  SETTINGS", sMid, new Color(0.85f, 0.8f, 0.95f));
+            Box(new Rect(w * 0.5f - 70, h * 0.045f + 82, 140, 3), BRAND_GOLD);
+
+            float colW = 300f, lx = w * 0.5f - colW - 34f, rx = w * 0.5f + 34f;
+            float y0 = h * 0.045f + 102f, rowH = 54f;
+            var tb = new GUIStyle(sBtn) { fontSize = 15 };
+
+            // left: the mouse and the picture
+            SetRow(lx, y0, colW, "Mouse sensitivity", player.sensitivity, 0.1f, 3f, "0.00", v =>
+            { player.sensitivity = v; PlayerPrefs.SetFloat("mx_sens", v); });
+            SetRow(lx, y0 + rowH, colW, "Field of view", player.fov, 60f, 100f, "0", v =>
+            { player.fov = v; PlayerPrefs.SetFloat("mx_fov", v); });
+            SetRow(lx, y0 + rowH * 2f, colW, "Brightness", brightness, 0.5f, 2f, "0.00", v =>
+            { brightness = v; PlayerPrefs.SetFloat("mx_bright", v); });
+            SetRow(lx, y0 + rowH * 3f, colW, "Text size", textScale, 0.6f, 1.4f, "0.00", v =>
+            { textScale = v; PlayerPrefs.SetFloat("mx_text", v); });
+            // right: the mix and the toggles
+            SetRow(rx, y0, colW, "Master volume", Sfx.master, 0f, 1f, "0.00", v =>
+            { Sfx.master = v; Sfx.ApplyVolumes(); PlayerPrefs.SetFloat("mx_vol", v); });
+            SetRow(rx, y0 + rowH, colW, "Music volume", Sfx.music, 0f, 1f, "0.00", v =>
+            { Sfx.music = v; Sfx.ApplyVolumes(); PlayerPrefs.SetFloat("mx_volm", v); });
+            SetRow(rx, y0 + rowH * 2f, colW, "SFX volume", Sfx.sfx, 0f, 1f, "0.00", v =>
+            { Sfx.sfx = v; PlayerPrefs.SetFloat("mx_vols", v); });
+            float ry = y0 + rowH * 3f + 2f;
+            if (GUI.Button(new Rect(rx, ry, 145, 32), "Invert Y: " + (player.invertY ? "ON" : "OFF"), tb))
+            { player.invertY = !player.invertY; PlayerPrefs.SetInt("mx_invy", player.invertY ? 1 : 0); }
+            if (GUI.Button(new Rect(rx + 155, ry, 145, 32), "Fullscreen: " + (Screen.fullScreen ? "ON" : "OFF"), tb))
+            { Screen.fullScreen = !Screen.fullScreen; PlayerPrefs.SetInt("mx_full", Screen.fullScreen ? 1 : 0); }
+            string[] qn = { "LOW", "MED", "HIGH" };
+            float qw = colW / 3f;
+            for (int i = 0; i < 3; i++)
+            {
+                var old = GUI.backgroundColor;
+                if (i == quality) GUI.backgroundColor = BRAND_GOLD;
+                if (GUI.Button(new Rect(rx + i * qw, ry + 40, qw - 6f, 32), qn[i], tb) && quality != i) ApplyQuality(i, true);
+                GUI.backgroundColor = old;
+            }
+            Lbl(new Rect(rx, ry + 76, colW, 20), "LOW is WebGL-safe (no shadows, no AA)", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false }, new Color(0.75f, 0.68f, 0.9f, 0.85f));
+
+            // the bottom block: three toggles, three actions, then resume on its own row
+            float bw = 200f, gap = 12f, bx = w * 0.5f - (bw * 1.5f + gap);
+            float by = ry + 112f;
+            if (GUI.Button(new Rect(bx, by, bw, 34), "Subtitles: " + (subsOn ? "ON" : "OFF"), tb))
+            { subsOn = !subsOn; PlayerPrefs.SetInt("mx_subs", subsOn ? 1 : 0); }
+            if (GUI.Button(new Rect(bx + bw + gap, by, bw, 34), "Objective: " + (objOn ? "ON" : "OFF"), tb))
+            { objOn = !objOn; PlayerPrefs.SetInt("mx_obj", objOn ? 1 : 0); }
+            if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by, bw, 34), "Controls: " + (hintsOn ? "ON" : "OFF"), tb))
+            { hintsOn = !hintsOn; PlayerPrefs.SetInt("mx_hints", hintsOn ? 1 : 0); }
+            if (GUI.Button(new Rect(bx, by + 42, bw, 34), "Reset to defaults", tb)) ResetSettings();
+            if (GUI.Button(new Rect(bx + bw + gap, by + 42, bw, 34), "Graphics", tb)) gfxOpen = true;
+            if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by + 42, bw, 34), "Restart part", tb))
+            { paused = false; PlayerPrefs.Save(); Time.timeScale = 1f; StartChapter(chapter, true); }
+            if (GUI.Button(new Rect(w * 0.5f - 130, by + 86, 260, 40), "RESUME", sBtn)) { paused = false; gfxOpen = false; PlayerPrefs.Save(); }
+            Lbl(new Rect(0, h - 28, w, 22), "Esc to resume   -   LIFE CO. reminds you: never wake a sleeping MX.", sSmall, new Color(0.7f, 0.6f, 0.85f));
         }
+        // one labelled slider: the name on the left, its value on the right, the bar underneath
+        float SetRow(float x, float y, float wdt, string label, float val, float lo, float hi, string fmt, System.Action<float> apply)
+        {
+            Lbl(new Rect(x, y, wdt * 0.62f, 22), label, new GUIStyle(sText) { alignment = TextAnchor.MiddleLeft, wordWrap = false, fontSize = 16 }, new Color(0.95f, 0.92f, 1f));
+            Lbl(new Rect(x + wdt * 0.62f, y, wdt * 0.38f, 22), val.ToString(fmt), new GUIStyle(sText) { alignment = TextAnchor.MiddleRight, wordWrap = false, fontSize = 16 }, BRAND_GOLD);
+            float nv = GUI.HorizontalSlider(new Rect(x, y + 25, wdt, 16), val, lo, hi);
+            if (Mathf.Abs(nv - val) > 0.0005f) apply(nv);
+            return nv;
+        }
+
         // "X IS APPROACHING" / "HAS WOKEN UP" alerts: cards stacked in the top-right corner.
         // New ones slide in from the edge with a flash of that MX's colour.
         readonly Dictionary<string, float> warnSeen = new Dictionary<string, float>();

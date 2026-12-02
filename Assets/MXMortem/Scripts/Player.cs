@@ -76,6 +76,8 @@ namespace MXMortem
         public bool flashOn = true, hidden, maskOn, sprinting, sneaking, exhausted, magnet;
         public Locker locker;
         public float sensitivity = 1f;
+        public bool invertY;
+        public float fov = 72f;
         public bool noLaser;
         public bool lockMove;  // look around but don't walk (riding a lift, being pulled by the magnet)   // true while you're aiming at a button you can click
         float yaw, pitch, bobT, stepT, camH = 1.6f, slideT, bobAmt;
@@ -86,6 +88,10 @@ namespace MXMortem
         public bool airborne;
         public bool hasLaserTool = true, hasGrapple = true, hasMagnet = true, grappling;   // tools (found at the start of Part 1)
         Vector3 gAnchor, sv; float gT, gL, gMaxL;
+        Vector3 gLand; bool gHasLand;
+        bool gGliding; float gGlideStall;
+        // a vent hook is a pull into a crawl vent: no swinging, a straight glide through the mouth
+        Vector3 gMouth; bool gVentZip, gVentThru; float gVentStallT;
         public float magnetStr = 100f; public bool magnetTired;
         public static int floorSaves;
         public float RopeLen { get { return gL; } }
@@ -94,17 +100,26 @@ namespace MXMortem
         public Vector3 fling;          // momentum you keep after letting go of a rope
         public float grappleCd;
         LineRenderer rope;
-        Transform hands, handL, handR;
-        // cutscenes borrow the camera: hide the hands and the flashlight beam while they run
-        public void ViewModel(bool on)
+        // cutscenes borrow the camera: hide the arms and the flashlight beam while they run
+        public Transform Hands { get { return ViewModel.I != null ? ViewModel.I.Root : null; } }
+        public Vector3 GrappleAnchor { get { return gAnchor; } }
+        public Vector3 HandPoint() { return ViewModel.I != null ? ViewModel.I.HandMount.position : transform.position + Vector3.up * 1.2f + transform.forward * 0.3f; }
+        public int laserShots = LASER_MAX;
+        public const int LASER_MAX = 4;          // one battery = four shots
+        public float emoteK;
+
+        public void ShowArms(bool on)
         {
-            if (hands != null) hands.gameObject.SetActive(on && hasMagnet);
+            if (ViewModel.I != null) ViewModel.I.SetVisible(on);
+            if (PlayerBody.I != null) PlayerBody.I.SetVisible(on);
             if (flash != null) flash.enabled = on && flashOn;
             if (spill != null) spill.enabled = on && flashOn;
         }
         LineRenderer laser;
         float laserVis;
         Vector3 shakeOff;
+        int emote = -1;
+        float emoteT;
 
         public static Player Create(Transform parent)
         {
@@ -152,15 +167,9 @@ namespace MXMortem
             p.spill.intensity = 0.9f;
             p.spill.color = new Color(1f, 0.95f, 0.85f);
             p.spill.shadows = LightShadows.None;
-
-            // the GrabPack-style magnet hands, visible at the bottom of the screen
-            p.hands = new GameObject("Hands").transform;
-            p.hands.SetParent(camGo.transform, false);
-            p.hands.localPosition = new Vector3(0, -0.38f, 0.55f);
-            var handM = MX.Mat(new Color(0.2f, 0.45f, 0.95f), 0.5f);
-            p.handL = MX.Prim(PrimitiveType.Cube, p.hands, new Vector3(-0.32f, 0, 0), new Vector3(0.14f, 0.1f, 0.22f), handM).transform;
-            p.handR = MX.Prim(PrimitiveType.Cube, p.hands, new Vector3(0.32f, 0, 0), new Vector3(0.14f, 0.1f, 0.22f), handM).transform;
-            MX.SetLayer(p.hands.gameObject, 2);
+            // your own suit must not sit in your own beam: the body lives on its own layer
+            p.flash.cullingMask &= ~(1 << PlayerBody.LAYER);
+            p.spill.cullingMask &= ~(1 << PlayerBody.LAYER);
 
             p.laser = camGo.AddComponent<LineRenderer>();
             p.laser.positionCount = 2;
@@ -168,6 +177,10 @@ namespace MXMortem
             p.laser.endWidth = 0.02f;
             p.laser.material = MX.Mat(new Color(1f, 0.15f, 0.1f), 0f, 4f);
             p.laser.enabled = false;
+
+            // the technician's own arms and the utility pack, on their own overlay camera
+            PlayerBody.Create(p.transform, p);          // the body first: the view model rides its hand
+            ViewModel.Create(camGo.transform, p);
             return p;
         }
 
@@ -209,15 +222,33 @@ namespace MXMortem
             pitch = 0;
         }
 
+        public void PlayEmote(int gesture)
+        {
+            if (gesture < 0 || gesture > 2) return;
+            emote = gesture;
+            emoteT = 0.9f;
+        }
+
+        void TickEmote(float dt)
+        {
+            // gestures move the view model arms a little; the arms themselves live in ViewModel
+            float weight = emoteT > 0f ? Mathf.Sin((1f - emoteT / 0.9f) * Mathf.PI) : 0f;
+            emoteT = Mathf.Max(0f, emoteT - dt);
+            emoteK = weight;
+            if (emoteT <= 0f) emote = -1;
+        }
+
         public void Tick(float dt, bool control)
         {
             var g = Game.I;
+            if (g == null) return;
             // look
             if (control)
             {
                 var md = Inp.MouseDelta() * sensitivity;
                 yaw += md.x;
-                pitch = Mathf.Clamp(pitch - md.y, -80f, 80f);
+                pitch = Mathf.Clamp(pitch - md.y * (invertY ? -1f : 1f), -80f, 80f);
+                if (cam != null && Mathf.Abs(cam.fieldOfView - fov) > 0.01f) cam.fieldOfView = fov;
             }
             if (hidden && locker != null)
             {
@@ -225,12 +256,12 @@ namespace MXMortem
                 cam.transform.position = locker.transform.position + Vector3.up * 1.65f + locker.transform.forward * 0.1f;
                 yaw = Mathf.Clamp(Mathf.DeltaAngle(locker.transform.eulerAngles.y, yaw), -50f, 50f) + locker.transform.eulerAngles.y;
                 cam.transform.rotation = Quaternion.Euler(Mathf.Clamp(pitch, -30f, 30f), yaw, 0);
-                hands.gameObject.SetActive(false);
                 flash.enabled = false; spill.enabled = false;
                 battery = Mathf.Min(100f, battery);
                 return;
             }
-            hands.gameObject.SetActive(hasMagnet);
+            TickEmote(dt);
+            if (ViewModel.I != null) ViewModel.I.PreTick(dt, control);
             transform.rotation = Quaternion.Euler(0, yaw, 0);
             grappleCd -= dt;
             if (grappling) { TickSwing(dt, control); return; }
@@ -309,7 +340,7 @@ namespace MXMortem
                 // landing: a thud the MXs (and security bots) can hear
                 landDip = Mathf.Min(0.25f, airT * 0.3f);
                 landNoiseT = 0.35f;
-                Sfx.Play("step", 0.55f, 0.7f);
+                MXAudio.PlayerStep(transform.position, 4f, true);   // landing thud, heavier boot
             }
             if (grounded) airT = 0f;
             wasGrounded = grounded;
@@ -338,7 +369,8 @@ namespace MXMortem
                 if (stepT <= 0f)
                 {
                     stepT = 2.4f;
-                    if (!sneaking) Sfx.Play("step", sprinting ? 0.5f : 0.3f, Random.Range(0.9f, 1.1f));
+                    // SESSION QF2: the owner's retro metal footsteps, random-varied and pitched by speed
+                    if (!sneaking) MXAudio.PlayerStep(transform.position, speed, false);
                 }
             }
 
@@ -357,30 +389,43 @@ namespace MXMortem
             // magnet hands: hold E
             // the magnet hands have a strength limit: holding E drains it, letting go recharges it.
             // Run it dry and they overheat until they're back to a third.
-            magnet = control && hasMagnet && Inp.Held(K.E) && !magnetTired;
+            magnet = control && hasMagnet && ViewModel.Sel(ViewModel.Tool.Magnet) && Inp.Held(K.E) && !magnetTired;
             if (magnet) { magnetStr -= 22f * dt; if (magnetStr <= 0f) { magnetStr = 0f; magnetTired = true; Sfx.Play("buzz", 0.3f, 1.4f); } }
             else { magnetStr = Mathf.Min(100f, magnetStr + 28f * dt); if (magnetTired && magnetStr >= 35f) magnetTired = false; }
             handsCharge = Mathf.Max(0f, handsCharge - dt);
-            float reach = magnet ? 0.75f : 0.55f;
-            hands.localPosition = new Vector3(0, -0.38f + bob * 0.5f, reach);
-            var hm = handsCharge > 0f ? MX.Mat(new Color(1f, 0.85f, 0.2f), 0.5f, 1.5f) : (magnet ? MX.Mat(new Color(0.3f, 0.6f, 1f), 0.5f, 1f) : MX.Mat(new Color(0.2f, 0.45f, 0.95f), 0.5f));
-            handL.GetComponent<Renderer>().sharedMaterial = hm;
-            handR.GetComponent<Renderer>().sharedMaterial = hm;
 
-            // laser cutter: left click
+            // laser cutter: left click, only while module 3 is the one in hand
             laserCd = Mathf.Max(0f, laserCd - dt);
             laserVis -= dt;
             laser.enabled = laserVis > 0f;
-            if (control && !noLaser && hasLaserTool && Inp.MouseDown(0) && laserCd <= 0f)
+            if (control && !noLaser && hasLaserTool && ViewModel.Sel(ViewModel.Tool.Laser) && Inp.MouseDown(0) && laserCd <= 0f)
             {
-                if (battery < 10f) g.Say("Not enough battery for the laser.", 1.5f);
+                if (laserShots <= 0) { g.Say("The laser's battery is flat. Charge it at a socket, or find a battery.", 2f); Sfx.Play("buzz", 0.4f, 1.2f); }
                 else FireLaser();
             }
         }
 
         // ---------------------------------------------------------------- grappling hook (Poppy Playtime style: you hang on the rope and swing)
-        public void StartGrapple(Vector3 anchor, Vector3 land)
+        public bool StartGrapple(Vector3 anchor, Vector3 land)
         {
+            // never zip through a wall or a ceiling: the pull has to be clear with the player's own body, but only
+            // up to just short of the hook itself - its pole and its mount are not walls in your way
+            Vector3 from = transform.position + Vector3.up * 0.6f;
+            Vector3 dir = anchor - from;
+            if (dir.magnitude > 0.95f)
+            {
+                RaycastHit blocked;
+                float len = Mathf.Max(0.05f, dir.magnitude - 0.9f);
+                if (Physics.CapsuleCast(from + Vector3.up * 0.28f, from - Vector3.up * 0.28f, 0.18f, dir.normalized,
+                                        out blocked, len, ~(1 << 2), QueryTriggerInteraction.Ignore))
+                { Refuse(); return false; }
+            }
+            // and there has to be room to stand where you come down - crouched, since a vent mouth is only 1.45 m tall.
+            // Start the test over the floor you land on, so the catwalk (or deck) under your feet is not "something in the way".
+            Vector3 p0 = land + Vector3.up * 0.5f, p1 = land + Vector3.up * 1.15f;
+            foreach (var h in Physics.OverlapCapsule(p0, p1, 0.22f, ~(1 << 2), QueryTriggerInteraction.Ignore))
+                if (h != null && !h.transform.IsChildOf(transform)) { Refuse(); return false; }
+            gLand = land; gHasLand = true; gGliding = false; gGlideStall = 0f;
             if (rope == null)
             {
                 var rg = new GameObject("grapple_rope");
@@ -397,7 +442,123 @@ namespace MXMortem
             sv = new Vector3(vel.x, Mathf.Max(vel.y, 0f), vel.z);
             grappling = true; airborne = true; sneaking = false;
             cc.height = 1.75f; cc.center = new Vector3(0, 0.875f, 0);
+            // if you are being pulled into a crawl vent, go in crouched or you will not fit through the mouth
+            var lt = MX.Tile(land);
+            var gi2 = Game.I;
+            float lceil = MX.WALL_H; bool lvent = false;
+            if (gi2 != null && gi2.level != null) { lceil = gi2.level.Ceil(lt); lvent = gi2.level.IsVent(lt); }
+            if (lvent || lceil < 1.85f) { sneaking = true; cc.height = 1.0f; cc.center = new Vector3(0, 0.5f, 0); }
+            // a vent mouth is only as wide as its opening: a diagonal line at the tile centre catches the frame's corner,
+            // so line up square in front of the mouth first and go straight in
+            gVentZip = lvent; gVentThru = false; gVentStallT = 0f;
+            if (lvent && gi2 != null && gi2.level != null)
+            {
+                var lvl0 = gi2.level;
+                var room = lt; float bd = float.MaxValue;
+                var here = MX.Tile(transform.position);
+                foreach (var d in new[] { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right })
+                {
+                    var n = lt + d;
+                    if (!lvl0.InB(n) || lvl0.IsVent(n) || lvl0.IsWall(n)) continue;
+                    float dd = (n - here).sqrMagnitude;
+                    if (dd < bd) { bd = dd; room = n; }
+                }
+                Vector3 a0 = MX.W(lt, 0f), b0 = MX.W(room, 0f);
+                gMouth = Vector3.Lerp(a0, b0, 0.65f);   // just past the frame, on the vent side of the opening
+                gMouth.y = land.y;
+            }
             Sfx.Play("whoosh", 0.9f, 1.3f); Sfx.Play("zap", 0.25f, 2f);
+            return true;
+        }
+
+        void Refuse()
+        {
+            if (Game.I != null) Game.I.Say("Can't reach - something's in the way.", 2f);
+            Sfx.Play("buzz", 0.4f);
+        }
+
+        // the end of a zip: stop on the land point, head under the ceiling, crouched in a vent
+        void Settle()
+        {
+            grappling = false; grappleCd = 0.25f;
+            if (rope != null) rope.enabled = false;
+            vel = Vector3.zero; sv = Vector3.zero; fling = Vector3.zero; gHasLand = false;
+            gVentZip = false; gVentThru = false; gVentStallT = 0f; gGliding = false;
+            var t = MX.Tile(transform.position);
+            float ceil = MX.WALL_H; bool vent = false;
+            var gi = Game.I;
+            if (gi != null && gi.level != null) { ceil = gi.level.Ceil(t); vent = gi.level.IsVent(t); }
+            if (vent) { sneaking = true; cc.height = 1.0f; cc.center = new Vector3(0, 0.5f, 0); }
+            float room = ceil - cc.height - 0.03f;
+            if (transform.position.y > room)
+            {
+                var p = transform.position;
+                p.y = Mathf.Max(0f, room);
+                transform.position = p;
+            }
+            camH = sneaking ? 0.85f : 1.6f;
+            airborne = false;
+            Sfx.Play("step", 0.35f);
+        }
+
+        // reeled onto the landing point with the controller: over the lip of a catwalk, through a doorway, onto the tile
+        void GlideToLand(float dt, bool control)
+        {
+            float d0 = (gLand - transform.position).magnitude;
+            Vector3 to = gLand - transform.position; to.y = 0f;
+            float dy = (gLand.y + 0.02f) - transform.position.y;
+            Vector3 step = to.normalized * Mathf.Min(to.magnitude, 7f * dt);
+            step.y = Mathf.Clamp(dy, -7f * dt, 7f * dt);
+            cc.Move(step);
+            float d1 = (gLand - transform.position).magnitude;
+            if (d1 < d0 - 0.002f) gGlideStall = 0f; else gGlideStall += dt;   // rake against the deck face while you climb over it
+            cam.transform.localPosition = new Vector3(0, 1.6f, 0);
+            cam.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
+            if (rope != null)
+            {
+                rope.enabled = true;
+                rope.SetPosition(0, HandPoint());
+                rope.SetPosition(1, gAnchor);
+            }
+            if (d1 < 0.55f || gGlideStall > 0.8f) { Settle(); return; }
+            if (control && (Inp.Down(K.Space) || (Inp.MouseDown(1) && gT > 0.2f))) { LetGo(Inp.Down(K.Space)); return; }
+        }
+
+        // pulled into a crawl vent: glide on the crouched body to the mouth, then on to the land tile inside
+        void VentZip(float dt)
+        {
+            gT += dt;
+            Vector3 pos = transform.position;
+            Vector3 target = gVentThru ? gLand : gMouth;
+            Vector3 to = target - pos; to.y = 0f;
+            float d = to.magnitude;
+            if (gVentThru && d < 0.12f)
+            {
+                var p = gLand; p.y = gLand.y + 0.02f;
+                transform.position = p;
+                Settle();
+                return;
+            }
+            if (!gVentThru && d < 0.10f) { gVentThru = true; gVentStallT = 0f; }
+            else
+            {
+                Vector3 step = to.normalized * Mathf.Min(d, 9f * dt);
+                step.y = Mathf.Clamp((gLand.y + 0.02f) - pos.y, -8f * dt, 8f * dt);
+                cc.Move(step);
+                float moved = MX.Flat(transform.position, pos);
+                // the mouth frame eats a little of every step: only give up when you truly stop making progress
+                if (moved < step.magnitude * 0.3f) gVentStallT += dt; else gVentStallT = 0f;
+                if (gVentStallT > 0.7f) { Settle(); return; }
+            }
+            cam.transform.localPosition = new Vector3(0, 1.6f, 0);
+            cam.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
+            if (rope != null)
+            {
+                rope.enabled = true;
+                rope.SetPosition(0, HandPoint());
+                rope.SetPosition(1, gAnchor);
+            }
+            if (Mathf.Repeat(gT, 0.6f) < dt) Sfx.Play("whoosh", 0.3f, 0.9f);
         }
 
         void LetGo(bool jump)
@@ -411,7 +572,16 @@ namespace MXMortem
 
         void TickSwing(float dt, bool control)
         {
+            if (gVentZip) { VentZip(dt); return; }
             gT += dt;
+            // the swing has had its moment: from here the hook reels you onto its landing point
+            if (gHasLand)
+            {
+                Vector3 tol = gLand - transform.position; tol.y = 0f;
+                if (!gGliding && (tol.magnitude < 3.2f || (gT > 0.55f && tol.magnitude < 9f)))
+                { gGliding = true; gGlideStall = 0f; }
+                if (gGliding) { GlideToLand(dt, control); return; }
+            }
             Vector2 mv = Vector2.zero;
             if (control)
             {
@@ -443,24 +613,39 @@ namespace MXMortem
             cam.transform.localPosition = new Vector3(0, 1.6f, 0);
             cam.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
             rope.enabled = true;
-            rope.SetPosition(0, hands.position + transform.right * 0.15f);
+            rope.SetPosition(0, HandPoint());
             rope.SetPosition(1, gAnchor);
             if (Mathf.Repeat(gT, 0.6f) < dt && sv.magnitude > 4f) Sfx.Play("whoosh", Mathf.Clamp01(sv.magnitude / 14f) * 0.4f, 0.8f);
             if (control && (Inp.Down(K.Space) || (Inp.MouseDown(1) && gT > 0.2f))) { LetGo(Inp.Down(K.Space)); return; }
-            if (cc.isGrounded && gT > 0.35f && sv.y <= 0.5f) LetGo(false);   // landed on something
+            // landed on something - but if a landing point is in reach, hold on: the glide takes you there first
+            float letGoT = gHasLand && MX.Flat(gLand, transform.position) < 9f ? 0.55f : 0.35f;
+            if (cc.isGrounded && gT > letGoT && sv.y <= 0.5f) LetGo(false);
+        }
+
+        // snap the view onto a world point: the kill cam starts looking the MX in the face
+        public void SnapLook(Vector3 world)
+        {
+            Vector3 d = world - (transform.position + Vector3.up * camH);
+            if (d.sqrMagnitude < 0.0001f) return;
+            float flat = new Vector2(d.x, d.z).magnitude;
+            yaw = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+            pitch = -Mathf.Atan2(d.y, Mathf.Max(0.0001f, flat)) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0, yaw, 0);
+            if (cam != null) cam.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
         }
 
         public void FireLaser()
         {
             var g = Game.I;
-            laserCd = 4f;
-            battery = Mathf.Max(0f, battery - 15f);
+            laserCd = 3f;                       // 3 s between shots
+            laserShots = Mathf.Max(0, laserShots - 1);
+            if (laserShots == 1) Sfx.Play("tone0", 0.45f, 1.9f);   // low-battery beep
             Vector3 o = cam.transform.position;
             Vector3 d = cam.transform.forward;
             float len = 25f;
             RaycastHit hit;
             if (Physics.Raycast(o, d, out hit, 25f, ~(1 << 2), QueryTriggerInteraction.Ignore)) len = hit.distance;
-            laser.SetPosition(0, o + cam.transform.right * 0.3f - cam.transform.up * 0.25f);
+            laser.SetPosition(0, HandPoint() + cam.transform.up * 0.02f);
             laser.SetPosition(1, o + d * len);
             laserVis = 0.25f;
             Sfx.Play("zap", 0.8f);
@@ -473,6 +658,7 @@ namespace MXMortem
                 {
                     e.stun = (e.kind == "omega" && g.chaseMode) ? 1.5f : 4f;
                     if (e.kind == "sudden") { e.flee = 2f; e.stare = 0f; }
+                    if (e.kind == "omega") g.SalLine("saldgs_15", 0.95f);   // QF4: "lasering Omega"
                 }
             }
         }

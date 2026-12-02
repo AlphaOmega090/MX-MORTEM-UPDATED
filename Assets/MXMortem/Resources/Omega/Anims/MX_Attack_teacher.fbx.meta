@@ -18,7 +18,7 @@ ModelImporter:
     removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
-    animationImportWarnings: "\nClip 'OmegaAnim' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'Chest' is inbetween humanoid transforms and has rotation animation that will be discarded.\n"
+    animationImportWarnings: "\nClip 'FINAL_Omega030_Rig|MX_Attack' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'Chest' is inbetween humanoid transforms and has rotation animation that will be discarded.\n"
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
@@ -32,11 +32,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: OmegaAnim
-      takeName: OmegaAnim
-      internalID: 8441425116595368181
-      firstFrame: 1
-      lastFrame: 115
+      name: FINAL_Omega030_Rig|MX_Attack
+      takeName: FINAL_Omega030_Rig|MX_Attack
+      internalID: 124686305527988815
+      firstFrame: 0
+      lastFrame: 48
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -283,112 +283,112 @@ ModelImporter:
       parentName: 
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071069, y: 0, z: -0, w: 0.7071067}
-      scale: {x: 1, y: 1, z: 1}
+      scale: {x: 100, y: 100, z: 100}
     - name: Hips
       parentName: MX_Attack_teacher(Clone)
-      position: {x: -0.000000007450581, y: 0.049999952, z: 0.9270448}
-      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071067}
-      scale: {x: 1, y: 1, z: 1}
+      position: {x: -0, y: -0.0002955973, z: 0.004993999}
+      rotation: {x: 0.7560188, y: 0, z: 0, w: 0.6545499}
+      scale: {x: 1, y: 0.99999994, z: 1}
     - name: Spine
       parentName: Hips
-      position: {x: -0, y: 0.1699999, z: 0}
-      rotation: {x: -0.052335914, y: 0, z: -0, w: 0.9986295}
-      scale: {x: 1, y: 1, z: 1}
+      position: {x: -0, y: 0.0006809551, z: 1.11758706e-10}
+      rotation: {x: -0.39744565, y: 0, z: -0, w: 0.9176257}
+      scale: {x: 1, y: 0.9999999, z: 1}
     - name: Chest
       parentName: Spine
-      position: {x: -0, y: 0.19999999, z: -0.0000000037252903}
-      rotation: {x: -0.06974118, y: 0.0014608689, z: 0.02089141, w: 0.9973453}
-      scale: {x: 1, y: 0.99999994, z: 0.99999994}
+      position: {x: -0, y: 0.0012845211, z: -7.8231094e-10}
+      rotation: {x: 0.38913387, y: -0, z: -0, w: 0.9211812}
+      scale: {x: 1, y: 1, z: 0.9999999}
     - name: Neck
       parentName: Chest
-      position: {x: -1.1641532e-10, y: 0.23000003, z: -0.00000001500395}
-      rotation: {x: -0.052335918, y: -1.1677956e-10, z: -0.0000000012240388, w: 0.9986295}
-      scale: {x: 1, y: 0.99999994, z: 1}
+      position: {x: -0, y: 0.0007852985, z: -7.4505804e-11}
+      rotation: {x: -0.047960456, y: 0, z: -0, w: 0.9988493}
+      scale: {x: 1, y: 1, z: 1}
     - name: Head
       parentName: Neck
-      position: {x: -0.0000000060535967, y: 0.19999999, z: 0.000000031111995}
-      rotation: {x: -0.08694345, y: 0.006079678, z: 0.069491036, w: 0.99376804}
-      scale: {x: 1, y: 1, z: 1}
+      position: {x: -0, y: 0.0006742374, z: 1.8626451e-11}
+      rotation: {x: -0.0073651243, y: 0, z: -0, w: 0.9999729}
+      scale: {x: 1, y: 0.99999994, z: 1}
     - name: LeftShoulder
       parentName: Chest
-      position: {x: -0.06, y: 0.17999992, z: -0.00000001495007}
-      rotation: {x: -0.4447846, y: 0.49694166, z: 0.4969422, w: 0.55521536}
+      position: {x: -0.0003946319, y: 0.001196253, z: -0.000113566704}
+      rotation: {x: -0.513736, y: 0.54637796, z: 0.44885546, w: 0.4858758}
       scale: {x: 0.99999994, y: 1, z: 0.99999994}
     - name: LeftUpperArm
       parentName: LeftShoulder
-      position: {x: -0.00000003562309, y: 0.1811077, z: -0.00000035390258}
-      rotation: {x: -0.04560118, y: 0.82203317, z: -0.016837714, w: 0.56736106}
-      scale: {x: 0.99999994, y: 1.0000001, z: 1}
+      position: {x: 7.5537085e-12, y: 0.00085503596, z: 9.430571e-10}
+      rotation: {x: -0.02393143, y: -0.027554067, z: 0.015638115, w: 0.9992115}
+      scale: {x: 1, y: 0.99999994, z: 0.99999994}
     - name: LeftLowerArm
       parentName: LeftUpperArm
-      position: {x: -0.00000031292439, y: 0.27477264, z: 0.00000014156103}
-      rotation: {x: -0.01143575, y: 0.10968493, z: 0.02360486, w: 0.9936203}
-      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000002}
+      position: {x: -6.3329936e-10, y: 0.0020818529, z: 1.3038516e-10}
+      rotation: {x: -0.013544035, y: 0.060717884, z: -0.026416872, w: 0.99771345}
+      scale: {x: 1, y: 1, z: 1}
     - name: LeftHand
       parentName: LeftLowerArm
-      position: {x: 0.0000001937151, y: 0.2469818, z: -0.00000009313226}
-      rotation: {x: -0.000000016781158, y: 0.045461763, z: 0.000000029833163, w: 0.9989661}
-      scale: {x: 1.0000001, y: 1, z: 1}
+      position: {x: -0.0000000010803342, y: 0.0014289991, z: 2.7939677e-11}
+      rotation: {x: 0.06455259, y: -0.03414023, z: -0.25695732, w: 0.9636599}
+      scale: {x: 1, y: 1, z: 1}
     - name: RightShoulder
       parentName: Chest
-      position: {x: 0.06, y: 0.17999996, z: -0.00000002251231}
-      rotation: {x: -0.44478452, y: -0.49694172, z: -0.49694213, w: 0.5552154}
-      scale: {x: 1, y: 1.0000002, z: 1}
+      position: {x: 0.0003946319, y: 0.0012370166, z: -0.00020448625}
+      rotation: {x: 0.513736, y: 0.54637796, z: 0.44885546, w: -0.4858758}
+      scale: {x: 0.99999994, y: 1, z: 0.99999994}
     - name: RightUpperArm
       parentName: RightShoulder
-      position: {x: 0.000000035390258, y: 0.18110766, z: -0.00000023283064}
-      rotation: {x: -0.06909737, y: -0.81012464, z: 0.04784736, w: 0.5802019}
-      scale: {x: 1.0000002, y: 1.0000001, z: 1.0000001}
+      position: {x: 3.5491325e-11, y: 0.00085503596, z: 9.500146e-10}
+      rotation: {x: -0.0122330915, y: -0.22080405, z: 0.016402094, w: 0.9751035}
+      scale: {x: 1, y: 0.99999994, z: 0.9999999}
     - name: RightLowerArm
       parentName: RightUpperArm
-      position: {x: 0.00000018253922, y: 0.27477252, z: 0.000000044703484}
-      rotation: {x: -0.009502067, y: -0.10948689, z: -0.022003869, w: 0.9936993}
-      scale: {x: 1.0000001, y: 1.0000001, z: 1}
+      position: {x: 5.2154064e-10, y: 0.0020864194, z: 5.401671e-10}
+      rotation: {x: -0.021107577, y: -0.061133206, z: 0.024439141, w: 0.9976072}
+      scale: {x: 0.9999998, y: 1, z: 0.9999999}
     - name: RightHand
       parentName: RightLowerArm
-      position: {x: 0.00000014901161, y: 0.24698175, z: -0.000000022351742}
-      rotation: {x: 0.000000009322866, y: -0.04546172, z: 0.000000014916584, w: 0.9989661}
-      scale: {x: 1, y: 1, z: 0.9999999}
+      position: {x: 1.4901161e-10, y: 0.001412848, z: 3.72529e-10}
+      rotation: {x: 0.07763461, y: 0.04437637, z: 0.27010527, w: 0.9586693}
+      scale: {x: 1.0000001, y: 1, z: 1}
     - name: LeftUpperLeg
       parentName: Hips
-      position: {x: -0.11, y: 0, z: 0}
-      rotation: {x: 0.98770595, y: -0.0777901, z: -0.085908026, w: 0.10490677}
-      scale: {x: 1.000005, y: 1.0000004, z: 1.0000004}
+      position: {x: -0.0011157199, y: -0.00022211034, z: 0.00003370624}
+      rotation: {x: 0.99482137, y: -0, z: 0, w: 0.10163911}
+      scale: {x: 1, y: 1.0000001, z: 1.0000107}
     - name: LeftLowerLeg
       parentName: LeftUpperLeg
-      position: {x: -0, y: 0.38948685, z: 0}
-      rotation: {x: 0.32844788, y: 0.020030497, z: -0.10407604, w: 0.9385569}
-      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+      position: {x: 7.4505804e-11, y: 0.002347811, z: 9.3132255e-12}
+      rotation: {x: -0.050817255, y: 0, z: -0, w: 0.998708}
+      scale: {x: 1, y: 1, z: 1.0000001}
     - name: LeftFoot
       parentName: LeftLowerLeg
-      position: {x: -0.000000003259629, y: 0.46368092, z: -0.000000014901161}
-      rotation: {x: -0.658969, y: 0.039182693, z: 0.024779761, w: 0.75073993}
-      scale: {x: 0.9999998, y: 0.99999964, z: 0.9999997}
+      position: {x: -0, y: 0.0018698334, z: 9.3132255e-12}
+      rotation: {x: -0.37300825, y: 0.00000012942203, z: -0.00000009017895, w: 0.9278281}
+      scale: {x: 1, y: 0.9999999, z: 1}
     - name: LeftToes
       parentName: LeftFoot
-      position: {x: -0.000000007660766, y: 0.19723082, z: -0.0000001272499}
-      rotation: {x: -0.21435131, y: 0.00000061571046, z: -0.00000017704363, w: 0.97675663}
-      scale: {x: 1, y: 1, z: 1}
+      position: {x: 5.878776e-11, y: 0.0007656095, z: -6.3617486e-11}
+      rotation: {x: -0.2555727, y: -0.0000018372186, z: 0.0000005533887, w: 0.96678984}
+      scale: {x: 1, y: 0.99999994, z: 0.99999994}
     - name: RightUpperLeg
       parentName: Hips
-      position: {x: 0.11000001, y: 0, z: 0}
-      rotation: {x: 0.9867523, y: 0.087304406, z: 0.09154936, w: 0.101570524}
-      scale: {x: 0.9999993, y: 1, z: 1.0000001}
+      position: {x: 0.0010659199, y: -0.00022211034, z: 0.00003370624}
+      rotation: {x: 0.99482137, y: -0, z: 0, w: 0.10163911}
+      scale: {x: 1, y: 1.0000001, z: 1.0000107}
     - name: RightLowerLeg
       parentName: RightUpperLeg
-      position: {x: -0.000000040978193, y: 0.38948694, z: 0.000000022351742}
-      rotation: {x: 0.32796812, y: -0.02618248, z: 0.110044256, w: 0.9378922}
-      scale: {x: 1, y: 0.99999994, z: 0.9999999}
+      position: {x: -7.4505804e-11, y: 0.002347811, z: 9.3132255e-12}
+      rotation: {x: -0.050817255, y: 0, z: -0, w: 0.998708}
+      scale: {x: 1, y: 1, z: 1.0000001}
     - name: RightFoot
       parentName: RightLowerLeg
-      position: {x: 0.000000033993274, y: 0.46368068, z: -0.000000007450581}
-      rotation: {x: -0.6612256, y: -0.037977543, z: -0.019248234, w: 0.74897796}
-      scale: {x: 0.99999994, y: 0.9999999, z: 0.9999999}
+      position: {x: -0, y: 0.0018698334, z: 9.3132255e-12}
+      rotation: {x: -0.37390286, y: 0, z: -0, w: 0.9274679}
+      scale: {x: 1, y: 1, z: 0.99999994}
     - name: RightToes
       parentName: RightFoot
-      position: {x: 0.000000063002034, y: 0.19723067, z: -0.00000010775436}
-      rotation: {x: -0.21435152, y: -0.00000085931543, z: 0.00000036505247, w: 0.9767566}
-      scale: {x: 1, y: 1.0000002, z: 1.0000001}
+      position: {x: -7.4505804e-11, y: 0.0007676546, z: -1.5832484e-10}
+      rotation: {x: -0.2548544, y: 0.00000084125685, z: -0.00000027190487, w: 0.96697944}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
