@@ -68,7 +68,8 @@ namespace MXMortem
             // QF5: re-measured on the borrowed upright clips (mxchase omega): his walk covers 1.75 m/s
             // and his run 3.46 at anim.speed 1 (the old 0.73/4.73 belonged to the crouched clips). His
             // speed matcher now animates at 1.07/1.75 = 0.61 plant, instead of sliding 0.9 m a step.
-            Set("Omega090", 1.75f, 3.46f); Set("Snickee", 0.89f, 3.42f); Set("Sudden", 1.64f, 7.49f);
+            // QF7: the walk is Vellum's now (15.13 s loop) - the speed matcher re-measures it at runtime
+            Set("Omega090", 1.75f, 4.30f); Set("Snickee", 0.89f, 3.42f); Set("Sudden", 1.64f, 7.49f);
             Set("Omega030", 0.48f, 3.01f); Set("Tick", 1.00f, 2.68f); Set("X", 1.82f, 3.37f);
             Set("Vellum", 1.55f, 1.63f);
         }
@@ -90,7 +91,12 @@ namespace MXMortem
             //   Idle  Allas      hip 110% of rest, lean  5.8 deg (his own: 100%, 15.9)
             //   Walk  Allas      hip 109% of rest, lean  6.0 deg (his own: 112%, 27.1)
             //   Run   Omega030   hip 102% of rest, lean 21.3 deg (his own: 104%, 28.8)
-            { "Omega090", "Idle=Allas,Walk=Allas,Run=Omega030" },
+            // QF7: re-measured with the qf7sweep metric (hips->head vs vertical, drawn body), every rig:
+            //   Idle  Snickee  2.4 deg (was Allas 3.4, his own Idle 20.8)
+            //   Walk  Vellum   2.5 deg (was Allas 10.0, his own Walk 30.1 - the qf7 shots looked hunched)
+            //   Run   Omega030 21.2 deg (was 21.2 too on this metric; every Mixamo run leans 21-32, so the
+            //                        "run under 18" target is not reachable with any clip in the sweep)
+            { "Omega090", "Idle=Snickee,Walk=Vellum,Run=Omega030" },
             // Vellum: her own Look clip was in her Idle slot and turned her head 32 degrees off the camera
             // (lean 28.8 deg). Omega 030 is the other female rig - her idle stands at 10.3 deg and her run
             // at 21.3, so Vellum borrows those two and keeps her own Walk (6.3 deg, the best walk measured)
