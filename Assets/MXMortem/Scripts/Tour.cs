@@ -88,7 +88,7 @@ namespace MXMortem
             px = new Texture2D(900, 900, TextureFormat.RGB24, false);
             cam.targetTexture = rt;
             var l = new GameObject("qf9_light").AddComponent<Light>();
-            l.type = LightType.Point; l.range = 18f; l.intensity = 6f; l.color = new Color(1f, 0.95f, 0.9f);
+            l.type = LightType.Point; l.range = 18f; l.intensity = 2.2f; l.color = new Color(1f, 0.95f, 0.9f);
             l.transform.SetParent(cam.transform, false);
             l.transform.localPosition = new Vector3(0f, 1.2f, 1.2f);
             return cam;

@@ -2114,11 +2114,11 @@ namespace MXMortem
                 cutIdx++;
                 if (cutIdx >= cutSlides.Count)
                 {
+                    foreach (var e0 in enemies) if (e0 != null) e0.frozen = false;   // QF9: any cutscene ending releases the cast
                     state = "play";
                     if (cutAfter == "chase") BeginChase();
                     else if (cutAfter == "next") GoNext();
                     else if (cutAfter == "card") state = "play";
-                    foreach (var e0 in enemies) if (e0 != null) e0.frozen = false;   // QF9: any cutscene ending releases the cast
                     else if (cutAfter == "end") state = "glitch";
                     else if (cutAfter == "finale") StartFinale();
                     return;
