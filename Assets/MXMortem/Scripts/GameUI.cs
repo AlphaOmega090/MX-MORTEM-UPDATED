@@ -411,6 +411,30 @@ namespace MXMortem
             }
         }
 
+        // VHS look for the intro: scanlines, a rolling tracking band, PLAY/SP on-screen text and a tape counter
+        static Texture2D vhsLines;
+        void DrawVhsOverlay(float w, float h, float t)
+        {
+            if (vhsLines == null)
+            {
+                vhsLines = new Texture2D(1, 4, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Point };
+                vhsLines.SetPixels(new[] { new Color(0, 0, 0, 0.35f), new Color(0, 0, 0, 0f), new Color(0, 0, 0, 0f), new Color(0, 0, 0, 0.12f) });
+                vhsLines.Apply();
+            }
+            GUI.DrawTextureWithTexCoords(new Rect(0, 0, w, h), vhsLines, new Rect(0, 0, 1, h / 3f));
+            float band = Mathf.Repeat(t * 0.09f, 1.3f) * h - 0.15f * h;            // slow rolling tracking band
+            for (int i = 0; i < 6; i++)
+                Box(new Rect(0, band + i * 5f, w, 2f + 3f * Mathf.PerlinNoise(i, t * 7f)), new Color(1, 1, 1, 0.035f));
+            var osd = new GUIStyle(sSmall) { alignment = TextAnchor.UpperLeft, fontSize = Mathf.RoundToInt(sSmall.fontSize * 1.5f), wordWrap = false };
+            Color green = new Color(0.55f, 1f, 0.6f, Mathf.Repeat(t, 1f) < 0.85f ? 0.9f : 0.4f);
+            Lbl(new Rect(40, 30, 300, 40), "PLAY \u25B6", osd, green);
+            Lbl(new Rect(40, 64, 300, 40), "SP", osd, new Color(0.55f, 1f, 0.6f, 0.75f));
+            int sec = Mathf.FloorToInt(t);
+            var osdR = new GUIStyle(osd) { alignment = TextAnchor.UpperRight };
+            Lbl(new Rect(w - 340, 30, 300, 40), string.Format("0:{0:00}:{1:00}", sec / 60, sec % 60), osdR, new Color(0.55f, 1f, 0.6f, 0.85f));
+            Lbl(new Rect(w - 340, h - 90, 300, 40), "LIFE CO.  1991", osdR, new Color(0.55f, 1f, 0.6f, 0.6f));
+        }
+
         void OnGUI()
         {
             Styles();
@@ -460,8 +484,14 @@ namespace MXMortem
                                 Box(new Rect(0, y, w, 2 + i), new Color(1f, 1f, 1f, 0.1f * j));
                             }
                         }
-                        else if (introPage < pages.Count) Lbl(new Rect(w * 0.15f, h * 0.2f, w * 0.7f, h * 0.5f), txt, sMid, new Color(0.9f, 0.88f, 0.8f));
-                        Lbl(new Rect(0, h - 80, w, 30), "Press ENTER", sCenter, new Color(1, 1, 1, 0.5f + 0.5f * Mathf.Sin(Time.time * 3f)));
+                        else if (introPage < pages.Count)
+                        {
+                            float jx = (Mathf.PerlinNoise(t * 3f, 0.3f) - 0.5f) * 4f;   // tape wobble
+                            Lbl(new Rect(w * 0.15f + jx + 1.5f, h * 0.2f, w * 0.7f, h * 0.5f), txt, sMid, new Color(0.9f, 0.15f, 0.2f, 0.25f));
+                            Lbl(new Rect(w * 0.15f + jx, h * 0.2f, w * 0.7f, h * 0.5f), txt, sMid, new Color(0.9f, 0.88f, 0.8f));
+                        }
+                        DrawVhsOverlay(w, h, t);
+                        Lbl(new Rect(0, h - 40, w, 24), "ENTER to skip", sCenter, new Color(1, 1, 1, 0.35f));
                         return;
                     }
                 case "card": DrawCard(w, h); return;
@@ -881,6 +911,12 @@ namespace MXMortem
 
         void DrawDeath(float w, float h)
         {
+            if (fnaf != null && deadT < SCARE_LEN)
+            {
+                if (fnaf.Flash > 0f) Box(new Rect(0, 0, w, h), new Color(0.72f, 0f, 0f, Mathf.Clamp01(fnaf.Flash * 0.45f)));
+                if (fnaf.Black > 0f) Box(new Rect(0, 0, w, h), new Color(0, 0, 0, Mathf.Clamp01(fnaf.Black)));
+                return;
+            }
             if (js != null && deadT < SCARE_LEN)
             {
                 if (js.Flash > 0f) Box(new Rect(0, 0, w, h), new Color(0.72f, 0f, 0f, Mathf.Clamp01(js.Flash * 0.6f)));

@@ -340,6 +340,7 @@ namespace MXMortem
 
         float headYaw, headPitch;
         Transform neckBone;
+        float leanW;
         Transform Neck
         {
             get
@@ -452,6 +453,29 @@ namespace MXMortem
                 if (enemy == null) enemy = GetComponentInParent<Enemy>();
                 face.Drive(enemy, Time.deltaTime);
                 AimHead(enemy);
+            }
+            // SESSION QF9: every Mixamo run clip leans 21-32 deg. Straighten the torso toward a 9 deg lean
+            // while the Run state plays, after the animator wrote the pose (eased in and out, so no pop).
+            {
+                float wantW = (!cutscene && clip == "Run") ? 1f : 0f;
+                leanW = Mathf.Lerp(leanW, wantW, 1f - Mathf.Exp(-Mathf.Max(Time.deltaTime, 0.0001f) / 0.15f));
+                if (leanW > 0.01f && anim.isHuman && head != null)
+                {
+                    var hipsT = anim.GetBoneTransform(HumanBodyBones.Hips);
+                    var spineT = anim.GetBoneTransform(HumanBodyBones.Spine);
+                    if (hipsT != null && spineT != null)
+                    {
+                        Vector3 torso = head.position - hipsT.position;
+                        float lean = Vector3.Angle(torso, Vector3.up);
+                        float cut = Mathf.Clamp(lean - 9f, 0f, 30f) * leanW;
+                        if (cut > 0.1f)
+                        {
+                            Vector3 axis = Vector3.Cross(torso, Vector3.up);
+                            if (axis.sqrMagnitude > 1e-6f)
+                                spineT.rotation = Quaternion.AngleAxis(cut, axis.normalized) * spineT.rotation;
+                        }
+                    }
+                }
             }
             // SESSION QF: while a cutscene clip plays through the override controller, the state machine
             // must not crossfade over it

@@ -247,21 +247,12 @@ namespace MXMortem
         float open = 1f, t, hold = 1.2f;
         bool closedOnce;
 
+        // The owner wants the entrance doors to stay shut and still: no slide-shut, no judder when you walk up.
         void Update()
         {
             t += Time.deltaTime;
-            float target = 0f;
-            var g = Game.I;
-            if (hold > 0f) { hold -= Time.deltaTime; target = 1f; }
-            else if (g != null && g.player != null && MX.Flat(g.player.transform.position, transform.position) < 3.2f)
-                target = (Mathf.Sin(t * 1.7f) > 0f ? 0.16f : 0.05f) + 0.03f * Mathf.Sin(t * 23f);
-            float prev = open;
-            open = Mathf.MoveTowards(open, target, Time.deltaTime * (target > 0.5f ? 0.9f : 0.6f));
-            if (!closedOnce && prev > 0.02f && open <= 0.02f) { closedOnce = true; Sfx.At("slam", transform.position, 0.35f); }
-            if (prev < 0.04f && open >= 0.04f) Sfx.At("door", transform.position, 0.2f);
-            float slide = open * halfW * 1.9f;
-            a.localPosition = new Vector3(-halfW - slide, a.localPosition.y, a.localPosition.z);
-            b.localPosition = new Vector3(halfW + slide, b.localPosition.y, b.localPosition.z);
+            a.localPosition = new Vector3(-halfW, a.localPosition.y, a.localPosition.z);
+            b.localPosition = new Vector3(halfW, b.localPosition.y, b.localPosition.z);
             if (led != null) led.enabled = Mathf.Repeat(t, 1.4f) < 0.7f;
         }
     }

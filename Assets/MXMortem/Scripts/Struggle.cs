@@ -47,7 +47,7 @@ namespace MXMortem
             return fights.TryGetValue(kind, out var ff) ? ff : (fights.TryGetValue("omega", out var fo) ? fo : new Fight());
         }
 
-        public float SCARE_LEN { get { return js != null ? js.Length : (sFight != null ? sFight.len : 3.8f) + sIntroLen; } }
+        public float SCARE_LEN { get { return fnaf != null ? fnaf.Length : js != null ? js.Length : (sFight != null ? sFight.len : 3.8f) + sIntroLen; } }
         public float sKnock { get { return sFight != null ? sFight.knock : 1.8f; } }
         public float sFlash, sDark;     // read by DrawDeath
 

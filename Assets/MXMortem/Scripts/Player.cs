@@ -215,6 +215,8 @@ namespace MXMortem
             cam.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
         }
 
+        public void SetPitchDebug(float v) { pitch = v; if (cam != null) cam.transform.localRotation = Quaternion.Euler(pitch, 0, 0); }
+
         public void Face(Vector3 dir)
         {
             dir.y = 0;

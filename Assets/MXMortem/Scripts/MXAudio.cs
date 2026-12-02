@@ -186,9 +186,31 @@ namespace MXMortem
             return 1f;
         }
 
+        // each MX has its own pair of animal+machine growls (Resources/Sounds/mx/growl_1..6), pitched per MX
+        public static string GrowlFor(string kind)
+        {
+            int[] pick;
+            switch (kind)
+            {
+                case "omega": pick = new[] { 1, 4 }; break;
+                case "exceller": pick = new[] { 6, 1 }; break;
+                case "aagar": pick = new[] { 3, 2 }; break;
+                case "kabob": pick = new[] { 5, 2 }; break;
+                case "x": pick = new[] { 4, 3 }; break;
+                case "teacher": pick = new[] { 2, 5 }; break;
+                case "snicker": pick = new[] { 3, 4 }; break;
+                case "allas": pick = new[] { 5 }; break;
+                case "vellum": pick = new[] { 4 }; break;
+                case "echo": pick = new[] { 2 }; break;
+                case "sudden": pick = new[] { 4 }; break;
+                default: pick = new[] { 3 }; break;
+            }
+            return "mx/growl_" + pick[Random.Range(0, pick.Length)];
+        }
+
         public static void Voice(string kind, Vector3 pos, bool breathing = false)
         {
-            string f = breathing ? "mx/breath" : (Random.value < 0.5f ? "mx/growl" : "mx/growl_reverb");
+            string f = breathing ? "mx/breath" : GrowlFor(kind);
             At(f, pos, 0.55f, PitchFor(kind) * Random.Range(0.96f, 1.05f), 22f);
         }
 

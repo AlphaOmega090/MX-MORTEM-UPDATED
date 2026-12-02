@@ -141,6 +141,8 @@ namespace MXMortem
             }
         }
 
+        public void SkipCinemaDebug() { if (state == "cinema") EndCinema(); }
+
         void EndCinema()
         {
             // finish every shot's lasting effects even when skipped; tolerate an already-cleared shot list

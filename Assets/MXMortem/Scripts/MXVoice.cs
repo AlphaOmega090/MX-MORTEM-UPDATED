@@ -187,6 +187,13 @@ namespace MXMortem
             Debug.Log("MXVOICE sal " + id);
         }
 
+        // seconds into the 2D Saldgs/intro voice clip that is playing now, or -1 when it isn't
+        public static float SalTime(string id)
+        {
+            if (flat == null || flat.clip == null || !flat.isPlaying || flat.clip.name != id) return -1f;
+            return flat.time;
+        }
+
         // the quiet breathing loop Saldgs does while he is shut in a locker
         public static void Breathe(bool on)
         {

@@ -80,6 +80,24 @@ namespace MXMortem
         // The old body already wears the right texture for these UVs (OmegaRig built that material from
         // the FINAL model's base colour), so the Mixamo body is dressed from it. The TV glass is not a
         // body material and is skipped: MXM2Body hangs the screen on the new head instead.
+        static Material omega090Mat;
+        static Material Omega090Mat(Material template)
+        {
+            if (omega090Mat != null) return omega090Mat;
+            var bc = Resources.Load<Texture2D>("Omega/Omega090_FinalGLB_BaseColor");
+            var nm = Resources.Load<Texture2D>("Omega/Omega090_FinalGLB_Normal");
+            if (bc == null) return template;
+            var m = new Material(template) { name = "Omega090_FinalGLB" };
+            m.mainTextureScale = Vector2.one; m.mainTextureOffset = Vector2.zero;
+            if (m.HasProperty("_BaseMap")) { m.SetTexture("_BaseMap", bc); m.SetTextureScale("_BaseMap", Vector2.one); m.SetTextureOffset("_BaseMap", Vector2.zero); }
+            if (m.HasProperty("_MainTex")) m.SetTexture("_MainTex", bc);
+            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", Color.white);
+            if (nm != null && m.HasProperty("_BumpMap")) { m.SetTexture("_BumpMap", nm); m.EnableKeyword("_NORMALMAP"); }
+            if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.35f);
+            omega090Mat = m;
+            return m;
+        }
+
         public static void CopyMaterials(GameObject body, OmegaRig rig, string mx)
         {
             Material[] mats = null;
@@ -101,8 +119,13 @@ namespace MXMortem
                 }
             }
             if (mats == null || mats.Length == 0) return;
+            // Omega 090's Mixamo body is the FINAL_090 model, whose UVs do NOT match the old rig's texture:
+            // dressing it from the old material scrambled him into red/blue blotches. Use the FINAL model's
+            // own base colour + normal map (extracted from FINAL_090_MODEL.glb) instead.
+            if (mx == "Omega090") mats = new[] { Omega090Mat(mats[0]) };
             foreach (var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
+                if (mx == "Omega090" && r.name.StartsWith("Screen")) continue;
                 int n = r.sharedMesh != null ? Mathf.Max(1, r.sharedMesh.subMeshCount) : 1;
                 var arr = new Material[n];
                 for (int i = 0; i < n; i++) arr[i] = mats[Mathf.Min(i, mats.Length - 1)];
