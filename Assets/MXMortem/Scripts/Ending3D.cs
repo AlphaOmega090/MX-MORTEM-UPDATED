@@ -1225,7 +1225,7 @@ namespace MXMortem
                         player.noLaser = false; player.lockMove = false;
                         finPrompt = "";
                         ending = false;
-                        state = "end";
+                        state = "glitch";
                     }
                     return;
             }

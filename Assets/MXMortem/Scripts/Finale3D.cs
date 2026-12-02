@@ -791,7 +791,7 @@ namespace MXMortem
                         SetFlag("finale_done");
                         player.noLaser = false; player.lockMove = false;
                         finPrompt = "";
-                        state = "end";
+                        state = "glitch";
                     }
                     return;
             }

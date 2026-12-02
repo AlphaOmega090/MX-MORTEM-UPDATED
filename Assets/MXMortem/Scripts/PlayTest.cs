@@ -114,7 +114,7 @@ namespace MXMortem
                 yield return PTWait(5);
                 if (state == "cinema") yield return PTCinema(dir, "p" + (part + 1) + "_end");
                 yield return PTWait(20);
-                if (state == "end") { PT("reached THE END screen after part " + (part + 1)); yield return PTShot(dir, "the_end"); break; }
+                if (state == "credits") { PT("reached THE END screen after part " + (part + 1)); yield return PTShot(dir, "the_end"); break; }
                 PT("finished part " + (part + 1) + " -> now part " + (chapter + 1) + " state=" + state + " moved " + Vector3.Distance(before, player.transform.position).ToString("0.0") + "m (lift=" + J.Has(J.D(MXData.Chapters[was]), "lift") + ")");
             }
             animTest = false;
@@ -140,7 +140,7 @@ namespace MXMortem
                 if (ePhase == "ride" && Mathf.Repeat(Time.time - t0, 3f) < Time.deltaTime && phasePics < 40) { phasePics++; yield return PTShot(dir, "end_ride_" + phasePics); }
                 if (state == "cinema" && Mathf.Repeat(Time.time - t0, 1.1f) < Time.deltaTime && phasePics < 40) { phasePics++; yield return PTShot(dir, "end_cine_" + cinId + "_" + phasePics); }
                 if ((ePhase == "leap" || ePhase == "grab" || ePhase == "qte" || ePhase == "omegafall" || ePhase == "drop") && Mathf.Repeat(Time.time - t0, 0.6f) < Time.deltaTime && phasePics < 40) { phasePics++; yield return PTShot(dir, "end_lift_" + ePhase + "_" + phasePics); }
-                if (state == "end") { PT("reached THE END after the real ending, " + (Time.time - t0).ToString("0") + "s"); yield return PTWait(30); yield return PTShot(dir, "the_end"); break; }
+                if (state == "credits") { PT("reached THE END after the real ending, " + (Time.time - t0).ToString("0") + "s"); yield return PTWait(30); yield return PTShot(dir, "the_end"); break; }
                 if (!ending && state == "play") { PT("ERROR the ending stopped (died or broke) in phase " + ePhase); break; }
                 yield return null;
             }

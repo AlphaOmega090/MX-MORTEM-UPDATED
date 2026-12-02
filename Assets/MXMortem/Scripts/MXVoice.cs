@@ -187,6 +187,9 @@ namespace MXMortem
             Debug.Log("MXVOICE sal " + id);
         }
 
+        // QF8: cut the 2D voice (the intro voiceover) dead when the tape picture hands over to the menu
+        public static void SalStop() { if (flat != null) flat.Stop(); }
+
         // seconds into the 2D Saldgs/intro voice clip that is playing now, or -1 when it isn't
         public static float SalTime(string id)
         {

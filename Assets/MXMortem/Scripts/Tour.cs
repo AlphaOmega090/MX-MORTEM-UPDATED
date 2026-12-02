@@ -2811,6 +2811,43 @@ namespace MXMortem
 #endif
                 yield break;
             }
+            if (only == "qf8")
+            {
+                // SESSION QF8: the proof shots for the boot -> menu -> ending -> credits flow.
+                string q8dir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour/qf8");
+                System.IO.Directory.CreateDirectory(q8dir);
+                // the tour starts from a warmed-up session, so the boot shot is re-run from the top
+                if (Boot3D.I != null) { Boot3D.I.Stop(); Boot3D.I.Restart(); }
+                state = "boot"; bootT = 0f;
+                // frozen on the moment the cassette is half way into the slot, so the shot is repeatable
+                if (Boot3D.I != null) { Boot3D.I.t = 0.85f; Boot3D.I.hold = true; Boot3D.I.Tick(0f); }
+                yield return PTWait(6);
+                yield return PTShot(q8dir, "boot_tape");
+                if (Boot3D.I != null) Boot3D.I.hold = false;
+                yield return PTWait(150);                                 // the push into the glass has finished
+                if (Boot3D.I != null) Boot3D.I.Stop();
+                BeginTape();
+                yield return PTWait(80);                                  // the tape picture with the captions
+                yield return PTShot(q8dir, "boot_screen");
+                introT = INTRO_TITLE + 0.05f;                             // the stinger cut to the menu
+                yield return PTWait(45);
+                yield return PTShot(q8dir, "title_menu");
+                paused = true; gfxOpen = false;                           // OPTIONS
+                yield return PTWait(25);
+                yield return PTShot(q8dir, "options");
+                paused = false; gfxOpen = false;
+                EnterCredits(); creditsT = 4.5f;                          // CREDITS, a few seconds in
+                yield return PTWait(40);
+                yield return PTShot(q8dir, "credits");
+                glitchT = 0f; state = "glitch";                           // the ending's tape-tear
+                yield return PTWait(35);
+                yield return PTShot(q8dir, "ending_glitch");
+                Debug.Log("MXTOUR qf8 done");
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#endif
+                yield break;
+            }
             if (only == "camhud")
             {
                 StartChapter(part > 0 ? part : 2, false); for (int i = 0; i < 6; i++) yield return null;
