@@ -3103,7 +3103,7 @@ namespace MXMortem
                 if (Boot3D.I != null) { Boot3D.I.Stop(); Boot3D.I.Restart(); }
                 state = "boot"; bootT = 0f;
                 // frozen on the moment the cassette is half way into the slot, so the shot is repeatable
-                if (Boot3D.I != null) { Boot3D.I.t = 0.85f; Boot3D.I.hold = true; Boot3D.I.Tick(0f); }
+                if (Boot3D.I != null) { Boot3D.I.t = 0.95f; Boot3D.I.hold = true; Boot3D.I.Tick(0f); }
                 yield return PTWait(6);
                 yield return PTShot(q8dir, "boot_tape");
                 if (Boot3D.I != null) Boot3D.I.hold = false;

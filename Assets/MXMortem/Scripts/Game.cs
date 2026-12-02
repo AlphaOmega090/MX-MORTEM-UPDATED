@@ -758,7 +758,14 @@ namespace MXMortem
                     if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0)) { GoTitle(); return; }
                     {
                         int np = Mathf.Max(1, J.L(MXData.Story["INTRO"]).Count);
-                        introPage = Mathf.Clamp((int)(introT / (INTRO_GLITCH / np)), 0, np - 1);
+                        // QF10: page starts measured from intro_vo.wav (the silence between the spoken paragraphs:
+                        // 6.2-7.1, 16.2-17.1, 29.0-29.6 s, and the glitch at 41.2 s). Equal slices of 41.2 s
+                        // put each page on screen seconds before or after it was spoken.
+                        if (np == 5)
+                        {
+                            introPage = introT >= 41.2f ? 4 : introT >= 29.4f ? 3 : introT >= 16.6f ? 2 : introT >= 6.5f ? 1 : 0;
+                        }
+                        else introPage = Mathf.Clamp((int)(introT / (INTRO_GLITCH / np)), 0, np - 1);
                     }
                     if (introT >= INTRO_TITLE) { GoTitle(); return; }
                     return;
