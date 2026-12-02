@@ -524,7 +524,7 @@ namespace MXMortem
                     // URP reads _BaseMap's own ST, not _MainTex_ST, so both have to be set
                     if (m.HasProperty("_BaseMap")) { m.SetTextureScale("_BaseMap", scl); m.SetTextureOffset("_BaseMap", off); }
                     if (m.HasProperty("_MainTex")) { m.SetTextureScale("_MainTex", scl); m.SetTextureOffset("_MainTex", off); }
-                    if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", new Color(1f, 1f, 1f) * (0.85f * tint));
+                    if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", new Color(1f, 1f, 1f) * (0.35f * tint));
                     if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", new Color(tint, tint, tint));
                 }
                 r.materials = mats;
