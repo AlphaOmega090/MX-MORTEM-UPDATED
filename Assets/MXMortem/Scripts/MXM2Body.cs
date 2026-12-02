@@ -65,7 +65,10 @@ namespace MXMortem
             // properly its walk covers 1.82 m/s and its run 3.37, which is what the clips actually do.
             Set("Aagar", 2.57f, 3.38f); Set("Allas", 1.96f, 4.05f); Set("Echo", 0.42f, 4.73f);
             Set("Exceller", 1.99f, 7.41f); Set("Hush", 1.57f, 1.59f); Set("Kabob", 2.14f, 3.20f);
-            Set("Omega090", 0.73f, 4.73f); Set("Snickee", 0.89f, 3.42f); Set("Sudden", 1.64f, 7.49f);
+            // QF5: re-measured on the borrowed upright clips (mxchase omega): his walk covers 1.75 m/s
+            // and his run 3.46 at anim.speed 1 (the old 0.73/4.73 belonged to the crouched clips). His
+            // speed matcher now animates at 1.07/1.75 = 0.61 plant, instead of sliding 0.9 m a step.
+            Set("Omega090", 1.75f, 3.46f); Set("Snickee", 0.89f, 3.42f); Set("Sudden", 1.64f, 7.49f);
             Set("Omega030", 0.48f, 3.01f); Set("Tick", 1.00f, 2.68f); Set("X", 1.82f, 3.37f);
             Set("Vellum", 1.55f, 1.63f);
         }
@@ -73,6 +76,99 @@ namespace MXMortem
         {
             if (walk > 0.35f) Stride[mx + "|Walk"] = walk;
             if (run > 0.35f) Stride[mx + "|Run"] = run;
+        }
+
+        // SESSION QF5: an MX whose own Mixamo clips are hunched, deep-knee crouches that shrink him and
+        // crumple his clothes borrows another MX's upright clip for that slot. All thirteen rigs are
+        // Humanoid, so a borrowed clip retargets onto this body's avatar through an override controller:
+        // the state machine, the blend and the foot-plant code all stay exactly as they are.
+        public static readonly Dictionary<string, string> UprightFrom = new Dictionary<string, string>
+        {
+            // SESSION QF5 PART 1, measured by the omegatune tour over all thirteen rigs (mean hip height,
+            // lowest head and mean torso lean across a full second of every slot). Omega's own clips lean
+            // 16 / 27 / 29 degrees off vertical and fold him into a crouch; these three stand him up:
+            //   Idle  Allas      hip 110% of rest, lean  5.8 deg (his own: 100%, 15.9)
+            //   Walk  Allas      hip 109% of rest, lean  6.0 deg (his own: 112%, 27.1)
+            //   Run   Omega030   hip 102% of rest, lean 21.3 deg (his own: 104%, 28.8)
+            { "Omega090", "Idle=Allas,Walk=Allas,Run=Omega030" },
+            // Vellum: her own Look clip was in her Idle slot and turned her head 32 degrees off the camera
+            // (lean 28.8 deg). Omega 030 is the other female rig - her idle stands at 10.3 deg and her run
+            // at 21.3, so Vellum borrows those two and keeps her own Walk (6.3 deg, the best walk measured)
+            // and her own Look, which her search state needs.
+            { "Vellum", "Idle=Omega030,Run=Omega030" }
+        };
+        AnimatorOverrideController aoc;
+        public static int skipped;
+
+        public static AnimationClip LoadSlot(string mx, string slot)
+        {
+            var all = Resources.LoadAll<AnimationClip>("MixamoMX/" + mx + "/" + mx + "@" + mx + "_" + slot);
+            return all != null && all.Length > 0 ? all[0] : null;
+        }
+
+        static AnimationClip SlotClip(RuntimeAnimatorController rc, string slot)
+        {
+            if (rc == null) return null;
+            foreach (var c in rc.animationClips)
+                if (c != null && c.name.IndexOf(slot, System.StringComparison.OrdinalIgnoreCase) >= 0) return c;
+            return null;
+        }
+
+        // Replaces one slot's clip with a borrowed one (the tour uses this to audition every candidate).
+        public void OverrideSlot(string slot, AnimationClip c)
+        {
+            if (anim == null || c == null) return;
+            if (aoc == null)
+            {
+                var baseCtrl = anim.runtimeAnimatorController;
+                if (baseCtrl == null) return;
+                aoc = baseCtrl as AnimatorOverrideController;
+                if (aoc == null) aoc = new AnimatorOverrideController(baseCtrl);
+            }
+            // key by STATE name first (Vellum's Idle state plays her Look clip, which my clip-name search
+            // would never find), then by the original clip's name
+            aoc[slot] = c;
+            if (aoc[slot] != c)
+            {
+                var orig = SlotClip(aoc.runtimeAnimatorController, slot);
+                if (orig == null) { Debug.Log("M2OV no clip for " + slot + " on " + mx); return; }
+                aoc[orig.name] = c;
+            }
+            if (anim.GetCurrentAnimatorClipInfo(0).Length > 0 && anim.GetCurrentAnimatorClipInfo(0)[0].clip == c) skipped++;
+            else Debug.Log("M2OV " + mx + " " + slot + " override did not take, playing " + (anim.GetCurrentAnimatorClipInfo(0).Length > 0 ? anim.GetCurrentAnimatorClipInfo(0)[0].clip.name : "?"));
+            anim.runtimeAnimatorController = aoc;
+            anim.Play(slot, 0, 0f);
+            clip = slot;
+        }
+
+        // Applies the shipped decision (see UprightFrom) once, before the first clip plays. The value is
+        // either one folder for every slot ("Allas") or a per-slot list ("Idle=Allas,Walk=Allas,Run=Omega030"),
+        // because the most upright idle, walk and run here come from three different MXs.
+        void ApplyUpright()
+        {
+            string spec;
+            if (!UprightFrom.TryGetValue(mx, out spec) || string.IsNullOrEmpty(spec)) return;
+            int n = 0;
+            if (spec.IndexOf('=') < 0)
+            {
+                foreach (var slot in new[] { "Idle", "Walk", "Run", "Attack", "Scream" })
+                {
+                    var c = LoadSlot(spec, slot);
+                    if (c == null) continue;
+                    OverrideSlot(slot, c); n++;
+                }
+                Debug.Log("M2UPRIGHT " + mx + " borrowing " + n + " clips from " + spec);
+                return;
+            }
+            foreach (var pair in spec.Split(','))
+            {
+                var kv = pair.Split('=');
+                if (kv.Length != 2) continue;
+                var c = LoadSlot(kv[1].Trim(), kv[0].Trim());
+                if (c == null) { Debug.Log("M2UPRIGHT " + mx + " no " + kv[0] + " clip in " + kv[1]); continue; }
+                OverrideSlot(kv[0].Trim(), c); n++;
+            }
+            Debug.Log("M2UPRIGHT " + mx + " borrowing " + n + " clips: " + spec);
         }
 
         public static bool forceMeasure;   // the tour plays a clip at 1x, to read the feet without the AI
@@ -176,6 +272,7 @@ namespace MXMortem
             if (anim == null) { Debug.LogWarning("M2 " + mx + ": no Animator on the Mixamo body"); return false; }
             MXM2View.CopyMaterials(root, rig, mx);
             MXM2View.DressScreen(rig, root, head, height);
+            ApplyUpright();
             if (anim.runtimeAnimatorController != null) { anim.Play("Idle", 0, 0f); clip = "Idle"; }
             else Debug.LogWarning("M2 " + mx + ": no Animator Controller");
             head = head != null ? head : root.transform;

@@ -2378,6 +2378,144 @@ namespace MXMortem
                 if (s[0].StartsWith("guide_")) System.IO.File.WriteAllBytes(System.IO.Path.Combine(Application.dataPath, "MXMortem/Resources/Guide/" + s[0] + ".png"), tex.EncodeToPNG());
                 else System.IO.File.WriteAllBytes(System.IO.Path.Combine(dir, s[0] + ".jpg"), tex.EncodeToJPG(80));
             }
+            if (only == "omegatune")
+            {
+                // SESSION QF5 PART 1: Omega 090's own Idle/Walk/Run are hunched, deep-knee crouches that
+                // draw him ~83% of his height and crumple the baggy pants. Every rig here is Humanoid, so
+                // another MX's clip retargets onto him through an override controller. This auditions every
+                // other MX for every locomotion slot and logs the DRAWN height and hip height against his
+                // rest (bind) pose, so the pick is a measurement, not a guess.
+                string odir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour");
+                System.IO.Directory.CreateDirectory(odir);
+                StartChapter(0, false);
+                for (int i = 0; i < 10; i++) yield return null;
+                if (state == "cinema") EndCinema();
+                state = "play"; animTest = true; dormantFlag = null;
+                foreach (var e0 in enemies) if (e0 != null) { e0.stun = 9999f; e0.gameObject.SetActive(false); }
+                level.blackout = false; level.RelightNow();
+                for (int i = 0; i < 16; i++) yield return null;
+                Vector2Int bt; int cl;
+                if (!P2Clearest(new RectInt(0, 0, 0, 0), out bt, out cl)) { Debug.Log("OMEGATUNE no floor"); yield break; }
+                Vector3 stage = MX.W(bt, level.FloorY(bt, 1) + 0.02f);
+                Vector3 fc = level.FaceVec(bt); if (fc.sqrMagnitude < 0.01f) fc = Vector3.forward;
+                player.transform.position = stage + fc * 5f;
+                player.transform.rotation = Quaternion.LookRotation(-fc);
+
+                var e = Enemy.Spawn("omega", bt, chRoot, null, false);
+                if (e == null) { Debug.Log("OMEGATUNE no spawn"); yield break; }
+                e.enabled = false; e.stun = 0f;
+                e.transform.position = stage; e.transform.rotation = Quaternion.LookRotation(fc);
+                var bod = e.GetComponentInChildren<MXM2Body>();
+                if (bod == null) { Debug.Log("OMEGATUNE no mixamo body"); yield break; }
+                for (int i = 0; i < 8; i++) yield return null;
+                var hips = MXM2View.FindBone(bod.body, "mixamorig:Hips", "Hips");
+                var top = MXM2View.FindBone(bod.body, "mixamorig:HeadTop_End", "HeadTop_End");
+                float floor = e.transform.position.y;
+
+                // rest: the avatar's own bind pose (animator off, so nothing is playing)
+                bod.anim.enabled = false;
+                for (int i = 0; i < 3; i++) yield return null;
+                float restHip = hips != null ? hips.position.y - floor : 0f;
+                float restTop = top != null ? top.position.y - floor : 0f;
+                float restFoot = bod.FootY() - floor;
+                bod.anim.enabled = true;
+                for (int i = 0; i < 3; i++) yield return null;
+                Debug.Log("OMEGATUNE rest hip=" + restHip.ToString("0.00") + " top=" + restTop.ToString("0.00") +
+                          " height=" + (restTop - restFoot).ToString("0.00") + " floor=" + floor.ToString("0.00"));
+
+                // every slot, sampled over a second of the clip: peak hip, peak head top and the lowest
+                // foot, all against the floor. "h" is the height a player actually sees.
+                MXM2Body.forceState = "Idle"; MXM2Body.forceMeasure = true;
+                var srcs = new System.Collections.Generic.List<string>();
+                srcs.Add("Omega090");
+                foreach (var nm in MXM2View.Names) if (nm != "Omega090") srcs.Add(nm);
+                if (!string.IsNullOrEmpty(extra)) { srcs.Clear(); srcs.Add(extra); }   // one candidate only
+                foreach (var src in srcs)
+                {
+                    foreach (var slot in new[] { "Idle", "Walk", "Run" })
+                    {
+                        var c = MXM2Body.LoadSlot(src, slot);
+                        if (c == null) { Debug.Log("OMEGATUNE " + src + " " + slot + " NO CLIP"); continue; }
+                        MXM2Body.forceState = slot;
+                        bod.OverrideSlot(slot, c);
+                        for (int f = 0; f < 8; f++) yield return null;     // let the crossfade settle
+                        // SESSION QF5: the squash is not in the bones' total span (his own clips measure about
+                        // rest height) - it is the CROUCH: hips low, torso pitched forward, knees folded. So the
+                        // numbers that matter are the MEAN hip height, the LOWEST the head gets and the torso's
+                        // lean away from vertical across the clip, plus the drawn bounds as a silhouette check.
+                        float hipSum = 0f, leanSum = 0f, drawSum = 0f, topMin = 99f, lFoot = 99f;
+                        int n = 0;
+                        for (int f = 0; f < 50; f++)
+                        {
+                            if (hips != null && top != null)
+                            {
+                                hipSum += hips.position.y - floor;
+                                topMin = Mathf.Min(topMin, top.position.y - floor);
+                                Vector3 up0 = top.position - hips.position;
+                                leanSum += Vector3.Angle(up0, Vector3.up);
+                                drawSum += bod.DrawnHeight();
+                                n++;
+                            }
+                            lFoot = Mathf.Min(lFoot, bod.FootY() - floor);
+                            yield return null;
+                        }
+                        if (n == 0) n = 1;
+                        float mHip = hipSum / n, lean = leanSum / n, draw = drawSum / n;
+                        Debug.Log("OMEGATUNE " + src + " " + slot + " clip='" + c.name + "' hipMean=" + mHip.ToString("0.00") +
+                                  " (" + (restHip > 0.01f ? (mHip / restHip * 100f).ToString("0") : "?") + "%)" +
+                                  " topMin=" + topMin.ToString("0.00") + " lean=" + lean.ToString("0.0") + "deg" +
+                                  " drawn=" + draw.ToString("0.00") + " foot=" + lFoot.ToString("0.00") +
+                                  " len=" + c.length.ToString("0.00"));
+                    }
+                }
+
+                // frames of the pick (extra names the source folder; the default is Omega's own clips):
+                // idle, walk and run, front and side, so the stance can be judged and not just measured
+                string pick = string.IsNullOrEmpty(extra) ? "Omega090" : extra;
+                for (int i = 0; i < 6; i++) yield return null;
+                var ogo = new GameObject("omega_tune_cam");
+                var ocam = ogo.AddComponent<Camera>();
+                ocam.fieldOfView = 34f; ocam.nearClipPlane = 0.05f; ocam.farClipPlane = 220f;
+                ocam.cullingMask &= ~(1 << ViewModel.LAYER);
+                EnablePost(ocam);
+                var ort = new RenderTexture(760, 1000, 24);
+                var opx = new Texture2D(760, 1000, TextureFormat.RGB24, false);
+                ocam.targetTexture = ort;
+                var olight = new GameObject("omega_tune_light").AddComponent<Light>();
+                olight.type = LightType.Point; olight.range = 26f; olight.intensity = 4f;
+                olight.color = new Color(1f, 0.96f, 0.9f);
+                olight.transform.position = stage + Vector3.up * (bod.height * 0.7f) + fc * 2f;
+                var oright = Vector3.Cross(Vector3.up, fc).normalized;
+                void GrabOmega(string nm, Vector3 from)
+                {
+                    ocam.transform.position = from;
+                    ocam.transform.LookAt(stage + Vector3.up * (bod.height * 0.5f));
+                    ocam.Render();
+                    RenderTexture.active = ort;
+                    opx.ReadPixels(new Rect(0, 0, 760, 1000), 0, 0); opx.Apply();
+                    RenderTexture.active = null;
+                    System.IO.File.WriteAllBytes(System.IO.Path.Combine(odir, nm + ".png"), opx.EncodeToPNG());
+                }
+                float d0 = bod.height * 1.55f;
+                foreach (var slot in new[] { "Idle", "Walk", "Run" })
+                {
+                    var cc = MXM2Body.LoadSlot(pick, slot);
+                    if (cc != null) { MXM2Body.forceState = slot; bod.OverrideSlot(slot, cc); }
+                    for (int i = 0; i < 22; i++) yield return null;
+                    GrabOmega("omega_" + pick + "_" + slot + "_front", stage + fc * d0 + Vector3.up * (bod.height * 0.5f));
+                    GrabOmega("omega_" + pick + "_" + slot + "_side", stage + oright * d0 + Vector3.up * (bod.height * 0.5f));
+                }
+                Debug.Log("OMEGATUNE frames pick=" + pick + " h=" + bod.height.ToString("0.00"));
+                MXM2Body.forceState = ""; MXM2Body.forceMeasure = false;
+                ocam.targetTexture = null;
+                Object.Destroy(ort); Object.Destroy(opx); Object.Destroy(ogo); Object.Destroy(olight.gameObject);
+                enemies.Remove(e); Object.Destroy(e.gameObject);
+                Debug.Log("MXTOUR omegatune done");
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#endif
+                yield break;
+            }
             if (only == "camhud")
             {
                 StartChapter(part > 0 ? part : 2, false); for (int i = 0; i < 6; i++) yield return null;

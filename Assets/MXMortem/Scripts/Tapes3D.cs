@@ -60,13 +60,20 @@ namespace MXMortem
             q.GetComponent<Renderer>().sharedMaterial = tv.scrM;
             q.transform.localRotation = Quaternion.identity;
             tv.screen = q.GetComponent<Renderer>();
-            tv.title = MX.Text(scr, new Vector3(0, 0.13f * k, -0.004f), "", new Color(1f, 0.85f, 0.3f), 0.013f * k, 64);
-            tv.body = MX.Text(scr, new Vector3(0, 0.1f * k, -0.004f), "", Color.white, 0.008f * k, 64);
+            // SESSION QF5: everything inside the screen keeps 8% of its width as padding. The screen is
+            // 0.5k wide (x = +-0.25k), so the text may only occupy |x| <= 0.21k, and it never grows off
+            // the glass: the OSD sits in its own strip at the top, the speaker name on the line below it,
+            // and the lines under that, three at a time.
+            tv.title = MX.Text(scr, new Vector3(0, 0.125f * k, -0.004f), "", new Color(1f, 0.85f, 0.3f), 0.013f * k, 64);
+            tv.title.anchor = TextAnchor.UpperCenter; tv.title.alignment = TextAlignment.Center;
+            tv.body = MX.Text(scr, new Vector3(0, 0.098f * k, -0.004f), "", Color.white, 0.008f * k, 64);
             tv.body.anchor = TextAnchor.UpperCenter;   // QF4: the captions grow DOWN from under the name
-            tv.osd = MX.Text(scr, new Vector3(-0.19f * k, 0.17f * k, -0.004f), "", new Color(0.6f, 1f, 0.6f), 0.0075f * k, 64);
+            tv.body.alignment = TextAlignment.Center;
+            tv.osd = MX.Text(scr, new Vector3(-0.19f * k, 0.182f * k, -0.004f), "", new Color(0.6f, 1f, 0.6f), 0.0072f * k, 64);
             tv.osd.anchor = TextAnchor.MiddleLeft;
-            // QF4: the speaker's name sits on its own line so it can carry its own colour
-            tv.who = MX.Text(scr, new Vector3(-0.19f * k, 0.15f * k, -0.004f), "", Color.white, 0.008f * k, 64);
+            // QF5: the speaker's name sits on its own line BELOW the OSD, so the two can never overlap
+            // (the "PLAY > 00:09" strip used to be drawn through the speaker's name)
+            tv.who = MX.Text(scr, new Vector3(-0.19f * k, 0.168f * k, -0.004f), "", Color.white, 0.0075f * k, 64);
             tv.who.anchor = TextAnchor.UpperLeft;
             // a little Omega mascot in the corner of the recording (his happy TV face)
             if (omegaAtlas == null) omegaAtlas = Resources.Load<Texture2D>("Omega/omega_face_atlas");
@@ -243,8 +250,10 @@ namespace MXMortem
                     ShowTapeLine(tv, ln);
                 }
                 // a warm, slightly flickering picture with rolling VHS lines
+                // QF5: the flicker lives in the BASE colour, not the emission - an emissive picture at
+                // this size bloomed into a white blob right across the middle of the screen and hid the words.
                 float fl = 0.85f + Mathf.Sin(tv.t * 37f) * 0.04f + (Random.value < 0.03f ? -0.3f : 0f);
-                SetScreen(tv, Color.Lerp(new Color(0.12f, 0.05f, 0.22f), new Color(0.2f, 0.1f, 0.3f), Mathf.PingPong(tv.t * 0.3f, 1f)), fl);
+                SetScreen(tv, Color.Lerp(new Color(0.42f, 0.18f, 0.62f), new Color(0.55f, 0.3f, 0.75f), Mathf.PingPong(tv.t * 0.3f, 1f)) * fl, 0.05f);
                 // stop playing if you walk far away; it picks up where it left off when you come back
                 Vector3 dd = tv.root.position - player.transform.position; dd.y = 0;
                 if (dd.magnitude > 14f) tv.lineT += dt;
@@ -282,6 +291,9 @@ namespace MXMortem
         {
             tv.title.text = "";
             tv.who.text = "";
+            // QF5: the dead picture was bright enough to bloom over the words. Behind a line of dialogue
+            // the glass now sits under the bloom threshold, so the captions stay clean.
+            SetScreen(tv, new Color(0.14f, 0.06f, 0.26f), 0.05f);
             tv.body.fontStyle = FontStyle.Normal;
             string who = "", rest = ln;
             int c = ln.IndexOf(':');
@@ -304,7 +316,14 @@ namespace MXMortem
                 if (s.StartsWith("(")) { col = new Color(0.62f, 0.62f, 0.66f); tv.body.fontStyle = FontStyle.Italic; }
                 tv.body.color = col;
             }
-            tv.body.text = Wrap(rest, 24);
+            // QF5: never more than three lines on the glass, and the rest of a long passage pages in
+            // time with the recording (about 2.6 s a page) instead of running off the screen.
+            var bl = Wrap(rest, 26).Split('\n');
+            int pages = Mathf.Max(1, (bl.Length + 2) / 3);
+            int pg = pages > 1 ? Mathf.FloorToInt(tv.t / 2.6f) % pages : 0;
+            string show = "";
+            for (int i = pg * 3; i < Mathf.Min(bl.Length, pg * 3 + 3); i++) show += (show.Length > 0 ? "\n" : "") + bl[i];
+            tv.body.text = show;
             // the bottom-of-screen subtitle keeps the same colour, so the two read as one voice
             string plain = who != "" ? who + ": " + rest : rest;
             SayC(plain, tv.lineT, col);

@@ -94,6 +94,30 @@ namespace MXMortem.EditorTools
                 MXMMixamo.SetupAll();
                 return;
             }
+            if (cmd == "vskin")
+            {
+                // SESSION QF5: Vellum's new body (boots modelled separately) comes in exactly like the
+                // Exceller/Snickee Skin files: Humanoid, an avatar built from this model, clips kept.
+                if (EditorApplication.isPlaying) return;
+                string bp = "Assets/MXMortem/Resources/MixamoMX/Vellum/Vellum@Vellum_Skin.fbx";
+                var mi = AssetImporter.GetAtPath(bp) as ModelImporter;
+                if (mi == null) AssetDatabase.ImportAsset(bp, ImportAssetOptions.ForceUpdate);
+                mi = AssetImporter.GetAtPath(bp) as ModelImporter;
+                if (mi != null)
+                {
+                    mi.animationType = ModelImporterAnimationType.Human;
+                    mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                    mi.importAnimation = true;
+                    mi.importBlendShapes = true;
+                    mi.animationCompression = ModelImporterAnimationCompression.Optimal;
+                    mi.SaveAndReimport();
+                }
+                var av = AssetDatabase.LoadAllAssetsAtPath(bp);
+                int avs = 0; foreach (var a in av) if (a is Avatar) avs++;
+                System.IO.File.WriteAllText(FileIn("vskin_result.txt"), "Vellum_Skin imported, avatars=" + avs + " @ " + System.DateTime.Now.ToString("O"));
+                AssetDatabase.Refresh();
+                return;
+            }
             if (cmd == "cutimport")
             {
                 if (EditorApplication.isPlaying) return;

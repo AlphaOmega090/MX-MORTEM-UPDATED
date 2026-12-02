@@ -15,7 +15,7 @@ public static class MXMMixamo
     const string Root = "Assets/MXMortem/Resources/MixamoMX";
 
     public static string PathFor(string mx, string slot) { return Root + "/" + mx + "/" + mx + "@" + mx + "_" + slot + ".fbx"; }
-    public static string BodySlot(string mx) { return (mx == "Exceller" || mx == "Snickee") ? "Skin" : "Idle"; }
+    public static string BodySlot(string mx) { return (mx == "Exceller" || mx == "Snickee" || mx == "Vellum") ? "Skin" : "Idle"; }
 
     public static void SetupAll()
     {
