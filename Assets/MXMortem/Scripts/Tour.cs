@@ -143,13 +143,15 @@ namespace MXMortem
                 cami.transform.position = hp + pick.transform.forward * 6f + Vector3.up * 0.4f;
                 cami.transform.LookAt(hp - Vector3.up * 0.3f);
                 Q9Grab(cami, rti, pxi, dir, "intro_mx_a");
-                byte[] a = pxi.EncodeToPNG();
+                var a = pxi.GetPixels32();
                 yield return PTWait(180);
                 Q9Grab(cami, rti, pxi, dir, "intro_mx_b");
-                byte[] b = pxi.EncodeToPNG();
-                int diff = 0;
-                for (int i = 0; i < Mathf.Min(a.Length, b.Length); i++) if (a[i] != b[i]) diff++;
-                Debug.Log("QF9 STILL pixels_differ=" + diff + " of " + a.Length + " bytes (0 = frozen frame for frame)");
+                var b = pxi.GetPixels32();
+                int moved = 0;
+                for (int i = 0; i < a.Length; i++)
+                    if (Mathf.Abs(a[i].r - b[i].r) > 10 || Mathf.Abs(a[i].g - b[i].g) > 10 || Mathf.Abs(a[i].b - b[i].b) > 10) moved++;
+                Debug.Log("QF9 STILL pixels_moved=" + moved + " of " + a.Length + " (" + (100f * moved / Mathf.Max(1, a.Length)).ToString("0.000") +
+                          "%) with 10/255 tolerance - film grain and the scanline overlay move a few, a breathing body moves far more");
             }
             cami.targetTexture = null; UnityEngine.Object.Destroy(rti); UnityEngine.Object.Destroy(pxi); UnityEngine.Object.Destroy(cami.gameObject);
             yield return PTWait(40);
@@ -260,6 +262,7 @@ namespace MXMortem
                 foreach (var e0 in enemies) if (e0 != null) e0.frozen = false;
                 if (state != "play") { if (state == "cinema") EndCinema(); state = "play"; }
                 bool ok = PlayCinema(id, "play");
+                if (!ok) { Debug.Log("QF9 CUT " + id + " unavailable here (its actors only exist in its own scene) - no frames"); state = "play"; yield return PTWait(4); continue; }
                 yield return PTWait(12);
                 Debug.Log("QF9 CUT " + id + " ok=" + ok + " total=" + cinTotalT.ToString("0.0") + " shots=" + (cin != null ? cin.Count : 0));
                 Q9GrabFrom(player.cam, dir, "cut_" + id + "_1");

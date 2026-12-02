@@ -240,9 +240,11 @@ namespace MXMortem
                 if (rig != null) { rig.frozen = true; rig.asleep = true; }
                 if (head != null) head.localRotation = Quaternion.identity;
                 // released the moment it notices: close, awake and not hiding
-                bool near = P != null && !P.hidden && G.state != "cutscene" &&
-                            Vector3.Distance(transform.position, P.transform.position) < 7f;
-                if (near) frozen = false;
+                // QF9: released when the chapter-0 cutscene ends (Game clears it), when the chase starts, or
+                // when the player walks into its own sight range - not a hard-coded 7 m that could never fire.
+                bool near = P != null && !P.hidden && G.state != "cutscene" && G.state != "intro" && G.state != "boot" &&
+                            Vector3.Distance(transform.position, P.transform.position) < 12.5f;
+                if (near || G.chaseMode || G.chapter != 0) frozen = false;
                 else return;
             }
             if (rig != null) rig.frozen = false;

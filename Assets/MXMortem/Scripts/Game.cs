@@ -707,6 +707,9 @@ namespace MXMortem
         {
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             if (state != "boot" && Boot3D.I != null && Boot3D.I.cam != null && Boot3D.I.cam.enabled) Boot3D.I.Stop();
+            // QF9: a death or a tour during the boot shot used to leave the player camera switched off, and
+            // every frame after it was a black screen behind the HUD.
+            if (state != "boot" && player != null && player.cam != null && !player.cam.enabled) player.cam.enabled = true;
             TickFps();
             if (Inp.Down(K.U)) Sfx.SetMute(!Sfx.muted);
             bool lockCursor = (state == "play" && (ui == "" || (ui == "crank" && !CrankNeedsCursor())) && !paused) || state == "finale";
@@ -2115,7 +2118,7 @@ namespace MXMortem
                     if (cutAfter == "chase") BeginChase();
                     else if (cutAfter == "next") GoNext();
                     else if (cutAfter == "card") state = "play";
-                    if (state == "play") foreach (var e0 in enemies) if (e0 != null) e0.frozen = false;   // QF9: the show is over
+                    foreach (var e0 in enemies) if (e0 != null) e0.frozen = false;   // QF9: any cutscene ending releases the cast
                     else if (cutAfter == "end") state = "glitch";
                     else if (cutAfter == "finale") StartFinale();
                     return;

@@ -10682,3 +10682,704 @@ STRIDE aagar MX_Walk_aagar spd=1.65 nat=2.70 rate=0.61
 STRIDE teacher MX_Walk_teacher spd=0.60 nat=1.52 rate=0.39
 STRIDE aagar MX_Walk_aagar spd=1.65 nat=2.70 rate=0.61
 MXTOUR qf9 cuts done
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(213,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(213,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(120,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1730,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1730,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2091,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-01T22:58:00.5393670-06:00
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+CLAUDETOOLS ready 2026-12-01T22:58:15.7982550-06:00
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+QF9 UV Screen_TV.001 uv=0.000,0.000 .. 1.000,1.000 mesh=Screen_TV.001
+QF9 FACE glass=0.78x0.66 aspect=1.18 cell=1.00 cellUv=0.85x1.00
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF8 boot cam=(0.00, -398.92, 0.30) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=256
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+MXVOICE sal intro_vo
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+MXVOICE sal saldgs_12
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+QF9 STILL A kabob=(69.000, 0.860, -41.000)/head (68.973, 3.486, -41.355)  aagar=(91.000, 0.860, -41.000)/head (90.996, 3.661, -41.142)  tick=(91.000, 0.860, -53.000)/head (91.003, 3.271, -53.160)  pup=(141.000, 0.000, -57.000)/head (141.000, 0.880, -57.000)  pup=(181.000, 0.000, -67.000)/head (181.000, 0.880, -67.000)  secbot=(63.000, 0.000, -87.000)/head (63.000, 1.920, -87.000)  secbot=(25.000, 0.000, -93.000)/head (25.000, 1.920, -93.000)  teacher=(91.000, 0.860, -59.000)/head (91.004, 3.411, -58.991)  omega=(79.000, 0.950, -51.000)/head (78.998, 4.520, -50.979)  vellum=(179.000, 0.000, -23.000)/head (179.000, 2.738, -22.964)  
+QF9 STILL pixels_moved=4 of 810000 (0.000%) with 10/255 tolerance - film grain and the scanline overlay move a few, a breathing body moves far more
+QF9 STILL B kabob=(69.000, 0.860, -41.000)/head (68.973, 3.486, -41.355)  aagar=(91.000, 0.860, -41.000)/head (90.996, 3.661, -41.142)  tick=(91.000, 0.860, -53.000)/head (91.003, 3.271, -53.160)  pup=(141.000, 0.000, -57.000)/head (141.000, 0.880, -57.000)  pup=(181.000, 0.000, -67.000)/head (181.000, 0.880, -67.000)  secbot=(63.000, 0.000, -87.000)/head (63.000, 1.920, -87.000)  secbot=(25.000, 0.000, -93.000)/head (25.000, 1.920, -93.000)  teacher=(91.000, 0.860, -59.000)/head (91.004, 3.411, -58.991)  omega=(79.000, 0.950, -51.000)/head (78.998, 4.520, -50.979)  vellum=(179.000, 0.000, -23.000)/head (179.000, 2.738, -22.964)  
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+MXTOUR qf9 a done
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF8 boot cam=(0.00, -398.92, 0.23) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=256
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.39 footY=0.38
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+QF9 FACE calm cell=0 head=(125.00, 3.59, -108.98)
+QF9 FACE angry cell=10 head=(125.00, 3.59, -108.98)
+QF9 FACE demon cell=14 head=(125.00, 3.59, -108.98)
+QF9 FACE static cell=16 head=(125.00, 3.59, -108.98)
+MXTOUR qf9 face done
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF8 boot cam=(0.00, -398.90, -0.16) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=256
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+QF9 CUT return ok=True total=0.3 shots=5
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+QF9 CUT lights_out ok=True total=0.3 shots=4
+QF9 CUT exceller_down unavailable here (its actors only exist in its own scene) - no frames
+QF9 CUT lift_down ok=True total=0.2 shots=1
+QF9 CUT omega_wakes ok=True total=0.3 shots=7
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+QF9 CUT shutter unavailable here (its actors only exist in its own scene) - no frames
+QF9 CUT kabob_fight unavailable here (its actors only exist in its own scene) - no frames
+MXTOUR qf9 cuts done
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF8 boot cam=(0.00, -398.91, 0.19) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=256
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.39 footY=0.38
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2FIT omega mx=Omega090 target=4.60 drawn=4.60 footY=0.62
+QF9 WALL corridor_end from=(-676.00, -119.80, 231.00) to=(-676.00, -119.92, 239.85) travelled=8.85
+QF9 WALL corridor_end ahead=Cube@0.40
+MXVOICE sal saldgs_13
+QF9 WALL corridor_right from=(-679.00, -119.80, 236.00) to=(-672.90, -119.92, 236.00) travelled=6.10
+QF9 WALL corridor_right ahead=Cube@0.40
+QF9 WALL corridor_left from=(-673.00, -119.80, 236.00) to=(-679.10, -119.92, 236.00) travelled=6.10
+QF9 WALL corridor_left ahead=Cube@0.40
+QF9 WALL fork_rubble from=(-673.50, -119.80, 241.20) to=(-673.50, -119.92, 242.50) travelled=1.30
+QF9 WALL fork_rubble ahead=Cube@0.40
+QF9 WALL fork_lane from=(-678.50, -119.80, 241.20) to=(-678.50, -119.92, 250.83) travelled=9.63
+QF9 WALL fork_lane ahead=none
+MXTOUR qf9 walls done
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=25
+DRESS greenhouse big=20 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=42
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=86
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=43/43 ind=14/14 sheets=108 unused=none
+POSTERPACK ent=43 ind=14 sheets=108
+WALLART pieces=4 posters=108
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF8 boot cam=(0.00, -398.90, -0.28) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=256
+PARKDBG throne (216.0, 0.0, -51.0) kids=16 active=True tile(109,25) wall=True True
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+PLAYTEST would have DIED: aagar test
+QF9 DEATH aagar floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+MXVOICE sal saldgs_13
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+PLAYTEST would have DIED: kabob test
+QF9 DEATH kabob floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+M2BODY snicker mx=Snickee authored=3.75 scale=1.00 drawn=3.75 measured=3.92
+MXFACE Snickee eye material rebuilt on 2 parts
+MXFACE Snickee eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT snicker mx=Snickee target=3.75 drawn=3.75 footY=0.53
+PLAYTEST would have DIED: snicker test
+QF9 DEATH snicker floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+PLAYTEST would have DIED: vellum test
+QF9 DEATH vellum floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+PLAYTEST would have DIED: teacher test
+QF9 DEATH teacher floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+M2BODY hush mx=Hush authored=3.30 scale=1.00 drawn=3.30 measured=3.55
+MXFACE Hush eye material rebuilt on 2 parts
+MXFACE Hush left eye nudged down 0.006 m over 41 bones
+MXFACE Hush eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT hush mx=Hush target=3.30 drawn=3.30 footY=0.82
+PLAYTEST would have DIED: hush test
+QF9 DEATH hush floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT echo mx=Echo target=3.20 drawn=3.20 footY=0.49
+PLAYTEST would have DIED: echo test
+QF9 DEATH echo floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+PLAYTEST would have DIED: tick test
+QF9 DEATH tick floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT exceller mx=Exceller target=3.50 drawn=3.50 footY=0.53
+PLAYTEST would have DIED: exceller test
+QF9 DEATH exceller floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+M2BODY sudden mx=Sudden authored=3.50 scale=1.00 drawn=3.50 measured=3.97
+MXFACE Sudden eye material rebuilt on 2 parts
+MXFACE Sudden eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT sudden mx=Sudden target=3.50 drawn=3.50 footY=0.55
+PLAYTEST would have DIED: sudden test
+QF9 DEATH sudden floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+M2BODY allas mx=Allas authored=3.40 scale=1.00 drawn=3.40 measured=3.63
+MXFACE Allas eye material rebuilt on 2 parts
+MXFACE Allas eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+[Error] Can't get data from streamed samples for audio clip "musicbox". If you created the audio clip with AudioClip.Create, set the 'stream' argument to false, so you can access the data with 'AudioClip.GetData'. For a disk-based audio clip, change the load type to 'DecompressOnLoad', so you can access the data with 'AudioClip.GetData'.
+    UnityEngine.AudioClip:GetData (single[],int)
+    MXMortem.Sfx:MixLayer (single[],MXMortem.Sfx/Layer) (at Assets/MXMortem/Scripts/Sfx.cs:223)
+    MXMortem.Sfx:Cue (string) (at Assets/MXMortem/Scripts/Sfx.cs:199)
+    MXMortem.Enemy:Spawn (string,UnityEngine.Vector2Int,UnityEngine.Transform,string,bool) (at Assets/MXMortem/Scripts/Enemy.cs:192)
+M2FIT allas mx=Allas target=3.40 drawn=3.41 footY=0.33
+PLAYTEST would have DIED: allas test
+QF9 DEATH allas floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+PLAYTEST would have DIED: omega test
+QF9 DEATH omega floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+PLAYTEST would have DIED: pup test
+QF9 DEATH pup floor=0.00 playerY=0.02 mxY=0.02->0.02 sinkP=-0.02
+MXTOUR qf9 deaths done

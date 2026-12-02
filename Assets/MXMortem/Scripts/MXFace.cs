@@ -440,6 +440,7 @@ namespace MXMortem
         // ---------------------------------------------------------------- 090 TV cells (the 4x4 expression grid)
         // QF9: the screen mesh is not necessarily UV 0..1 - the real 090 tube has its own UV island. The
         // cell is mapped through the mesh's own UV rectangle so one atlas cell covers exactly that glass.
+        static bool loggedUv;
         static readonly System.Collections.Generic.Dictionary<Mesh, Vector4> uvRects = new System.Collections.Generic.Dictionary<Mesh, Vector4>();
         static Vector4 UvRect(Renderer r)
         {
@@ -502,8 +503,22 @@ namespace MXMortem
                     float uw = Mathf.Max(1e-4f, q.z - q.x), uh = Mathf.Max(1e-4f, q.w - q.y);
                     float cw = 1f / cols, chh = 1f / rows;
                     float cx = useStatic ? 0f : col * cw, cy = useStatic ? 0f : 1f - (row + 1f) * chh;
-                    var scl = new Vector2(cw / uw, chh / uh);
-                    var off = new Vector2(cx - q.x * scl.x, cy - q.y * scl.y);
+                    // QF9: the cells are square (1024x1024 sheet / 4x4) and the glass is not, so the cell
+                    // is COVERED over the glass: it fills it edge to edge with no gap and no stretch, and
+                    // the little that does not fit is cropped evenly off the long axis. Logged so the
+                    // aspect of the tube is on record.
+                    var gb = r.bounds.size;
+                    float glassAspect = gb.y > 0.001f ? Mathf.Max(0.2f, gb.x / gb.y) : 1f;
+                    float cellAspect = (useStatic || tex == null) ? glassAspect : (tex.width / (float)cols) / (tex.height / (float)rows);
+                    float uSpan = 1f, vSpan = 1f;
+                    if (glassAspect > cellAspect) uSpan = cellAspect / glassAspect;      // crop the cell's sides
+                    else vSpan = glassAspect / Mathf.Max(0.001f, cellAspect);             // crop top/bottom
+                    float cu = cx + (cw - cw * uSpan) * 0.5f, cv = cy + (chh - chh * vSpan) * 0.5f;
+                    var scl = new Vector2(cw * uSpan / uw, chh * vSpan / uh);
+                    var off = new Vector2(cu - q.x * scl.x, cv - q.y * scl.y);
+                    if (!loggedUv) { loggedUv = true; Debug.Log("QF9 FACE glass=" + gb.x.ToString("0.00") + "x" + gb.y.ToString("0.00") +
+                        " aspect=" + glassAspect.ToString("0.00") + " cell=" + cellAspect.ToString("0.00") +
+                        " cellUv=" + uSpan.ToString("0.00") + "x" + vSpan.ToString("0.00")); }
                     m.mainTextureScale = scl;
                     m.mainTextureOffset = off;
                     // URP reads _BaseMap's own ST, not _MainTex_ST, so both have to be set
