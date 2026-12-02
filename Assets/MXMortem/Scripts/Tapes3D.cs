@@ -56,7 +56,14 @@ namespace MXMortem
             scr.SetParent(holder, false);
             scr.localPosition = new Vector3(0, 1.22f * k, -0.352f * k);
             var q = MX.Prim(PrimitiveType.Quad, scr, Vector3.zero, new Vector3(0.5f * k, 0.4f * k, 1f), null);
-            tv.scrM = new Material(MX.Mat(Color.black, 0.9f, 1f));
+            // QF6: the glass was SMOOTH 0.9 and emissive - a mirror. The blob in the middle of every
+            // VHS screen was the player's flashlight specular reflected off it, which is why lowering the
+            // emission never removed it. Matte glass, no specular highlights, no reflection.
+            tv.scrM = new Material(MX.Mat(Color.black, 0f, 0f));
+            tv.scrM.SetFloat("_Smoothness", 0f); tv.scrM.SetFloat("_Glossiness", 0f);
+            tv.scrM.SetFloat("_Metallic", 0f); tv.scrM.SetFloat("_SpecularHighlights", 0f);
+            tv.scrM.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
+            tv.scrM.SetFloat("_EnvironmentReflections", 0f);
             q.GetComponent<Renderer>().sharedMaterial = tv.scrM;
             q.transform.localRotation = Quaternion.identity;
             tv.screen = q.GetComponent<Renderer>();

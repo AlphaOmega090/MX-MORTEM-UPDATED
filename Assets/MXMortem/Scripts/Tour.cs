@@ -786,7 +786,7 @@ namespace MXMortem
                 // CS_ClimbUp -> CS_StandUp -> CS_Roar through MXVentExit, then an upright run. Four
                 // frames, and the log says which clip is on him, how far the mesh is off the floor and
                 // whether a crawl ever played.
-                string odir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour");
+                string odir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour/qf6");   // QF6 proof folder
                 System.IO.Directory.CreateDirectory(odir);
                 StartChapter(0, false);
                 for (int i = 0; i < 10; i++) yield return null;
@@ -2511,6 +2511,106 @@ namespace MXMortem
                 Object.Destroy(ort); Object.Destroy(opx); Object.Destroy(ogo); Object.Destroy(olight.gameObject);
                 enemies.Remove(e); Object.Destroy(e.gameObject);
                 Debug.Log("MXTOUR omegatune done");
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#endif
+                yield break;
+            }
+            if (only == "vellumshots")
+            {
+                // SESSION QF6: Vellum's new body from head to boot. Close on her legs while she walks
+                // (her own Walk) and runs (Allas's run, the most upright measured), then her full body in
+                // idle (Omega030's idle), chase and scare. Everything lands in Omega3D/tour/qf6.
+                string qdir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour/qf6");
+                System.IO.Directory.CreateDirectory(qdir);
+                StartChapter(0, false);
+                for (int i = 0; i < 10; i++) yield return null;
+                if (state == "cinema") EndCinema();
+                state = "play"; animTest = true; dormantFlag = null;
+                foreach (var e0 in enemies) if (e0 != null) { e0.stun = 9999f; e0.gameObject.SetActive(false); }
+                level.blackout = false; level.RelightNow();
+                for (int i = 0; i < 16; i++) yield return null;
+                Vector2Int bt; int cl;
+                if (!P2Clearest(new RectInt(0, 0, 0, 0), out bt, out cl)) { Debug.Log("VELLUM no floor"); yield break; }
+                Vector3 stage = MX.W(bt, level.FloorY(bt, 1) + 0.02f);
+                Vector3 fc = level.FaceVec(bt); if (fc.sqrMagnitude < 0.01f) fc = Vector3.forward;
+                player.transform.position = stage + fc * 5.5f;
+                player.transform.rotation = Quaternion.LookRotation(-fc);
+                var e = Enemy.Spawn("vellum", bt, chRoot, null, false);
+                if (e == null) { Debug.Log("VELLUM no spawn"); yield break; }
+                e.enabled = false; e.stun = 0f;
+                e.transform.position = stage; e.transform.rotation = Quaternion.LookRotation(fc);
+                var bod = e.GetComponentInChildren<MXM2Body>();
+                if (bod == null) { Debug.Log("VELLUM no body"); yield break; }
+                for (int i = 0; i < 10; i++) yield return null;
+                float h = bod.height;
+                var right = Vector3.Cross(Vector3.up, fc).normalized;
+                var vgo = new GameObject("vellum_cam");
+                var vcam = vgo.AddComponent<Camera>();
+                vcam.fieldOfView = 34f; vcam.nearClipPlane = 0.03f; vcam.farClipPlane = 220f;
+                vcam.cullingMask &= ~(1 << ViewModel.LAYER);
+                EnablePost(vcam);
+                var vrt = new RenderTexture(820, 1000, 24);
+                var vpx = new Texture2D(820, 1000, TextureFormat.RGB24, false);
+                vcam.targetTexture = vrt;
+                var vlight = new GameObject("vellum_light").AddComponent<Light>();
+                vlight.type = LightType.Point; vlight.range = 18f; vlight.intensity = 4.5f;
+                vlight.color = new Color(1f, 0.97f, 0.92f);
+                void GrabV(string nm, Vector3 from, Vector3 look, float fov)
+                {
+                    vcam.fieldOfView = fov;
+                    vcam.transform.position = from; vcam.transform.LookAt(look);
+                    vlight.transform.position = look + Vector3.up * (h * 0.2f) + fc * 1.2f;
+                    vcam.Render();
+                    RenderTexture.active = vrt;
+                    vpx.ReadPixels(new Rect(0, 0, 820, 1000), 0, 0); vpx.Apply();
+                    RenderTexture.active = null;
+                    System.IO.File.WriteAllBytes(System.IO.Path.Combine(qdir, nm + ".png"), vpx.EncodeToPNG());
+                    Debug.Log("VELLUMSHOT " + nm + " height=" + h.ToString("0.00") + " clip=" + bod.clip + " state=" + e.state);
+                }
+                // the legs: low camera, side and front, three frames each while she walks and runs
+                Vector3 legs = stage + Vector3.up * (h * 0.16f);
+                foreach (var st in new[] { "Walk", "Run" })
+                {
+                    if (st == "Run")
+                    {
+                        var rc = MXM2Body.LoadSlot("Allas", "Run");
+                        if (rc == null) Debug.Log("VELLUM no Allas run clip");
+                        else bod.OverrideSlot("Run", rc);
+                    }
+                    MXM2Body.forceState = st;
+                    for (int i = 0; i < 26; i++) yield return null;
+                    for (int i = 1; i <= 3; i++)
+                    {
+                        float off = (i - 2) * 0.012f;                      // walk the clip's phase a little
+                        GrabV("vellum_feet_" + st.ToLower() + "_" + i,
+                              legs + right * (h * 0.62f) + fc * (h * 0.10f * off * 100f) + Vector3.up * (h * 0.06f),
+                              legs + right * (h * 0.10f), 26f);
+                        for (int f = 0; f < 9; f++) yield return null;
+                    }
+                    // front view of the legs too
+                    GrabV("vellum_feet_" + st.ToLower() + "_front",
+                          legs + fc * (h * 0.62f) + Vector3.up * (h * 0.06f), legs, 26f);
+                    for (int f = 0; f < 9; f++) yield return null;
+                }
+                // the whole MX: idle, chase, scare
+                var idleClip = MXM2Body.LoadSlot("Omega030", "Idle");
+                if (idleClip != null) bod.OverrideSlot("Idle", idleClip);
+                MXM2Body.forceState = "Idle";
+                for (int i = 0; i < 24; i++) yield return null;
+                GrabV("vellum_full_idle", stage + right * (h * 1.7f) + Vector3.up * (h * 0.5f), stage + Vector3.up * (h * 0.5f), 32f);
+                MXM2Body.forceState = "Run";
+                e.state = "chase";
+                for (int i = 0; i < 24; i++) yield return null;
+                GrabV("vellum_full_chase", stage + right * (h * 1.7f) + Vector3.up * (h * 0.55f), stage + Vector3.up * (h * 0.5f), 32f);
+                MXM2Body.forceState = "Scream";
+                for (int i = 0; i < 16; i++) yield return null;
+                GrabV("vellum_full_scare", stage + right * (h * 1.5f) + fc * (h * 0.35f) + Vector3.up * (h * 0.55f), stage + Vector3.up * (h * 0.55f), 28f);
+                MXM2Body.forceState = ""; MXM2Body.forceMeasure = false;
+                vcam.targetTexture = null;
+                Object.Destroy(vrt); Object.Destroy(vpx); Object.Destroy(vgo); Object.Destroy(vlight.gameObject);
+                enemies.Remove(e); Object.Destroy(e.gameObject);
+                Debug.Log("MXTOUR vellumshots done");
 #if UNITY_EDITOR
                 UnityEditor.EditorApplication.isPlaying = false;
 #endif
