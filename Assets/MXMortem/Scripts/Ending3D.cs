@@ -18,9 +18,12 @@ namespace MXMortem
         readonly System.Collections.Generic.List<Transform> eCables = new System.Collections.Generic.List<Transform>();
         Transform eRoot, eOmega, eKabob, eAllas, eTube, eCart, eCage, eGate, eCover, eRubble, eOmegaHead;
         OmegaRig eRig, eKRig;
+        MXM2Body eOmegaBod;      // SESSION QF2: the Mixamo body the ending's Omega is seen in
+        MXVentExit eOmegaVent;   // the climb-up / stand-up / roar he leaves the vent with
+        string eOmegaClip = "";  // the clip currently on that body
         readonly Vector3 EO = new Vector3(-700f, -120f, 0f);
         string ePhase = "";
-        float eT, eHold, eBangT, eRideS, eRideV, eOmS, eRoarT, eDescT;
+        float eT, eHold, eBangT, eRideS, eRideV, eOmS, eRoarT;
         bool eDoorShut, eDoorBroken, eRideOn, eRoared, eCollapsed, eInCage, eKabobGone;
         float eLaneX;                // the lane with the blue light
         Transform eDoorL, eDoorR, ePlanks;
@@ -50,6 +53,13 @@ namespace MXMortem
             ending = true;
             chaseMode = false;
             state = "finale";
+            // if a cutscene left the eye on the floor, the whole ending would play from the origin
+            if (player.cam.transform.parent == null)
+            {
+                player.cam.transform.SetParent(player.transform, false);
+                player.cam.transform.localPosition = new Vector3(0f, 1.6f, 0f);
+                player.cam.transform.localRotation = Quaternion.identity;
+            }
             ui = "";
             player.battery = 100f; player.stamina = 100f; player.maskOn = false; player.flashOn = true; player.hidden = false;
             player.lockMove = false; player.noLaser = true; player.laserCd = 0f;
@@ -59,7 +69,7 @@ namespace MXMortem
             eLines.Clear(); eLineT = 0f; subT = 0f; msgT = 0f;
             eDoorShut = eDoorBroken = eRideOn = eRoared = eCollapsed = eInCage = false;
             eKabobGone = stage > 0;
-            eHold = eBangT = eRoarT = eDescT = 0f; eT = 0f; phaseT = 0f;
+            eHold = eBangT = eRoarT = 0f; eT = 0f; phaseT = 0f;
             eRideS = sCart0; eRideV = 0f; eNearCd = 0f;
             zipped = grabbed = false; cageV = 0f; hangY = -3.7f; omegaVy = 0f; fallV = 0f; camPitch = 0f; camRoll = 0f;
             fadeA = 1f; finPrompt = "";
@@ -136,6 +146,7 @@ namespace MXMortem
 
         Vector3 PathAt(float s)
         {
+            if (eCum.Count == 0 || eP.Count == 0) return Vector3.zero;
             s = Mathf.Clamp(s, 0f, eCum[eCum.Count - 1]);
             for (int i = 1; i < eP.Count; i++)
                 if (s <= eCum[i]) { float k = (s - eCum[i - 1]) / Mathf.Max(0.001f, eCum[i] - eCum[i - 1]); return Vector3.Lerp(eP[i - 1], eP[i], k); }
@@ -173,12 +184,29 @@ namespace MXMortem
             eOmega.rotation = Quaternion.LookRotation(d);
             float sc = vent ? 0.55f : 1f;
             eOmega.localScale = Vector3.one * Mathf.MoveTowards(eOmega.localScale.x, sc, Time.deltaTime * 2.5f);
-            if (eRig != null)
+            if (spd < 0.1f) OmegaCue("CS_Roar", 1f);
+            else OmegaCue("Run", Mathf.Clamp(spd / 4.2f, 0.6f, 1.9f));   // upright, tunnel or not
+        }
+
+        // SESSION QF2: Omega's clips go on the Mixamo body when he has one (the ending gives him one)
+        // and on the old rig otherwise, so a missing body can never leave the ending without an MX.
+        // CS_* clips play through MXCutAnim; Run is a plain state so the legs can be rate-matched.
+        void OmegaCue(string clip, float rate)
+        {
+            if (eOmegaBod != null && eOmegaBod.anim != null)
             {
-                if (spd < 0.1f) eRig.Loop("Roar", 0.06f);
-                else if (vent) eRig.Loop("Sneak", Mathf.Clamp(spd / 2.2f, 0.6f, 2f));
-                else eRig.Loop("Run", Mathf.Clamp(spd / 4.2f, 0.6f, 1.9f));
+                if (eOmegaClip != clip)
+                {
+                    if (clip.StartsWith("CS_")) MXCutAnim.Play(eOmegaBod, clip, 0.16f);
+                    else MXCutAnim.State(eOmegaBod, clip, 0.2f);
+                    eOmegaClip = clip;
+                }
+                eOmegaBod.anim.speed = clip == "Run" ? rate : 1f;
+                return;
             }
+            if (eRig == null) return;
+            if (clip == "Run") eRig.Loop("Run", rate);
+            else eRig.Once("Roar", rate);
         }
 
         // ---------------------------------------------------------------- building the set
@@ -633,6 +661,10 @@ namespace MXMortem
             eRig = eOmega.GetComponentInChildren<OmegaRig>();
             if (eRig != null) eRig.SetRed(true);
             MX.SetLayer(eOmega.gameObject, 2);
+            // SESSION QF2: the ending's Omega wears his Mixamo body, so the vent exit can play the real
+            // cutscene clips and the chase is the same skinned mesh the rest of the game shows.
+            eOmegaBod = MXM2Body.Attach(eOmega, eRig, eOmegaHead, "omega", 1f, true);
+            if (eOmegaBod != null) MX.SetLayer(eOmegaBod.gameObject, 2);
             // the cart
             eCart = new GameObject("ride_cart").transform; eCart.SetParent(eRoot, false);
             var cartM = MX.Mat(new Color(0.85f, 0.15f, 0.22f), 0.55f);
@@ -657,6 +689,8 @@ namespace MXMortem
         void PlaceCart()
         {
             if (eCart == null) return;
+            if (eCum.Count < 2) BuildEndPath();   // the ride path is rebuilt whenever the ending set is; never index an empty path
+            if (eCum.Count < 2) return;
             eCart.position = EO + PathAt(eRideS);
             eCart.rotation = Quaternion.LookRotation(PathDir(eRideS));
         }
@@ -777,19 +811,28 @@ namespace MXMortem
                     if (phaseT < 1.4f) { eCover.localPosition = new Vector3(6.95f, 1.7f, 8f + Random.Range(-0.03f, 0.03f)); if (Mathf.Repeat(phaseT, 0.35f) < dt) { Sfx.Play("slam", 0.6f, 0.8f); Shake(0.3f); } }
                     else
                     {
-                        float k = Mathf.Clamp01((phaseT - 1.4f) / 1.1f);
                         if (eCover.gameObject.activeSelf) { Sfx.Play("slam", 1f, 0.7f); Shake(0.9f); }
                         eCover.gameObject.SetActive(false);
-                        eOmega.position = EW(Mathf.Lerp(9.5f, 5f, k), 0, 8f);
-                        eOmega.localScale = new Vector3(1f, Mathf.Lerp(0.7f, 1f, k), 1f);
-                        if (eRig != null) eRig.Loop("Run", 0.7f);
-                        if (k >= 1f)
+                        // SESSION QF2: the vent exit is the Mixamo sequence - he hauls himself out
+                        // (CS_ClimbUp), finds his feet (CS_StandUp), roars (CS_Roar) and then runs
+                        // upright. The old rig's Run/Sneak loop is gone from this beat.
+                        if (eOmegaVent == null)
                         {
-                            if (eRig != null) eRig.Once("Roar", 1.2f);
+                            if (eOmegaBod == null) eOmegaBod = MXM2Body.Attach(eOmega, eRig, eOmegaHead, "omega", 1f, true);
+                            eOmegaVent = new MXVentExit { bod = eOmegaBod, kind = "omega" };
+                            eOmegaVent.Begin();
+                        }
+                        eOmegaVent.Tick(dt);
+                        float k = Mathf.Clamp01(eOmegaVent.t / MXVentExit.Total);
+                        eOmega.position = EW(Mathf.Lerp(9.5f, 6.2f, k), 0, 8f);
+                        eOmega.localScale = Vector3.one * Mathf.Lerp(0.84f, 1f, Mathf.Clamp01(eOmegaVent.t / 0.7f));
+                        if (eOmegaVent.stage == 2 && !eRoared)
+                        {
+                            eRoared = true;
                             Sfx.Play("scream", 0.9f, 0.6f);
                             subWho = "omega"; sub = "SAAALDGS!"; subT = 2.5f;
-                            EPhase("roar");
                         }
+                        if (eOmegaVent.stage >= 3) { eOmegaClip = ""; EPhase("roar"); }
                     }
                     break;
                 case "roar":
@@ -801,7 +844,7 @@ namespace MXMortem
                         Vector3 to = pl - ELocal(eOmega.position); to.y = 0;
                         if (to.magnitude > 0.1f) eOmega.rotation = Quaternion.LookRotation(to);
                         eOmega.position += to.normalized * 3.2f * dt;
-                        if (eRig != null) eRig.Loop("Run", 1.2f);
+                        OmegaCue("Run", 1.2f);
                         if (phaseT > 0.6f)
                         {
                             Vector3 kt = eOmega.position - eKabob.position; kt.y = 0;
@@ -827,7 +870,7 @@ namespace MXMortem
                         eOmega.position = Vector3.Lerp(eOmega.position, c, dt * 3f);
                         eKabob.position = Vector3.Lerp(eKabob.position, c + new Vector3(-1.1f, 0, Mathf.Sin(eT * 5f) * 0.2f), dt * 4f);
                         eOmega.rotation = Quaternion.LookRotation(Vector3.left); eKabob.rotation = Quaternion.LookRotation(Vector3.right);
-                        if (eRig != null) eRig.Loop("Roar", 1.3f);
+                        OmegaCue("CS_Roar", 1f);
                         if (eKRig != null) eKRig.Loop("Run", 2.2f);
                         if (Mathf.Repeat(phaseT, 0.55f) < dt) { Sfx.At("slam", eOmega.position, 1f); Shake(0.35f); }
                         if (ps > sVentIn + 2.5f || phaseT > 10f)
@@ -915,7 +958,7 @@ namespace MXMortem
                             if (Vector3.Angle(player.cam.transform.forward, oh - player.cam.transform.position) < 22f)
                             {
                                 eOmS -= 5f; PlaceOmega(0f);
-                                if (eRig != null) eRig.Once("Roar", 1.6f, 0.6f);
+                                eOmegaClip = ""; OmegaCue("CS_Roar", 1f);
                                 Sfx.Play("zap", 1f); Sfx.Play("scream", 0.8f, 0.8f);
                                 subWho = "omega"; sub = Random.value < 0.5f ? "ARGH!" : "YOU LITTLE-!"; subT = 1.2f;
                             }

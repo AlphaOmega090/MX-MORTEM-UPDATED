@@ -10,7 +10,7 @@ namespace MXMortem
         public static Level I;
 
         public int W, H;
-        public bool[,] dynBlock;            // puzzle doors, chase gates, the shut office door
+        [System.NonSerialized] public bool[,] dynBlock;            // puzzle doors, chase gates, the shut office door
         public readonly List<Light> lamps = new List<Light>();
         public static Vector3? lampFocus;
         public void RelightNow() { lampT = 0f; }
@@ -21,6 +21,7 @@ namespace MXMortem
         public bool blackout;
         public Texture2D mapTex;            // overhead map for the camera monitor
         public readonly Dictionary<string, GameObject> podModels = new Dictionary<string, GameObject>();
+        public readonly Dictionary<string, GameObject> stageModels = new Dictionary<string, GameObject>();   // the MX figure on its own stage (Stages.cs)
         public struct WallSlot { public Vector3 pos, normal; public int theme; public Vector2Int tile, dir; }
         readonly List<WallSlot> wallSlots = new List<WallSlot>();
 
@@ -40,7 +41,19 @@ namespace MXMortem
         public bool IsWall(Vector2Int t) { return !InB(t) || (G(t) == 1 && !IsProp(t)); }
         public bool IsOpenFloor(Vector2Int t) { return InB(t) && !IsWall(t); }   // floor, doors, or a prop standing on floor
         public bool IsVent(Vector2Int t) { return InB(t) && MXData.Theme[t.x, t.y] == 19; }
-        public float Ceil(Vector2Int t) { return IsVent(t) ? MX.VENT_H : (InB(t) && ProductionHall.IsTall(MXData.Theme[t.x, t.y]) ? ProductionHall.HALL_H : MX.WALL_H); }
+
+        // ---------------------------------------------------------------- upper floors (Floors.cs)
+        [System.NonSerialized] public int[,] deck;                 // deck index + 1 over each tile, 0 = none
+        [System.NonSerialized] public bool[,] staticBlock;         // stair flights and deck posts: blocked for good (survives part resets)
+        public readonly List<float> deckH = new List<float>();
+        public struct Stair { public Vector2Int bottom, top; public int deck; public float len; }
+        public readonly List<Stair> stairs = new List<Stair>();
+        public bool OnDeck(Vector2Int t) { return InB(t) && deck != null && deck[t.x, t.y] > 0; }
+        public bool Walk(Vector2Int t, int floor) { return floor == 0 ? Walkable(t) : (OnDeck(t) && !IsWall(t)); }
+        public float FloorY(Vector2Int t, int floor) { return floor == 0 || !OnDeck(t) ? 0f : deckH[deck[t.x, t.y] - 1]; }
+        // which floor a point in the world is on: up on a deck, or the ground (under a deck counts as ground)
+        public int FloorAt(Vector3 p) { var t = MX.Tile(p); return OnDeck(t) && p.y > deckH[deck[t.x, t.y] - 1] - 1.6f ? 1 : 0; }
+        public float Ceil(Vector2Int t) { return IsVent(t) ? MX.VENT_H : (InB(t) && ProductionHall.IsTall(MXData.Theme[t.x, t.y]) ? ProductionHall.TallH(MXData.Theme[t.x, t.y]) : MX.WALL_H); }
         public List<WallSlot> WallSlots { get { return wallSlots; } }
 
         public bool Walkable(Vector2Int t)
@@ -162,12 +175,24 @@ namespace MXMortem
             W = MXData.W;
             H = MXData.H;
             dynBlock = new bool[W, H];
+            deck = new int[W, H];
+            staticBlock = new bool[W, H];
 
             var floors = new Dictionary<int, MB>();
             var walls = new Dictionary<int, MB>();
             var ceil = new MB();
             Vector2Int[] dirs = { new Vector2Int(1, 0), new Vector2Int(-1, 0), new Vector2Int(0, 1), new Vector2Int(0, -1) };
             float hs = MX.S * 0.5f;
+            float WallHeight(int wx, int wy)
+            {
+                float wallHeight = MX.WALL_H;
+                foreach (var dir in dirs)
+                {
+                    var adjacent = new Vector2Int(wx + dir.x, wy + dir.y);
+                    if (!IsWall(adjacent)) wallHeight = Mathf.Max(wallHeight, Ceil(adjacent));
+                }
+                return wallHeight;
+            }
 
             for (int y = 0; y < H; y++)
                 for (int x = 0; x < W; x++)
@@ -221,8 +246,9 @@ namespace MXMortem
                 {
                     if (!IsWall(new Vector2Int(x, y))) { x++; continue; }
                     int x0 = x;
-                    while (x < W && IsWall(new Vector2Int(x, y))) x++;
-                    AddBox(cols, new Vector3((x0 + x) * 0.5f * MX.S, 2.5f, -(y + 0.5f) * MX.S), new Vector3((x - x0) * MX.S, 5f, MX.S));
+                    float wallHeight = WallHeight(x, y);
+                    while (x < W && IsWall(new Vector2Int(x, y)) && Mathf.Abs(WallHeight(x, y) - wallHeight) < 0.01f) x++;
+                    AddBox(cols, new Vector3((x0 + x) * 0.5f * MX.S, wallHeight * 0.5f, -(y + 0.5f) * MX.S), new Vector3((x - x0) * MX.S, wallHeight, MX.S));
                 }
             }
             for (int y = 0; y < H; y++)
@@ -233,8 +259,8 @@ namespace MXMortem
 
             BuildDoors();
             BuildWallDecor();
-            BuildDomes();
             BuildProps();
+            BuildVellumShowcase();
             BuildStage();
             ProductionHall.Build(this);
             AreaDressing.Build(this);
@@ -242,11 +268,17 @@ namespace MXMortem
             RoomDetail.Build(this);
             SetDressing.Build(this);
             Grand.Build(this);
+            Floors.Build(this);
+            Stages.Build(this);
             BuildLamps();
             BuildLockers();
             BuildVentMouths();
             BuildSigns();
             BuildMapTexture();
+            Park.Build(this);   // after the map texture: the park map boards show it
+            RoomDress.Build(this);   // downloaded model packs: the rooms filled with their own furniture
+            WallArt.Build(this);     // posters, stripe bands, arrows and room plates (WallArt.cs)
+            SecurityOffice.Build(this);   // the night guard's room: desk, monitors, fan, corkboard, plate, lamp
         }
 
         static void AddBox(Transform parent, Vector3 center, Vector3 size)
@@ -359,6 +391,70 @@ namespace MXMortem
         }
 
         bool IsDoorTile(Vector2Int t) { int g = G(t); return g == 3 || g == 4; }
+
+        void BuildVellumShowcase()
+        {
+            var display = new GameObject("Vellum_Reception_Showcase").transform;
+            display.SetParent(transform, false);
+            display.position = MX.W(new Vector2(35.5f, 50f)) + Vector3.right * 0.08f;
+            display.rotation = Quaternion.Euler(0, 90f, 0);
+
+            var midnight = MX.Mat(new Color(0.035f, 0.055f, 0.16f), 0.48f);
+            var vermilion = MX.Mat(new Color(0.62f, 0.065f, 0.045f), 0.42f);
+            var ivory = MX.Mat(new Color(0.9f, 0.86f, 0.73f), 0.55f, 0f, 0.8f);
+            var gold = MX.Mat(new Color(0.78f, 0.57f, 0.2f), 0.7f, 0f, 0.9f);
+            var cyan = MX.Mat(new Color(0.12f, 0.88f, 1f), 0.45f, 2f);
+
+            MX.Prim(PrimitiveType.Cube, display, new Vector3(0, 2.05f, -0.12f), new Vector3(3.65f, 4.1f, 0.18f), midnight);
+            MX.Prim(PrimitiveType.Cube, display, new Vector3(-1.78f, 2.03f, 0.03f), new Vector3(0.14f, 4.05f, 0.22f), gold);
+            MX.Prim(PrimitiveType.Cube, display, new Vector3(1.78f, 2.03f, 0.03f), new Vector3(0.14f, 4.05f, 0.22f), gold);
+            MX.Prim(PrimitiveType.Cube, display, new Vector3(0, 4.05f, 0.03f), new Vector3(3.7f, 0.16f, 0.22f), gold);
+            MX.Prim(PrimitiveType.Cube, display, new Vector3(0, 0.12f, 0.48f), new Vector3(2.7f, 0.24f, 1.4f), vermilion);
+            MX.Prim(PrimitiveType.Cube, display, new Vector3(0, 0.26f, 0.48f), new Vector3(2.76f, 0.035f, 1.44f), gold);
+            foreach (float sx in new[] { -1.53f, 1.53f })
+                MX.Prim(PrimitiveType.Cube, display, new Vector3(sx, 2f, 0.05f), new Vector3(0.035f, 3.45f, 0.035f), cyan);
+
+            MX.Prim(PrimitiveType.Cube, display, new Vector3(0, 3.58f, 0.17f), new Vector3(3.2f, 0.62f, 0.12f), vermilion);
+            MX.Prim(PrimitiveType.Cube, display, new Vector3(0, 3.58f, 0.24f), new Vector3(3.05f, 0.5f, 0.025f), midnight);
+            MX.Text(display, new Vector3(0, 3.67f, 0.27f), "FINAL Vellum MODEL", ivory.color, 0.023f, 128).transform.localRotation = Quaternion.Euler(0, 180f, 0);
+            MX.Text(display, new Vector3(0, 3.34f, 0.27f), "THE REHEARSAL", cyan.color, 0.018f, 96).transform.localRotation = Quaternion.Euler(0, 180f, 0);
+
+            var counter = new GameObject("Vellum_Reception_Counter").transform;
+            counter.SetParent(display, false);
+            counter.localPosition = new Vector3(-2.7f, 0f, 0.9f);
+            MX.Prim(PrimitiveType.Cube, counter, new Vector3(0, 0.55f, 0), new Vector3(1.5f, 1.1f, 0.82f), midnight);
+            MX.Prim(PrimitiveType.Cube, counter, new Vector3(0, 1.13f, 0.02f), new Vector3(1.62f, 0.12f, 0.94f), ivory);
+            MX.Prim(PrimitiveType.Cube, counter, new Vector3(0, 0.23f, 0.42f), new Vector3(1.35f, 0.045f, 0.025f), gold);
+            MX.Text(counter, new Vector3(0, 0.67f, 0.42f), "RECEPTION", ivory.color, 0.016f, 96).transform.localRotation = Quaternion.Euler(0, 180f, 0);
+            MX.Text(counter, new Vector3(0, 0.42f, 0.42f), "GUEST SERVICES", cyan.color, 0.009f, 72).transform.localRotation = Quaternion.Euler(0, 180f, 0);
+            MX.Prim(PrimitiveType.Cylinder, counter, new Vector3(0.52f, 1.22f, 0.12f), new Vector3(0.09f, 0.035f, 0.09f), gold);
+            MX.Prim(PrimitiveType.Sphere, counter, new Vector3(0.52f, 1.28f, 0.12f), Vector3.one * 0.07f, gold);
+
+            var model = new GameObject("Vellum_Display_Pose").transform;
+            model.SetParent(display, false);
+            model.localPosition = new Vector3(0, 0.28f, 0.55f);
+            var head = MXModel.Build("vellum", model, 0.76f, null);
+            var rig = model.GetComponentInChildren<OmegaRig>();
+            if (head == null || rig == null)
+            {
+                Debug.LogWarning("Vellum reception showcase was not built because no valid rigged Vellum model could be loaded.");
+                Destroy(display.gameObject);
+                return;
+            }
+            rig.friendly = true;
+            rig.Express("stare");
+
+            var spot = new GameObject("vellum_showcase_light").AddComponent<Light>();
+            spot.transform.SetParent(display, false);
+            spot.transform.localPosition = new Vector3(0, 3.3f, 1.7f);
+            spot.transform.localRotation = Quaternion.Euler(12f, 0, 0);
+            spot.type = LightType.Spot;
+            spot.range = 7f;
+            spot.spotAngle = 46f;
+            spot.intensity = 4f;
+            spot.color = new Color(0.45f, 0.85f, 1f);
+            spot.shadows = LightShadows.None;
+        }
 
         // ---------------------------------------------------------------- props
         void BuildProps()
@@ -573,7 +669,7 @@ namespace MXMortem
                         m.SetParent(p, false);
                         m.localPosition = new Vector3(0, 0.3f, 0f);
                         m.localRotation = Quaternion.LookRotation(-FaceVec(t) * -1f);
-                        MXModel.Build(pkind, m, 0.8f, null);
+                        if (!Grand.FinalExhibit(m, pkind, Grand.ExhibitHeight(pkind) * 0.8f)) MXModel.Build(pkind, m, 0.8f, null);
                         podModels[pkind] = m.gameObject;
                     }
                     if (pod != null)
@@ -934,7 +1030,7 @@ namespace MXMortem
                 sl.transform.SetParent(p, false);
                 sl.transform.localPosition = new Vector3(0, 5.0f, -2.2f);
                 sl.transform.LookAt(p.position + Vector3.up * 2.2f);
-                sl.type = LightType.Spot; sl.spotAngle = 60f; sl.range = 9f; sl.intensity = 6f;
+                sl.type = LightType.Spot; sl.spotAngle = 60f; sl.range = 9f; sl.intensity = 4.2f;
                 sl.color = Color.Lerp(new Color(1f, 0.92f, 0.8f), col, 0.2f); sl.shadows = LightShadows.None;
                 var rim = new GameObject("pod_rim").AddComponent<Light>();
                 rim.transform.SetParent(p, false);
@@ -947,7 +1043,7 @@ namespace MXMortem
                 m.SetParent(p, false);
                 m.localPosition = new Vector3(0, baseH, 0);
                 m.rotation = Quaternion.LookRotation(Vector3.back);   // facing the visitors
-                MXModel.Build(pkind, m, 1f, null);
+                if (!Grand.FinalExhibit(m, pkind, Grand.ExhibitHeight(pkind))) MXModel.Build(pkind, m, 1f, null);
                 podModels[pkind] = m.gameObject;
             }
             if (pod != null)
@@ -1203,8 +1299,8 @@ namespace MXMortem
                 MX.Prim(PrimitiveType.Cube, seg, new Vector3(0, 0.82f, 0.15f), new Vector3(len, 0.05f, 0.6f), top);       // work shelf behind
             }
             // glowing RECEPTION letters on the front
-            MX.Prim(PrimitiveType.Cube, rec, new Vector3(0, 0.45f, -0.6f), new Vector3(3.2f, 0.4f, 0.03f), teal);
-            MX.Text(rec, new Vector3(0, 0.45f, -0.63f), "RECEPTION", new Color(1f, 0.95f, 0.75f), 0.04f, 96);
+            MX.Prim(PrimitiveType.Cube, rec, new Vector3(0, 0.86f, -0.6f), new Vector3(3.2f, 0.4f, 0.03f), teal);
+            MX.Text(rec, new Vector3(0, 0.86f, -0.63f), "RECEPTION", new Color(1f, 0.95f, 0.75f), 0.034f, 96);
             // on the desk: a computer, an old CRT playing an ad, a phone, a bell, papers and a name plate
             MX.Prim(PrimitiveType.Cube, rec, new Vector3(-1.4f, 1.42f, 0.05f), new Vector3(0.55f, 0.42f, 0.4f), grey);
             MX.Prim(PrimitiveType.Cube, rec, new Vector3(-1.4f, 1.44f, 0.27f), new Vector3(0.45f, 0.32f, 0.02f), MX.Mat(new Color(0.15f, 0.55f, 0.35f), 0.9f, 1.4f));
@@ -1424,25 +1520,66 @@ namespace MXMortem
             root.SetParent(transform, false);
             foreach (int th in new[] { 30, 31, 17, 32 })
             {
-                int x0 = W, y0 = H, x1 = -1, y1 = -1;
-                for (int y = 0; y < H; y++)
-                    for (int x = 0; x < W; x++)
-                        if (MXData.Theme[x, y] == th && !IsWall(new Vector2Int(x, y)))
-                        { x0 = Mathf.Min(x0, x); y0 = Mathf.Min(y0, y); x1 = Mathf.Max(x1, x); y1 = Mathf.Max(y1, y); }
-                if (x1 < 0) continue;
-                // ignore the door tiles carved through the walls
-                if (th == 30) { x0 += 1; x1 -= 1; y1 -= 1; }
-                Vector3 c = MX.W(new Vector2((x0 + x1) * 0.5f, (y0 + y1) * 0.5f), ProductionHall.IsTall(th) ? ProductionHall.HALL_H : MX.WALL_H);
-                float rx = (x1 - x0 + 1) * MX.S * 0.5f + 0.4f, rz = (y1 - y0 + 1) * MX.S * 0.5f + 0.4f;
-                float hgt = Mathf.Min(rx, rz) * 0.75f;
-                Dome(root, c, rx, rz, hgt, th == 30 ? new Color(0.55f, 0.85f, 1f) : (th == 17 || th == 32) ? new Color(0.7f, 1f, 0.75f) : new Color(1f, 0.9f, 0.65f));
+                // A theme can be reused by distant rooms. A single theme-wide bounding box
+                // stretched one glass dome across all of them, creating giant blue/black
+                // sheets through otherwise unrelated areas. Build bounds per connected room.
+                var visited = new HashSet<Vector2Int>();
+                for (int sy = 0; sy < H; sy++)
+                    for (int sx = 0; sx < W; sx++)
+                    {
+                        var start = new Vector2Int(sx, sy);
+                        if (visited.Contains(start) || MXData.Theme[sx, sy] != th || IsWall(start)) continue;
+                        var cells = new Queue<Vector2Int>();
+                        var region = new HashSet<Vector2Int>();   // the cells this dome may cover
+                        cells.Enqueue(start);
+                        visited.Add(start);
+                        region.Add(start);
+                        int x0 = sx, x1 = sx, y0 = sy, y1 = sy, count = 0;
+                        while (cells.Count > 0)
+                        {
+                            var cell = cells.Dequeue();
+                            count++;
+                            x0 = Mathf.Min(x0, cell.x); x1 = Mathf.Max(x1, cell.x);
+                            y0 = Mathf.Min(y0, cell.y); y1 = Mathf.Max(y1, cell.y);
+                            foreach (var d in new[] { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right })
+                            {
+                                var next = cell + d;
+                                if (!InB(next) || visited.Contains(next) || MXData.Theme[next.x, next.y] != th || IsWall(next)) continue;
+                                visited.Add(next);
+                                region.Add(next);
+                                cells.Enqueue(next);
+                            }
+                        }
+                        // A rectangular dome over an L-shaped or broken-up room reaches across
+                        // walls and exhibits that are not part of it. Only cap regions that
+                        // actually fill their own footprint.
+                        int boxCells = (x1 - x0 + 1) * (y1 - y0 + 1);
+                        if (count < 24 || x1 - x0 < 4 || y1 - y0 < 4) continue;
+                        if (count / (float)boxCells < 0.6f) continue;
+                        // The main Hall dome spans the entire Hall, with a trim at its north edge.
+                        if (th == 30 && x1 - x0 > 4 && y1 - y0 > 4) { x0 += 1; x1 -= 1; y1 -= 1; }
+                        Vector3 c = MX.W(new Vector2((x0 + x1) * 0.5f, (y0 + y1) * 0.5f), ProductionHall.IsTall(th) ? ProductionHall.TallH(th) : MX.WALL_H);
+                        // the rim sits just inside the walls instead of a little way into them
+                        float rx = (x1 - x0 + 1) * MX.S * 0.5f - 0.15f, rz = (y1 - y0 + 1) * MX.S * 0.5f - 0.15f;
+                        float hgt = Mathf.Min(rx, rz) * 0.75f;
+                        Dome(root, c, rx, rz, hgt, th == 30 ? new Color(0.55f, 0.85f, 1f) : (th == 17 || th == 32) ? new Color(0.7f, 1f, 0.75f) : new Color(1f, 0.9f, 0.65f), region);
+                    }
             }
         }
 
         static Texture2D stars;
 
-        void Dome(Transform root, Vector3 c, float rx, float rz, float hgt, Color tint)
+        void Dome(Transform root, Vector3 c, float rx, float rz, float hgt, Color tint, HashSet<Vector2Int> region)
         {
+            // A dome is an ellipsoid, but a room is not. Anything that would hang over a
+            // wall, a neighbouring room or a lower ceiling is dropped, so the glass and its
+            // ribs stop at the room they belong to instead of slicing through the gallery.
+            bool Over(Vector3 local)
+            {
+                if (region == null) return true;
+                var w = c + local;
+                return region.Contains(new Vector2Int(Mathf.FloorToInt(w.x / MX.S), Mathf.FloorToInt(-w.z / MX.S)));
+            }
             int lat = 10, lon = 40;
             var verts = new List<Vector3>();
             var tris = new List<int>();
@@ -1459,6 +1596,7 @@ namespace MXMortem
                 for (int j = 0; j < lon; j++)
                 {
                     int a = i * (lon + 1) + j, b = a + lon + 1;
+                    if (!Over(verts[a]) || !Over(verts[a + 1]) || !Over(verts[b]) || !Over(verts[b + 1])) continue;
                     tris.Add(a); tris.Add(b); tris.Add(a + 1);
                     tris.Add(a + 1); tris.Add(b); tris.Add(b + 1);
                 }
@@ -1471,20 +1609,9 @@ namespace MXMortem
             g.transform.position = c;
             g.AddComponent<MeshFilter>().sharedMesh = mesh;
             var mr = g.AddComponent<MeshRenderer>();
-            mr.sharedMaterial = MX.Glass(tint, 0.12f);
-            mr.shadowCastingMode = ShadowCastingMode.Off;
-            // iron ribs: meridians and rings
-            var iron = MX.Mat(new Color(0.12f, 0.13f, 0.15f), 0.6f, 0f, 0.9f);
-            System.Func<float, float, Vector3> P = (phi, a) => c + new Vector3(Mathf.Cos(phi) * Mathf.Cos(a) * rx, Mathf.Sin(phi) * hgt, Mathf.Cos(phi) * Mathf.Sin(a) * rz);
-            for (int m = 0; m < 12; m++)
-            {
-                float a = Mathf.PI * 2f * m / 12f;
-                for (int k = 0; k < 8; k++) Rib(root, P(Mathf.PI * 0.5f * k / 8f, a), P(Mathf.PI * 0.5f * (k + 1) / 8f, a), iron);
-            }
-            foreach (float ring in new[] { 0f, 0.3f, 0.6f })
-                for (int k = 0; k < 24; k++)
-                    Rib(root, P(ring * Mathf.PI * 0.5f, Mathf.PI * 2f * k / 24f), P(ring * Mathf.PI * 0.5f, Mathf.PI * 2f * (k + 1) / 24f), iron);
-            // a starry night sky above the glass and moonlight coming down through it
+            var glass = MX.Glass(tint, 0.12f);
+            // the night sky belongs on the glass itself; a separate star sheet hovering above
+            // the roof is what used to read as a black slab across the hall ceiling
             if (stars == null)
             {
                 stars = new Texture2D(256, 256, TextureFormat.RGBA32, true);
@@ -1497,19 +1624,31 @@ namespace MXMortem
                     }
                 stars.Apply();
             }
-            var sky = GameObject.CreatePrimitive(PrimitiveType.Quad);
-            DestroyImmediate(sky.GetComponent<Collider>());
-            sky.transform.SetParent(root, false);
-            sky.transform.position = c + Vector3.up * (hgt + 4f);
-            sky.transform.rotation = Quaternion.Euler(-90f, 0, 0);
-            sky.transform.localScale = new Vector3(rx * 3f, rz * 3f, 1f);
-            var sm = new Material(MX.Mat(Color.black, 0f, 0f));
-            sm.SetTexture("_BaseMap", stars);
-            sm.EnableKeyword("_EMISSION");
-            sm.SetTexture("_EmissionMap", stars);
-            sm.SetColor("_EmissionColor", Color.white * 1.5f);
-            sm.mainTextureScale = new Vector2(3f, 3f);
-            sky.GetComponent<Renderer>().sharedMaterial = sm;
+            glass.EnableKeyword("_EMISSION");
+            glass.SetTexture("_EmissionMap", stars);
+            glass.SetColor("_EmissionColor", new Color(0.5f, 0.6f, 0.85f));
+            glass.mainTextureScale = new Vector2(3f, 3f);
+            mr.sharedMaterial = glass;
+            mr.shadowCastingMode = ShadowCastingMode.Off;
+            // iron ribs: meridians and rings
+            var iron = MX.Mat(new Color(0.12f, 0.13f, 0.15f), 0.6f, 0f, 0.9f);
+            System.Func<float, float, Vector3> P = (phi, a) => c + new Vector3(Mathf.Cos(phi) * Mathf.Cos(a) * rx, Mathf.Sin(phi) * hgt, Mathf.Cos(phi) * Mathf.Sin(a) * rz);
+            for (int m = 0; m < 12; m++)
+            {
+                float a = Mathf.PI * 2f * m / 12f;
+                for (int k = 0; k < 8; k++)
+                {
+                    var p0 = P(Mathf.PI * 0.5f * k / 8f, a); var p1 = P(Mathf.PI * 0.5f * (k + 1) / 8f, a);
+                    if (Over(p0 - c) && Over(p1 - c)) Rib(root, p0, p1, iron);
+                }
+            }
+            foreach (float ring in new[] { 0f, 0.3f, 0.6f })
+                for (int k = 0; k < 24; k++)
+                {
+                    var p0 = P(ring * Mathf.PI * 0.5f, Mathf.PI * 2f * k / 24f); var p1 = P(ring * Mathf.PI * 0.5f, Mathf.PI * 2f * (k + 1) / 24f);
+                    if (Over(p0 - c) && Over(p1 - c)) Rib(root, p0, p1, iron);
+                }
+            // moonlight coming down through the glass
             var moon = new GameObject("Moonlight");
             moon.transform.SetParent(root, false);
             moon.transform.position = c + Vector3.up * (hgt + 2f);
@@ -1544,7 +1683,7 @@ namespace MXMortem
             foreach (var row in new[] { 17, 31 })
             {
                 float z = -(row + 0.5f) * MX.S;
-                float ph = Ceil(new Vector2Int(24, row)) >= ProductionHall.HALL_H ? ProductionHall.HALL_H : MX.WALL_H;
+                float ph = Ceil(new Vector2Int(24, row));
                 for (int seg = 0; seg < 2; seg++)
                 {
                     float xa = seg == 0 ? 22 * MX.S : 47 * MX.S, xb = seg == 0 ? 33 * MX.S : 58 * MX.S;

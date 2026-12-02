@@ -31,7 +31,9 @@ namespace MXMortem
 
         public static string AreaAt(Vector2Int t)
         {
+            if (MXData.Map == null || MXData.Theme == null || t.x < 0 || t.y < 0 || t.x >= MXData.Theme.GetLength(0) || t.y >= MXData.Theme.GetLength(1)) return "";
             if (MXData.Theme[t.x, t.y] == LOBBY) return "entrance";
+            if (!MXData.Map.ContainsKey("areas") || MXData.Map["areas"] == null) return "";
             foreach (var kv in J.D(MXData.Map["areas"]))
             {
                 if (kv.Key == "office_out") continue;

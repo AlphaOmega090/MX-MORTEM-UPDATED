@@ -77,10 +77,41 @@ namespace MXMortem
         // ---------------------------------------------------------------- the memory board
         void BuildSimon3D(Puzzle p, Transform t, Material metal)
         {
+            // the stage board lives at tile (74,42) on the proscenium, but its root faces sideways and
+            // sits behind a structural post: the visual is re-hung in front of that post, square to the
+            // seats. The tile, the flag and the puzzle logic stay exactly where they were.
+            if (p.id == "stage_board")
+            {
+                var face = new GameObject("stage_board_face").transform;
+                face.SetParent(t, false);
+                // pads land 3.9-4.45 m up, 2.5 m off the stage centre line: that is the nearest spot on the
+                // proscenium the walkable stair ramp to the stage does not cut off from the seats
+                face.position = t.position + new Vector3(-3.75f, 1.38f, -2.5f);
+                face.rotation = Quaternion.LookRotation(Vector3.right, Vector3.up);  // its front faces the seats
+                t = face;
+                var glow = new GameObject("stage_board_glow");
+                glow.transform.SetParent(face, false);
+                glow.transform.localPosition = new Vector3(0f, 1.05f, -1.5f);
+                var pl = glow.AddComponent<Light>();
+                pl.type = LightType.Point;
+                pl.range = 7f;
+                pl.intensity = 2.1f;
+                pl.color = new Color(1f, 0.90f, 0.74f);
+                pl.shadows = LightShadows.None;
+            }
             var purple = MX.Mat(new Color(0.32f, 0.02f, 0.48f), 0.45f);
             var gold = MX.Mat(new Color(0.85f, 0.65f, 0.2f), 0.7f, 0f, 0.9f);
             var dark = MX.Mat(new Color(0.07f, 0.06f, 0.09f), 0.5f);
             var chrome = MX.Mat(new Color(0.8f, 0.8f, 0.82f), 0.85f, 0f, 1f);
+            // the stage board is mounted 1.45 m up the proscenium: a dark backing frame carries it down
+            // to the deck so it reads as one piece of scenery instead of a floating cabinet
+            if (p.id == "stage_board")
+            {
+                MX.Prim(PrimitiveType.Cube, t, new Vector3(0f, -0.70f, 0.12f), new Vector3(1.52f, 1.55f, 0.06f), dark);
+                MX.Prim(PrimitiveType.Cube, t, new Vector3(0f, -1.48f, 0.06f), new Vector3(1.70f, 0.12f, 0.30f), metal);
+                foreach (float sx in new[] { -0.66f, 0.66f })
+                    MX.Prim(PrimitiveType.Cube, t, new Vector3(sx, -0.75f, 0.07f), new Vector3(0.08f, 1.5f, 0.10f), metal);
+            }
             // legs and cabinet
             foreach (float sx in new[] { -0.62f, 0.62f })
                 MX.Prim(PrimitiveType.Cube, t, new Vector3(sx, 0.35f, 0.05f), new Vector3(0.1f, 0.7f, 0.1f), metal);
@@ -143,7 +174,7 @@ namespace MXMortem
             }
             if (p.type == "keypad")
             {
-                if (Flag("door_" + J.GS(p.d, "door"))) { Say("Unlocked.", 1.5f); return; }
+                if (PadDone(p.d)) { Say("Unlocked.", 1.5f); return; }
                 if (keyP != p) { keyP = p; keyEntry = ""; }
                 uiPuzzle = p;
                 KeypadPress(pad.key);
@@ -172,11 +203,15 @@ namespace MXMortem
             {
                 var cam = player.cam.transform;
                 var ray = new Ray(cam.position, cam.forward);
-                float best = 2.4f;
+                // pads are pressed with your own hands, so the reach is arm's length - except the memory
+                // board, which hangs on the proscenium above the stage floor and has to be aimed at from
+                // the seats below it (SESSION P: it could be seen from there but was out of reach)
+                float best = float.MaxValue;
                 foreach (var pad in pads)
                 {
+                    float reach = pad.p != null && pad.p.type == "simon" ? 7f : 2.4f;
                     RaycastHit hit;
-                    if (pad.col.Raycast(ray, out hit, best)) { best = hit.distance; hoverPad = pad; }
+                    if (pad.col.Raycast(ray, out hit, reach) && hit.distance < best) { best = hit.distance; hoverPad = pad; }
                 }
             }
             player.noLaser = hoverPad != null;
@@ -200,7 +235,16 @@ namespace MXMortem
             // the memory game runs live on the board
             if (simonP != null)
             {
-                if (simonP.go == null || MX.Flat(player.transform.position, simonP.go.transform.position) > 6f) { simonPhase = ""; simonP = null; uiPuzzle = null; }
+                // the memory board hangs on the proscenium ABOVE the stage floor, with its tile (and
+                // therefore its root) behind the pads: measure how far away the player is from the pads
+                // themselves, or you could only ever play it standing behind the cabinet (SESSION P)
+                Vector3 simonAt = simonP.go != null ? simonP.go.transform.position : player.transform.position;
+                {
+                    Vector3 ps = Vector3.zero; int pn = 0;
+                    foreach (var pad in pads) if (pad.p == simonP && pad.r != null) { ps += pad.r.bounds.center; pn++; }
+                    if (pn > 0) simonAt = ps / pn;
+                }
+                if (simonP.go == null || MX.Flat(player.transform.position, simonAt) > 6f) { simonPhase = ""; simonP = null; uiPuzzle = null; }
                 else
                 {
                     var keep = simonP;
@@ -226,7 +270,7 @@ namespace MXMortem
                 if (kv.Value == null) continue;
                 string txt;
                 if (p.type == "keypad")
-                    txt = Flag("door_" + J.GS(p.d, "door")) ? "OPEN" : keyErr > 0f && keyP == p ? "ERROR" : (keyP == p && keyEntry != "" ? keyEntry.PadRight(4, '_') : "----");
+                    txt = PadDone(p.d) ? "OPEN" : keyErr > 0f && keyP == p ? "ERROR" : (keyP == p && keyEntry != "" ? keyEntry.PadRight(4, '_') : "----");
                 else
                     txt = Flag(J.GS(p.d, "flag")) ? "YOU WIN!  :)" : simonP == p && simonMsg != "" ? simonMsg.ToUpper() : "PRESS ANY PAD TO PLAY!";
                 if (kv.Value.text != txt) kv.Value.text = txt;

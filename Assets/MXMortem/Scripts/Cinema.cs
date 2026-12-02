@@ -28,6 +28,25 @@ namespace MXMortem
         Enemy cinExceller; Vector3 cinBone; string cinPrev = "play";
         readonly List<Action> cinEnd = new List<Action>();
         readonly List<Enemy> cinActors = new List<Enemy>();   // actors spawned for this cutscene, driven by Shot.pose
+        // SESSION QF2: the cutscene clip each actor's Mixamo body is currently performing, so a pose is
+        // only pushed when it changes instead of restarting the performance every frame.
+        readonly Dictionary<Enemy, string> cinPoseClip = new Dictionary<Enemy, string>();
+
+        // The old rig only posed the hidden skeleton; on screen the actor is a Mixamo body, so the same
+        // beat is played as a real clip (roar, knocked down, point, look around, ...).
+        void CinemaPose(Enemy a, string poseName)
+        {
+            if (a == null || string.IsNullOrEmpty(poseName)) return;
+            var bod = a.GetComponentInChildren<MXM2Body>();
+            if (bod == null) return;
+            string clip = MXCutAnim.ClipForPose(poseName);
+            if (clip == null) return;
+            string cur;
+            cinPoseClip.TryGetValue(a, out cur);
+            if (cur == clip) return;
+            cinPoseClip[a] = clip;
+            MXCutAnim.Play(bod, clip, 0.2f);
+        }
 
         static Vector3 V(float x, float y, float h) { return MX.W(new Vector2(x, y), h); }
         static float Ease(float k) { k = Mathf.Clamp01(k); return k * k * (3f - 2f * k); }
@@ -55,7 +74,7 @@ namespace MXMortem
             List<Shot> shots = null;
             try { shots = BuildCinema(id); }
             catch (Exception ex) { Debug.LogWarning("Cinema " + id + " failed: " + ex.Message); shots = null; }
-            if (shots == null || shots.Count == 0) { Destroy(cinRoot.gameObject); cinRoot = null; return false; }
+            if (shots == null || shots.Count == 0) { Destroy(cinRoot.gameObject); cinRoot = null; cin = null; cinI = 0; return false; }
             cin = shots; cinI = 0; cinT = -1f; cinSkip = 0f; cinFade = 1f; cinTotalT = 0f;
             // a soft key light that follows what the camera is looking at, so the actors read even in a power cut
             cinFill = new GameObject("cinema_key").AddComponent<Light>();
@@ -63,9 +82,12 @@ namespace MXMortem
             cinFill.type = LightType.Point; cinFill.range = 11f; cinFill.intensity = 3.2f; cinFill.color = new Color(1f, 0.9f, 0.8f); cinFill.shadows = LightShadows.None;
             cinAfter = after; cinId = id; cinPrev = state;
             var cam = player.cam.transform;
-            camParent = cam.parent; camLP = cam.localPosition; camLR = cam.localRotation;
+            // a cutscene that starts while another one is still running must not record the loose
+            // camera as its "home": it would be put back parentless, stuck at the world origin
+            if (cam.parent != null) { camParent = cam.parent; camLP = cam.localPosition; camLR = cam.localRotation; }
+            else if (camParent == null) { camParent = player.transform; camLP = new Vector3(0f, 1.6f, 0f); camLR = Quaternion.identity; }
             cam.SetParent(null, true);
-            player.ViewModel(false);
+            player.ShowArms(false);
             ui = ""; msg = ""; sub = "";
             state = "cinema";
             return true;
@@ -73,6 +95,12 @@ namespace MXMortem
 
         void TickCinema(float dt)
         {
+            if (cin == null || cinI < 0 || cinI >= cin.Count || cin[cinI] == null)
+            {
+                Debug.LogWarning("Cinema " + cinId + " has no valid active shot; ending it.");
+                EndCinema();
+                return;
+            }
             cinTotalT += dt;
             // the MXs that aren't acting stand still while the camera is away
             foreach (var e in enemies) if (e != null && e.rig != null && e.enabled && e != cinExceller) e.rig.Drive(0f, e.sleeping ? "sleep" : "linger", dt);
@@ -100,6 +128,7 @@ namespace MXMortem
                     var a = cinActors[i];
                     string poseName = i == 0 ? p0 : pN;
                     if (a != null && a.rig != null && !string.IsNullOrEmpty(poseName)) a.rig.Express(poseName);
+                    CinemaPose(a, poseName);
                 }
             }
             // fade in at the start, out at the very end
@@ -114,10 +143,25 @@ namespace MXMortem
 
         void EndCinema()
         {
-            // finish every shot's lasting effects even when skipped
-            for (int i = cinI + 1; i < cin.Count; i++) { cin[i].on?.Invoke(); cin[i].tick?.Invoke(1f); }
-            if (cinI < cin.Count) cin[cinI].tick?.Invoke(1f);
-            foreach (var a in cinActors) if (a != null && a.rig != null) a.rig.Express("clear");
+            // finish every shot's lasting effects even when skipped; tolerate an already-cleared shot list
+            if (cin != null)
+            {
+                for (int i = Mathf.Max(0, cinI + 1); i < cin.Count; i++)
+                {
+                    if (cin[i] == null) continue;
+                    cin[i].on?.Invoke();
+                    cin[i].tick?.Invoke(1f);
+                }
+                if (cinI >= 0 && cinI < cin.Count && cin[cinI] != null) cin[cinI].tick?.Invoke(1f);
+            }
+            foreach (var a in cinActors)
+            {
+                if (a == null) continue;
+                if (a.rig != null) a.rig.Express("clear");
+                var bodA = a.GetComponentInChildren<MXM2Body>();
+                if (bodA != null) MXCutAnim.Stop(bodA, 0.25f);   // hand the body back to its state machine
+            }
+            cinPoseClip.Clear();
             cinActors.Clear();
             foreach (var e in enemies) if (e != null && e.rig != null) e.rig.Express("clear");
             if (cinExceller != null && cinExceller.rig != null) cinExceller.rig.Express("clear");
@@ -128,9 +172,11 @@ namespace MXMortem
             var cam = player.cam.transform;
             cam.SetParent(camParent, false);
             cam.localPosition = camLP; cam.localRotation = camLR;
-            player.ViewModel(true);
+            player.ShowArms(true);
             if (cinRoot != null) Destroy(cinRoot.gameObject);
             cinRoot = null;
+            cin = null;
+            cinI = 0;
             Level.lampFocus = null;
             level.RelightNow();
             if (cinPrev == "finale") { state = "finale"; return; }   // a cutscene inside the ending: the ending carries on

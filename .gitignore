@@ -112,3 +112,12 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+Omega3D/reference_pp/
+
+# MX Mortem session folders: captured frames, downloaded reference rips, script backups and
+# anything parked for deletion. None of it is game content.
+Omega3D/tour/
+Omega3D/reference_pp/
+Omega3D/script_backup/
+Omega3D/voice_fx_tmp/
+_to_delete/

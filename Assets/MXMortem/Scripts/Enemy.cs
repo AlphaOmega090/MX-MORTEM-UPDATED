@@ -14,7 +14,9 @@ namespace MXMortem
         public bool lured, sawEnter, unleashed;
         public int knocks;
         public Vector3 target;
-        List<Vector2Int> path = new List<Vector2Int>();
+        List<Vector3Int> path = new List<Vector3Int>();   // (x, y, floor)
+        [System.NonSerialized] public int dbgTicks, dbgPaths, dbgLastLen;
+        public string PathInfo { get { return "ticks=" + dbgTicks + " sets=" + dbgPaths + " last=" + dbgLastLen + " " + path.Count + "/" + pi + (pi < path.Count ? " next=" + path[pi] : "") + " sleeping=" + sleeping + " stun=" + stun.ToString("0.0") + " enabled=" + enabled + " active=" + gameObject.activeInHierarchy; } }
         int pi;
         float repath, stuck;
         Vector3 lastPos;
@@ -28,6 +30,8 @@ namespace MXMortem
 
         // MX Sudden
         public float stare, flee, hop = 2f;
+        Renderer[] suddenEyes;      // collected once instead of scanning the head every frame
+        float suddenEyeK = -1f;     // last stare bucket the eyes were posed for
         Vector3 perch;
         List<KeyValuePair<Vector3, Vector3>> perches;
 
@@ -38,24 +42,27 @@ namespace MXMortem
         float sniffT, alarmCd;
         Vector3 heardPos;
         Renderer coreR;
+        static Material coreIdleM, coreOnM, coreOffM;   // the three pulsing core states, built once
         // asleep in a pod in the MX Center at the start of the night
         public bool sleeping;
         float roarT, roarCd, curSpd, animSpd, spdVel, windT = -1f;
+        float voiceT = 3f;   // SESSION QF2: seconds until this MX's next growl or breath
         MXProfile prof;
         float SmoothAnim(float real, float dt) { animSpd = Mathf.Lerp(animSpd, real, 1f - Mathf.Exp(-dt * 8f)); return animSpd < 0.05f ? 0f : animSpd; }
 
         // can it walk in a straight line from p to tile t? (lets it cut corners smoothly instead of zigzagging tile to tile)
-        bool Straight(Vector3 p, Vector2Int t)
+        bool Straight(Vector3 p, Vector3Int w)
         {
-            var lv = Level.I; Vector3 q = MX.W(t);
+            var lv = Level.I; var t = new Vector2Int(w.x, w.y); int fl = w.z; Vector3 q = MX.W(t);
             float len = MX.Flat(p, q); if (len > 14f) return false;
             Vector3 d = q - p; d.y = 0; if (len < 0.01f) return true; d /= len;
             Vector3 side = new Vector3(-d.z, 0, d.x) * 0.45f;   // keep its shoulders clear of corners
             for (float k = 0f; k <= len; k += 0.35f)
             {
                 var c = p + d * k;
-                if (!lv.Walkable(MX.Tile(c)) || !lv.Walkable(MX.Tile(c + side)) || !lv.Walkable(MX.Tile(c - side))) return false;
-                var ct = MX.Tile(c); if (lv.dynBlock[ct.x, ct.y]) return false;
+                if (!lv.Walk(MX.Tile(c), fl) || !lv.Walk(MX.Tile(c + side), fl) || !lv.Walk(MX.Tile(c - side), fl)) return false;
+                if (lv.IsProp(MX.Tile(c)) || lv.IsProp(MX.Tile(c + side)) || lv.IsProp(MX.Tile(c - side))) return false;   // props are solid
+                var ct = MX.Tile(c); if (fl == 0 && lv.dynBlock[ct.x, ct.y]) return false;
             }
             return true;
         }
@@ -177,6 +184,7 @@ namespace MXMortem
             // listen: every MX makes its own looping sound, louder the closer it is
             var src = go.AddComponent<AudioSource>();
             src.clip = Sfx.Cue(kind);
+            src.pitch = Sfx.CuePitch(kind);   // QF4: the cue is built from recordings; the MX's own pitch lives here
             src.loop = true;
             src.spatialBlend = 1f;
             src.rolloffMode = AudioRolloffMode.Linear;
@@ -185,7 +193,7 @@ namespace MXMortem
             src.volume = 0.9f;
             src.dopplerLevel = 0f;
             src.mute = Sfx.muted;
-            src.time = Random.Range(0f, src.clip.length * 0.9f);
+            if (src.clip != null) src.time = Random.Range(0f, src.clip.length * 0.9f);
             src.Play();
             e.cue = src;
             return e;
@@ -197,7 +205,16 @@ namespace MXMortem
         public float Dist()
         {
             // standing on a crate or machine doesn't make you safe: MXs reach up and grab you
-            float up = Mathf.Clamp(P.transform.position.y - transform.position.y - 0.3f, 0f, 1.4f);
+            float dy = P.transform.position.y - transform.position.y;
+            var lv = Level.I;
+            if (lv != null && lv.W != 0 && lv.FloorAt(transform.position) != lv.FloorAt(P.transform.position))
+            {
+                // one of you is up on a deck: the deck is between you, so no reaching through it
+                float fd = MX.Flat(transform.position, P.transform.position);
+                return Mathf.Sqrt(fd * fd + dy * dy);
+            }
+            if (Mathf.Abs(dy) > 2.6f) { float fl = MX.Flat(transform.position, P.transform.position); return Mathf.Sqrt(fl * fl + dy * dy); }   // a floor apart: no grabbing through the deck
+            float up = Mathf.Clamp(dy - 0.3f, 0f, 1.4f);
             return Mathf.Max(0f, MX.Flat(transform.position, P.transform.position) - up);
         }
 
@@ -211,6 +228,7 @@ namespace MXMortem
         // ---------------------------------------------------------------- per-frame update (called by Game while playing)
         public void Tick(float dt)
         {
+            dbgTicks++;
             if (rig != null) { rig.asleep = sleeping; rig.stunned = stun > 0f; rig.friendly = G.MXsDormant; }
             if (G.MXsDormant) { grace = 6f; return; }   // nobody is switched on until the memory game on the stage is beaten
             grace -= dt;
@@ -232,6 +250,13 @@ namespace MXMortem
             {
                 stun -= dt;
                 if (stun <= 0f && state != "chase") { state = "linger"; wait = 0.3f; }
+                Animate(0f, dt);
+                return;
+            }
+            if (kind == "vellum" && G.TickVellum(this, dt))
+            {
+                roarT = 0f;
+                curSpd = 0f;
                 Animate(0f, dt);
                 return;
             }
@@ -329,12 +354,15 @@ namespace MXMortem
             }
             else if (state == "chase")
             {
-                lost -= dt;
-                if (lost <= 0f || MX.Flat(transform.position, target) < 0.8f) StartSearch();
+                // you went up (or down) a floor: they keep coming, round by the stairs, for much longer
+                bool otherFloor = Level.I.FloorAt(target) != Level.I.FloorAt(transform.position);
+                lost -= otherFloor ? dt * 0.3f : dt;
+                if (lost <= 0f || (!otherFloor && MX.Flat(transform.position, target) < 0.8f)) StartSearch();
             }
             if (state == "chase" && !wasChasing)
             {
                 SpeakR(MXData.Line(kind, "spot"));
+                MXVoice.MX(this, "spot");      // QF4: the recorded line for the same beat
                 Sfx.At("stinger", transform.position, 0.4f);
                 // the head start: they stop, turn to you and ROAR before they come running
                 if (!G.chaseMode && roarCd <= 0f && kind != "pup") { roarT = kind == "omega" ? 1.8f : 1.4f; roarCd = 12f; Sfx.At(kind, transform.position, 1f); }
@@ -344,6 +372,7 @@ namespace MXMortem
             {
                 talk = Random.Range(9f, 15f);
                 if (dist < 15f) SpeakR(MXData.Line(kind, "idle"));
+                if (dist < 18f) MXVoice.MX(this, "wander");   // QF4: the wandering recording, on its own 9-15 s clock
             }
 
             // teacher's stick
@@ -394,6 +423,14 @@ namespace MXMortem
 
             float spd = Speed(state == "chase", dist);
             roarCd -= dt;
+            // SESSION QF2: idle and patrol vocals - a growl now and then, breathing between them, in 3D,
+            // pitched per MX (big ones low, the pups high). Silent while it is asleep or out of earshot.
+            voiceT -= dt;
+            if (voiceT <= 0f)
+            {
+                voiceT = Random.Range(4f, 9f) * (state == "chase" ? 0.6f : 1f);
+                if (!sleeping && Dist() < 18f) MXAudio.Voice(kind, transform.position + Vector3.up * 1.5f, Random.value < 0.4f);
+            }
             if (roarT > 0f)
             {
                 roarT -= dt;
@@ -413,14 +450,19 @@ namespace MXMortem
 
             // caught
             // the grab: a short wind-up first (it coils, you can still dodge), then it lunges
-            bool canGrab = !P.hidden && !(kind == "pup" && P.maskOn) && !(G.officeShut && G.InOffice() && !LOS(P.HeadPos()));
+            bool canGrab = !P.hidden && !(kind == "pup" && P.maskOn) && !(G.officeShut && G.InOffice() && !LOS(P.HeadPos())) &&
+                (kind != "vellum" || G.VellumMayGrab(this));
             if (windT < 0f && canGrab && dist < 1.6f && state == "chase") { windT = prof.windup; if (rig != null) rig.Once("Roar", 2f, prof.windup); }
             if (windT >= 0f)
             {
                 windT -= dt;
-                if (windT < 0f) { if (canGrab && dist < 1.4f) Kill(kind, null); windT = -1f; }
+                if (windT < 0f)
+                {
+                    if (canGrab && dist < 1.4f) Kill(kind, kind == "vellum" ? "Vellum's imitation turned into an attack." : null);
+                    windT = -1f;
+                }
             }
-            else if (canGrab && dist < 0.7f) Kill(kind, null);   // ran straight into it
+            else if (canGrab && dist < 0.7f) Kill(kind, kind == "vellum" ? "Vellum's imitation turned into an attack." : null);   // ran straight into it
             if (P.hidden && sawEnter && state == "chase" && MX.Flat(transform.position, P.transform.position) < 1.6f)
                 Kill(kind, MXData.Name(kind) + " saw you hide and pulled you out of the locker.");
         }
@@ -504,8 +546,25 @@ namespace MXMortem
 
         void SetPath(Vector2Int goal)
         {
-            path = Pathfinder.Find(MX.Tile(transform.position), goal);
-            pi = 0;
+            var lv = Level.I;
+            int myF = lv.FloorAt(transform.position);
+            if (pi < path.Count && path[pi].z != myF)
+            {
+                // half-way up or down a flight: finish it first - but if we are standing flat on a floor
+                // (knocked off a stair, woken, dropped off a deck) that old flight is worthless:
+                // returning here for ever would leave it standing still with a stale path
+                var mt = MX.Tile(transform.position);
+                bool flat = Mathf.Abs(transform.position.y - lv.FloorY(mt, 0)) < 0.5f
+                            || (lv.OnDeck(mt) && Mathf.Abs(transform.position.y - lv.FloorY(mt, 1)) < 0.5f);
+                if (!flat) return;
+            }
+            int gF = goal == MX.Tile(target) ? lv.FloorAt(target) : 0;
+            // SESSION QF: plan around props. Routes used to run straight through crates and machines,
+            // which is how Allas ended up inside the decor for 62 frames of one chase.
+            Pathfinder.avoidProps = true;
+            path = Pathfinder.Find(MX.Tile(transform.position), myF, goal, gF);
+            Pathfinder.avoidProps = false;
+            pi = 0; dbgPaths++; dbgLastLen = path.Count;
         }
 
         void Move(float spd, float dt)
@@ -513,20 +572,28 @@ namespace MXMortem
             if (state == "linger" || state == "search") return;
             Vector3 p = transform.position;
             Vector3 dest;
-            while (pi + 1 < path.Count && Straight(p, path[pi + 1])) pi++;   // skip waypoints it can see past
-            if (pi < path.Count) dest = MX.W(path[pi]);
+            var lvl = Level.I;
+            int myF = lvl.FloorAt(p);
+            // skip waypoints it can see past (never across a change of floor: the stairs are walked)
+            while (pi + 1 < path.Count && path[pi].z == myF && path[pi + 1].z == myF && Straight(p, path[pi + 1])) pi++;
+            if (pi < path.Count) { var w = path[pi]; var wt = new Vector2Int(w.x, w.y); dest = MX.W(wt, lvl.FloorY(wt, w.z)); }
             else if (state == "chase")
             {
                 // no path (behind a locked door?): only walk straight at the target when it's right there
-                if (MX.Flat(p, target) < 2.5f && LOS(target + Vector3.up) && !Level.I.IsVent(MX.Tile(target))) dest = target;
+                if (MX.Flat(p, target) < 2.5f && lvl.FloorAt(target) == myF && LOS(target + Vector3.up) && !lvl.IsVent(MX.Tile(target))) dest = target;
                 else { repath = Mathf.Min(repath, 0.25f); return; }
             }
             else { state = "linger"; wait = Random.Range(1.5f, 4f); return; }
-            if (state == "chase" && pi >= path.Count - 1 && Level.I.Walkable(MX.Tile(target))) dest = target;
+            if (state == "chase" && pi >= path.Count - 1 && lvl.FloorAt(target) == myF && lvl.Walk(MX.Tile(target), myF)) dest = target;
+            float wantY = dest.y;
+            bool climbs = kind != "sudden" && (wantY > 0.05f || p.y > 0.05f);   // on or onto a deck: follow its height
             Vector3 d = dest - p;
             d.y = 0f;
             float ml = d.magnitude;
             if (ml < 0.25f) { pi++; return; }
+            // ease off approaching a waypoint: a 6 m/s MX could not turn a grid corner at full tilt
+            // and cut through the wall on the far side
+            if (ml < 1.4f) spd *= Mathf.Lerp(0.5f, 1f, ml / 1.4f);
             Vector3 wantDir = d / ml;
             // Damped steering: grid waypoints no longer snap the heading 90 degrees. Heavy MXs
             // swing their weight round slowly, skittery ones turn almost immediately.
@@ -540,8 +607,22 @@ namespace MXMortem
             // the path was planned while it was open, so stop and plan again
             var cur = MX.Tile(p);
             var ahead = MX.Tile(p + d / ml * 0.7f);
-            if (ahead != cur && Level.I.InB(ahead) && Level.I.dynBlock[ahead.x, ahead.y]) { path.Clear(); pi = 0; repath = 0f; return; }
-            transform.position = p + step;
+            if (myF == 0 && !(pi < path.Count && path[pi].z != myF) && ahead != cur && Level.I.InB(ahead) && Level.I.dynBlock[ahead.x, ahead.y]) { path.Clear(); pi = 0; repath = 0f; return; }
+            Vector3 np = p + step;
+            // SESSION QF: never step into a wall or a prop. Slide along whichever axis stays clear (the
+            // steering arc can overshoot a corner); if both are blocked, stop and re-plan the route.
+            if (kind != "sudden" && state != "search")
+            {
+                if (Solid(np, cur))
+                {
+                    Vector3 sx = p + new Vector3(step.x, 0f, 0f), sz = p + new Vector3(0f, 0f, step.z);
+                    if (Mathf.Abs(step.x) > 1e-4f && !Solid(sx, cur)) np = sx;
+                    else if (Mathf.Abs(step.z) > 1e-4f && !Solid(sz, cur)) np = sz;
+                    else { path.Clear(); pi = 0; repath = 0f; return; }
+                }
+            }
+            if (climbs) np.y = ml > 0.001f ? Mathf.Lerp(p.y, wantY, Mathf.Clamp01(step.magnitude / ml)) : wantY;
+            transform.position = np;
             Quaternion want = Quaternion.LookRotation(moveDir);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, want, prof.turnRate * (state == "chase" ? 1f : 0.6f) * dt);   // a steady turn, never a snap
             stuck += dt;
@@ -551,6 +632,14 @@ namespace MXMortem
                 stuck = 0f;
                 lastPos = transform.position;
             }
+        }
+
+        // is this spot inside a wall or a prop the MX is not already standing in?
+        bool Solid(Vector3 pos, Vector2Int cur)
+        {
+            var t = MX.Tile(pos);
+            if (t == cur || !Level.I.InB(t)) return false;
+            return Level.I.IsWall(t) || Level.I.IsProp(t);
         }
 
         float stepT;
@@ -575,7 +664,12 @@ namespace MXMortem
                 if (spd > 0.1f)
                 {
                     stepT -= dt * spd;
-                    if (stepT <= 0f) { stepT = 1.1f; if (Dist() < 12f) Sfx.At("step", transform.position, 0.6f); }
+                    if (stepT <= 0f)
+                    {
+                        stepT = 1.1f;
+                        if (Dist() < 14f) MXAudio.MxStep(kind, transform.position, spd * 0.25f);
+                        if (Random.value < 0.18f && Dist() < 10f) MXAudio.Servo(kind, transform.position + Vector3.up);
+                    }
                 }
                 return;
             }
@@ -602,7 +696,7 @@ namespace MXMortem
                 {
                     stepT = 1.1f;
                     if (kind == "exceller") { Sfx.At("stomp", transform.position, 1f); if (Dist() < 14f) G.Shake(state == "chase" ? 0.25f : 0.1f); }
-                    else if (Dist() < 12f) Sfx.At("step", transform.position, kind == "pup" ? 0.3f : 0.6f);
+                    else if (Dist() < 14f) MXAudio.MxStep(kind, transform.position, spd * 0.25f);
                 }
             }
         }
@@ -717,13 +811,20 @@ namespace MXMortem
             // eyes widen and redden with the stare
             if (head != null)
             {
-                float k = Mathf.Round(stare / 10f) / 10f;
-                foreach (Transform c in head)
-                    if (c.name == "eye")
-                    {
-                        c.localScale = Vector3.one * (0.1f + 0.14f * k);
-                        c.GetComponent<Renderer>().sharedMaterial = MX.Mat(Color.Lerp(new Color(0.95f, 0.95f, 0.85f), new Color(1f, 0.1f, 0.1f), k), 0.5f, 3f);
-                    }
+                if (suddenEyes == null)
+                {
+                    var found = new List<Renderer>();
+                    foreach (Transform c in head) if (c.name == "eye") { var r = c.GetComponent<Renderer>(); if (r != null) found.Add(r); }
+                    suddenEyes = found.ToArray();
+                }
+                float k = Mathf.Round(stare / 10f) / 10f;   // stare moves in tenths, so the eyes only re-pose when it does
+                if (suddenEyes.Length > 0 && !Mathf.Approximately(k, suddenEyeK))
+                {
+                    suddenEyeK = k;
+                    var eyeMat = MX.Mat(Color.Lerp(new Color(0.95f, 0.95f, 0.85f), new Color(1f, 0.1f, 0.1f), k), 0.5f, 3f);
+                    var eyeScale = Vector3.one * (0.1f + 0.14f * k);
+                    foreach (var r in suddenEyes) if (r != null) { r.transform.localScale = eyeScale; r.sharedMaterial = eyeMat; }
+                }
             }
             if (lit && stare > 4f)
             {
@@ -831,9 +932,16 @@ namespace MXMortem
             // the core pulses cyan, and flashes red while it's hunting
             if (coreR != null)
             {
+                if (coreIdleM == null)
+                {
+                    coreIdleM = MX.Mat(new Color(0.25f, 1f, 0.9f), 0.5f, 2.5f);
+                    coreOnM = MX.Mat(new Color(1f, 0.15f, 0.1f), 0.5f, 3f);
+                    coreOffM = MX.Mat(new Color(0.3f, 0.02f, 0.02f), 0.5f, 3f);
+                }
                 bool hunting = state == "sniff" || state == "chase";
                 bool on = !hunting || Mathf.Repeat(Time.time * 6f, 1f) < 0.5f;
-                coreR.sharedMaterial = hunting ? MX.Mat(on ? new Color(1f, 0.15f, 0.1f) : new Color(0.3f, 0.02f, 0.02f), 0.5f, 3f) : MX.Mat(new Color(0.25f, 1f, 0.9f), 0.5f, 2.5f);
+                var coreMat = hunting ? (on ? coreOnM : coreOffM) : coreIdleM;
+                if (coreR.sharedMaterial != coreMat) coreR.sharedMaterial = coreMat;
             }
             if (state == "sniff")
             {

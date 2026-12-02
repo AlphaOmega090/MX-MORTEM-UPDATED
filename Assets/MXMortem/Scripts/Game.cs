@@ -67,7 +67,7 @@ namespace MXMortem
     public partial class Game : MonoBehaviour
     {
         public static Game I;
-        public const bool DEBUG = false;   // set true for chapter keys 1-4 and O = finish step
+        public static readonly bool DEBUG = false;   // set true for chapter keys 1-4 and O = finish step
         const float SEC_PER_MINUTE = 6f;
 
         public Player player;
@@ -78,15 +78,16 @@ namespace MXMortem
         public bool paused;
         public int chapter;
         public bool animTest, camsForce;
-        public Dictionary<string, object> ch;
+        [System.NonSerialized] public Dictionary<string, object> ch;
         public string dormantFlag;   // the MXs and security bots stay switched off until this flag is set (the memory game)
         public bool MXsDormant { get { return !string.IsNullOrEmpty(dormantFlag) && !Flag(dormantFlag) && !chaseMode; } }
-        public Dictionary<string, bool> flags = new Dictionary<string, bool>();
+        [System.NonSerialized] public Dictionary<string, bool> flags = new Dictionary<string, bool>();
         public List<string> cards = new List<string>(), parts = new List<string>();
         public int toys, fuses, tapes;
         public bool bone;
         public float noiseRadius, shake, dread, clock, nightT, blackoutT;
         public bool chaseMode, trapDone;
+        bool wasInVent;   // SESSION QF2: the vent state last frame, for the hatch and scrape sounds
         public float brightness = 1f;   // pause-menu brightness (saved)
         float darkness;                 // 0 = normal factory, 1 = pitch dark (Omega's chase, blackouts)
         Color fogTint = new Color(0.03f, 0.03f, 0.04f);
@@ -162,7 +163,7 @@ namespace MXMortem
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
-            if (FindFirstObjectByType<Game>() == null) new GameObject("MX Mortem").AddComponent<Game>();
+            if (FindAnyObjectByType<Game>() == null) new GameObject("MX Mortem").AddComponent<Game>();
         }
 
         void Awake()
@@ -171,9 +172,9 @@ namespace MXMortem
             Time.timeScale = 1f;
             Application.targetFrameRate = 60;
             // switch off whatever the template scene came with (camera, sun, listener)
-            foreach (var c in FindObjectsByType<Camera>(FindObjectsSortMode.None)) c.gameObject.SetActive(false);
-            foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None)) l.gameObject.SetActive(false);
-            foreach (var a in FindObjectsByType<AudioListener>(FindObjectsSortMode.None)) a.enabled = false;
+            foreach (var c in FindObjectsByType<Camera>()) c.gameObject.SetActive(false);
+            foreach (var l in FindObjectsByType<Light>()) l.gameObject.SetActive(false);
+            foreach (var a in FindObjectsByType<AudioListener>()) a.enabled = false;
 
             RenderSettings.skybox = null;
             RenderSettings.ambientMode = AmbientMode.Flat;
@@ -191,12 +192,20 @@ namespace MXMortem
             level.Build();
             Sfx.Init(gameObject);
             player = Player.Create(transform);
-            player.sensitivity = PlayerPrefs.GetFloat("mx_sens", 2.2f);
+            player.sensitivity = PlayerPrefs.GetFloat("mx_sens", 0.46f);   // ~25 cm of mouse for a 360 turn
             brightness = PlayerPrefs.GetFloat("mx_bright", 1f);
             textScale = PlayerPrefs.GetFloat("mx_text", 0.8f);
             subsOn = PlayerPrefs.GetInt("mx_subs", 1) == 1;
             objOn = PlayerPrefs.GetInt("mx_obj", 1) == 1;
             hintsOn = PlayerPrefs.GetInt("mx_hints", 1) == 1;
+            player.invertY = PlayerPrefs.GetInt("mx_invy", 0) == 1;
+            player.fov = PlayerPrefs.GetFloat("mx_fov", 72f);
+            Sfx.master = PlayerPrefs.GetFloat("mx_vol", 1f);
+            Sfx.music = PlayerPrefs.GetFloat("mx_volm", 1f);
+            Sfx.sfx = PlayerPrefs.GetFloat("mx_vols", 1f);
+            Sfx.ApplyVolumes();
+            ApplyQuality(PlayerPrefs.GetInt("mx_qual", 1), false);
+            Screen.fullScreen = PlayerPrefs.GetInt("mx_full", Screen.fullScreen ? 1 : 0) == 1;
             LoadGfx();
             BuildPost();
             BuildOfficeDoor();
@@ -302,6 +311,9 @@ namespace MXMortem
 
         public void StartChapter(int i, bool showCard)
         {
+            MXData.Load();
+            if (MXData.Chapters == null || MXData.Chapters.Count == 0) return;
+            i = Mathf.Clamp(i, 0, MXData.Chapters.Count - 1);
             chapter = i;
             if (!seenChapters.Contains(i)) seenChapters.Add(i);
             ch = J.D(MXData.Chapters[i]);
@@ -334,12 +346,27 @@ namespace MXMortem
             chaseMode = false; trapDone = false; allasCallT = 0f; scareArea = "";
             officeShut = false; officePower = 100f; officeVisitT = 30f; officeWarn = "";
             ui = ""; msg = ""; sub = "";
-            for (int x = 0; x < level.W; x++) for (int y = 0; y < level.H; y++) level.dynBlock[x, y] = false;
+            ResetVellumEncounter();
+            // A part can only start once the factory exists. Awake builds it, but the reference lives in a
+            // serialized field, so a cold domain (Enter Play Mode with reload disabled) or an interrupted
+            // Awake leaves it null and every chapter start throws here. Recover instead of dying on it.
+            if (level == null || level.dynBlock == null)
+            {
+                Debug.LogWarning("MX Mortem: level reference was cold when part " + (i + 1) + " started; rebuilding it.");
+                if (level == null) level = FindAnyObjectByType<Level>();
+                if (level == null)
+                {
+                    level = new GameObject("Level").AddComponent<Level>();
+                    level.transform.SetParent(transform, false);
+                }
+                level.Build();
+            }
+            for (int x = 0; x < level.W; x++) for (int y = 0; y < level.H; y++) level.dynBlock[x, y] = level.staticBlock != null && level.staticBlock[x, y];
             level.blackout = false;
 
             var p = player;
             p.stamina = 100f; p.battery = 100f; p.flashOn = true; p.hidden = false; p.locker = null; p.maskOn = false; p.maskTime = Player.MASK_MAX;
-            p.handsCharge = 0f; p.fear = 0f;
+            p.handsCharge = 0f; p.fear = 0f; p.laserShots = Player.LASER_MAX;
             p.Teleport(MX.W(J.T(ch["start"])));
             p.Face(Vector3.forward);
 
@@ -396,6 +423,7 @@ namespace MXMortem
                 if (pod.x >= 0) { e.Sleep(pod, 4f + sleepers * 1.8f + Random.Range(0f, 2f)); sleepers++; }   // everyone is up and roaming within ~15 s
             }
             foreach (var kv in level.podModels) level.ShowPodModel(kv.Key, !kindsHere.Contains(kv.Key));
+            foreach (var kv in level.stageModels) if (kv.Value != null) kv.Value.SetActive(!kindsHere.Contains(kv.Key));   // same rule for the stage figures
             events = new List<Dictionary<string, object>>();
             foreach (var o in J.L(J.Get(ch, "events"))) events.Add(J.Copy(J.D(o)));
             // exit marker
@@ -489,16 +517,29 @@ namespace MXMortem
             if (chaseMode) return (trapDone ? "Get to the EXIT!" : "RUN! Reach the lobby and hold E at the shutter lever") + save;
             var steps = J.L(J.Get(ch, "steps"));
             int i = StepIndex();
-            if (i < steps.Count) return J.GS(J.D(steps[i]), "text");
+            if (i < steps.Count) return ViewModel.Hint(J.GS(J.D(steps[i]), "text"));
+            if (MXData.Chapters == null || MXData.Chapters.Count == 0) return "Head for the EXIT.";
             if (chapter + 1 >= MXData.Chapters.Count) return "Go through the secret door in the Greenhouse's north wall.";
             return "Head for the EXIT.";
         }
 
-        public void Say(string s, float t = 3f) { msg = s; msgT = t; }
+        public void Say(string s, float t = 3f) { msg = s; msgT = t; msgCol = Color.white; }
+
+        // QF4: a line with its own colour (tape speakers keep their colour in the HUD subtitle too)
+        public void SayC(string s, float t, Color c) { msg = s; msgT = t; msgCol = c; }
+
+        // QF4: Saldgs' recorded lines. Each beat fires its line once per run.
+        readonly System.Collections.Generic.HashSet<string> saidLines = new System.Collections.Generic.HashSet<string>();
+        public void SalLine(string id, float vol = 1f)
+        {
+            if (!saidLines.Add(id)) return;
+            MXVoice.Sal(id, vol);
+        }
 
         public void Speak(string who, string text)
         {
             if (string.IsNullOrEmpty(text) || subT > 0.5f) return;
+            if (who == "allas") SalLine("saldgs_13", 0.9f);   // QF4: the first time Allas speaks
             subWho = who;
             sub = text;
             subT = 3.5f;
@@ -522,20 +563,27 @@ namespace MXMortem
                     if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0))
                     {
                         // no more story pages: straight into the opening cutscene
+                        saidLines.Clear();                      // a new run gets every line again
                         StartChapter(0, false);
-                        if (!PlayCinema("opening", "play")) { state = "intro"; introPage = 0; }
+                        if (!PlayCinema("opening", "play")) { state = "intro"; introPage = 0; introVo = false; introT = 0f; }
                     }
                     return;
                 case "intro":
-                    if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0))
+                    // SESSION QF4: the intro runs on intro_vo's own clock. The recording already carries its
+                    // glitch, the tape-death and the stinger, so the pages (41.2 s), the dead picture (50.2 s)
+                    // and the MX MORTEM title card (50.66 s) are timed to it. ENTER skips to the part.
+                    if (!introVo) { introVo = true; introT = 0f; MXVoice.Sal("intro_vo", 1f); }
+                    introT += dt;
+                    if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0)) introT = INTRO_END + 1f;
                     {
-                        introPage++;
-                        if (introPage >= J.L(MXData.Story["INTRO"]).Count)
-                        {
-                            var c0 = J.D(MXData.Chapters[0]);
-                            StartChapter(0, J.Has(c0, "show_card"));
-                            if (J.Has(c0, "start_cutscene")) StartCutscene(J.GS(c0, "start_cutscene"), "card");
-                        }
+                        int np = Mathf.Max(1, J.L(MXData.Story["INTRO"]).Count);
+                        introPage = Mathf.Clamp((int)(introT / (INTRO_GLITCH / np)), 0, np - 1);
+                    }
+                    if (introT >= INTRO_END)
+                    {
+                        var c0 = J.D(MXData.Chapters[0]);
+                        StartChapter(0, J.Has(c0, "show_card"));
+                        if (J.Has(c0, "start_cutscene")) StartCutscene(J.GS(c0, "start_cutscene"), "card");
                     }
                     return;
                 case "card":
@@ -544,7 +592,8 @@ namespace MXMortem
                 case "dead":
                     deadT += dt;
                     shake = Mathf.Max(0f, shake - dt);
-                    TickDeathScare(deadT);
+                    if (js != null) js.Tick(deadT); else TickDeathScare(deadT);
+                    if (deadT > SCARE_LEN && js != null) { js.Stop(); Destroy(js.gameObject); js = null; }
                     if (deadT > SCARE_LEN && scare != null) { StruggleEnd(); Destroy(scare); scare = null; }
                     if (deadT > SCARE_LEN + 0.2f && (Inp.Down(K.R) || Inp.Down(K.Enter) || Inp.Down(K.Space))) RestartFromCheckpoint();
                     return;
@@ -564,6 +613,7 @@ namespace MXMortem
             }
             if (Inp.Down(K.Esc) || Inp.Down(K.P))
             {
+                if (secDeskOpen) { CloseDeskCams(); return; }
                 if (ui != "" && ui != "cams") CloseUI();
                 else if (paused && gfxOpen) gfxOpen = false;
                 else { paused = !paused; gfxOpen = false; }
@@ -600,11 +650,18 @@ namespace MXMortem
             msgT -= dt;
             subT -= dt;
             shake = Mathf.Max(0f, shake - dt * 1.5f);
+            SecDeskTick();                  // E at the security desk opens the six fixed feeds (SecurityCams.cs)
             bool camsHeld = (Inp.Held(K.Tab) || camsForce) && (player.battery > 0f || InOffice()) && !player.hidden;
             if (camsHeld && ui == "") ui = "cams";
             if (!camsHeld && ui == "cams") ui = "";
+            if (Inp.Down(K.R))
+            {
+                if (ui == "vellum") CloseUI();
+                else if (ui == "") TryOpenVellumWheel();
+            }
             bool control = ui == "";
             player.Tick(dt, control);
+            if (state == "play") SalLine("saldgs_12", 0.9f);   // QF4: "game start", once per run
             if (state == "play") { MechTick(dt); TickPowerLines(dt); Grand.TickStage(Flag("theater_gen"), dt); }
 
             if (state == "play") { Puzzles3D(dt); TapesTick(dt); }
@@ -645,6 +702,15 @@ namespace MXMortem
             RunEvents();
             if (state != "play") return;
             if (chaseMode) UpdateChase(dt);
+            // the audio bed follows the room: factory hum in the plant, the drone in the dark stretches
+            MXAudio.Ambience(chaseMode ? "hum" : (level.blackout ? "drone" : "factory"));
+            // SESSION QF2: the vent - a hatch clunks open as you duck in, the scrape loops while you
+            // crawl, and it closes behind you
+            bool inVent = level.IsVent(MX.Tile(player.transform.position));
+            if (inVent != wasInVent) { MXAudio.Vent(inVent, inVent); wasInVent = inVent; }
+            else if (inVent) MXAudio.Vent(true, false);
+            MXAudio.Tick(dt, player.transform.position);
+            MXVoice.Tick(dt);
             UpdateAtmosphere(dt);
             UpdateWarnings();
             bannerT = Mathf.Max(0f, bannerT - dt);
@@ -725,6 +791,7 @@ namespace MXMortem
             exitMsgT -= dt;
             if (exitLift != null) { TickLift(dt); return; }
             if (J.Has(ch, "auto") && ExitOk()) { FinishPart(); return; }
+            if (player == null || !J.Has(ch, "exit")) return;
             if (MX.Flat(player.transform.position, MX.W(J.T(ch["exit"]))) > 1.8f) return;
             if (ExitOk())
             {
@@ -763,8 +830,19 @@ namespace MXMortem
 
         // ---------------------------------------------------------------- death and checkpoints
         GameObject scare;
+        [System.NonSerialized] public Jumpscare js;
         float deadT;
         public string deathKind = "", deathWhy = "";
+
+        // sludge, falls and the ending's shaft keep their own death screen; every MX uses the jumpscare
+        public static bool JumpscareDeath(string kind, string why)
+        {
+            if (string.IsNullOrEmpty(kind) || kind == "allas" || kind == "sludge") return false;
+            if (string.IsNullOrEmpty(why)) return true;
+            string w = why.ToLowerInvariant();
+            if (w.Contains("fell") || w.Contains("fall") || w.Contains("sludge") || w.Contains("shaft")) return false;
+            return true;
+        }
 
         public void Die(string kind, string why)
         {
@@ -774,7 +852,27 @@ namespace MXMortem
             deadT = 0f;
             deathKind = kind;
             deathWhy = string.IsNullOrEmpty(why) ? "Caught by " + MXData.Name(kind) + "." : why;
+            // QF4: the recorded voice beats - the MX's own death line, and Saldgs on the way down
+            MXVoice.DeathLine(kind);
+            string dl = deathWhy.ToLowerInvariant();
+            if (dl.Contains("fall") || dl.Contains("fell") || dl.Contains("shaft") || dl.Contains("sludge"))
+                SalLine("saldgs_16", 0.95f);
             ui = "";
+            // FNAF 2 style: falls and the sludge keep the old screen, every MX gets the shared jumpscare
+            if (JumpscareDeath(kind, why))
+            {
+                Enemy who = null; float best = 1e9f;
+                foreach (var e in enemies)
+                {
+                    if (e == null || e.kind != kind) continue;
+                    float d = MX.Flat(e.transform.position, player.transform.position);
+                    if (d < best) { best = d; who = e; }
+                }
+                if (who != null) player.SnapLook(who.transform.position + Vector3.up * 1.5f);
+                else player.SnapLook(player.transform.position + player.transform.forward * 2f + Vector3.up * 1.5f);
+                js = Jumpscare.Play(kind, player, who != null ? who.transform.position : player.transform.position);
+                if (js != null) return;
+            }
             // jumpscare: the MX right in your face
             scare = new GameObject("Jumpscare");
             scare.transform.SetParent(player.cam.transform, false);
@@ -783,12 +881,22 @@ namespace MXMortem
                 new Vector3(0, kind == "pup" ? -0.75f : (kind == "exceller" ? -2.75f : (kind == "omega" ? -3.65f : (kind == "aagar" ? -2.95f : (kind == "kabob" ? -2.3f : (kind == "teacher" || kind == "snicker" ? -3.3f : -2.05f))))), kind == "pup" ? 0.75f : (kind == "omega" ? 1.65f : (kind == "aagar" ? 1.4f : (kind == "kabob" ? 1.2f : (kind == "teacher" || kind == "snicker" ? 1.5f : 1.05f)))));
             scare.transform.localRotation = Quaternion.Euler(0, 180, 0);
             MXModel.Build(kind, scare.transform, 1f, null);
+            // SESSION QF: the Mixamo mesh is what the player sees in the scare and in the kill cutscene
+            // that follows it; the old rig stays built underneath because the choreography poses it.
+            var scareRigQf = scare.GetComponentInChildren<OmegaRig>();
+            var scareBodyQf = MXM2View.Scare(kind, scare.transform, scareRigQf, 1f);
+            if (scareBodyQf != null)
+            {
+                var sAnimQf = scareBodyQf.GetComponentInChildren<Animator>();
+                if (sAnimQf != null) sAnimQf.CrossFade("Scream", 0.1f, 0, 0f);
+            }
             var l = scare.AddComponent<Light>();
             l.type = LightType.Point;
             l.range = 4f;
             l.intensity = 3f;
             l.color = MXModel.EyeColor(kind);
             MX.SetLayer(scare, 2);
+            if (KillBegin(kind)) return;
             // cinematic set-up first: stillness, then the snap (ScareDirector.cs), then the fight
             BeginScare(kind);
             if (!sIntro) StruggleStart(kind);
@@ -870,6 +978,15 @@ namespace MXMortem
             it.go.transform.position = it.pos;
             Color c = new Color(0.9f, 0.9f, 0.9f);
             if (type.StartsWith("card_")) c = CardCol(type.Substring(5));
+            else if (type == "exitkey") c = new Color(1f, 0.82f, 0.2f);       // gold
+            else if (type == "part_battery") c = new Color(1f, 0.5f, 0.15f);  // orange power cell
+            else if (type == "mask" || type == "part_head" || type == "part_body") c = new Color(0.72f, 0.48f, 1f);
+            else c = new Color(0, 0, 0, 0);                                   // keep the asset's own colours
+            // SESSION QF2: the owner's real models first; the old primitives only when a file is missing.
+            var real = MXItems.Build(type, it.go.transform, c);
+            if (real != null && type == "cassette")
+                MX.Text(it.go.transform, new Vector3(0, 0.11f, 0), "VHS " + id, new Color(0.8f, 0.1f, 0.15f), 0.010f).transform.localRotation = Quaternion.Euler(90, 0, 0);
+            if (real == null)
             switch (type)
             {
                 case "toy": MX.Prim(PrimitiveType.Sphere, it.go.transform, Vector3.zero, Vector3.one * 0.35f, MX.Mat(new Color(1f, 0.85f, 0.2f), 0.6f, 0.5f)); break;
@@ -909,8 +1026,9 @@ namespace MXMortem
                     else MX.Prim(PrimitiveType.Cylinder, it.go.transform, Vector3.zero, new Vector3(0.3f, 0.06f, 0.3f), MX.Mat(new Color(0.6f, 0.62f, 0.66f), 0.7f, 0.4f, 0.9f)); // parts: gears
                     break;
             }
-            // a soft glowing ring on the floor so you can spot items in the dark
-            it.ring = MX.Prim(PrimitiveType.Cylinder, chRoot, new Vector3(it.pos.x, 0.01f, it.pos.z), new Vector3(0.7f, 0.005f, 0.7f), MX.Mat(type.StartsWith("card_") ? CardCol(type.Substring(5)) : new Color(1f, 0.85f, 0.3f), 0.2f, 0.6f));
+            // SESSION QF2: the floor ring is a hint, not a spotlight - small, faint and item-coloured
+            Color ringC = type.StartsWith("card_") ? CardCol(type.Substring(5)) : new Color(1f, 0.85f, 0.3f);
+            it.ring = MX.Prim(PrimitiveType.Cylinder, chRoot, new Vector3(it.pos.x, 0.01f, it.pos.z), new Vector3(0.34f, 0.004f, 0.34f), MX.Mat(ringC, 0.2f, 0.22f));
             if (type == "tape") it.ring.SetActive(false);
             MX.SetLayer(it.go, 2);
             if (collectedItems.Contains(key))
@@ -941,8 +1059,10 @@ namespace MXMortem
             foreach (var it in items)
             {
                 if (it.taken || it.go == null || it.type == "tape") continue;
-                it.go.transform.position = it.pos;
-                it.go.transform.Rotate(0, 25f * dt, 0);
+                // SESSION QF2: a slow 30 deg/s spin and a gentle bob, so a real model reads as a pickup
+                float bob = Mathf.Sin(Time.time * 1.7f + it.id) * 0.035f;
+                it.go.transform.position = it.pos + Vector3.up * bob;
+                it.go.transform.Rotate(0, 30f * dt, 0);
                 if (it.ring != null && !it.raised) it.ring.transform.position = new Vector3(it.pos.x, 0.01f, it.pos.z);
                 Vector3 d = it.pos - player.transform.position;
                 d.y = 0;
@@ -998,9 +1118,9 @@ namespace MXMortem
             else if (tp == "fuse") { fuses++; Say("Fuse (" + fuses + ")", 2.5f); }
             else if (tp == "cell") { cells++; Say("Power cell (" + cells + "). Slot it into a cell bank.", 2.5f); }
             else if (tp == "cassette") { carriedTapes.Add(it.id); Sfx.Play("tape", 0.6f); Say("VHS tape #" + it.id + ". Find VHS station #" + it.id + " and press E to play it.", 3.5f); }
-            else if (tp == "laser") { player.hasLaserTool = true; SetFlag("got_laser"); Say("The LASER CUTTER. Left click stuns MXs for a few seconds (uses battery).", 3.5f); }
-            else if (tp == "hands") { player.hasMagnet = true; SetFlag("got_hands"); Say("The MAGNETIC HANDS. HOLD E to pull items and drag heavy things. Charge them at sockets to carry power.", 4f); }
-            else if (tp == "grapple") { player.hasGrapple = true; SetFlag("got_grapple"); Say("The GRAPPLING HOOK. Right click a yellow hook to zip up to it.", 3.5f); }
+            else if (tp == "laser") { player.hasLaserTool = true; SetFlag("got_laser"); Say("The LASER CUTTER. Press 3 to fit it, then left click to stun an MX for a few seconds (4 shots per battery).", 4f); }
+            else if (tp == "hands") { player.hasMagnet = true; SetFlag("got_hands"); Say("The MAGNETIC HAND. Press 1 to fit it, then HOLD E to pull items and drag heavy things. Charge it at sockets to carry power.", 4.5f); }
+            else if (tp == "grapple") { player.hasGrapple = true; SetFlag("got_grapple"); Say("The GRAPPLING HOOK. Press 2 to fit it, then right click a yellow hook to zip up to it.", 4f); }
             else if (tp == "exitkey") { SetFlag("got_exitkey"); Say("The master key!", 2.5f); }
             else if (tp == "tape")
             {
@@ -1009,7 +1129,7 @@ namespace MXMortem
                 ui = "tape";
                 Sfx.Play("tape", 0.8f);
             }
-            else { player.battery = Mathf.Min(100f, player.battery + 50f); Say("Battery +50", 1.5f); }
+            else { player.battery = Mathf.Min(100f, player.battery + 50f); player.laserShots = Player.LASER_MAX; Say("Battery +50 - laser reloaded", 1.8f); }
         }
 
         public static string PartName(string n) { return MX.PART_NAMES.ContainsKey(n) ? MX.PART_NAMES[n] : n; }
@@ -1293,15 +1413,19 @@ namespace MXMortem
             foreach (var dd in new[] { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right })
                 if (level.IsWall(p.tile - dd) && level.IsOpenFloor(p.tile + dd)) { face = new Vector3(dd.x, 0, -dd.y); break; }
             p.go.transform.rotation = Quaternion.LookRotation(-face);
-            string label = J.GS(d, "label", J.GS(d, "title", ""));
+            // only real panel labels float: clue titles are whole sentences, and a billboard that big pushed through the walls
+            string label = J.GS(d, "label", "");
             if (label != "" && !p.id.StartsWith("st_"))
             {
-                var tm = MX.Text(t, new Vector3(0, 2.35f, 0), label, new Color(1f, 0.9f, 0.6f), 0.03f);
+                var tm = MX.Text(t, new Vector3(0, 2.35f, 0), label, new Color(1f, 0.9f, 0.6f), 0.02f);
                 tm.gameObject.AddComponent<Billboard>();
             }
             MX.SetLayer(p.go, 2);
             puzzles.Add(p);
         }
+
+        // a keypad either unlocks a door (door_<door>) or throws a breaker flag
+        bool PadDone(Dictionary<string, object> d) { return Flag("door_" + J.GS(d, "door")) || (J.Has(d, "flag") && Flag(J.GS(d, "flag"))); }
 
         bool PuzzleSolved(Puzzle p)
         {
@@ -1309,7 +1433,7 @@ namespace MXMortem
             {
                 case "office_btn": return officeShut;
                 case "socket": return player.handsCharge > 0f;
-                case "keypad": return Flag("door_" + J.GS(p.d, "door"));
+                case "keypad": return PadDone(p.d);
                 case "valve": return GetValve(p.id) == J.GI(p.d, "target");
                 case "clue": return false;
             }
@@ -1380,6 +1504,8 @@ namespace MXMortem
             if (player.hidden) return "E: leave the locker";
             if (ui == "crank") return "";
             if (aimHook != null) return "RIGHT CLICK: grapple";
+            if (secDeskOpen) return "E / Esc: leave the cameras";
+            if (ui == "" && NearSecDesk()) return "E: security cameras";
             TapeTV tst;
             if (TapeStationNear(out tst)) return "E: play VHS tape #" + tst.it.id;
             if (hoverPad != null)
@@ -1397,11 +1523,11 @@ namespace MXMortem
             {
                 switch (p.type)
                 {
-                    case "socket": return "E: charge your hands";
-                    case "receiver": return Flag(J.GS(p.d, "flag")) ? "" : "E: plug in power (" + J.GS(p.d, "label", "panel") + ")";
+                    case "socket": return ViewModel.Need(ViewModel.Tool.Magnet, "E: charge your hands + laser");
+                    case "receiver": return Flag(J.GS(p.d, "flag")) ? "" : ViewModel.Need(ViewModel.Tool.Magnet, "E: plug in power (" + J.GS(p.d, "label", "panel") + ")");
                     case "clue": return "E: read";
                     case "purge": return Flag(J.GS(p.d, "flag")) ? "" : "E: PURGE THE MXM TANK";
-                    case "keypad": return Flag("door_" + J.GS(p.d, "door")) ? "" : "E: use keypad";
+                    case "keypad": return PadDone(p.d) ? "" : "E: use keypad";
                     case "simon": return Flag(J.GS(p.d, "flag")) ? "" : "E: memory board";
                     case "wires": return Flag(J.GS(p.d, "flag")) ? "" : "E: fix the wiring";
                     case "assembler": return Flag(J.GS(p.d, "flag")) ? "" : "E: " + J.GS(p.d, "label", "machine");
@@ -1424,6 +1550,7 @@ namespace MXMortem
             if (!player.hidden && TapeStationNear(out tst)) { PlayTapeAt(tst); return; }
             if (player.hidden)
             {
+                MXVoice.Breathe(false);   // QF4: out of the locker, the quiet breathing stops
                 player.hidden = false;
                 var lk = player.locker;
                 player.locker = null;
@@ -1454,6 +1581,7 @@ namespace MXMortem
             {
                 locker.Pulse();
                 player.hidden = true;
+                MXVoice.Breathe(true);    // QF4: shut inside, his breathing loop comes up
                 player.locker = locker;
                 player.Face(locker.transform.forward);
                 Sfx.Play("door", 0.6f);
@@ -1496,8 +1624,9 @@ namespace MXMortem
                     if (J.Has(d, "need") && !Flag(J.GS(d, "need"))) { Say("The socket is dead. Something else needs power first.", 2.5f); Sfx.Play("buzz", 0.4f); return; }
                     player.handsMax = J.GF(d, "charge", 12f);
                     player.handsCharge = player.handsMax;
+                    player.laserShots = Player.LASER_MAX;     // the charge station tops the laser up too
                     Sfx.Play("zap", 0.8f);
-                    Say("Hands charged! Plug them into a dead panel before the charge fades.", 3f);
+                    Say("Hands charged, laser reloaded! Plug them into a dead panel before the charge fades.", 3.2f);
                     break;
                 case "receiver":
                     if (Flag(J.GS(d, "flag"))) Say(label + ": powered.", 1.5f);
@@ -1512,7 +1641,7 @@ namespace MXMortem
                     if (J.Has(d, "flag")) SetFlag(J.GS(d, "flag"));
                     break;
                 case "keypad":
-                    if (Flag("door_" + J.GS(d, "door"))) Say("Unlocked.", 1.5f);
+                    if (PadDone(d)) Say("Unlocked.", 1.5f);
                     else Say("Look at a button and press E (or click), or type the code on your keyboard.", 3f);
                     break;
                 case "simon":
@@ -1621,7 +1750,8 @@ namespace MXMortem
             }
             var beacon = officeShut && Mathf.Repeat(Time.time * 2f, 1f) < 0.5f ? MX.Mat(new Color(1f, 0.15f, 0.1f), 0.5f, 3f) : MX.Mat(new Color(0.25f, 0.05f, 0.05f), 0.5f);
             foreach (var b in officeBeacons) if (b != null && b.sharedMaterial != beacon) b.sharedMaterial = beacon;
-            level.dynBlock[OFFICE_DOOR.x, OFFICE_DOOR.y] = storyLocked || officeShut;
+            if (level != null && level.dynBlock != null && level.InB(OFFICE_DOOR))
+                level.dynBlock[OFFICE_DOOR.x, OFFICE_DOOR.y] = storyLocked || officeShut;
             if (storyLocked) { officeWarn = ""; return; }
             if (officeShut)
             {
@@ -1765,6 +1895,11 @@ namespace MXMortem
         float cutT;
         string cutAfter = "play";
         public int introPage;
+        // SESSION QF4: intro_vo timing (see the intro state) and the colour of the current message
+        public bool introVo;
+        public float introT;
+        public const float INTRO_GLITCH = 41.2f, INTRO_STATIC = 50.2f, INTRO_TITLE = 50.66f, INTRO_END = 56.2f;
+        public Color msgCol = Color.white;
 
         void StartCutscene(string id, string after)
         {
@@ -1816,6 +1951,9 @@ namespace MXMortem
             if (cfg == null) return;
             chaseMode = true;
             trapDone = false;
+            // SESSION QF2: the Ignited-style chase bed, two loops layered (Omega's own track where he is
+            // the one chasing, with no voice over it)
+            MXAudio.Chase(true, true);   // Omega is the chaser: his own track replaces the loop
             player.stamina = 100f;
             foreach (var e in enemies) if (e != null && e.kind != "omega") Destroy(e.gameObject);
             enemies.RemoveAll(x => x == null || x.kind != "omega");
@@ -1931,6 +2069,7 @@ namespace MXMortem
         {
             if (state != "play") return;
             chaseMode = false;
+            MXAudio.Chase(false);      // the bed fades out over ~2 s after the chase is lost
             if (J.Has(ch, "final") || chapter + 1 >= MXData.Chapters.Count)
             {
                 // ONE ending: Allas's lab behind the secret door -> the vent chase -> the ride -> the lift

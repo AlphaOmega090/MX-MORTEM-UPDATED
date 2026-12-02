@@ -11,8 +11,10 @@ namespace MXMortem
         public const float HALL_H = 9.0f;      // twice a normal room
         public const float CATWALK_Y = 3.5f;   // catwalk deck height
         public static bool IsHall(int theme) { return theme == 14 || theme == 30; }
-        public static bool IsTall(int theme) { return IsHall(theme) || theme == 17 || theme == 32 || theme == 35 || theme == 22; }   // the Hook Yard is tall too      // greenhouses are tall too
-        public static bool IsDomed(int theme) { return theme == 30 || theme == 31 || theme == 17 || theme == 32; } // glass roof, no ceiling
+        public static bool IsTall(int theme) { return IsHall(theme) || theme == 24 || theme == 17 || theme == 32 || theme == 35 || theme == 22 || theme == 1 || theme == 8 || theme == 21 || theme == 29 || theme == 34; }   // express (29) and depot (34) are tall for their catwalks   // storage (8) and classrooms (21) are tall for their new catwalks   // Innovation (1) is tall for its catwalk. the Hook Yard is tall too      // greenhouses are tall too
+        // how tall each tall room is: the Theater is grand, the Production hall and MX Lobby soar
+        public static float TallH(int theme) { return theme == 22 ? 16f : (theme == 14 || theme == 30) ? 13f : (theme == 24 || theme == 1 || theme == 8 || theme == 21 || theme == 29 || theme == 34) ? 12f : HALL_H; }
+        public static bool IsDomed(int theme) { return false; } // flat ceilings avoid generated glass/sky meshes intersecting the map
 
         static Texture2D checker, fogTex;
 
@@ -124,7 +126,7 @@ namespace MXMortem
                     var g = new GameObject("ConeLamp").transform;
                     g.SetParent(root, false);
                     g.position = MX.W(t, hang);
-                    MX.Prim(PrimitiveType.Cylinder, g, new Vector3(0, (HALL_H - hang) * 0.5f, 0), new Vector3(0.03f, (HALL_H - hang) * 0.5f, 0.03f), cable);
+                    float ch = lv.Ceil(t); MX.Prim(PrimitiveType.Cylinder, g, new Vector3(0, (ch - hang) * 0.5f, 0), new Vector3(0.03f, (ch - hang) * 0.5f, 0.03f), cable);
                     // the cone shade: a squashed cylinder stack
                     MX.Prim(PrimitiveType.Cylinder, g, new Vector3(0, 0.05f, 0), new Vector3(0.22f, 0.06f, 0.22f), shade);
                     MX.Prim(PrimitiveType.Cylinder, g, new Vector3(0, -0.07f, 0), new Vector3(0.45f, 0.06f, 0.45f), shade);
