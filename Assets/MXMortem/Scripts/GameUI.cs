@@ -1177,9 +1177,10 @@ namespace MXMortem
 
         void DrawObjectives(float w, float h)
         {
-            // sits just under the RESUME button (which ends at about 536) and just above the footer
+            // sits just under the RESUME button and just above the footer. RESUME's bottom is
+            // 0.045h + 504, so the panel (top h - 182) starts to overlap below h = 718.3: hide it there.
             float x = w * 0.04f, bw = w * 0.92f, y = h - 182f, bh = 148f;
-            if (y < h * 0.58f) return;   // a very short window: leave the settings alone
+            if (h < 719f) return;
             Box(new Rect(x, y, bw, bh), new Color(0.055f, 0.015f, 0.08f, 0.92f));
             Box(new Rect(x, y, 4, bh), BRAND_GOLD);
             Box(new Rect(x, y + bh - 2, bw, 2), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, 0.4f));
