@@ -117,5 +117,52 @@ namespace MXMortem
             var l = new GameObject("glow").AddComponent<Light>(); l.transform.SetParent(t, false); l.transform.localPosition = new Vector3(0, 0.3f, -0.2f);
             l.type = LightType.Point; l.color = new Color(0.3f, 0.95f, 1f); l.range = 2.5f; l.intensity = 0.7f;
         }
-    }
+    
+        // fuse: ceramic cartridge with brass caps, a glowing red element window and a hazard band
+        public static void Fuse(Transform t)
+        {
+            var brass = M(new Color(0.85f, 0.65f, 0.25f), 0.8f, 0f, 1f);
+            var cer = M(new Color(0.9f, 0.88f, 0.82f), 0.5f);
+            var glow = M(new Color(1f, 0.25f, 0.12f), 0.4f, 3f);
+            var dark = M(new Color(0.1f, 0.1f, 0.12f), 0.6f);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.15f, 0), new Vector3(0.12f, 0.12f, 0.12f), cer);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.015f, 0), new Vector3(0.14f, 0.015f, 0.14f), brass);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.03f, 0), new Vector3(0.13f, 0.03f, 0.13f), brass);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.27f, 0), new Vector3(0.13f, 0.03f, 0.13f), brass);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.15f, 0), new Vector3(0.125f, 0.045f, 0.125f), glow);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.1f, 0), new Vector3(0.125f, 0.008f, 0.125f), dark);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.2f, 0), new Vector3(0.125f, 0.008f, 0.125f), dark);
+            var l = new GameObject("glow").AddComponent<Light>(); l.transform.SetParent(t, false); l.transform.localPosition = new Vector3(0, 0.2f, 0);
+            l.type = LightType.Point; l.color = new Color(1f, 0.3f, 0.15f); l.range = 1.5f; l.intensity = 0.5f;
+        }
+
+        // battery: big D-cell, yellow wrap with a bolt, steel cap and nub
+        public static void Battery(Transform t)
+        {
+            var steel = M(new Color(0.65f, 0.67f, 0.7f), 0.7f, 0f, 0.9f);
+            var wrap = M(new Color(1f, 0.82f, 0.1f), 0.5f, 0.3f);
+            var blk = M(new Color(0.08f, 0.08f, 0.09f), 0.5f);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.14f, 0), new Vector3(0.14f, 0.13f, 0.14f), wrap);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.015f, 0), new Vector3(0.145f, 0.015f, 0.145f), steel);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.285f, 0), new Vector3(0.145f, 0.015f, 0.145f), blk);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.31f, 0), new Vector3(0.05f, 0.015f, 0.05f), steel);
+            P(PrimitiveType.Cube, t, new Vector3(0, 0.14f, -0.072f), new Vector3(0.035f, 0.14f, 0.005f), blk);
+            var l = new GameObject("glow").AddComponent<Light>(); l.transform.SetParent(t, false); l.transform.localPosition = new Vector3(0, 0.2f, 0);
+            l.type = LightType.Point; l.color = new Color(1f, 0.85f, 0.3f); l.range = 1.4f; l.intensity = 0.4f;
+        }
+
+        // VHS cassette: black shell, white label, two spool windows, a red stripe
+        public static void Cassette(Transform t)
+        {
+            var shell = M(new Color(0.07f, 0.07f, 0.08f), 0.6f);
+            var label = M(new Color(0.95f, 0.92f, 0.85f), 0.3f, 0.4f);
+            var red = M(new Color(0.8f, 0.1f, 0.15f), 0.4f, 0.6f);
+            var win = M(new Color(0.2f, 0.25f, 0.3f), 0.9f);
+            P(PrimitiveType.Cube, t, new Vector3(0, 0.03f, 0), new Vector3(0.4f, 0.055f, 0.23f), shell);
+            P(PrimitiveType.Cube, t, new Vector3(0, 0.0605f, 0.02f), new Vector3(0.3f, 0.004f, 0.13f), label);
+            P(PrimitiveType.Cube, t, new Vector3(0, 0.063f, 0.02f), new Vector3(0.3f, 0.004f, 0.03f), red);
+            P(PrimitiveType.Cube, t, new Vector3(0, 0.0605f, -0.075f), new Vector3(0.2f, 0.004f, 0.05f), win);
+            P(PrimitiveType.Cube, t, new Vector3(0, 0.03f, -0.118f), new Vector3(0.34f, 0.04f, 0.012f), M(new Color(0.15f, 0.15f, 0.17f), 0.5f));
+        }
+}
 }
