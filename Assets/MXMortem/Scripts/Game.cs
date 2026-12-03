@@ -641,8 +641,13 @@ namespace MXMortem
             return steps.Count;
         }
 
+        // Test-only: lets the QF11 evidence route render the exact next objective without pretending
+        // the earlier steps are complete. Always cleared again by the route.
+        public string qf11ObjectivePreview = "";
+
         public string Objective()
         {
+            if (!string.IsNullOrEmpty(qf11ObjectivePreview)) return qf11ObjectivePreview;
             string save = "";
             if (chaseMode) return (trapDone ? "Get to the EXIT!" : "RUN! Reach the lobby and hold E at the shutter lever") + save;
             var steps = J.L(J.Get(ch, "steps"));
@@ -731,6 +736,7 @@ namespace MXMortem
         // QF8: PLAY - Part 1 exactly as New Game started it, minus the tape intro.
         public void BeginGame()
         {
+            qf11ObjectivePreview = "";              // test-only objective preview never leaks into a run
             saidLines.Clear();                      // a new run gets every line again
             StartChapter(0, false);
             var c0 = J.D(MXData.Chapters[0]);
@@ -1585,14 +1591,37 @@ namespace MXMortem
                     // SESSION QF11: the clue props were blank white boards until you pressed E. The
                     // poster-code puzzle needs its digits readable in the world, so the board now
                     // carries its own title and, where the JSON says so, a big painted digit.
-                    MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 0.7f, 0), new Vector3(0.12f, 1.4f, 0.12f), metal);
+                    MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 0.7f, 0.16f), new Vector3(0.12f, 1.4f, 0.12f), metal);
                     MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.55f, 0), new Vector3(0.98f, 1.25f, 0.05f), MX.Mat(new Color(0.95f, 0.9f, 0.75f), 0.1f, 0.3f));
                     MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.55f, -0.03f), new Vector3(1.04f, 1.31f, 0.02f), MX.Mat(new Color(0.85f, 0.65f, 0.15f), 0.6f, 0f, 0.8f));
                     MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.55f, -0.045f), new Vector3(0.93f, 1.2f, 0.01f), MX.Mat(new Color(0.95f, 0.9f, 0.75f), 0.1f, 0.3f));
                     string ctitle = J.GS(d, "title", "CLUE").Replace("\n", " ").Trim();
                     if (ctitle.Length > 28) ctitle = ctitle.Substring(0, 28);
-                    var ct = MX.Text(t, new Vector3(0, 1.9f, -0.06f), ctitle.ToUpperInvariant(), new Color(0.16f, 0.08f, 0.24f), 0.0105f, 96);
+                    var ct = MX.Text(t, new Vector3(0, 1.9f, -0.08f), ctitle.ToUpperInvariant(), new Color(0.16f, 0.08f, 0.24f), 0.0088f, 96);
                     ct.anchor = TextAnchor.UpperCenter;
+                    // QF11: the body of the board was blank; the required puzzles need their clue
+                    // in the world, not only in the press-E note. Wrap it to the board width.
+                    string raw = J.GS(d, "text", "").Replace("\r", "").Trim();
+                    int firstNl = raw.IndexOf('\n');
+                    if (firstNl >= 0) raw = raw.Substring(firstNl + 1).Trim();
+                    if (!J.Has(d, "digit") && raw.Length > 0)
+                    {
+                        var bodyLines = new List<string>();
+                        foreach (string para in raw.Split('\n'))
+                        {
+                            string line = "";
+                            foreach (string word in para.Split(' '))
+                            {
+                                if (word.Length == 0) continue;
+                                string next = line.Length == 0 ? word : line + " " + word;
+                                if (next.Length > 30) { if (line.Length > 0) bodyLines.Add(line); line = word; }
+                                else line = next;
+                            }
+                            if (line.Length > 0) bodyLines.Add(line);
+                        }
+                        var cb = MX.Text(t, new Vector3(0, 1.66f, -0.08f), string.Join("\n", bodyLines.ToArray()), new Color(0.16f, 0.08f, 0.24f), 0.0054f, 96);
+                        cb.anchor = TextAnchor.UpperCenter; cb.lineSpacing = 0.9f;
+                    }
                     if (J.Has(d, "digit"))
                     {
                         MX.Text(t, new Vector3(0, 1.32f, -0.06f), J.GS(d, "digit"), new Color(0.16f, 0.08f, 0.24f), 0.26f, 96);
