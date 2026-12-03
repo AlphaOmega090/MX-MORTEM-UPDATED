@@ -81,7 +81,7 @@ namespace MXMortem
         float titleHum;                  // the quiet music-box note that plays over the menu
         bool glitched;
         public string ui = "";           // note, keypad, simon, wires, tape, cams
-        public bool paused;
+        public bool paused; public bool needClickLock; bool wasUnlockedUI;
         public int chapter;
         public bool animTest, camsForce;
         [System.NonSerialized] public Dictionary<string, object> ch;
@@ -310,7 +310,7 @@ namespace MXMortem
             level.Build();
             Sfx.Init(gameObject);
             player = Player.Create(transform);
-            player.sensitivity = PlayerPrefs.GetFloat("mx_sens", 0.52f);   // ~22 cm of mouse for a 360 turn (mascot-horror sweet spot 20-25)
+            player.sensitivity = PlayerPrefs.GetFloat("mx_sens2", Player.SENS_DEFAULT);   // degrees-per-pixel scale: 100 % = Minecraft/Roblox-like feel
             brightness = PlayerPrefs.GetFloat("mx_bright", 1f);
             textScale = PlayerPrefs.GetFloat("mx_text", 0.8f);
             subsOn = PlayerPrefs.GetInt("mx_subs", 1) == 1;
@@ -847,8 +847,15 @@ namespace MXMortem
             TickFps();
             if (Inp.Down(K.U)) Sfx.SetMute(!Sfx.muted);
             bool lockCursor = (state == "play" && (ui == "" || (ui == "crank" && !CrankNeedsCursor())) && !paused) || state == "finale";
+            // leaving the pause menu (or anything else) puts the mouse back on the crosshair: if the OS/browser let go of the
+            // lock (Esc does that), re-request it, and on the first click when a browser demands a user gesture first
+            needClickLock = false;
+            if (lockCursor && wasUnlockedUI) { Cursor.lockState = CursorLockMode.None; }   // toggle so Unity re-issues the lock
+            wasUnlockedUI = !lockCursor;
             Cursor.lockState = lockCursor ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !lockCursor;
+            if (lockCursor && Cursor.lockState != CursorLockMode.Locked) needClickLock = true;
+            if (lockCursor && (Inp.MouseDown(0) || Inp.MouseDown(1))) { Cursor.lockState = CursorLockMode.None; Cursor.lockState = CursorLockMode.Locked; }
 
             switch (state)
             {

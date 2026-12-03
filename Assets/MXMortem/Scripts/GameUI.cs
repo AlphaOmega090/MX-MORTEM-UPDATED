@@ -795,6 +795,7 @@ namespace MXMortem
 
         void DrawHUD(float w, float h)
         {
+            if (needClickLock && state == "play" && !paused) Lbl(new Rect(0, h * 0.5f + 40f, w, 30), "CLICK to lock the mouse back onto the crosshair", sMid, new Color(1f, 1f, 1f, 0.8f));
             if (player.hidden)
             {
                 // looking out through the locker slits
@@ -1116,12 +1117,12 @@ namespace MXMortem
 
         void ResetSettings()
         {
-            player.sensitivity = 0.52f; player.invertY = false; player.fov = 72f;
+            player.sensitivity = Player.SENS_DEFAULT; player.invertY = false; player.fov = 72f;
             brightness = 1f; textScale = 0.8f;
             Sfx.master = 1f; Sfx.music = 1f; Sfx.sfx = 1f; Sfx.ApplyVolumes();
             subsOn = true; objOn = true; hintsOn = true;
             ApplyQuality(1, false);
-            PlayerPrefs.SetFloat("mx_sens", 0.52f); PlayerPrefs.SetFloat("mx_fov", 72f);
+            PlayerPrefs.SetFloat("mx_sens2", Player.SENS_DEFAULT); PlayerPrefs.SetFloat("mx_fov", 72f);
             PlayerPrefs.SetFloat("mx_bright", 1f); PlayerPrefs.SetFloat("mx_text", 0.8f);
             PlayerPrefs.SetFloat("mx_vol", 1f); PlayerPrefs.SetFloat("mx_volm", 1f); PlayerPrefs.SetFloat("mx_vols", 1f);
             PlayerPrefs.SetInt("mx_invy", 0); PlayerPrefs.SetInt("mx_qual", 1);
@@ -1198,10 +1199,10 @@ namespace MXMortem
             // left: the mouse and the picture
             {
                 // Minecraft-style: 0-200 %, 100 % is the default (about 22 cm per 360); Roblox-style sub-1 % and 2x ends
-                float pct = Mathf.Clamp(player.sensitivity / 0.52f * 100f, 0f, 200f);
-                string word = pct <= 1f ? "*yawn*" : (pct >= 199f ? "HYPERSPEED!!!" : (Mathf.Abs(pct - 100f) < 1.5f ? "Default" : ""));
-                SetRow(lx, y0, colW, "Sensitivity " + word, pct, 0f, 200f, "0'%'", v =>
-                { v = Mathf.Round(v); player.sensitivity = Mathf.Max(0.005f, v / 100f * 0.52f); PlayerPrefs.SetFloat("mx_sens", player.sensitivity); });
+                float pct = Mathf.Clamp(player.sensitivity / Player.SENS_DEFAULT * 100f, 5f, 500f);
+                string word = pct >= 499f ? "HYPERSPEED!!!" : (Mathf.Abs(pct - 100f) < 1.5f ? "Default" : "");
+                SetRow(lx, y0, colW, "Sensitivity " + word, pct, 5f, 500f, "0'%'", v =>
+                { v = Mathf.Round(v); player.sensitivity = Mathf.Max(0.1f, v / 100f * Player.SENS_DEFAULT); PlayerPrefs.SetFloat("mx_sens2", player.sensitivity); });
             }
             SetRow(lx, y0 + rowH, colW, "Field of view", player.fov, 60f, 100f, "0", v =>
             { player.fov = v; PlayerPrefs.SetFloat("mx_fov", v); });
