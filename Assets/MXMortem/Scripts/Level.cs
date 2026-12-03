@@ -334,6 +334,15 @@ namespace MXMortem
                     // wall above the doorway up to the ceiling
                     float topH = Ceil(t);
                     var hm = MX.Mat(Color.Lerp(wing, new Color(0.3f, 0.3f, 0.34f), 0.45f) * 0.9f, 0.08f);
+                    float dkh = 0f; foreach (var rt in run) dkh = Mathf.Max(dkh, Floors.DeckHAt(this, rt));
+                    if (dkh > 0f)
+                    {
+                        // a catwalk crosses this doorway: leave a walkable gap above the deck instead of a solid lintel
+                        float lo0 = doorH + 0.25f, lo1 = dkh - 0.45f, hi0 = dkh + 2.8f;
+                        if (lo1 > lo0) MX.Prim(PrimitiveType.Cube, go.transform, new Vector3(0, (lo0 + lo1) * 0.5f, 0), new Vector3(width, lo1 - lo0, MX.S * 0.98f), hm);
+                        if (topH > hi0) MX.Prim(PrimitiveType.Cube, go.transform, new Vector3(0, (hi0 + topH) * 0.5f, 0), new Vector3(width, topH - hi0 + 0.02f, MX.S * 0.98f), hm);
+                    }
+                    else
                     MX.Prim(PrimitiveType.Cube, go.transform, new Vector3(0, (doorH + 0.25f + topH) * 0.5f, 0), new Vector3(width, topH - doorH - 0.25f + 0.02f, MX.S * 0.98f), hm);
                     // frame: header and two posts with hazard stripes, a status light above
                     MX.Prim(PrimitiveType.Cube, go.transform, new Vector3(0, doorH + 0.12f, 0), new Vector3(width + 0.1f, 0.25f, 0.34f), frameM);

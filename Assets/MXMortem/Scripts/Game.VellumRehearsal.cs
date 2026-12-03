@@ -9,6 +9,54 @@ namespace MXMortem
         static readonly string[] VELLUM_KEYS = { "UP", "RIGHT", "DOWN" };
         static readonly Vector2[] VELLUM_WHEEL_OFFSETS = { new Vector2(0f, -62f), new Vector2(128f, 42f), new Vector2(-128f, 42f) };
 
+        // the Rehearsal is a beat-counting game now: Vellum plays a rhythm, you tap it back on SPACE / click
+        static readonly float[][] VELLUM_RHYTHMS =
+        {
+            new[] { 0.7f, 0.7f, 0.7f },
+            new[] { 0.5f, 0.5f, 1.0f, 0.5f },
+            new[] { 0.45f, 0.45f, 0.9f, 0.45f, 0.45f },
+        };
+        string vPhase = ""; float vT, vFlash; int vBeat;
+        readonly System.Collections.Generic.List<float> vTaps = new System.Collections.Generic.List<float>();
+        float[] VOnsets(int step)
+        {
+            var iv = VELLUM_RHYTHMS[Mathf.Clamp(step, 0, VELLUM_RHYTHMS.Length - 1)];
+            var on = new float[iv.Length + 1]; for (int i = 0; i < iv.Length; i++) on[i + 1] = on[i] + iv[i];
+            return on;
+        }
+        void VellumRhythmTick(float dt)
+        {
+            if (rehearsalVellum == null || rehearsalPhase != "wait") return;
+            vFlash = Mathf.Max(0f, vFlash - dt * 4f);
+            if (vPhase == "")
+            {
+                if (rehearsalPause > 0f) return;
+                vPhase = "listen"; vT = 0f; vBeat = 0; vTaps.Clear(); rehearsalWindow = 14f;
+            }
+            var on = VOnsets(rehearsalStep);
+            if (vPhase == "listen")
+            {
+                vT += dt;
+                while (vBeat < on.Length && vT >= on[vBeat]) { Sfx.Play("chime", 0.7f, 0.9f + 0.05f * vBeat); vFlash = 1f; vBeat++; }
+                if (vT > on[on.Length - 1] + 0.9f) { vPhase = "echo"; vT = 0f; vTaps.Clear(); rehearsalWindow = 9f; }
+                return;
+            }
+            vT += dt;
+            if (Inp.Down(K.Space) || Inp.MouseDown(0) || Inp.Down(K.E))
+            {
+                vTaps.Add(vT); Sfx.Play("chime", 0.5f, 1.1f); vFlash = 1f;
+                if (vTaps.Count >= on.Length)
+                {
+                    var iv = VELLUM_RHYTHMS[Mathf.Clamp(rehearsalStep, 0, VELLUM_RHYTHMS.Length - 1)];
+                    bool ok = true;
+                    for (int i = 0; i < iv.Length; i++) if (Mathf.Abs((vTaps[i + 1] - vTaps[i]) - iv[i]) > Mathf.Max(0.22f, iv[i] * 0.4f)) ok = false;
+                    int want = VELLUM_SEQUENCE[rehearsalStep];
+                    vPhase = "";
+                    VellumSubmitGesture(ok ? want : (want + 1) % 3);
+                }
+            }
+        }
+
         Enemy rehearsalVellum;
         string rehearsalPhase = "";
         int rehearsalStep, rehearsalMistakes, rehearsalLastGesture = -1;
@@ -120,6 +168,7 @@ namespace MXMortem
         void TryOpenVellumWheel()
         {
             if (rehearsalVellum == null || rehearsalPhase != "wait" || player.hidden || rehearsalVellum.Dist() > 10f) return;
+            vPhase = ""; vTaps.Clear();
             OpenUI("vellum");
         }
 
@@ -199,22 +248,21 @@ namespace MXMortem
             Box(new Rect(cx - 280, cy - 205, 560, 410), new Color(0.04f, 0.025f, 0.09f, 0.96f));
             Box(new Rect(cx - 280, cy - 205, 5, 410), new Color(0.86f, 0.08f, 0.14f));
             Lbl(new Rect(cx - 250, cy - 188, 500, 35), "THE REHEARSAL", sMid, new Color(1f, 0.82f, 0.7f));
-            Lbl(new Rect(cx - 245, cy - 150, 490, 28), "Repeat the gesture sequence. Choose with the arrow keys.", sSmall, new Color(0.78f, 0.84f, 0.92f));
-
-            int expected = VELLUM_SEQUENCE[rehearsalStep];
-            for (int i = 0; i < VELLUM_GESTURES.Length; i++)
+            bool listen = vPhase == "listen";
+            Lbl(new Rect(cx - 245, cy - 150, 490, 28), listen ? "Listen. Count the beats." : (vPhase == "echo" ? "Your turn. Tap SPACE or click in the same rhythm." : "Vellum is getting ready..."), sSmall, new Color(0.78f, 0.84f, 0.92f));
+            var on = VOnsets(rehearsalStep); int n = on.Length;
+            float x0 = cx - (n - 1) * 34f;
+            for (int i = 0; i < n; i++)
             {
-                Vector2 offset = VELLUM_WHEEL_OFFSETS[i];
-                var rect = new Rect(cx + offset.x - 78f, cy + offset.y - 31f, 156f, 62f);
-                bool active = i == expected;
-                Box(rect, active ? new Color(0.55f, 0.23f, 0.09f, 0.98f) : new Color(0.14f, 0.1f, 0.2f, 0.96f));
-                Lbl(new Rect(rect.x, rect.y + 3f, rect.width, 22f), VELLUM_KEYS[i], sSmall, active ? new Color(1f, 0.86f, 0.46f) : new Color(0.58f, 0.65f, 0.76f));
-                Lbl(new Rect(rect.x, rect.y + 27f, rect.width, 26f), VELLUM_GESTURES[i], sSmall, Color.white);
+                bool lit = listen ? i < vBeat : (vPhase == "echo" && i < vTaps.Count);
+                bool pulse = lit && ((listen && i == vBeat - 1) || (!listen && i == vTaps.Count - 1)) && vFlash > 0.1f;
+                var r = new Rect(x0 + i * 68f - 24f, cy - 40f, 48f, 48f);
+                Box(r, pulse ? new Color(1f, 0.85f, 0.4f) : (lit ? new Color(0.75f, 0.3f, 0.12f) : new Color(0.14f, 0.1f, 0.2f)));
+                Lbl(r, (i + 1).ToString(), sMid, Color.white);
             }
-
-            Lbl(new Rect(cx - 230, cy + 112f, 460f, 30f), "GESTURE " + (rehearsalStep + 1) + " / " + VELLUM_SEQUENCE.Length, sSmall, new Color(0.7f, 0.9f, 1f));
+            Lbl(new Rect(cx - 230, cy + 112f, 460f, 30f), "ROUND " + (rehearsalStep + 1) + " / " + VELLUM_SEQUENCE.Length, sSmall, new Color(0.7f, 0.9f, 1f));
             Box(new Rect(cx - 180, cy + 151f, 360f, 8f), new Color(0.16f, 0.16f, 0.2f));
-            Box(new Rect(cx - 180, cy + 151f, 360f * Mathf.Clamp01(rehearsalWindow / 8f), 8f), new Color(0.15f, 0.82f, 0.95f));
+            Box(new Rect(cx - 180, cy + 151f, 360f * Mathf.Clamp01(rehearsalWindow / (vPhase == "echo" ? 9f : 14f)), 8f), new Color(0.15f, 0.82f, 0.95f));
             Lbl(new Rect(cx - 230, cy + 165f, 460f, 26f), "R or ESC to close", sSmall, new Color(0.72f, 0.72f, 0.76f));
         }
     }

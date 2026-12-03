@@ -133,6 +133,15 @@ namespace MXMortem
                 }
                 return null;
             }
+            if (why == "chase")
+            {
+                string hunt; string[] sp; string[] wd;
+                var pool = new List<string>();
+                if (Hunt.TryGetValue(kind, out hunt)) pool.Add(hunt);
+                if (Spot.TryGetValue(kind, out sp)) pool.AddRange(sp);
+                if (Wander.TryGetValue(kind, out wd)) pool.AddRange(wd);
+                return pool.Count > 0 ? pool[Random.Range(0, pool.Count)] : null;
+            }
             if (why == "wander")
             {
                 string[] w;
@@ -152,11 +161,11 @@ namespace MXMortem
             if (clip == null) return;
             var a = SrcFor(e);
             if (a.isPlaying) return;                               // one line at a time, per MX
-            if (why == "wander")
+            if (why == "wander" || why == "chase")
             {
-                float t;
-                if (nextWander.TryGetValue(e.kind, out t) && Time.time < t) return;
-                nextWander[e.kind] = Time.time + Random.Range(9f, 15f);
+                float t; string key = e.kind + (why == "chase" ? "#c" : "");
+                if (nextWander.TryGetValue(key, out t) && Time.time < t) return;
+                nextWander[key] = Time.time + (why == "chase" ? Random.Range(6f, 10f) : Random.Range(7f, 12f));
             }
             a.Stop();
             a.clip = clip;
@@ -201,6 +210,7 @@ namespace MXMortem
         // QF8: cut the 2D voice (the intro voiceover) dead when the tape picture hands over to the menu
         // Allas over the speakers: n = script line 1..22 (allas_01..allas_22)
         public static void Allas(int n, float vol = 1f) { Sal("allas_" + n.ToString("00"), vol); }
+        public static bool SalBusy() { return flat != null && flat.isPlaying; }
         public static void SalStop() { if (flat != null) flat.Stop(); }
 
         // seconds into the 2D Saldgs/intro voice clip that is playing now, or -1 when it isn't

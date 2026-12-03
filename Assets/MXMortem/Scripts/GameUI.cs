@@ -61,9 +61,7 @@ namespace MXMortem
                     SimonTick(dt);
                     break;
                 case "vellum":
-                    if (Inp.Down(K.Up)) VellumSubmitGesture(0);
-                    else if (Inp.Down(K.Right)) VellumSubmitGesture(1);
-                    else if (Inp.Down(K.Down)) VellumSubmitGesture(2);
+                    VellumRhythmTick(dt);
                     break;
                 case "wires":
                     if (wwon >= 0f)
@@ -1118,12 +1116,12 @@ namespace MXMortem
 
         void ResetSettings()
         {
-            player.sensitivity = 0.46f; player.invertY = false; player.fov = 72f;
+            player.sensitivity = 0.52f; player.invertY = false; player.fov = 72f;
             brightness = 1f; textScale = 0.8f;
             Sfx.master = 1f; Sfx.music = 1f; Sfx.sfx = 1f; Sfx.ApplyVolumes();
             subsOn = true; objOn = true; hintsOn = true;
             ApplyQuality(1, false);
-            PlayerPrefs.SetFloat("mx_sens", 0.46f); PlayerPrefs.SetFloat("mx_fov", 72f);
+            PlayerPrefs.SetFloat("mx_sens", 0.52f); PlayerPrefs.SetFloat("mx_fov", 72f);
             PlayerPrefs.SetFloat("mx_bright", 1f); PlayerPrefs.SetFloat("mx_text", 0.8f);
             PlayerPrefs.SetFloat("mx_vol", 1f); PlayerPrefs.SetFloat("mx_volm", 1f); PlayerPrefs.SetFloat("mx_vols", 1f);
             PlayerPrefs.SetInt("mx_invy", 0); PlayerPrefs.SetInt("mx_qual", 1);
@@ -1198,7 +1196,7 @@ namespace MXMortem
             var tb = new GUIStyle(sBtn) { fontSize = 15 };
 
             // left: the mouse and the picture
-            SetRow(lx, y0, colW, "Mouse sensitivity", player.sensitivity, 0.1f, 3f, "0.00", v =>
+            SetRow(lx, y0, colW, "Sensitivity ~" + (11.5f / Mathf.Max(0.05f, player.sensitivity)).ToString("0") + " cm/360 (best 20-25)", player.sensitivity, 0.3f, 1.2f, "0.00", v =>
             { player.sensitivity = v; PlayerPrefs.SetFloat("mx_sens", v); });
             SetRow(lx, y0 + rowH, colW, "Field of view", player.fov, 60f, 100f, "0", v =>
             { player.fov = v; PlayerPrefs.SetFloat("mx_fov", v); });

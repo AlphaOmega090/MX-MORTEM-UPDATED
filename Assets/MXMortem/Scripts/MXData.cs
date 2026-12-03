@@ -194,7 +194,7 @@ namespace MXMortem
     public static class MX
     {
         public const float S = 2f;          // metres per map tile
-        public const float WALL_H = 7.5f;   // room height (tall factory: the MXs and Omega stand upright)
+        public const float WALL_H = 9.6f;   // room height (tall factory: the MXs and Omega stand upright)
         public const float VENT_H = 1.45f;   // crawl vent height
 
         public static readonly string[] SEE_THROUGH_MASKS = { "omega", "teacher", "exceller", "echo" };
