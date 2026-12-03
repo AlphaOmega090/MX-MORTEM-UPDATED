@@ -249,6 +249,7 @@ namespace MXMortem
                 Box(ent, new Vector3(0, -1.5f, -1.4f), new Vector3(7.9f, 0.25f, 2.8f), velvetDk);
                 Box(ent, new Vector3(0, -1.66f, -2.8f), new Vector3(7.9f, 0.1f, 0.1f), gold);
                 Point(ent, ent.position + ent.rotation * new Vector3(0, -2.2f, -2.5f), new Color(1f, 0.75f, 0.45f), 9f, 1.8f);
+                ent.localScale = Vector3.one * 0.45f;   // it filled the whole corridor wall
             }
         }
 

@@ -953,7 +953,7 @@ namespace MXMortem
                 if (waitKey) { waitKey = false; return; }
                 if (paused && (invOpen || keysOpen)) { invOpen = false; keysOpen = false; return; }
                 if (secDeskOpen) { CloseDeskCams(); return; }
-                if (ui != "" && ui != "cams") CloseUI();
+                if (ui != "" && ui != "cams") { if (vwE == null) CloseUI(); }
                 else if (paused && gfxOpen) gfxOpen = false;
                 else { paused = !paused; gfxOpen = false; }
             }

@@ -44,9 +44,9 @@ namespace MXMortem
             Box(d, new Vector3(0.78f, 0.43f, 0), new Vector3(0.06f, 0.86f, 0.9f), steel);
             Box(d, new Vector3(0, 0.6f, -0.42f), new Vector3(1.6f, 0.44f, 0.05f), dark);
             // three monitors, the middle one bigger, all tilted back a little
-            Monitor(d, new Vector3(-0.52f, 1.02f, 0.12f), 0.5f, 0.38f, -12f);
-            Monitor(d, new Vector3(0.0f, 1.06f, 0.06f), 0.68f, 0.46f, -10f);
-            Monitor(d, new Vector3(0.54f, 1.02f, 0.12f), 0.5f, 0.38f, -14f);
+            // removed (copyright) Monitor(d, new Vector3(-0.52f, 1.02f, 0.12f), 0.5f, 0.38f, -12f);
+            // removed (copyright) Monitor(d, new Vector3(0.0f, 1.06f, 0.06f), 0.68f, 0.46f, -10f);
+            // removed (copyright) Monitor(d, new Vector3(0.54f, 1.02f, 0.12f), 0.5f, 0.38f, -14f);
             // a keyboard and a mug ring
             Box(d, new Vector3(0, 0.92f, -0.22f), new Vector3(0.5f, 0.03f, 0.16f), dark);
             MX.Prim(PrimitiveType.Cylinder, d, new Vector3(0.62f, 0.95f, -0.28f), new Vector3(0.07f, 0.05f, 0.07f), paper);

@@ -831,9 +831,7 @@ namespace MXMortem
                         if (k == "desk") MX.Prim(PrimitiveType.Cube, p, new Vector3(0, 1.05f, 0.2f), new Vector3(0.6f, 0.45f, 0.08f), MX.Mat(new Color(0.15f, 0.35f, 0.4f), 0.9f, 0.6f));
                     }
                     break;
-                case "monitor":
-                    MX.Prim(PrimitiveType.Cube, p, new Vector3(0, 0.4f, 0), new Vector3(1.6f, 0.8f, 0.9f), MX.Mat(new Color(0.25f, 0.25f, 0.28f)));
-                    MX.Prim(PrimitiveType.Cube, p, new Vector3(0, 1.2f, 0.2f), new Vector3(1f, 0.7f, 0.1f), MX.Mat(new Color(0.2f, 0.6f, 0.7f), 0.9f, 1f));
+                case "monitor":   // removed: the monitor stands looked too much like another game
                     break;
                 case "counter":
                 case "stove":

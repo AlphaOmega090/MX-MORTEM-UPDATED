@@ -307,6 +307,16 @@ namespace MXMortem
             foreach (var t in cut)
                 if (t.name.Contains("_ind_")) ind.Add(t);
                 else if (t.name.Contains("_ent_")) ent.Add(t);
+            // the whole printed sheets (the Omega 090 / 030 ones) go first so they always get a wall
+            var full = new List<Texture2D>();
+            full.AddRange(Resources.LoadAll<Texture2D>("Posters"));
+            full.AddRange(Resources.LoadAll<Texture2D>("Posters/Full"));
+            var seen = new HashSet<string>();
+            var front = new List<Texture2D>();
+            foreach (var t in full)
+                if (t != null && (t.name.StartsWith("lifeco_poster_") || t.name.StartsWith("lifeco_single_")) && seen.Add(t.name)) front.Add(t);
+            front.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+            ent.InsertRange(0, front);
         }
 
         static float Aspect(Texture2D t)
