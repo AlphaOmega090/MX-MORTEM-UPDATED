@@ -416,7 +416,7 @@ namespace MXMortem
 
             MX.Prim(PrimitiveType.Cube, display, new Vector3(0, 3.58f, 0.17f), new Vector3(3.2f, 0.62f, 0.12f), vermilion);
             MX.Prim(PrimitiveType.Cube, display, new Vector3(0, 3.58f, 0.24f), new Vector3(3.05f, 0.5f, 0.025f), midnight);
-            MX.Text(display, new Vector3(0, 3.67f, 0.27f), "FINAL Vellum MODEL", ivory.color, 0.023f, 128).transform.localRotation = Quaternion.Euler(0, 180f, 0);
+            MX.Text(display, new Vector3(0, 3.67f, 0.27f), "MX VELLUM", ivory.color, 0.023f, 128).transform.localRotation = Quaternion.Euler(0, 180f, 0);
             MX.Text(display, new Vector3(0, 3.34f, 0.27f), "THE REHEARSAL", cyan.color, 0.018f, 96).transform.localRotation = Quaternion.Euler(0, 180f, 0);
 
             var counter = new GameObject("Vellum_Reception_Counter").transform;

@@ -1005,5 +1005,36 @@ namespace MXMortem
             Move(spd, dt);
             Animate(spd, dt);
         }
+
+        // Under a catwalk a tall MX would poke through the deck above it: squeeze it just enough to fit under the slab.
+        float fitK = 1f, fitT, fitH0; Vector3 fitBase; bool fitInit; Renderer[] fitRs;
+        void LateUpdate()
+        {
+            var g = Game.I;
+            if (g == null || g.level == null || g.level.deck == null) return;
+            if (!fitInit) { fitInit = true; fitBase = transform.localScale; }
+            var t = MX.Tile(transform.position);
+            float target = 1f;
+            if (g.level.InB(t))
+            {
+                int di = g.level.deck[t.x, t.y];
+                if (di > 0 && di - 1 < g.level.deckH.Count && transform.position.y < g.level.deckH[di - 1] - 1f)
+                {
+                    fitT -= Time.deltaTime;
+                    if (fitT <= 0f || fitH0 <= 0f)
+                    {
+                        fitT = 0.5f;
+                        if (fitRs == null) fitRs = GetComponentsInChildren<Renderer>();
+                        float top = float.MinValue;
+                        foreach (var r in fitRs) if (r != null && r.enabled && !(r is ParticleSystemRenderer)) top = Mathf.Max(top, r.bounds.max.y);
+                        if (top > float.MinValue) fitH0 = Mathf.Max(0.5f, (top - transform.position.y) / Mathf.Max(0.3f, fitK));
+                    }
+                    float room = g.level.deckH[di - 1] - 0.45f - transform.position.y;
+                    if (fitH0 > 0f) target = Mathf.Clamp(room / fitH0, 0.6f, 1f);
+                }
+            }
+            fitK = Mathf.MoveTowards(fitK, target, Time.deltaTime * 0.8f);
+            transform.localScale = fitBase * fitK;
+        }
     }
 }
