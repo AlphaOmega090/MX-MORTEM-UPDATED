@@ -391,7 +391,7 @@ namespace MXMortem
             }
             if (state == "chase" && !wasChasing)
             {
-                SpeakR(MXData.Line(kind, "spot"));
+                if (!MXVoice.HasLines(kind)) SpeakR(MXData.Line(kind, "spot"));
                 MXVoice.MX(this, "spot");      // QF4: the recorded line for the same beat
                 Sfx.At("stinger", transform.position, 0.4f);
                 // the head start: they stop, turn to you and ROAR before they come running
@@ -402,7 +402,7 @@ namespace MXMortem
             if (talk <= 0f)
             {
                 talk = Random.Range(7f, 12f);
-                if (dist < 15f) SpeakR(MXData.Line(kind, "idle"));
+                if (dist < 15f && !MXVoice.HasLines(kind)) SpeakR(MXData.Line(kind, "idle"));
                 if (dist < 30f) MXVoice.MX(this, "wander");   // QF4: the wandering recording, on its own 9-15 s clock
             }
 
@@ -478,6 +478,24 @@ namespace MXMortem
             Move(curSpd, dt);
             float real = dt > 0f ? MX.Flat(transform.position, before) / dt : 0f;      // what it ACTUALLY moved: no walking on the spot
             Animate(SmoothAnim(real, dt), dt);
+            // stuck check (Omega glued to his podium, staring): no real movement for 6 s while awake and not grabbing -> step off onto open floor
+            if (real < 0.06f && state != "chase" && windT < 0f) stuckT += dt; else if (real > 0.3f || state == "chase") stuckT = 0f;
+            if (stuckT > 6f)
+            {
+                stuckT = 0f;
+                var lvl = Level.I; var me0 = MX.Tile(transform.position); var pt0 = MX.Tile(P.transform.position);
+                Vector2Int bestT = me0; float bestD = float.MaxValue;
+                for (int r = 1; r <= 5 && bestD == float.MaxValue; r++)
+                    for (int dy = -r; dy <= r; dy++) for (int dx = -r; dx <= r; dx++)
+                    {
+                        var c = me0 + new Vector2Int(dx, dy);
+                        if (Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)) != r || !lvl.Walkable(c) || lvl.IsProp(c)) continue;
+                        float d = Vector2Int.Distance(c, pt0);
+                        if (d < bestD) { bestD = d; bestT = c; }
+                    }
+                if (bestT != me0) transform.position = MX.W(bestT);
+                path.Clear(); PickPatrol();
+            }
 
             // caught
             // the grab: a short wind-up first (it coils, you can still dodge), then it lunges
@@ -534,7 +552,7 @@ namespace MXMortem
             path.Clear();
         }
 
-        public bool hunter; bool creep;
+        public bool hunter; bool creep; float stuckT;
         public void ForceChase(float lostT)
         {
             if (sleeping) Wake(true);
