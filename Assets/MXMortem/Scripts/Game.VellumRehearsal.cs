@@ -16,6 +16,7 @@ namespace MXMortem
             new[] { 0.5f, 0.5f, 1.0f, 0.5f },
             new[] { 0.45f, 0.45f, 0.9f, 0.45f, 0.45f },
         };
+        float vDead = 20f;   // seconds Vellum waits for the right rhythm before she attacks
         string vPhase = ""; float vT, vFlash; int vBeat;
         readonly System.Collections.Generic.List<float> vTaps = new System.Collections.Generic.List<float>();
         float[] VOnsets(int step)
@@ -84,7 +85,7 @@ namespace MXMortem
                 rehearsalLastGesture = -1;
                 rehearsalPhase = Flag("vellum_rehearsal_learned") ? "wait" : "clue";
                 rehearsalPause = rehearsalPhase == "wait" ? 1.2f : 0f;
-                rehearsalWindow = 8f;
+                rehearsalWindow = 8f; vDead = 20f;
                 MXVoice.Sal("vellum_02", 1f, true);
                 if (rehearsalPhase == "wait") Say("Vellum is waiting. Repeat the three reception gestures.", 3f);
                 else Say("Vellum is waiting for the sequence at Reception.", 3f);
@@ -93,6 +94,11 @@ namespace MXMortem
             if (rehearsalVellum != enemy) return false;
 
             float dist = enemy.Dist();
+            if ((rehearsalPhase == "wait" || rehearsalPhase == "advance") && state == "play")
+            {
+                vDead -= dt;
+                if (vDead <= 0f) { rehearsalMistakes = 2; VellumMistake(enemy, 0, true); Say("Vellum is done waiting!", 2.5f); return true; }
+            }
             if (dist > 18f && rehearsalPhase != "attack")
             {
                 if (ui == "vellum") CloseUI();
@@ -106,7 +112,7 @@ namespace MXMortem
                 FaceVellum(enemy, dt);
                 if (Flag("vellum_rehearsal_learned"))
                 {
-                    rehearsalPhase = "wait";
+                    rehearsalPhase = "wait"; vDead = 20f;
                     rehearsalPause = 1.2f;
                     rehearsalWindow = 8f;
                     Say("She begins The Rehearsal.", 2f);
@@ -179,7 +185,7 @@ namespace MXMortem
             rehearsalLastGesture = gesture;
             if (gesture == VELLUM_SEQUENCE[rehearsalStep])
             {
-                rehearsalStep++;
+                rehearsalStep++; vDead = 20f;
                 rehearsalPause = 1.25f;
                 rehearsalWindow = 8f;
                 if (rehearsalVellum.rig != null) rehearsalVellum.rig.Express(VellumPose(gesture));
