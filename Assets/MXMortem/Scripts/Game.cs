@@ -415,6 +415,7 @@ namespace MXMortem
         // Used when the ending loops back to a fresh playthrough. Nothing is saved on disk.
         void ResetRun()
         {
+            if (state == "credits") ClearSave();
             persistentFlags.Clear();
             collectedItems.Clear();
             runBankFill.Clear();
@@ -560,7 +561,7 @@ namespace MXMortem
             }
             UpdatePDoors(true);
             ApplyGfx();                                          // this part's lights follow the graphics preset
-            checkpoint = SaveCheckpoint();
+            checkpoint = SaveCheckpoint(); SaveProgress();
             state = "play";                                   // no more "press ENTER" title screen: the part title fades in over the game
             
         }
@@ -628,7 +629,7 @@ namespace MXMortem
                 if (p != null && J.GS(p.d, "flag") == f && J.Has(p.d, "give")) { GiveReward(J.GS(p.d, "give")); break; }
             UpdatePDoors(false);
             foreach (var o in J.L(J.Get(ch, "steps")))
-                if (J.GS(J.D(o), "flag") == f && !chaseMode) { checkpoint = SaveCheckpoint(); break; }
+                if (J.GS(J.D(o), "flag") == f && !chaseMode) { checkpoint = SaveCheckpoint(); SaveProgress(); break; }
         }
 
         public int StepIndex()
@@ -751,9 +752,57 @@ namespace MXMortem
         }
 
         // QF8: PLAY - Part 1 exactly as New Game started it, minus the tape intro.
+
+        // ---------------------------------------------------------------- continue (saved progress)
+        [System.Serializable]
+        class SaveData
+        {
+            public int chapter; public string[] pflags, collected, cards, parts; public int toys, fuses, tapes, cells;
+            public bool bone, laser, grapple, magnet; public string[] bankK; public int[] bankV; public int[] mtapes;
+        }
+        public static bool HasSave() { return PlayerPrefs.HasKey("mx_save"); }
+        public static void ClearSave() { PlayerPrefs.DeleteKey("mx_save"); PlayerPrefs.Save(); }
+
+        void SaveProgress()
+        {
+            if (player == null) return;
+            try
+            {
+                var d = new SaveData { chapter = chapter, pflags = new List<string>(persistentFlags).ToArray(), collected = new List<string>(collectedItems).ToArray(),
+                    cards = cards.ToArray(), parts = parts.ToArray(), toys = toys, fuses = fuses, tapes = tapes, cells = cells, bone = bone,
+                    laser = player.hasLaserTool, grapple = player.hasGrapple, magnet = player.hasMagnet, mtapes = new List<int>(carriedTapes).ToArray() };
+                var k = new List<string>(); var v = new List<int>();
+                foreach (var kv in runBankFill) { k.Add(kv.Key); v.Add(kv.Value); }
+                d.bankK = k.ToArray(); d.bankV = v.ToArray();
+                PlayerPrefs.SetString("mx_save", JsonUtility.ToJson(d)); PlayerPrefs.Save();
+            }
+            catch (System.Exception e) { Debug.LogWarning("save failed: " + e.Message); }
+        }
+
+        public void ContinueGame()
+        {
+            if (!HasSave()) { BeginGame(); return; }
+            SaveData d;
+            try { d = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString("mx_save")); } catch { BeginGame(); return; }
+            if (d == null) { BeginGame(); return; }
+            ResetRun();
+            saidLines.Clear();
+            foreach (var f in d.pflags) persistentFlags.Add(f);
+            foreach (var c in d.collected) collectedItems.Add(c);
+            cards.AddRange(d.cards); parts.AddRange(d.parts);
+            toys = d.toys; fuses = d.fuses; tapes = d.tapes; cells = d.cells; bone = d.bone;
+            foreach (var t in d.mtapes) carriedTapes.Add(t);
+            for (int i = 0; d.bankK != null && i < d.bankK.Length; i++) runBankFill[d.bankK[i]] = d.bankV[i];
+            StartChapter(d.chapter, false);
+            player.hasLaserTool = d.laser; player.hasGrapple = d.grapple; player.hasMagnet = d.magnet;
+            state = "play";
+        }
+
         public void BeginGame()
         {
             saidLines.Clear();                      // a new run gets every line again
+            ClearSave();
+            ResetRun();
             StartChapter(0, false);
             var c0 = J.D(MXData.Chapters[0]);
             if (J.Has(c0, "start_cutscene")) StartCutscene(J.GS(c0, "start_cutscene"), "card");
@@ -794,12 +843,13 @@ namespace MXMortem
                     {
                         string act = menuAction; menuAction = "";
                         if (act == "play") BeginGame();
+                        else if (act == "continue") ContinueGame();
                         else if (act == "options") { paused = true; gfxOpen = false; }
                         else if (act == "credits") EnterCredits();
                         return;
                     }
                     if (Time.unscaledTime > titleHum) { Sfx.Play("omega", 0.2f); titleHum = Time.unscaledTime + 9.5f; }
-                    if (Inp.Down(K.Enter) || Inp.Down(K.Space)) menuAction = "play";
+                    if (Inp.Down(K.Enter) || Inp.Down(K.Space)) menuAction = HasSave() ? "continue" : "play";
                     return;
                 case "intro":
                     // SESSION QF4: the intro runs on intro_vo's own clock. The recording already carries its
@@ -2291,7 +2341,7 @@ namespace MXMortem
             Shake(0.5f);
             Speak("omega", "RUN, SALDGS. RUN!");
             Say(J.GS(cfg, "say", "OMEGA IS HUNTING YOU. Run!"), 5f);
-            checkpoint = SaveCheckpoint();
+            checkpoint = SaveCheckpoint(); SaveProgress();
         }
 
         void MakeLever(Dictionary<string, object> d, bool final)
@@ -2403,7 +2453,7 @@ namespace MXMortem
             {
                 player.Teleport(keepPos);
                 keepFwd.y = 0f; if (keepFwd.sqrMagnitude > 0.01f) player.Face(keepFwd.normalized);
-                checkpoint = SaveCheckpoint();   // dying early in the new part puts you back here, not at the old start
+                checkpoint = SaveCheckpoint(); SaveProgress();   // dying early in the new part puts you back here, not at the old start
             }
             if (J.Has(nx, "start_cutscene")) StartCutscene(J.GS(nx, "start_cutscene"), card ? "card" : "play");
         }

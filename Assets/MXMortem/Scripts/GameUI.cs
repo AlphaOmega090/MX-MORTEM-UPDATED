@@ -680,18 +680,20 @@ namespace MXMortem
             // the project runs on the Input System, so UnityEngine.Input throws; Event.current is the GUI mouse
             Vector2 mp = GUI.matrix.inverse.MultiplyPoint3x4(Event.current.mousePosition);
             float bx = w * 0.06f, by = h * 0.30f, bw = 300f, bh = 44f;
-            for (int i2 = 0; i2 < 3; i2++)
+            bool hasSave = Game.HasSave();
+            var names = hasSave ? new[] { "CONTINUE", "NEW GAME", "OPTIONS", "CREDITS" } : new[] { "PLAY", "OPTIONS", "CREDITS" };
+            var acts = hasSave ? new[] { "continue", "play", "options", "credits" } : new[] { "play", "options", "credits" };
+            for (int i2 = 0; i2 < names.Length; i2++)
             {
-                string nm = i2 == 0 ? "PLAY" : i2 == 1 ? "OPTIONS" : "CREDITS";
+                string nm = names[i2];
                 var rr = new Rect(bx, by + i2 * (bh + 12f), bw, bh);
                 bool over = rr.Contains(mp);
                 Box(rr, new Color(0.05f, 0.01f, 0.07f, over ? 0.85f : 0.55f));
                 Box(new Rect(rr.x, rr.y, 4, rr.height), over ? BRAND_GOLD : BRAND_RED);
                 Lbl(new Rect(rr.x + 18, rr.y, rr.width - 20, rr.height), nm, menuStyle, over ? Color.white : new Color(0.86f, 0.8f, 0.92f));
-                if (GUI.Button(rr, GUIContent.none, GUIStyle.none))
-                    menuAction = i2 == 0 ? "play" : i2 == 1 ? "options" : "credits";
+                if (GUI.Button(rr, GUIContent.none, GUIStyle.none)) menuAction = acts[i2];
             }
-            Lbl(new Rect(bx, by + 3 * (bh + 12f) + 16f, 480, 24), "ENTER / click     LIFE CO.  1991", sSmall, new Color(0.75f, 0.65f, 0.88f, 0.85f));
+            Lbl(new Rect(bx, by + (hasSave ? 4 : 3) * (bh + 12f) + 16f, 480, 24), "ENTER / click     LIFE CO.  1991", sSmall, new Color(0.75f, 0.65f, 0.88f, 0.85f));
         }
 
         void DrawMechUI(float w, float h)
