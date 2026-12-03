@@ -27,7 +27,7 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
 | Part 2 — Pups / Exceller | fuse box gate, empty/incomplete attempt, door, checkpoint restart, `exceller_down`, `lift_down`, optional music box | `empty-attempt fuses=0 solved=False doorOpen=False`; `solved=True fuses=2`; `after-restart flag=True door=True open=True`; lift camera rebuilt; 0 exceptions |
 | Part 3 — Production / Generator Hall | `shutter`, `omega_wakes`, poster keypad, checkpoint restart, `lift_down` transition, 13 death retries | shutter builds in part 3; Omega hanging/landing/roar frames full-body; wrong code → `6419` → door; `after-restart flag=True door=True open=True`; all retry states `play`, `sunk=-0.02`; 0 exceptions |
 | Part 4 — Hook Yard / Greenhouse | stage-light cue, wrong-lamp reset, solved door, checkpoint restart, optional cache, full ending to THE END | `wrong-lamp pos=0 solved=False`; `solved=True pos=4 doorOpen=True`; `after-restart flag=True door=True open=True`; ending reached `black` then THE END; 0 exceptions |
-| Whole game | `playtest` from chapter 1 through the real ending and credits | reached THE END in 127 s, 70 screenshots, `0 Exception`, `0 MissingReference`, `0 SYNTH FALLBACK` |
+| Whole game | `playtest` from chapter 1 through the real ending and credits | reached THE END in 143 s, 70 screenshots, `0 Exception`, `0 MissingReference`, `0 SYNTH FALLBACK` |
 
 ### Fight and cutscenes
 
@@ -35,12 +35,16 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
   over-shoulder cut and beat 6 is Omega roaring over the downed Kabob. Log: all 7 clips played.
 * Every cutscene has start/middle/end stills in `Omega3D/tour/qf11/cut_<id>_{1,2,3}.png`:
   `opening`, `return`, `lights_out`, `exceller_down`, `lift_down`, `omega_wakes`, `shutter`.
+  `omega_wakes` has a fourth true end sample, `cut_omega_wakes_4.png` (the live grounded Omega
+  lunging out of the stairwell), because its fourth shot is the one that used to drive the hidden
+  hanging body.
 * `exceller_down`: face and whole body stay in frame across all three samples.
 * `lift_down`: rebuilt from a straight-up shaft shot to a wide shot of the open lift car and grate.
 * `shutter`: builds in part 3 from `chase_cfg.final.gates`; Omega is full-frame in shots 1–2.
-* `omega_wakes`: hanging (shot 1), landing (shot 2) and roar (shot 3) read correctly. The hanging
-  body kept its ceiling offset after landing, so the roar now spawns a fresh grounded Omega; shot 3
-  shows the full red body, lit face and planted feet on the stairwell floor.
+* `omega_wakes`: hanging (shot 1), landing (shot 2), roar (shot 3) and the end chase (shot 4) read
+  correctly. The hanging body kept its ceiling offset after landing, so the roar spawns a fresh
+  grounded Omega; the same actor now drives the final lunge. Shot 4 shows the full red body, lit
+  face and feet on the stairwell floor.
 
 ## MAJOR bugs found and fixed
 
@@ -63,10 +67,6 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
 
 ## Minor issues left
 
-* **Tutorial toast can outlast 8 s on an idle player.** The bottom controls strip fades by 8 s
-  (`controlsHintOn=False` at 15 s), but the separate onboarding toast advances on actions or a 6 s
-  timer, so `W A S D to walk` can still be on screen at 15 s if the player never moves. No gameplay
-  effect. Proof: `pt_02_ui_03_15s_clear.png`.
 * **Running foot-slide remains on the fastest clips.** Walking and running distance match the
   per-kind stride table within 3% for all 12 humanoid kinds in the final sample; Pup is a
   quadruped with no `MXM2Body`, so it has no stride table and is covered by the 13/13 death-retry

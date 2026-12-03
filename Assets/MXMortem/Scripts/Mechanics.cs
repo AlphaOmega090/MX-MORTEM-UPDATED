@@ -539,6 +539,9 @@ namespace MXMortem
             if (tutStep < 0) { tutText = ""; return; }
             if (tutStep >= TUT.Length) { tutText = ""; tutStep = -1; Say("You're ready. Find out what happened to this place.", 3f); return; }
             tutT += dt;
+            // QF11: the controls hint must be gone after 8 s even if the player never moves; the old
+            // step timer advanced to another hint and left "W A S D to walk" on screen at 15 s.
+            if (tutT > 8f) { tutText = ""; tutStep = -1; return; }
             tutText = TUT[tutStep];
             switch (tutStep)
             {

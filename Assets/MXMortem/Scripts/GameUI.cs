@@ -728,7 +728,7 @@ namespace MXMortem
                 Lbl(new Rect(0, cy + R + 70, w, 26), "It's loud. MXs will hear you.   (E to let go)", sSmall, new Color(1f, 0.5f, 0.45f, 0.6f + 0.4f * Mathf.Sin(Time.time * 6f)));
                 return;
             }
-            if (tutText != "")
+            if (tutText != "" && hudPlayT <= 8f)
             {
                 float a = 0.75f + 0.25f * Mathf.Sin(Time.time * 4f);
                 var ts = new GUIStyle(sMid) { fontSize = 22, wordWrap = false };
@@ -855,8 +855,9 @@ namespace MXMortem
             float ctrlA = ctrlOn ? Mathf.Clamp01(hudPlayT / 0.4f) * Mathf.Clamp01((8.5f - hudPlayT) / 0.8f) : 0f;
 
             // subtitles and messages
-            float baseY = objA > 0.01f ? h - 78 : (ctrlA > 0.01f ? h - 40 : h - 14);
-            if (subsOn && msgT > 0f && msg != "") { baseY -= SubH(); Lbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubH()), msg, SubStyle(), new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT))); }
+            float baseY = objA > 0.01f ? h - 96 : (ctrlA > 0.01f ? h - 40 : h - 14);
+            // a dialogue line and a system message can fire together; show the dialogue, not both on top of each other
+            if (subsOn && msgT > 0f && msg != "" && !(subsOn && subT > 0f && sub != "")) { baseY -= SubH(); Lbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubH()), msg, SubStyle(), new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT))); }
             if (subsOn && subT > 0f && sub != "")
             {
                 baseY -= SubH() + 4f;
@@ -1187,11 +1188,11 @@ namespace MXMortem
             Lbl(new Rect(x + 14, y + 6, 320, 22), "OBJECTIVES", new GUIStyle(sSmall) { font = sMid.font, fontSize = 17, wordWrap = false }, BRAND_GOLD);
             // the right column used to stop 4% short of the panel edge, so completed-step sentences
             // were truncated unusually early; give it that 5% and a slightly smaller line font.
-            float lw = bw * 0.52f, rx = x + bw * 0.57f, rw = bw * 0.43f;
+            float lw = bw * 0.72f, rx = x + bw * 0.76f, rw = bw * 0.24f;
             var cap = new GUIStyle(sSmall) { fontSize = 11, wordWrap = false };
-            var body = new GUIStyle(sSmall) { fontSize = 14, wordWrap = true };
+            var body = new GUIStyle(sSmall) { fontSize = 12, wordWrap = true };
             Lbl(new Rect(x + 14, y + 22, lw, 18), "CURRENT", cap, new Color(0.75f, 0.68f, 0.9f));
-            Lbl(new Rect(x + 14, y + 38, lw - 8, 32), Objective(), body, new Color(1f, 0.93f, 0.7f));
+            Lbl(new Rect(x + 14, y + 38, lw - 8, 34), Objective(), body, new Color(1f, 0.93f, 0.7f));
             Lbl(new Rect(x + 14, y + 72, lw, 18), "HINT", cap, new Color(0.75f, 0.68f, 0.9f));
             Lbl(new Rect(x + 14, y + 86, lw - 8, 28), J.GS(ch, "tip"), new GUIStyle(sSmall) { fontSize = 12, wordWrap = true }, new Color(0.62f, 0.85f, 1f));
             Box(new Rect(rx - 13, y + 22, 1, bh - 36), new Color(1f, 1f, 1f, 0.10f));

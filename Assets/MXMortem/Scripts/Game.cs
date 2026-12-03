@@ -701,6 +701,7 @@ namespace MXMortem
         public void Speak(string who, string text)
         {
             if (string.IsNullOrEmpty(text) || subT > 0.5f) return;
+            msg = ""; msgT = 0f;   // dialogue supersedes a system message so they cannot overlap
             if (who == "allas") SalLine("saldgs_13", 0.9f);   // QF4: the first time Allas speaks
             subWho = who;
             sub = text;
