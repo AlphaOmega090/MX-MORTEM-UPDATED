@@ -742,7 +742,7 @@ namespace MXMortem
         // QF8: every way out of the tape picture, the glitch and the credits lands on the title menu.
         public void GoTitle()
         {
-            state = "title"; paused = false; gfxOpen = false; menuAction = "";
+            state = "title"; paused = false; gfxOpen = false; menuAction = ""; titleGuard = Time.unscaledTime + 0.6f;
             creditsT = 0f; glitchT = 0f; titleHum = 0f;
             if (Boot3D.I != null) Boot3D.I.Stop();
             if (player != null && player.cam != null) player.cam.enabled = true;
@@ -834,10 +834,11 @@ namespace MXMortem
                     if (player != null && player.cam != null && player.cam.enabled) player.cam.enabled = false;
                     bootT += Time.unscaledDeltaTime;
                     if (Boot3D.I != null) Boot3D.I.Tick(Time.unscaledDeltaTime);
-                    if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0)) { GoTitle(); return; }
+                    if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0)) { BeginTape(); return; }
                     if (bootT > 4.2f || (Boot3D.I != null && Boot3D.I.done)) BeginTape();
                     return;
                 case "title":
+                    if (Time.unscaledTime < titleGuard) { menuAction = ""; return; }
                     if (paused) { if (Inp.Down(K.Esc)) { paused = false; gfxOpen = false; } return; }
                     if (!string.IsNullOrEmpty(menuAction))
                     {
@@ -866,7 +867,7 @@ namespace MXMortem
                     }
                     // QF8: the tape picture is a boot sequence - ENTER skips it, and at the "...welcome
                     // toooo" stinger (50.66 s) it cuts hard to the title menu.
-                    if (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0)) { GoTitle(); return; }
+                    if (introT > 3f && (Inp.Down(K.Enter) || Inp.Down(K.Space) || Inp.MouseDown(0))) { GoTitle(); return; }
                     {
                         int np = Mathf.Max(1, J.L(MXData.Story["INTRO"]).Count);
                         // QF10: page starts measured from intro_vo.wav (the silence between the spoken paragraphs:
@@ -2262,7 +2263,7 @@ namespace MXMortem
         public int introPage;
         // SESSION QF4: intro_vo timing (see the intro state) and the colour of the current message
         public bool introVo; int introLogged = -1;
-        public float introT;
+        public float introT; public float titleGuard;
         public const float INTRO_GLITCH = 41.2f, INTRO_STATIC = 50.2f, INTRO_TITLE = 50.66f, INTRO_END = 56.2f;
         public Color msgCol = Color.white;
 
