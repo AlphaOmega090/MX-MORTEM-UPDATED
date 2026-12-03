@@ -24,10 +24,10 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
 |---|---|---|
 | Boot / title | boot tape, Life Co. boot screen, title, PLAY, OPTIONS back, CREDITS, glitch, credits → title | `after boot state=title`; `after OPTIONS back state=title paused=False`; `after credits state=title`; screenshots `pt_00…pt_06_menu_*` |
 | Part 1 — The Return | opening/return cutscenes, objective HUD, pause objectives, signs, posters, VHS captions, `qf10_lights` optional board | 3/3 HUD states; 0 exceptions; 33 signs flush (`nearestWall=0.09 m`); TV text `inside=True`; `qf10_lights solved=True` |
-| Part 2 — Pups / Exceller | fuse box gate, empty/incomplete attempt, door, checkpoint restart, `exceller_down`, `lift_down`, optional music box | puzzle logs all pass; Excellor fully framed; lift camera rebuilt; 0 exceptions |
-| Part 3 — Production / Generator Hall | `shutter`, `omega_wakes`, poster keypad, shutter gate fallback, `lift_down` transition, 13 death retries | shutter builds in part 3; Omega hanging/landing frames good; wrong code → `6419` → door; all retry states `play`, `sunk=-0.02`; 0 exceptions |
-| Part 4 — Hook Yard / Greenhouse | stage-light cue, wrong-lamp reset, solved door, optional cache, full ending to THE END | `wrong-lamp pos=0 solved=False`; `solved=True pos=4 doorOpen=True`; ending reached `black` then THE END; 0 exceptions |
-| Whole game | `playtest` from chapter 1 through the real ending and credits | reached THE END in 133 s, 70 screenshots, `0 Exception`, `0 MissingReference`, `0 SYNTH FALLBACK` |
+| Part 2 — Pups / Exceller | fuse box gate, empty/incomplete attempt, door, checkpoint restart, `exceller_down`, `lift_down`, optional music box | `empty-attempt fuses=0 solved=False doorOpen=False`; `solved=True fuses=2`; `after-restart flag=True door=True open=True`; lift camera rebuilt; 0 exceptions |
+| Part 3 — Production / Generator Hall | `shutter`, `omega_wakes`, poster keypad, checkpoint restart, `lift_down` transition, 13 death retries | shutter builds in part 3; Omega hanging/landing/roar frames full-body; wrong code → `6419` → door; `after-restart flag=True door=True open=True`; all retry states `play`, `sunk=-0.02`; 0 exceptions |
+| Part 4 — Hook Yard / Greenhouse | stage-light cue, wrong-lamp reset, solved door, checkpoint restart, optional cache, full ending to THE END | `wrong-lamp pos=0 solved=False`; `solved=True pos=4 doorOpen=True`; `after-restart flag=True door=True open=True`; ending reached `black` then THE END; 0 exceptions |
+| Whole game | `playtest` from chapter 1 through the real ending and credits | reached THE END in 127 s, 70 screenshots, `0 Exception`, `0 MissingReference`, `0 SYNTH FALLBACK` |
 
 ### Fight and cutscenes
 
@@ -38,8 +38,9 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
 * `exceller_down`: face and whole body stay in frame across all three samples.
 * `lift_down`: rebuilt from a straight-up shaft shot to a wide shot of the open lift car and grate.
 * `shutter`: builds in part 3 from `chase_cfg.final.gates`; Omega is full-frame in shots 1–2.
-* `omega_wakes`: hanging (shot 1) and landing (shot 2) read correctly. Shot 3 is the one remaining
-  visual limitation; see below.
+* `omega_wakes`: hanging (shot 1), landing (shot 2) and roar (shot 3) read correctly. The hanging
+  body kept its ceiling offset after landing, so the roar now spawns a fresh grounded Omega; shot 3
+  shows the full red body, lit face and planted feet on the stairwell floor.
 
 ## MAJOR bugs found and fixed
 
@@ -55,20 +56,23 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
    frames. Rebuilt as a wide shot from the room into the open car.
 5. **The `qf10_lights` solved proof was blocked by the generator pillar.** Added a side-step camera;
    `Omega3D/tour/qf10/pt_01_p1_solved_clear.png` shows the `YOU WIN! :)` board and the reward line.
+6. **Required clue boards were blank white below the header.** The Part 2 fuse notice and Part 4 stage
+   cue sheet printed only their title, so the required instructions were not readable in the world.
+   The boards now print the full wrapped clue text on the face, with the stand post behind the board;
+   `puzzle_ch2_clue.png` and `puzzle_ch4_clue.png` show the readable instructions.
 
 ## Minor issues left
 
-* **Omega’s roar end frame is small and partly behind the service-door frame.** He is visible and
-  uncropped, but not a strong close-up; the corridor geometry blocks closer angles. This does not
-  affect progression. Proof: `cut_omega_wakes_3.png`.
 * **Tutorial toast can outlast 8 s on an idle player.** The bottom controls strip fades by 8 s
   (`controlsHintOn=False` at 15 s), but the separate onboarding toast advances on actions or a 6 s
   timer, so `W A S D to walk` can still be on screen at 15 s if the player never moves. No gameplay
   effect. Proof: `pt_02_ui_03_15s_clear.png`.
 * **Running foot-slide remains on the fastest clips.** Walking and running distance match the
-  per-kind stride table within 3% for all 13 kinds in the final sample, but average foot speed
-  during a run reaches ~1.7–2.1 m/s (max 3–6 m/s) for Teacher, Echo, Tick and Sudden because their
-  run clips are much faster than the locomotion speed. No sinking; a visual-only limitation.
+  per-kind stride table within 3% for all 12 humanoid kinds in the final sample; Pup is a
+  quadruped with no `MXM2Body`, so it has no stride table and is covered by the 13/13 death-retry
+  no-sinking run instead. Average foot speed during a run reaches ~1.7–2.1 m/s (max 3–6 m/s) for
+  Teacher, Echo, Tick and Sudden because their run clips are much faster than the locomotion speed.
+  No sinking; a visual-only limitation.
 * **`lights_out` is intentionally near-black.** The three proof frames are a close smiley, a dark
   auditorium, then the theater; that is the scene’s point, but it will look empty in a thumbnail.
 * **`lift_down` has no character in frame.** It is an empty lift car with Allas’s radio line; the
@@ -77,11 +81,15 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
 ## Verification summary
 
 * Build: `dotnet build Assembly-CSharp.csproj …` → `Build succeeded. 0 Error(s)`.
-* Menus: `after boot state=title`, `after OPTIONS back state=title paused=False`,
-  `after credits state=title`.
+* Menus: `after boot state=title`, `after PLAY state=cinema chapter=0` (the real title PLAY branch),
+  `after OPTIONS back state=title paused=False`, `after credits state=title`.
 * Deaths: 13/13 `retryState=play`, `sunk=-0.02`, `OK=True`.
-* New puzzles: all three fail their wrong/empty attempt, then solve and open; Part 2 survives a
-  checkpoint restart.
+* New puzzles: all three fail their wrong/empty attempt, then solve and open; Parts 2, 3 and 4 each
+  report `after-restart flag=True door=True open=True`. Pause screenshots show the current required
+  step (`The MX Pups door has no power...`, `The Generator Hall door needs a 4-digit code...`,
+  `The Hook Yard door has no light feed...`).
+* Sweep: `QF11 SWEEP DONE`; parts 1–4 report `nulls=0 dupIds=0 enemyNoRenderer=0` and the player on
+  the floor (`playerY` equal to `floorY` within 0.08 m at chapter spawn).
 * Full playtest: `PLAYTEST DONE deaths-blocked, total screenshots 70`, then
   `reached THE END after the real ending`; 0 exception / 0 MissingReference / 0 SYNTH FALLBACK in
   that run window.

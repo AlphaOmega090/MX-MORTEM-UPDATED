@@ -79,7 +79,7 @@ is consumed, so a player can never be locked out.
 ## 1. Pups feed — Part 2
 
 * **Where:** the feed box beside the Pups door, tile (81, 29). The notice at (80, 28) says two fuses
-  are missing and spares are on the crates in the Plaza.
+  are missing and spares are on the crates in the Plaza; the board face prints that text.
 * **Solution:** collect two spare fuses, press E at the box with both in the inventory. With zero or
   one fuse the box reports the missing feed and stays closed.
 * **Gate:** sets `pupfuse_power`; the three-tile door `pupfuse` opens.
@@ -100,10 +100,11 @@ is consumed, so a player can never be locked out.
   and `OPEN`; a wrong code shows `ERROR`, clears the entry and lets the player retry.
 * **Gate:** sets `genhall_code`; the two-tile Generator Hall door opens.
 * **Failure:** no entry limit, no item use, no lockout.
-* **Proof:** `QF11 PUZZLE ch3 wrong-code solved=False`; `solved=True doorOpen=True`. Images:
+* **Proof:** `QF11 PUZZLE ch3 wrong-code solved=False`; `solved=True doorOpen=True`; after a
+  checkpoint restart `flag=True door=True open=True`. Images:
   `puzzle_ch3_posters.png` (wide), `puzzle_ch3_6.png`, `puzzle_ch3_4.png`,
-  `puzzle_ch3_1.png`, `puzzle_ch3_9.png` (face-on digits), and
-  `puzzle_ch3_keypad_solved.png`.
+  `puzzle_ch3_1.png`, `puzzle_ch3_9.png` (face-on digits),
+  `puzzle_ch3_keypad_solved.png` and `puzzle_ch3_after_restart.png`.
 
 ## 3. Hook Yard stage-light cue — Part 4
 
@@ -115,22 +116,27 @@ is consumed, so a player can never be locked out.
   reads `CUE SOLVED` after the solve.
 * **Failure:** a wrong colour resets the attempt only. Nothing is consumed and the door cannot
   become permanently stuck.
-* **Proof:** `QF11 PUZZLE ch4 wrong-lamp pos=0 solved=False`; `solved=True pos=4 doorOpen=True`.
-  Images: `puzzle_ch4_board_before.png`, `puzzle_ch4_clue.png`,
-  `puzzle_ch4_board_solved.png` (CUE SOLVED), `puzzle_ch4_door_open.png`.
+* **Proof:** `QF11 PUZZLE ch4 wrong-lamp pos=0 solved=False`; `solved=True pos=4 doorOpen=True`;
+  after a checkpoint restart `flag=True door=True open=True`. Images:
+  `puzzle_ch4_board_before.png`, `puzzle_ch4_clue.png` (readable cue sheet),
+  `puzzle_ch4_board_solved.png` (CUE SOLVED), `puzzle_ch4_door_open.png` and
+  `puzzle_ch4_after_restart.png`.
 
 ## Verification (QF11)
 
 The three required puzzles were solved through the same functions the player's E/keypad/lamp input
-calls, in their real chapters, with the HUD and pause objectives visible:
+calls, in their real chapters, with the HUD and pause objectives visible. Each pause capture shows
+the actual next step for that puzzle (`pt_00_puzzle_ch2_pause_objectives.png`,
+`pt_01_puzzle_ch3_pause_objectives.png`, `pt_02_puzzle_ch4_pause_objectives.png`):
 
 * Part 2: `empty-attempt fuses=0 solved=False doorOpen=False`, then
   `solved=True doorOpen=True fuses=2`, then `after-restart flag=True door=True open=True`.
-* Part 3: `wrong-code solved=False entry=''`, then `solved=True doorOpen=True`; all four poster
-  digits are readable in the world at 6, 4, 1, 9 west→east.
-* Part 4: `wrong-lamp pos=0 solved=False`, then `solved=True pos=4 doorOpen=True`; the board now
-  displays `CUE SOLVED` (it previously displayed `CUE LOCKED` after a successful solve — fixed in
-  `Puzzles3D.cs`).
+* Part 3: `wrong-code solved=False entry=''`, then `solved=True doorOpen=True`, then
+  `after-restart flag=True door=True open=True`; all four poster digits are readable in the world
+  at 6, 4, 1, 9 west→east.
+* Part 4: `wrong-lamp pos=0 solved=False`, then `solved=True pos=4 doorOpen=True`, then
+  `after-restart flag=True door=True open=True`; the board now displays `CUE SOLVED` (it previously
+  displayed `CUE LOCKED` after a successful solve — fixed in `Puzzles3D.cs`).
 * The separate optional Theater board was re-solved as `qf10_lights`: `solved=True`, the
   `YOU WIN! :)` board and `Cache: a charged battery...` toast are visible in
   `Omega3D/tour/qf10/pt_01_p1_solved_clear.png`; the four optional QF10 puzzles also re-verified

@@ -71,6 +71,22 @@ namespace MXMortem
             yield return null;
         }
 
+        IEnumerator Q11PauseObjective(string dir, string flag, string name)
+        {
+            string text = "";
+            foreach (var item in J.L(J.Get(ch, "steps")))
+            {
+                var st = J.D(item);
+                if (J.GS(st, "flag") == flag) { text = J.GS(st, "text"); break; }
+            }
+            qf11ObjectivePreview = text;
+            paused = true; gfxOpen = false;
+            yield return PTWait(6);
+            yield return PTShot(dir, name);
+            paused = false; qf11ObjectivePreview = "";
+            yield return PTWait(3);
+        }
+
         IEnumerator QF11(string dir, string what)
         {
             Application.runInBackground = true;
@@ -92,6 +108,7 @@ namespace MXMortem
             else if (what.StartsWith("ui")) yield return Q11UI(dir);
             else if (what.StartsWith("deaths")) yield return Q11Deaths(dir);
             else if (what.StartsWith("menus")) yield return Q11Menus(dir);
+            else if (what.StartsWith("sweep")) yield return Q11Sweep(dir);
             else Debug.Log("QF11 unknown sub-run " + what);
         }
 
@@ -322,7 +339,7 @@ namespace MXMortem
             catch (System.Exception ex) { Debug.Log("QF11 CUT " + id + " EX " + ex.Message); }
             if (!ok) { Debug.Log("QF11 CUT " + id + " unavailable in part " + (part + 1)); yield break; }
             float total = 0f; foreach (var sh in cin) total += sh.d; total = Mathf.Max(0.2f, total);
-            float[] at = id == "omega_wakes" ? new[] { 0.39f, 0.63f, 0.74f } : new[] { 0.06f, 0.45f, 0.82f };
+            float[] at = id == "omega_wakes" ? new[] { 0.39f, 0.63f, 0.72f } : new[] { 0.06f, 0.45f, 0.82f };
             for (int s = 0; s < 3; s++)
             {
                 float t0 = Time.realtimeSinceStartup;
@@ -499,7 +516,13 @@ namespace MXMortem
             {
                 Vector3 bp = box.go.transform.position, bf = -box.go.transform.forward;
                 Q11Shot(bp + bf * 2.6f + Vector3.up * 1.55f, bp + Vector3.up * 1.25f, dir, "puzzle_ch2_box_before", 56f);
-                paused = true; gfxOpen = false; yield return PTWait(6); yield return PTShot(dir, "puzzle_ch2_pause_objectives"); paused = false; yield return PTWait(3);
+                var note2 = puzzles.Find(x => x.id == "pup_feed_note");
+                if (note2 != null)
+                {
+                    Vector3 np = note2.go.transform.position, nf = -note2.go.transform.forward;
+                    Q11Shot(np + nf * 2.2f + Vector3.up * 1.55f, np + Vector3.up * 1.35f, dir, "puzzle_ch2_clue", 48f);
+                }
+                yield return Q11PauseObjective(dir, "pupfuse_power", "puzzle_ch2_pause_objectives");
                 fuses = 0; UsePuzzle(box); yield return PTWait(3);
                 Debug.Log("QF11 PUZZLE ch2 empty-attempt fuses=0 solved=" + Flag("pupfuse_power") + " doorOpen=" + DoorShouldOpen(door2));
                 fuses = 2; UsePuzzle(box); yield return PTWait(6);
@@ -540,7 +563,7 @@ namespace MXMortem
                     Vector3 cpos = cp.go.transform.position, cdir = -cp.go.transform.forward;
                     Q11Shot(cpos + cdir * 2.2f + Vector3.up * 1.55f, cpos + Vector3.up * 1.55f, dir, "puzzle_ch3_" + cd.Substring(cd.Length - 1), 45f);
                 }
-                paused = true; gfxOpen = false; yield return PTWait(6); yield return PTShot(dir, "puzzle_ch3_pause_objectives"); paused = false; yield return PTWait(3);
+                yield return Q11PauseObjective(dir, "genhall_code", "puzzle_ch3_pause_objectives");
                 uiPuzzle = pad3; keyEntry = "";
                 KeypadPress("0"); KeypadPress("0"); KeypadPress("0"); KeypadPress("0"); KeypadPress("OK");
                 yield return PTWait(3);
@@ -551,6 +574,10 @@ namespace MXMortem
                 Debug.Log("QF11 PUZZLE ch3 solved=" + Flag("genhall_code") + " doorOpen=" + DoorShouldOpen(door3));
                 Q11Shot(kp + kf * 2.4f + Vector3.up * 1.55f, kp + Vector3.up * 1.35f, dir, "puzzle_ch3_keypad_solved", 56f);
                 Q11Shot(MX.W(new Vector2(84.5f, 63.5f), 1.8f), MX.W(new Vector2(84.5f, 67f), 1.8f), dir, "puzzle_ch3_door_open", 60f);
+                checkpoint = SaveCheckpoint(); RestartDebug(); yield return PTWait(12);
+                var d3b = pdoors.Find(x => x.id == "genhall_code");
+                Debug.Log("QF11 PUZZLE ch3 after-restart flag=" + Flag("genhall_code") + " door=" + (d3b != null) + " open=" + (d3b != null && DoorShouldOpen(d3b)));
+                Q11Shot(MX.W(new Vector2(84.5f, 63.5f), 1.8f), MX.W(new Vector2(84.5f, 67f), 1.8f), dir, "puzzle_ch3_after_restart", 60f);
             }
 
             // ---------------- chapter 4: the stage-light cue
@@ -562,8 +589,14 @@ namespace MXMortem
             {
                 Vector3 lp = lights.go.transform.position, lf = -lights.go.transform.forward;
                 Q11Shot(lp + lf * 2.5f + Vector3.up * 1.45f, lp + Vector3.up * 1.35f, dir, "puzzle_ch4_board_before", 58f);
-                Q11Shot(MX.W(new Vector2(105f, 37f), 1.9f) + Vector3.forward * 1.2f, MX.W(new Vector2(105f, 37f), 1.7f), dir, "puzzle_ch4_clue", 55f);
-                paused = true; gfxOpen = false; yield return PTWait(6); yield return PTShot(dir, "puzzle_ch4_pause_objectives"); paused = false; yield return PTWait(3);
+                var cue4 = puzzles.Find(x => x.id == "yard_cue");
+                if (cue4 != null)
+                {
+                    Vector3 cp4 = cue4.go.transform.position, cf4 = -cue4.go.transform.forward;
+                    Q11Shot(cp4 + cf4 * 2.2f + Vector3.up * 1.55f, cp4 + Vector3.up * 1.35f, dir, "puzzle_ch4_clue", 48f);
+                }
+                else Q11Shot(MX.W(new Vector2(105f, 37f), 1.9f) + Vector3.forward * 1.2f, MX.W(new Vector2(105f, 37f), 1.7f), dir, "puzzle_ch4_clue", 55f);
+                yield return Q11PauseObjective(dir, "yard_lights_done", "puzzle_ch4_pause_objectives");
                 var lpads = pads.FindAll(x => x.p == lights);
                 lpads.Sort((a, b) => a.idx.CompareTo(b.idx));
                 if (lpads.Count == 4)
@@ -576,6 +609,10 @@ namespace MXMortem
                     Debug.Log("QF11 PUZZLE ch4 solved=" + Flag("yard_lights_done") + " pos=" + lightsPos + " doorOpen=" + DoorShouldOpen(door4));
                     Q11Shot(lp + lf * 2.5f + Vector3.up * 1.45f, lp + Vector3.up * 1.35f, dir, "puzzle_ch4_board_solved", 58f);
                     Q11Shot(MX.W(new Vector2(104.5f, 34.5f), 1.8f), MX.W(new Vector2(108f, 34.5f), 1.8f), dir, "puzzle_ch4_door_open", 60f);
+                    checkpoint = SaveCheckpoint(); RestartDebug(); yield return PTWait(12);
+                    var d4b = pdoors.Find(x => x.id == "yard_lights");
+                    Debug.Log("QF11 PUZZLE ch4 after-restart flag=" + Flag("yard_lights_done") + " door=" + (d4b != null) + " open=" + (d4b != null && DoorShouldOpen(d4b)));
+                    Q11Shot(MX.W(new Vector2(104.5f, 34.5f), 1.8f), MX.W(new Vector2(108f, 34.5f), 1.8f), dir, "puzzle_ch4_after_restart", 60f);
                 }
                 else Debug.Log("QF11 PUZZLE ch4 pads=" + lpads.Count);
             }
@@ -645,6 +682,42 @@ namespace MXMortem
         }
 
         // ---------------------------------------------------------------- 6: boot / menus / credits
+        IEnumerator Q11Sweep(string dir)
+        {
+            for (int part = 0; part < 4; part++)
+            {
+                yield return Q11Ch(part);
+                int nullEnemies = 0, nullItems = 0, nullPuzzles = 0, nullDoors = 0, noRend = 0;
+                var seen = new HashSet<string>();
+                int dupes = 0;
+                foreach (var e in enemies)
+                {
+                    if (e == null) { nullEnemies++; continue; }
+                    if (e.GetComponentInChildren<Renderer>() == null) noRend++;
+                }
+                foreach (var it in items)
+                {
+                    if (it == null) nullItems++;
+                }
+                foreach (var pz in puzzles)
+                {
+                    if (pz == null) { nullPuzzles++; continue; }
+                    if (!seen.Add(pz.id)) dupes++;
+                }
+                foreach (var pd in pdoors) if (pd == null) nullDoors++;
+                Vector2Int pt2 = MX.Tile(player.transform.position);
+                float fy = level.FloorY(pt2, 1);
+                float py = player.transform.position.y;
+                Debug.Log("QF11 SWEEP part=" + (part + 1) + " enemies=" + enemies.Count + " items=" + items.Count +
+                          " puzzles=" + puzzles.Count + " pdoors=" + pdoors.Count + " nulls=" +
+                          (nullEnemies + nullItems + nullPuzzles + nullDoors) + " dupIds=" + dupes +
+                          " enemyNoRenderer=" + noRend + " playerY=" + py.ToString("0.00") + " floorY=" + fy.ToString("0.00"));
+                yield return PTWait(4);
+            }
+            yield return Q11Ch(0);
+            Debug.Log("QF11 SWEEP DONE");
+        }
+
         IEnumerator Q11Menus(string dir)
         {
             if (Boot3D.I != null) { Boot3D.I.Stop(); Boot3D.I.Restart(); }
@@ -662,6 +735,14 @@ namespace MXMortem
             yield return PTWait(45);
             yield return PTShot(dir, "menu_title");
             Debug.Log("QF11 MENU after boot state=" + state);
+            // Press PLAY the same way the title does (Enter sets menuAction), then prove the run starts.
+            menuAction = "play";
+            yield return PTWait(12);
+            Debug.Log("QF11 MENU after PLAY state=" + state + " chapter=" + chapter);
+            yield return PTShot(dir, "menu_play_opening");
+            if (state == "cinema") EndCinema();
+            GoTitle();
+            yield return PTWait(8);
             paused = true; gfxOpen = false;
             yield return PTWait(25);
             yield return PTShot(dir, "menu_options");

@@ -892,23 +892,27 @@ namespace MXMortem
                     e.who = "omega"; e.line = "Saldgs! Welcome back to the show.";
                     bool roared = false;
                     Vector3 roarCam = Vector3.zero;
-                    // QF11: stair beams cross every side line. Move the roar two metres along his
-                    // own approach, into the open hall, and shoot him cleanly from the front.
+                    // QF11: the hanging actor's body keeps its ceiling offset after the landing, so reusing
+                    // it left only a 22 m-high renderer above the floor. Spawn a fresh grounded body for
+                    // the roar and take it out again when the chase starts.
                     Vector3 roarSpot = op + look * 3.0f;
+                    Enemy roarActor = null; bool roarMade = false;
+                    e.on = () =>
+                    {
+                        if (roarMade) return;
+                        roarMade = true;
+                        if (om != null) om.gameObject.SetActive(false);
+                        roarActor = Actor("omega", roarSpot, -look);
+                        if (roarActor != null) roarActor.transform.rotation = Quaternion.LookRotation(-look);
+                    };
                     e.tick = k =>
                     {
-                        if (om == null) return;
-                        om.transform.position = roarSpot; om.transform.rotation = upright;
-                        if (om.rig != null) { if (!roared) { roared = true; Sfx.Play("scream", 0.8f, 0.6f); } om.rig.Drive(0f, "chase", Time.deltaTime); om.rig.Express("scream"); }
-                        // the scripted look axis points into the stairwell; his own facing points into
-                        // the open corridor, which is the side the four-way camera test showed as clear
-                        if (roarCam == Vector3.zero)
-                        {
-                            Vector3 back = -om.transform.forward; back.y = 0f;
-                            if (back.sqrMagnitude < 0.01f) back = -look;
-                            back.Normalize();
-                            roarCam = roarSpot + back * 4.0f + Vector3.up * 2.2f;
-                        }
+                        if (roarActor == null) return;
+                        roarActor.transform.position = roarSpot;
+                        roarActor.transform.rotation = Quaternion.LookRotation(-look);
+                        if (roarActor.rig != null) { if (!roared) { roared = true; Sfx.Play("scream", 0.8f, 0.6f); } roarActor.rig.Drive(0f, "chase", Time.deltaTime); roarActor.rig.Express("scream"); }
+                        // the service door blocks the +look side; -look is the open stairwell corridor
+                        if (roarCam == Vector3.zero) roarCam = roarSpot - look * 4.0f + Vector3.up * 2.2f;
                         player.cam.transform.position = roarCam;
                         player.cam.transform.rotation = Quaternion.LookRotation(roarSpot + Vector3.up * 1.7f - roarCam);
                         if (cinFill != null)
