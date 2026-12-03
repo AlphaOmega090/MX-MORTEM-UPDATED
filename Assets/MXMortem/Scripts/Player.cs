@@ -456,7 +456,7 @@ namespace MXMortem
             Vector3 p0 = land + Vector3.up * 0.5f, p1 = land + Vector3.up * 1.15f;
             foreach (var h in Physics.OverlapCapsule(p0, p1, 0.22f, ~(1 << 2), QueryTriggerInteraction.Ignore))
                 if (h != null && !h.transform.IsChildOf(transform)) { Refuse(); return false; }
-            gLand = land; gHasLand = true; gGliding = false; gGlideStall = 0f;
+            gLand = land; gHasLand = true; gGliding = true; gGlideStall = 0f;   // grabpack: the hand locks on and reels you straight in
             if (rope == null)
             {
                 var rg = new GameObject("grapple_rope");
@@ -538,8 +538,9 @@ namespace MXMortem
             float d0 = (gLand - transform.position).magnitude;
             Vector3 to = gLand - transform.position; to.y = 0f;
             float dy = (gLand.y + 0.02f) - transform.position.y;
-            Vector3 step = to.normalized * Mathf.Min(to.magnitude, 7f * dt);
-            step.y = Mathf.Clamp(dy, -7f * dt, 7f * dt);
+            float gsp = Mathf.Min(13f, 4f + gT * 16f);   // eases into the pull, then hauls
+            Vector3 step = to.normalized * Mathf.Min(to.magnitude, gsp * dt);
+            step.y = Mathf.Clamp(dy, -gsp * dt, gsp * dt);
             cc.Move(step);
             float d1 = (gLand - transform.position).magnitude;
             if (d1 < d0 - 0.002f) gGlideStall = 0f; else gGlideStall += dt;   // rake against the deck face while you climb over it
