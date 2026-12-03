@@ -175,7 +175,7 @@ namespace MXMortem
             m.SetFloat("_Metallic", 0.1f);
             m.SetFloat("_Smoothness", 0.32f);
             // opaque, back faces culled: a body read through an inverted transform looked transparent
-            m.SetFloat("_Cull", 2f);
+            m.SetFloat("_Cull", 0f);   // both faces drawn: no holes when you look down or at the arms
             m.SetFloat("_Surface", 0f);
             m.SetOverrideTag("RenderType", "Opaque");
             m.renderQueue = 2000;
