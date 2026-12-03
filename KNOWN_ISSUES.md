@@ -77,6 +77,10 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
   auditorium, then the theater; that is the scene’s point, but it will look empty in a thumbnail.
 * **`lift_down` has no character in frame.** It is an empty lift car with Allas’s radio line; the
   camera is framed, but there is no actor to show.
+* **Shutter dialogue has a second caption behind it.** The yellow world/tape caption
+  `Saldgs. Power the shutter first...` sits behind the pink `ALLAS:` subtitle in
+  `pt_03_ui_04_changed_fadein.png`. Both are readable and the subtitle is above the OBJECTIVE bar;
+  cosmetic only.
 
 ## Verification summary
 
