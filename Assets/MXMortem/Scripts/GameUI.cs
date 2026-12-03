@@ -834,7 +834,7 @@ namespace MXMortem
             if (InOffice() && !OfficeLockedByStory())
             {
                 Bar(16, y, "OFFICE DOOR " + (officeShut ? "SHUT" : "OPEN") + " - POWER", officePower / 100f, officeShut ? new Color(0.4f, 1f, 0.5f) : new Color(0.5f, 0.6f, 0.7f)); y += 18;
-                Lbl(new Rect(16, y, 500, 22), "Cameras are free in here (hold TAB). Your flashlight recharges.", sSmall, new Color(0.7f, 0.85f, 0.9f)); y += 20;
+                Lbl(new Rect(16, y, 500, 22), "Cameras are free in here (hold C). Your flashlight recharges.", sSmall, new Color(0.7f, 0.85f, 0.9f)); y += 20;
                 if (officeWarn != "") Lbl(new Rect(16, y, 600, 26), officeWarn, sText, new Color(1f, 0.35f, 0.3f, 0.6f + 0.4f * Mathf.Sin(Time.time * 9f)));
             }
             if (chaseMode) Lbl(new Rect(0, 12, w - 16, 30), "CHASE!", new GUIStyle(sMid) { alignment = TextAnchor.MiddleRight }, new Color(1f, 0.2f, 0.2f, 0.6f + 0.4f * Mathf.Sin(Time.time * 8f)));

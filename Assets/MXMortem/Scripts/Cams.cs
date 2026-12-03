@@ -1,6 +1,6 @@
 // MX Mortem - the security cameras, FNAF style: a live grainy feed from a camera up in the corner of each room,
 // "CAM 04 - KITCHEN" in the corner, REC, the time, static when you flip cams, and a map in the bottom-right
-// with a button per camera. Hold TAB to watch; click a camera, or A/D / arrows / number keys to flip.
+// with a button per camera. Hold C to watch; click a camera, or A/D / arrows / number keys to flip.
 // Omega 090 and Sudden never show up on the feed (they're on a layer the security camera can't see).
 using System.Collections.Generic;
 using UnityEngine;
@@ -211,7 +211,7 @@ namespace MXMortem
                 GUI.color = Color.white;
                 if (GUI.Button(br, GUIContent.none, GUIStyle.none) && i != camIdx) { camIdx = i; FlipCam(); }
             }
-            Lbl(new Rect(r.x, r.yMax + 4, r.width, 18), "click a camera  -  A / D to flip  -  release TAB to close", new GUIStyle(sSmall) { fontSize = 11, wordWrap = false }, new Color(1, 1, 1, 0.6f));
+            Lbl(new Rect(r.x, r.yMax + 4, r.width, 18), "click a camera  -  A / D to flip  -  release C to close", new GUIStyle(sSmall) { fontSize = 11, wordWrap = false }, new Color(1, 1, 1, 0.6f));
         }
     }
 }
