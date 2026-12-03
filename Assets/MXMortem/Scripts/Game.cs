@@ -112,12 +112,15 @@ namespace MXMortem
             "a game by Adhi Paramkusham",
             "",
             "VOICE CAST",
-            "Aayush  -  Aagar",
-            "Arya  -  Snickee",
-            "Kaushal  -  Exceller",
-            "Saketh  -  Saldgs",
-            "Adhi  -  Omega 090",
-            "and friends",
+            "Adhi Shubhang Paramkusham  -  MX Omega 090",
+            "Saketh Rudraraju  -  Beginning Narrator / Ly Goodman / Saldgs / MX Hush",
+            "Aanya Agarwal  -  MX Omega 030 / MX Vellum / MX Allas",
+            "Aayush Agarwal  -  MX Aagar / Dr. Hartley",
+            "Inesh Velivela  -  MX X / MX Tick",
+            "Vinay Nori  -  MX Echo",
+            "Kaushal Naresh Kumar  -  MX Exceller",
+            "Kavish Shanmugasundaram  -  MX Kabob",
+            "Arya Chandrakumar  -  MX Snickee",
             "",
             "THIRD-PARTY ASSETS",
             "# Third-party assets in MX Mortem",
@@ -435,6 +438,7 @@ namespace MXMortem
             chapter = i;
             if (!seenChapters.Contains(i)) seenChapters.Add(i);
             ch = J.D(MXData.Chapters[i]);
+            if (i == 0) AllasLine(2); else if (i == 1) AllasLine(3); else if (i == 2) AllasLine(8); else if (i == 3) AllasLine(9);
             if (chRoot != null) Destroy(chRoot.gameObject);
             chRoot = new GameObject("Hour" + (i + 1)).transform;
             chRoot.SetParent(transform, false);
@@ -454,7 +458,7 @@ namespace MXMortem
             // earlier in this run stays solved.
             foreach (var f in persistentFlags) flags[f] = true;
             dormantFlag = null;
-            foreach (var o in J.L(J.Get(ch, "puzzles"))) { var pd = J.D(o); if (J.GS(pd, "type") == "simon") dormantFlag = J.GS(pd, "flag"); }
+            foreach (var o in J.L(J.Get(ch, "puzzles"))) { var pd = J.D(o); if (J.GS(pd, "type") == "simon" && chapter == 0) dormantFlag = J.GS(pd, "flag"); }   // QF12: only Part 1 keeps the cast dormant; later parts are live
             bool freshRun = collectedItems.Count == 0 && persistentFlags.Count == 0;
             if (J.Has(ch, "tutorial") && freshRun)
                 player.hasLaserTool = player.hasGrapple = player.hasMagnet = false;
@@ -687,15 +691,32 @@ namespace MXMortem
 
         // QF4: Saldgs' recorded lines. Each beat fires its line once per run.
         readonly System.Collections.Generic.HashSet<string> saidLines = new System.Collections.Generic.HashSet<string>();
+        // QF12: Allas over the speakers (line 1..22 of the script), once per run
+        public void AllasLine(int n) { SalLine("allas_" + n.ToString("00")); }
         public void SalLine(string id, float vol = 1f)
         {
             if (!saidLines.Add(id)) return;
             MXVoice.Sal(id, vol);
         }
 
+        // QF12: scripted subtitle -> recorded line (Allas / Omega)
+        static readonly Dictionary<string, string> LINE_CLIPS = new Dictionary<string, string>
+        {
+            { "You're under the kitchen. The vents lead to the Security Office.", "allas_07" },
+            { "...Saldgs? I... I can see again. GO!", "allas_19" },
+            { "...Saldgs? You actually came.", "allas_20" },
+            { "Thank you. Really. I don't need you anymore.", "allas_21" },
+            { "Bye-bye, Saldgs.", "allas_22" },
+            { "YOU CAN'T RIDE AWAY FROM ME, SALDGS!", "omega_13" },
+            { "SALD-", "omega_14" }, { "SAAALDGS!", "omega_15" }, { "GOT YOU.", "omega_16" }, { "SALDGS!!!", "omega_17" },
+            { "Saldgs! Welcome back to the show.", "omega_18" },
+        };
+        public void LineVoice(string text) { string id; if (text != null && LINE_CLIPS.TryGetValue(text, out id)) SalLine(id); }
+
         public void Speak(string who, string text)
         {
             if (string.IsNullOrEmpty(text) || subT > 0.5f) return;
+            LineVoice(text);
             msg = ""; msgT = 0f;   // dialogue supersedes a system message so they cannot overlap
             if (who == "allas") SalLine("saldgs_13", 0.9f);   // QF4: the first time Allas speaks
             subWho = who;
@@ -845,8 +866,10 @@ namespace MXMortem
                     if (Inp.Down(K.Enter)) { ResetRun(); GoTitle(); }
                     return;
             }
-            if (Inp.Down(K.Esc) || Inp.Down(K.P))
+            if (Inp.Down(K.Esc) || Inp.Down(K.P) || (Inp.Down(K.Tab) && !InOffice() && !secDeskOpen && ui != "cams"))
             {
+                if (waitKey) { waitKey = false; return; }
+                if (paused && (invOpen || keysOpen)) { invOpen = false; keysOpen = false; return; }
                 if (secDeskOpen) { CloseDeskCams(); return; }
                 if (ui != "" && ui != "cams") CloseUI();
                 else if (paused && gfxOpen) gfxOpen = false;
@@ -885,7 +908,7 @@ namespace MXMortem
             subT -= dt;
             shake = Mathf.Max(0f, shake - dt * 1.5f);
             SecDeskTick();                  // E at the security desk opens the six fixed feeds (SecurityCams.cs)
-            bool camsHeld = (Inp.Held(K.Tab) || camsForce) && (player.battery > 0f || InOffice()) && !player.hidden;
+            bool camsHeld = ((Inp.Held(K.Tab) && InOffice()) || camsForce) && (player.battery > 0f || InOffice()) && !player.hidden;
             if (camsHeld && ui == "") ui = "cams";
             if (!camsHeld && ui == "cams") ui = "";
             if (Inp.Down(K.R))
@@ -899,7 +922,7 @@ namespace MXMortem
             if (state == "play") { MechTick(dt); TickPowerLines(dt); Grand.TickStage(Flag("theater_gen"), dt); }
 
             if (state == "play") { Puzzles3D(dt); TapesTick(dt); }
-            if (control && Inp.Down(K.E)) Interact();
+            if (control && (Inp.Down(K.E) || (Inp.MouseDown(1) && ViewModel.Sel(ViewModel.Tool.Grapple)))) Interact();
             if (control && Inp.Down(K.Q)) ThrowLure();
             if (control && Inp.Down(K.M))
             {
@@ -1336,6 +1359,7 @@ namespace MXMortem
                 string col = tp.Substring(5);
                 cards.Add(col);
                 Say(col.ToUpper() + " keycard! Use it on a " + col + " door (E).", 3.5f);
+                if (col == "red") AllasLine(4);
                 SetFlag(tp);
             }
             else if (tp.StartsWith("part_"))
@@ -1353,7 +1377,7 @@ namespace MXMortem
             }
             else if (tp == "toy") { toys++; Say("Squeaky toy. Press Q to throw it and lure MXs away.", 3f); }
             else if (tp == "bone") { bone = true; Say("Got the Squeaky Bone back.", 2f); }
-            else if (tp == "mask") { SetFlag("got_mask"); Say("An MX mask! Press M to put it on.", 3.5f); }
+            else if (tp == "mask") { SetFlag("got_mask"); Say("An MX mask! Press M to put it on.", 3.5f); AllasLine(5); }
             else if (tp == "fuse") { fuses++; Say("Fuse (" + fuses + ")", 2.5f); }
             else if (tp == "cell") { cells++; Say("Power cell (" + cells + "). Slot it into a cell bank.", 2.5f); }
             else if (tp == "cassette") { carriedTapes.Add(it.id); Sfx.Play("tape", 0.6f); Say("VHS tape #" + it.id + ". Find VHS station #" + it.id + " and press E to play it.", 3.5f); }

@@ -312,6 +312,7 @@ namespace MXMortem
             var sh = Shader.Find("Universal Render Pipeline/Lit");
             if (sh == null) sh = Shader.Find("Standard");
             var m = new Material(sh);
+            m.SetFloat("_Cull", 0f);   // QF12: draw both faces - thin cuffs and fingers showed holes
             if (tex != null)
             {
                 m.SetTexture("_BaseMap", tex);

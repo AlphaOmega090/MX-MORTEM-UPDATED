@@ -161,6 +161,7 @@ namespace MXMortem
             var sh = Shader.Find("Universal Render Pipeline/Lit");
             if (sh == null) sh = Shader.Find("Standard");
             var m = new Material(sh);
+            m.SetFloat("_Cull", 0f);   // QF12: draw both faces - no see-through holes in the body
             var tex = Resources.Load<Texture2D>("Technician/tex/tech_base");
             if (tex != null) { m.SetTexture("_BaseMap", tex); m.SetTexture("_MainTex", tex); }
             m.SetColor("_BaseColor", tex != null ? Color.white : new Color(0.32f, 0.31f, 0.30f));

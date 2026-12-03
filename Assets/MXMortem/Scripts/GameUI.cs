@@ -156,7 +156,19 @@ namespace MXMortem
                     if (simonT <= 0f) SimonNew();
                     break;
                 case "won":
-                    if (simonT <= 0f) { SetFlag(J.GS(uiPuzzle.d, "flag")); CloseUI(); }
+                    if (simonT <= 0f)
+                    {
+                        SetFlag(J.GS(uiPuzzle.d, "flag"));
+                        AllasLine(6);
+            // QF12: winning the memory game switches the whole cast on: unfreeze, wake, and hunt
+                        foreach (var en in enemies)
+                        {
+                            if (en == null || en.kind == "sudden") continue;
+                            en.frozen = false; en.Wake(true); en.grace = 0f;
+                            if (player != null && MX.Flat(en.transform.position, player.transform.position) < 45f) { en.state = "chase"; en.target = player.transform.position; en.lost = 4f; }
+                        }
+                        CloseUI();
+                    }
                     break;
             }
         }
@@ -339,6 +351,18 @@ namespace MXMortem
             GUI.DrawTexture(r, white);
             GUI.color = old;
         }
+
+        // QF13: subtitles - wrapped, never cut, soft dark backing (no outline/border); grows upward from the baseline
+        void SubLbl(Rect r, string t, Color c)
+        {
+            var st = new GUIStyle(SubStyle()) { wordWrap = true, alignment = TextAnchor.LowerCenter };
+            float hh = Mathf.Max(r.height, st.CalcHeight(new GUIContent(t), r.width - 24f) + 8f);
+            var rr = new Rect(r.x, r.yMax - hh, r.width, hh);
+            Box(new Rect(rr.x + 4, rr.y, rr.width - 8, rr.height), new Color(0f, 0f, 0f, 0.5f * c.a));
+            var old = GUI.color; GUI.color = new Color(Mathf.Lerp(c.r, 1f, 0.55f), Mathf.Lerp(c.g, 1f, 0.55f), Mathf.Lerp(c.b, 1f, 0.55f), c.a);
+            GUI.Label(new Rect(rr.x + 12, rr.y, rr.width - 24, rr.height - 3), t, st); GUI.color = old;
+        }
+        float SubTall(string t) { var st = new GUIStyle(SubStyle()) { wordWrap = true }; return Mathf.Max(SubH(), st.CalcHeight(new GUIContent(t), Screen.width * 0.8f - 24f) + 8f); }
 
         static void Lbl(Rect r, string t, GUIStyle s, Color c)
         {
@@ -603,9 +627,9 @@ namespace MXMortem
             if (subsOn && subT > 0f)
             {
                 Color sc = MXData.KindColor(subWho);
-                Lbl(new Rect(w * 0.1f, h - 150, w * 0.8f, SubH()), MXData.Name(subWho) + ": " + sub, SubStyle(), new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
+                SubLbl(new Rect(w * 0.1f, h - 150 + SubH(), w * 0.8f, SubH()), MXData.Name(subWho) + ": " + sub, new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
             }
-            if (subsOn && msgT > 0f) Lbl(new Rect(w * 0.1f, h - 110, w * 0.8f, SubH()), msg, SubStyle(), new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT)));
+            if (subsOn && msgT > 0f) SubLbl(new Rect(w * 0.1f, h - 110 + SubH(), w * 0.8f, SubH()), msg, new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT)));
             if (finPrompt != "")
             {
                 float a = 0.65f + 0.35f * Mathf.Sin(Time.unscaledTime * 8f);
@@ -857,12 +881,14 @@ namespace MXMortem
             // subtitles and messages
             float baseY = objA > 0.01f ? h - 96 : (ctrlA > 0.01f ? h - 40 : h - 14);
             // a dialogue line and a system message can fire together; show the dialogue, not both on top of each other
-            if (subsOn && msgT > 0f && msg != "" && !(subsOn && subT > 0f && sub != "")) { baseY -= SubH(); Lbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubH()), msg, SubStyle(), new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT))); }
+            if (subsOn && msgT > 0f && msg != "" && !(subsOn && subT > 0f && sub != "")) { baseY -= SubTall(msg); SubLbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubTall(msg)), msg, new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT))); }
             if (subsOn && subT > 0f && sub != "")
             {
-                baseY -= SubH() + 4f;
+                string full = MXData.Name(subWho) + ": " + sub;
+                float sh = SubTall(full);
+                baseY -= sh + 4f;
                 Color sc = MXData.KindColor(subWho);
-                Lbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubH()), MXData.Name(subWho) + ": " + sub, SubStyle(), new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
+                SubLbl(new Rect(w * 0.1f, baseY, w * 0.8f, sh), full, new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
             }
             if (objA > 0.01f)
             {
@@ -1103,8 +1129,63 @@ namespace MXMortem
             PlayerPrefs.Save();
         }
 
+        bool invOpen, keysOpen; int waitIdx = -1; bool waitKey { get { return waitIdx >= 0; } set { if (!value) waitIdx = -1; } }
+        void DrawKeys(float w, float h)
+        {
+            Box(new Rect(0, 0, w, h), new Color(0.03f, 0.0f, 0.05f, 0.97f));
+            Logo(w / 2 - 100, h * 0.045f, 1.4f);
+            Lbl(new Rect(0, h * 0.045f + 50, w, 28), "CONTROLS  -  click a key, then press the new one", sMid, new Color(0.85f, 0.8f, 0.95f));
+            var tb = new GUIStyle(sBtn) { fontSize = 15 };
+            int n = Inp.Rebindable.Length, half = (n + 1) / 2;
+            float colW = 340f, rowH = 40f, y0 = h * 0.045f + 100f;
+            for (int i = 0; i < n; i++)
+            {
+                float x = w * 0.5f - colW - 20f + (i / half) * (colW + 40f), y = y0 + (i % half) * rowH;
+                Lbl(new Rect(x, y, 190, 32), Inp.RebindNames[i], new GUIStyle(sText) { alignment = TextAnchor.MiddleLeft }, Color.white);
+                string lab = waitIdx == i ? "press a key..." : Inp.KeyLabel(Inp.Bound(Inp.Rebindable[i]));
+                if (GUI.Button(new Rect(x + 200, y, 130, 32), lab, tb)) waitIdx = i;
+            }
+            if (waitIdx >= 0) { var nk = Inp.NextPressed(); if (nk.HasValue) { Inp.Rebind(Inp.Rebindable[waitIdx], nk.Value); PlayerPrefs.Save(); waitIdx = -1; } }
+            float by = y0 + half * rowH + 14f;
+            Lbl(new Rect(0, by, w, 24), "Mouse:  right button = Magnet / Laser / Grapple (whichever tool is selected)", sSmall, new Color(0.8f, 0.85f, 0.95f));
+            if (GUI.Button(new Rect(w * 0.5f - 250, by + 36, 220, 38), "Reset keys", sBtn)) { Inp.ResetKeys(); waitIdx = -1; }
+            if (GUI.Button(new Rect(w * 0.5f + 30, by + 36, 220, 38), "BACK", sBtn)) { keysOpen = false; waitIdx = -1; }
+        }
+        void DrawInventory(float w, float h)
+        {
+            Box(new Rect(0, 0, w, h), new Color(0.03f, 0.0f, 0.05f, 0.97f));
+            Logo(w / 2 - 100, h * 0.045f, 1.4f);
+            Lbl(new Rect(0, h * 0.045f + 50, w, 28), "INVENTORY", sMid, new Color(0.85f, 0.8f, 0.95f));
+            float y = h * 0.2f, x = w * 0.5f - 220f;
+            var ls = new GUIStyle(sText) { alignment = TextAnchor.MiddleLeft, wordWrap = false };
+            Lbl(new Rect(x, y, 440, 26), "Keycards", ls, BRAND_GOLD); y += 28;
+            float cx = x;
+            if (cards.Count == 0) Lbl(new Rect(x + 12, y, 400, 24), "none", ls, Color.white);
+            foreach (var c in cards) { Box(new Rect(cx + 12, y + 2, 40, 24), CardCol(c)); Lbl(new Rect(cx + 56, y, 80, 24), c.ToUpper(), ls, Color.white); cx += 130; }
+            y += 40;
+            Lbl(new Rect(x, y, 440, 26), "Parts and items", ls, BRAND_GOLD); y += 28;
+            var rows = new List<string>();
+            foreach (var pn in parts) rows.Add(PartName(pn));
+            if (toys > 0) rows.Add("Squeaky toys x" + toys);
+            if (bone) rows.Add("Squeaky Bone");
+            if (Flag("got_mask")) rows.Add("MX Mask (" + (player.maskOn ? "on" : "off") + ")  -  M");
+            if (fuses > 0 && !Flag("power_on")) rows.Add("Fuses x" + fuses);
+            if (cells > 0) rows.Add("Power cells x" + cells);
+            if (Flag("got_exitkey")) rows.Add("Master key");
+            if (rows.Count == 0) rows.Add("nothing yet");
+            foreach (var r in rows) { Lbl(new Rect(x + 12, y, 420, 24), r, ls, Color.white); y += 24; }
+            y += 14;
+            Lbl(new Rect(x, y, 440, 26), "VHS tapes", ls, BRAND_GOLD); y += 28;
+            Lbl(new Rect(x + 12, y, 420, 24), "Found " + tapes + " of " + J.L(J.Get(ch, "tapes")).Count + (carriedTapes.Count > 0 ? "   (carrying " + carriedTapes.Count + ")" : ""), ls, Color.white); y += 40;
+            Lbl(new Rect(x, y, 440, 26), "Tools  (right mouse button)", ls, BRAND_GOLD); y += 28;
+            Lbl(new Rect(x + 12, y, 420, 24), "1 Magnet   2 Grapple   3 Laser", ls, Color.white);
+            if (GUI.Button(new Rect(w * 0.5f - 130, h - 90, 260, 40), "BACK", sBtn)) invOpen = false;
+        }
+
         void DrawPause(float w, float h)
         {
+            if (keysOpen) { DrawKeys(w, h); return; }
+            if (invOpen) { DrawInventory(w, h); return; }
             Box(new Rect(0, 0, w, h), new Color(0.03f, 0.0f, 0.05f, 0.97f));
             Logo(w / 2 - 100, h * 0.045f, 1.4f);
             Lbl(new Rect(0, h * 0.045f + 50, w, 28), "PAUSED  -  SETTINGS & OBJECTIVES", sMid, new Color(0.85f, 0.8f, 0.95f));
@@ -1157,8 +1238,10 @@ namespace MXMortem
             { hintsOn = !hintsOn; PlayerPrefs.SetInt("mx_hints", hintsOn ? 1 : 0); }
             if (GUI.Button(new Rect(bx, by + 42, bw, 34), "Reset to defaults", tb)) ResetSettings();
             if (GUI.Button(new Rect(bx + bw + gap, by + 42, bw, 34), "Graphics", tb)) gfxOpen = true;
+            if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by + 42, bw, 34), "Controls / Keys", tb)) keysOpen = true;
             if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by + 42, bw, 34), "Restart part", tb))
             { paused = false; PlayerPrefs.Save(); Time.timeScale = 1f; StartChapter(chapter, true); }
+            if (GUI.Button(new Rect(w * 0.5f + 140, by + 86, 190, 40), "INVENTORY", sBtn)) invOpen = true;
             if (GUI.Button(new Rect(w * 0.5f - 130, by + 86, 260, 40), "RESUME", sBtn)) { paused = false; gfxOpen = false; PlayerPrefs.Save(); }
             DrawObjectives(w, h);
             Lbl(new Rect(0, h - 28, w, 22), "Esc to resume   -   LIFE CO. reminds you: never wake a sleeping MX.", sSmall, new Color(0.7f, 0.6f, 0.85f));

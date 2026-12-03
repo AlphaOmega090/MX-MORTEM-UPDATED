@@ -25,23 +25,33 @@ namespace MXMortem
         {
             { "aagar", new[] { "aagar_01" } }, { "echo", new[] { "echo_01" } },
             { "hush", new[] { "hush_01", "hush_02" } }, { "snicker", new[] { "snickee_01" } },
+            { "teacher", new[] { "mx030_01", "mx030_02", "mx030_03" } },
+            { "kabob", new[] { "kabob_01", "kabob_02", "kabob_03" } },
+            { "tick", new[] { "tick_01a", "tick_01b", "tick_01c" } }, { "x", new[] { "x_01a", "x_01b", "x_01c", "x_01d", "x_02a", "x_02b", "x_02c", "x_02d" } }, { "omega", new[] { "omega_02", "omega_03", "omega_04" } }, { "vellum", new[] { "vellum_01", "vellum_02" } },
         };
         static readonly Dictionary<string, string[]> Wander = new Dictionary<string, string[]>
         {
+            { "allas", new[] { "allas_10", "allas_11", "allas_12", "allas_13", "allas_14", "allas_15", "allas_16", "allas_17" } },
             { "aagar", new[] { "aagar_02", "aagar_03", "aagar_04" } },
             { "echo", new[] { "echo_02", "echo_03" } },
             { "hush", new[] { "hush_03", "hush_04" } },
+            { "kabob", new[] { "kabob_04", "kabob_05", "kabob_06" } },
+            { "tick", new[] { "tick_02a", "tick_02b", "tick_02c", "tick_02d", "tick_03a", "tick_03b", "tick_03c", "tick_03d" } },
+            { "x", new[] { "x_03a", "x_03b", "x_03c", "x_03d", "x_04a", "x_04b", "x_04c", "x_04d", "x_05a", "x_05b", "x_05c", "x_05d" } },
+            { "omega", new[] { "omega_05", "omega_06", "omega_07", "omega_08", "omega_09", "omega_12" } },
+            { "teacher", new[] { "mx030_04", "mx030_05", "mx030_06", "mx030_07", "mx030_08", "mx030_09" } },
+            { "vellum", new[] { "vellum_07", "vellum_08", "vellum_10", "vellum_11", "vellum_12" } },
             { "exceller", new[] { "exceller_02", "exceller_03", "exceller_extra" } },
             { "snicker", new[] { "snickee_02", "snickee_03", "snickee_extra", "snickee_extra2" } },
         };
         // hunting: Exceller breathes when he wanders and roars a line once he is on you (01 is the THOOM stomp)
         static readonly Dictionary<string, string> Hunt = new Dictionary<string, string>
         {
-            { "exceller", "exceller_04" },
+            { "exceller", "exceller_04" }, { "omega", "omega_11" },
         };
         static readonly Dictionary<string, string> Death = new Dictionary<string, string>
         {
-            { "aagar", "aagar_05" }, { "echo", "echo_04" },
+            { "aagar", "aagar_05" }, { "echo", "echo_04" }, { "teacher", "mx030_10" }, { "kabob", "kabob_07" }, { "x", "x_06a" }, { "omega", "omega_19" }, { "allas", "allas_18" }, { "vellum", "vellum_13" },
         };
         // the tape recordings: only these five tapes were voiced
         static readonly Dictionary<int, string> TapeClips = new Dictionary<int, string>
@@ -162,6 +172,7 @@ namespace MXMortem
             if (Sfx.muted || flat == null) return;
             string id;
             if (!Death.TryGetValue(kind, out id)) return;
+            if (kind == "x") id = new[] { "x_06a", "x_06b", "x_06c" }[Random.Range(0, 3)];
             var c = Clip(id);
             if (c == null) return;
             flat.Stop();
@@ -188,6 +199,8 @@ namespace MXMortem
         }
 
         // QF8: cut the 2D voice (the intro voiceover) dead when the tape picture hands over to the menu
+        // Allas over the speakers: n = script line 1..22 (allas_01..allas_22)
+        public static void Allas(int n, float vol = 1f) { Sal("allas_" + n.ToString("00"), vol); }
         public static void SalStop() { if (flat != null) flat.Stop(); }
 
         // seconds into the 2D Saldgs/intro voice clip that is playing now, or -1 when it isn't

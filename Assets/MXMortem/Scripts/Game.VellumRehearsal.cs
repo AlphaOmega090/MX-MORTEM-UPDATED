@@ -37,6 +37,7 @@ namespace MXMortem
                 rehearsalPhase = Flag("vellum_rehearsal_learned") ? "wait" : "clue";
                 rehearsalPause = rehearsalPhase == "wait" ? 1.2f : 0f;
                 rehearsalWindow = 8f;
+                MXVoice.Sal("vellum_02", 1f, true);
                 if (rehearsalPhase == "wait") Say("Vellum is waiting. Repeat the three reception gestures.", 3f);
                 else Say("Vellum is waiting for the sequence at Reception.", 3f);
                 if (enemy.rig != null) enemy.rig.Express("stare");
@@ -143,8 +144,9 @@ namespace MXMortem
                     rehearsalResetAfterPause = true;
                     CloseUI();
                     Say("Sequence complete. Vellum freezes in place.", 3f);
+                    MXVoice.Sal("vellum_09", 1f, true);
                 }
-                else Say("Correct. Vellum pauses.", 1.5f);
+                else { Say("Correct. Vellum pauses.", 1.5f); MXVoice.Sal(rehearsalStep == 1 ? "vellum_04" : "vellum_05", 1f, true); }
                 return;
             }
 
@@ -160,6 +162,7 @@ namespace MXMortem
             if (enemy.rig != null) enemy.rig.Express(VellumPose(gesture));
             if (ui == "vellum") CloseUI();
             Sfx.Play("buzz", 0.8f);
+            MXVoice.Sal(rehearsalMistakes >= 3 ? "vellum_10" : (rehearsalMistakes == 1 ? "vellum_07" : "vellum_08"), 1f, true);
 
             if (rehearsalMistakes >= 3)
             {

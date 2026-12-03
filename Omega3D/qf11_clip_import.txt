@@ -1,0 +1,24 @@
+QF11 CLIP IMPORT 2026-12-02T13:53:22.6693810-06:00
+Button Pushing                       avatar=VALID      clip=3.23s loop=no bones=1
+Crouch Idle 02 Looking Around        avatar=VALID      clip=5.83s loop=YES bones=1
+Crying                               avatar=VALID      clip=6.27s loop=YES bones=1
+Dying                                avatar=VALID      clip=4.40s loop=no bones=1
+Falling Back Death                   avatar=VALID      clip=2.60s loop=no bones=1
+Falling Flat Impact                  avatar=VALID      clip=1.57s loop=no bones=1
+Getting Up                           avatar=VALID      clip=8.33s loop=no bones=1
+Hit Reaction                         avatar=VALID      clip=1.83s loop=no bones=1
+Hook Punch                           avatar=VALID      clip=2.17s loop=no bones=1
+Jab Cross                            avatar=VALID      clip=1.97s loop=no bones=1
+Pointing Gesture                     avatar=VALID      clip=1.97s loop=no bones=1
+Right Block                          avatar=VALID      clip=1.70s loop=no bones=1
+Roar                                 avatar=VALID      clip=5.40s loop=no bones=1
+Shoved                               avatar=VALID      clip=3.20s loop=no bones=1
+Sneak Walk                           avatar=VALID      clip=1.07s loop=YES bones=1
+Standing Melee Attack Downward       avatar=VALID      clip=2.27s loop=no bones=1
+Taunt                                avatar=VALID      clip=1.63s loop=no bones=1
+Uppercut                             avatar=VALID      clip=1.33s loop=no bones=1
+Zombie Attack                        avatar=VALID      clip=4.63s loop=no bones=1
+Zombie Biting                        avatar=VALID      clip=2.33s loop=no bones=1
+Zombie Running                       avatar=VALID      clip=0.80s loop=YES bones=1
+Zombie Scream                        avatar=VALID      clip=2.80s loop=no bones=1
+DONE ok=22 failed=0 loops=Sneak Walk,Zombie Running,Crying,Crouch Idle 02 Looking Around
