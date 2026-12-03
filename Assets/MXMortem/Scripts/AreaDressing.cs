@@ -54,6 +54,7 @@ namespace MXMortem
             Playcare(lv, root, "daycare");
             Playcare(lv, root, "playwing");
             Greenhouse(lv, root);
+            Rainforest(lv, root);
             StaticBatchingUtility.Combine(root.gameObject);
         }
 
@@ -271,6 +272,96 @@ namespace MXMortem
                     l.transform.position = p + Vector3.down * 0.3f;
                     l.type = LightType.Point; l.range = 5f; l.intensity = 1.3f; l.color = new Color(1f, 0.5f, 0.85f); l.shadows = LightShadows.None;
                 }
+            }
+        }
+
+
+        // ---------------------------------------------------------------- Rainforest: the greenhouse overgrown (decor only, no colliders)
+        static void Rainforest(Level lv, Transform root)
+        {
+            var r = MX.Area("greenhouse");
+            if (r.width <= 0) return;
+            var rnd = new System.Random(2026);
+            float H = ProductionHall.HALL_H;
+            var rf = new GameObject("Rainforest").transform; rf.SetParent(root, false);
+            var bark = MX.Mat(new Color(0.24f, 0.16f, 0.1f), 0.2f);
+            Material[] leaf = { MX.Mat(new Color(0.06f, 0.3f, 0.08f), 0.3f), MX.Mat(new Color(0.1f, 0.42f, 0.12f), 0.3f), MX.Mat(new Color(0.16f, 0.52f, 0.14f), 0.3f), MX.Mat(new Color(0.04f, 0.22f, 0.1f), 0.3f) };
+            var moss = MX.Mat(new Color(0.05f, 0.2f, 0.06f), 0.1f);
+            var vine = MX.Mat(new Color(0.08f, 0.26f, 0.07f), 0.2f);
+            Material[] bloom = { MX.Mat(new Color(0.9f, 0.15f, 0.2f), 0.4f, 0.6f), MX.Mat(new Color(1f, 0.55f, 0.1f), 0.4f, 0.6f), MX.Mat(new Color(0.85f, 0.3f, 0.9f), 0.4f, 0.6f) };
+            var open = new List<Vector2Int>();
+            for (int y = r.y; y < r.y + r.height; y++)
+                for (int x = r.x; x < r.x + r.width; x++)
+                {
+                    var t = new Vector2Int(x, y);
+                    if (lv.InB(t) && !lv.IsWall(t) && !lv.IsProp(t)) open.Add(t);
+                }
+            foreach (var t in open)
+            {
+                double d = rnd.NextDouble();
+                Vector3 c = MX.W(t, 0f) + new Vector3((float)(rnd.NextDouble() - 0.5) * 1.2f, 0, (float)(rnd.NextDouble() - 0.5) * 1.2f);
+                if (rnd.NextDouble() < 0.5)
+                {
+                    var m = MX.Prim(PrimitiveType.Cylinder, rf, c + Vector3.up * 0.006f, new Vector3(1.1f + (float)rnd.NextDouble(), 0.006f, 1.1f + (float)rnd.NextDouble()), moss);
+                }
+                if (d < 0.10)   // tree: buttressed trunk, layered canopy, hanging vines
+                {
+                    float th = H * 0.92f;
+                    MX.Prim(PrimitiveType.Cylinder, rf, c + Vector3.up * th * 0.5f, new Vector3(0.38f, th * 0.5f, 0.38f), bark);
+                    for (int b = 0; b < 3; b++)
+                    {
+                        var bt = MX.Prim(PrimitiveType.Cube, rf, c + new Vector3(Mathf.Cos(b * 2.1f) * 0.28f, 0.5f, Mathf.Sin(b * 2.1f) * 0.28f), new Vector3(0.1f, 1f, 0.5f), bark);
+                        bt.transform.localRotation = Quaternion.Euler(0, -b * 120f, 0);
+                    }
+                    for (int k = 0; k < 5; k++)
+                    {
+                        var cp = c + new Vector3((float)(rnd.NextDouble() - 0.5) * 2.2f, th - 0.2f + (float)rnd.NextDouble() * 0.9f, (float)(rnd.NextDouble() - 0.5) * 2.2f);
+                        MX.Prim(PrimitiveType.Sphere, rf, cp, new Vector3(2.4f, 0.9f, 2.4f), leaf[rnd.Next(leaf.Length)]);
+                    }
+                    for (int v = 0; v < 4; v++)
+                    {
+                        float vl = 1.5f + (float)rnd.NextDouble() * 3f;
+                        var vp = c + new Vector3((float)(rnd.NextDouble() - 0.5) * 2f, th - vl * 0.5f, (float)(rnd.NextDouble() - 0.5) * 2f);
+                        MX.Prim(PrimitiveType.Cylinder, rf, vp, new Vector3(0.03f, vl * 0.5f, 0.03f), vine);
+                        MX.Prim(PrimitiveType.Sphere, rf, vp + Vector3.down * vl * 0.5f, new Vector3(0.22f, 0.12f, 0.22f), leaf[1]);
+                    }
+                }
+                else if (d < 0.35)   // fern: a rosette of arching fronds
+                {
+                    int n = 6;
+                    for (int f = 0; f < n; f++)
+                    {
+                        float a = f * (360f / n) + (float)rnd.NextDouble() * 20f;
+                        var fr = MX.Prim(PrimitiveType.Sphere, rf, c + Quaternion.Euler(0, a, 0) * new Vector3(0, 0.45f, 0.45f), new Vector3(0.16f, 0.04f, 0.95f), leaf[rnd.Next(3)]);
+                        fr.transform.localRotation = Quaternion.Euler(-35f, a, 0);
+                    }
+                }
+                else if (d < 0.43)   // big-leaf plant on a stalk, sometimes in flower
+                {
+                    MX.Prim(PrimitiveType.Cylinder, rf, c + Vector3.up * 0.7f, new Vector3(0.05f, 0.7f, 0.05f), vine);
+                    for (int f = 0; f < 4; f++)
+                    {
+                        float a = f * 90f + (float)rnd.NextDouble() * 40f;
+                        var lf = MX.Prim(PrimitiveType.Sphere, rf, c + Quaternion.Euler(0, a, 0) * new Vector3(0, 1.1f + f * 0.1f, 0.4f), new Vector3(0.6f, 0.04f, 0.8f), leaf[rnd.Next(leaf.Length)]);
+                        lf.transform.localRotation = Quaternion.Euler(-20f, a, 0);
+                    }
+                    if (rnd.NextDouble() < 0.5) MX.Prim(PrimitiveType.Sphere, rf, c + Vector3.up * 1.5f, Vector3.one * 0.16f, bloom[rnd.Next(bloom.Length)]);
+                }
+                else if (d < 0.5)   // vine hanging from the roof
+                {
+                    float vl = 2f + (float)rnd.NextDouble() * 3f;
+                    MX.Prim(PrimitiveType.Cylinder, rf, c + new Vector3(0, H - vl * 0.5f, 0), new Vector3(0.04f, vl * 0.5f, 0.04f), vine);
+                    for (int i = 0; i < 4; i++)
+                        MX.Prim(PrimitiveType.Sphere, rf, c + new Vector3(Mathf.Sin(i * 2f) * 0.1f, H - 0.4f - i * vl / 4.5f, 0), new Vector3(0.28f, 0.1f, 0.2f), leaf[rnd.Next(3)]);
+                }
+            }
+            // humid green haze: a few soft lights tinted rain-forest green
+            for (int i = 0; i < open.Count; i += Mathf.Max(8, open.Count / 8))
+            {
+                var l = new GameObject("rf_light").AddComponent<Light>();
+                l.transform.SetParent(rf, false);
+                l.transform.position = MX.W(open[i], 3.8f);
+                l.type = LightType.Point; l.range = 7f; l.intensity = 1.1f; l.color = new Color(0.55f, 1f, 0.5f); l.shadows = LightShadows.None;
             }
         }
 
