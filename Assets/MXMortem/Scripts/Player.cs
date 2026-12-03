@@ -103,7 +103,8 @@ namespace MXMortem
         public float stamina = 100f, battery = 100f, handsCharge, handsMax = 12f, laserCd, fear;
         public bool flashOn = true, hidden, maskOn, sprinting, sneaking, exhausted, magnet;
         public Locker locker;
-        public float sensitivity = 1f;
+        public const float SENS_DEFAULT = 3.75f;   // x0.08 deg per mouse count = 0.3 deg/count at 100 %
+        public float sensitivity = SENS_DEFAULT;
         public bool invertY;
         public float fov = 72f;
         public bool noLaser;
