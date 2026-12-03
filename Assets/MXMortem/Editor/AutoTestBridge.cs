@@ -124,6 +124,13 @@ namespace MXMortem.EditorTools
                 MXMortem.EditorTools.MXCutImport.Run();
                 return;
             }
+            if (cmd == "qf11clips")
+            {
+                // SESSION QF11: the owner's 22 downloaded Mixamo performances, Humanoid + loop flags.
+                if (EditorApplication.isPlaying) return;
+                MXMortem.EditorTools.QF11ClipImport.Run();
+                return;
+            }
             if (cmd == "vimport")
             {
                 // SESSION QF4: the owner's voice lines are final as recorded - Vorbis ~0.6 quality, decompressed

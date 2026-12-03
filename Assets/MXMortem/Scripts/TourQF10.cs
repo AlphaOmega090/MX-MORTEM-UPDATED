@@ -159,6 +159,17 @@ namespace MXMortem
                 yield return PTWait(4);
                 bool solved = Flag(J.GS(p.d, "flag"));
                 Debug.Log("QF10 PUZZLE " + p.id + " solved=" + solved + " toys=" + toys0 + "->" + toys + " fuses=" + fuses0 + "->" + fuses + " tapes=" + tapes0 + "->" + tapes + " battery=" + bat0.ToString("0") + "->" + player.battery.ToString("0"));
+                if (p.id == "qf10_lights")
+                {
+                    // the default eye line sits behind the generator's gold pillar; step to the side
+                    Vector3 bp2 = p.go.transform.position;
+                    Vector3 bf2 = -p.go.transform.forward;
+                    Vector3 bs2 = Vector3.Cross(Vector3.up, bf2);
+                    player.Teleport(bp2 + bf2 * 3.6f + bs2 * 1.4f + Vector3.up * 1.55f);
+                    player.SnapLook(bp2 + Vector3.up * 1.15f);
+                    yield return PTWait(4);
+                    yield return PTShot(dir, "p1_solved_clear");
+                }
                 yield return PTShot(dir, "p" + (ci + 1) + "_solved");
                 // restart the chapter: the cache is unsolved again and rebuilt, no stale state
                 StartChapter(ci, false);

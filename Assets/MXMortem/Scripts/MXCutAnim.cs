@@ -45,9 +45,16 @@ namespace MXMortem
 
         public static bool Play(MXM2Body bod, string clipName, float fade = 0.22f)
         {
-            if (bod == null || bod.anim == null) return false;
             var clip = Clip(clipName);
             if (clip == null) { Debug.LogWarning("MXCUT no clip " + clipName); return false; }
+            return PlayClip(bod, clip, fade);
+        }
+
+        // SESSION QF11: play a clip that did not come from the CS_* folder (the owner's downloaded
+        // Mixamo performances). Same override slot, same retargeting, same hand-back on Stop().
+        public static bool PlayClip(MXM2Body bod, AnimationClip clip, float fade = 0.22f)
+        {
+            if (bod == null || bod.anim == null || clip == null) return false;
             RuntimeAnimatorController b;
             if (!baseCtrl.TryGetValue(bod.anim, out b) || b == null) { b = bod.anim.runtimeAnimatorController; baseCtrl[bod.anim] = b; }
             if (b == null) { Debug.LogWarning("MXCUT no controller on " + bod.mx); return false; }

@@ -3131,6 +3131,32 @@ namespace MXMortem
 #endif
                 yield break;
             }
+            if (only == "qf11")
+            {
+                // SESSION QF11: close every weak spot and sweep the bugs. Sub-run comes in extra.
+                string q11dir = System.IO.Path.Combine(Application.dataPath, "../Omega3D/tour/qf11");
+                System.IO.Directory.CreateDirectory(q11dir);
+                string what = string.IsNullOrEmpty(extra) ? "before" : extra.Trim();
+                if (only == "qf11" && part == 0 && what.StartsWith("cuts")) part = 0;
+                StartChapter(part, false);
+                for (int i = 0; i < 8; i++) yield return null;
+                if (state == "cinema") EndCinema();
+                state = "play"; animTest = true; dormantFlag = null;
+                if (Boot3D.I != null) Boot3D.I.Stop();
+                if (player != null && player.cam != null) player.cam.enabled = true;
+                if (player != null) player.flashOn = true;
+                level.blackout = false; level.RelightNow();
+                RenderSettings.ambientLight = new Color(0.62f, 0.6f, 0.64f);
+                RenderSettings.fog = false;
+                foreach (var e0 in enemies) if (e0 != null) { e0.stun = 0f; }
+                yield return null;
+                yield return QF11(q11dir, what);
+                Debug.Log("MXTOUR qf11 " + what + " done");
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#endif
+                yield break;
+            }
             if (only == "qf10")
             {
                 // SESSION QF10: the center room, the objective UI, the new puzzles, every cutscene and
