@@ -64,6 +64,7 @@ namespace MXMortem
                     VellumRhythmTick(dt);
                     break;
                 case "wires":
+                    if (vwE != null) { VellumWiresTick(dt); break; }
                     if (wwon >= 0f)
                     {
                         wwon -= dt;
@@ -71,6 +72,7 @@ namespace MXMortem
                     }
                     break;
             }
+            VellumCooldownTick(dt);
             CamsTick(dt);
             camSnapT -= dt;
             if (ui == "cams" && camSnapT <= 0f)
@@ -971,7 +973,7 @@ namespace MXMortem
             var r = new Rect(w / 2 - gw / 2 - 40, h / 2 - gw / 2 - 70, gw + 80, gw + 150);
             Box(r, new Color(0.1f, 0.1f, 0.12f, 0.97f));
             float ox = r.x + 40, oy = r.y + 60;
-            Lbl(new Rect(r.x, r.y + 12, r.width, 36), "Rotate the wires to connect power (click tiles)", sCenter, Color.white);
+            Lbl(new Rect(r.x, r.y + 12, r.width, 36), vwE != null ? "VELLUM HAS YOU - fix the wiring! " + Mathf.Max(0f, vwT).ToString("0") + "s" : "Rotate the wires to connect power (click tiles)", sCenter, Color.white);
             Box(new Rect(ox - 30, oy + wsr * cs + cs / 2 - 8, 30, 16), new Color(1f, 0.85f, 0.2f));
             Box(new Rect(ox + gw, oy + wer * cs + cs / 2 - 8, 30, 16), wwon >= 0f ? new Color(0.3f, 1f, 0.4f) : new Color(0.5f, 0.5f, 0.5f));
             for (int y = 0; y < wn; y++)

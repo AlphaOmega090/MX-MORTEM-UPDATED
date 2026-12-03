@@ -73,9 +73,19 @@ namespace MXMortem
         public float wakeT;
         public float grace = 6f;   // no spawn kills: a freshly spawned / woken MX can't catch you for a few seconds
 
+        // Vellum, Alma-style: you survive her by not looking at her
+        bool LookedAt()
+        {
+            if (P == null || P.cam == null) return false;
+            var to = transform.position + Vector3.up * 1.5f - P.cam.transform.position;
+            return Vector3.Angle(P.cam.transform.forward, to) < 42f && LOS(P.HeadPos());
+        }
+        public void VellumKill() { G.Die(kind, "Vellum caught you."); }
+
         void Kill(string k, string msg)
         {
             if (grace > 0f) return;
+            if (k == "vellum" && G.VellumCatch(this)) return;   // she grabs you: the wiring game decides it
             G.Die(k, msg);
         }
         Vector2Int podTile;
@@ -304,7 +314,7 @@ namespace MXMortem
                 case "kabob": sees = !concealed && dist < 10.8f && LOS(ph); break;
                 case "pup": sees = !concealed && dist < 7f && LOS(ph); break;
                 case "aagar": sees = G.noiseRadius > 0f && dist < G.noiseRadius; break;
-                case "vellum": sees = !P.hidden && G.noiseRadius > 0f && dist < G.noiseRadius * 1.15f; break;   // blind like the Figure in Doors: she only hears you
+                case "vellum": sees = !P.hidden && ((G.noiseRadius > 0f && dist < G.noiseRadius * 1.15f) || (dist < 18f && LOS(ph) && LookedAt())); break;   // she hears you, and sees you the moment you look at her
                 case "hush": sees = !concealed && dist < 12.5f && LOS(ph); break;
                 case "tick": sees = P.FlashOn() && !P.hidden && dist < 15.8f && LOS(ph); break;
                 case "echo": sees = false; break;
@@ -512,6 +522,7 @@ namespace MXMortem
                 case "exceller": s = chasing ? 160f : 55f; break;
                 case "guard": s = chasing ? 165f : 75f; break;
                 case "allas": s = chasing ? 200f : 90f; break;
+                case "vellum": s = chasing ? (LookedAt() ? 215f : 95f) : 60f; break;   // she rushes while you stare, creeps while you look away
             }
             return s * k;
         }

@@ -92,10 +92,13 @@ namespace MXMortem
                     b.y = h;
                     float run = len * MX.S, width = wid * MX.S - 0.1f;
                     var ramp = new GameObject("stair_ramp").transform; ramp.SetParent(root, false);
-                    ramp.position = (a + b) * 0.5f;
-                    ramp.rotation = Quaternion.LookRotation(b - a);
+                    // the walkable ramp runs on past the foot underground, so there is no lip to jump over, and it is thick
+                    Vector3 rdir = (b - a).normalized;
+                    Vector3 ra = a - rdir * 1.4f;
+                    ramp.position = (ra + b) * 0.5f;
+                    ramp.rotation = Quaternion.LookRotation(b - ra);
                     var rc = ramp.gameObject.AddComponent<BoxCollider>();
-                    rc.size = new Vector3(width, 0.12f, Vector3.Distance(a, b)); rc.center = new Vector3(0, -0.06f, 0);
+                    rc.size = new Vector3(width, 0.4f, Vector3.Distance(ra, b)); rc.center = new Vector3(0, -0.2f, 0);
                     int steps = Mathf.CeilToInt(h / 0.28f);
                     for (int s = 0; s < steps; s++)
                     {

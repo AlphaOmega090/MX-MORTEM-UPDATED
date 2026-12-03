@@ -83,6 +83,7 @@ namespace MXMortem
             a.playOnAwake = false;
             a.spatialBlend = 0f;
             a.dopplerLevel = 0f;
+            a.spatialBlend = 0.8f;
             return a;
         }
 
@@ -111,11 +112,12 @@ namespace MXMortem
             var a = go.AddComponent<AudioSource>();
             a.playOnAwake = false;
             a.spatialBlend = 1f;
-            a.rolloffMode = AudioRolloffMode.Logarithmic;
-            a.minDistance = 1.2f;
+            a.rolloffMode = AudioRolloffMode.Linear;   // logarithmic with a 1.2 m min made every line near-silent past a few metres
+            a.minDistance = 7f;
             // Hush whispers right in your ear and has to stay audible; the big ones carry further
-            a.maxDistance = e.kind == "hush" ? 16f : 28f;
+            a.maxDistance = e.kind == "hush" ? 22f : 48f;
             a.dopplerLevel = 0f;
+            a.spatialBlend = 0.8f;
             return a;
         }
 
@@ -170,7 +172,7 @@ namespace MXMortem
             a.Stop();
             a.clip = clip;
             a.pitch = MXAudio.PitchFor(e.kind) * Random.Range(0.97f, 1.03f);
-            a.volume = (e.kind == "hush" ? 1f : 0.85f) * Vol();
+            a.volume = 1f * Vol();
             a.Play();
             Debug.Log("MXVOICE " + e.kind + " " + why + " -> " + id);
         }
