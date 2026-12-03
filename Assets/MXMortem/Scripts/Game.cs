@@ -1077,7 +1077,7 @@ namespace MXMortem
             switch (a)
             {
                 case "production": return new Color(0.05f, 0.09f, 0.11f);   // cold factory blue
-                case "greenhouse": case "greendome": return new Color(0.04f, 0.09f, 0.04f);   // sickly green
+                case "greenhouse": case "greendome": return new Color(0.05f, 0.14f, 0.07f);   // sickly green
                 case "daycare": return new Color(0.09f, 0.05f, 0.11f);      // purple
                 case "playwing": return new Color(0.1f, 0.04f, 0.08f);      // pink-magenta
                 case "kitchen": return new Color(0.1f, 0.05f, 0.03f);       // warm red
