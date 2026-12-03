@@ -199,7 +199,7 @@
      51
     ],
     "title": "Vellum: The Rehearsal",
-    "text": "VELLUM - THE REHEARSAL\n\nRepeat these gestures in order:\nUP: BOW\nRIGHT: WAVE\nDOWN: CROSS ARMS\n\nWhen Vellum waits, press R to open the gesture wheel. Correct gestures make her pause. Mistakes and delays make her advance.",
+    "text": "VELLUM - THE REHEARSAL\n\nVellum counts out a beat. She is not asking you to dance - she wants to hear it come back.\n\nWhen Vellum waits, press R. Listen to the beats, then tap SPACE (or click) in the same rhythm. Three rounds, each trickier. A right rhythm makes her pause. A wrong one, or hesitating, makes her advance.",
     "flag": "vellum_rehearsal_learned"
    },
    {
@@ -905,6 +905,7 @@
    {
     "type": "wires",
     "id": "pup_wires",
+    "need2": "bone_built",
     "tile": [
      76,
      26

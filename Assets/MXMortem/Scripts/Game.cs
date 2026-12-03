@@ -310,7 +310,7 @@ namespace MXMortem
             level.Build();
             Sfx.Init(gameObject);
             player = Player.Create(transform);
-            player.sensitivity = PlayerPrefs.GetFloat("mx_sens", 0.46f);   // ~25 cm of mouse for a 360 turn
+            player.sensitivity = PlayerPrefs.GetFloat("mx_sens", 0.52f);   // ~22 cm of mouse for a 360 turn (mascot-horror sweet spot 20-25)
             brightness = PlayerPrefs.GetFloat("mx_bright", 1f);
             textScale = PlayerPrefs.GetFloat("mx_text", 0.8f);
             subsOn = PlayerPrefs.GetInt("mx_subs", 1) == 1;
@@ -439,7 +439,6 @@ namespace MXMortem
             chapter = i;
             if (!seenChapters.Contains(i)) seenChapters.Add(i);
             ch = J.D(MXData.Chapters[i]);
-            if (i == 0) AllasLine(2); else if (i == 1) AllasLine(3); else if (i == 2) AllasLine(8); else if (i == 3) AllasLine(9);
             if (chRoot != null) Destroy(chRoot.gameObject);
             chRoot = new GameObject("Hour" + (i + 1)).transform;
             chRoot.SetParent(transform, false);
@@ -628,8 +627,15 @@ namespace MXMortem
             foreach (var p in puzzles)
                 if (p != null && J.GS(p.d, "flag") == f && J.Has(p.d, "give")) { GiveReward(J.GS(p.d, "give")); break; }
             UpdatePDoors(false);
-            foreach (var o in J.L(J.Get(ch, "steps")))
-                if (J.GS(J.D(o), "flag") == f && !chaseMode) { checkpoint = SaveCheckpoint(); SaveProgress(); break; }
+            // a step done out of order (something poked early) never becomes the checkpoint or the Continue save:
+            // dying or quitting after it would put you in a later scene without what it needs
+            { var stp = J.L(J.Get(ch, "steps")); bool inOrder = true;
+              for (int si = 0; si < stp.Count; si++)
+              {
+                  string sf = J.GS(J.D(stp[si]), "flag");
+                  if (sf == f) { if (inOrder && !chaseMode) { checkpoint = SaveCheckpoint(); SaveProgress(); } break; }
+                  if (!string.IsNullOrEmpty(sf) && !Flag(sf)) inOrder = false;
+              } }
         }
 
         public int StepIndex()
@@ -697,13 +703,29 @@ namespace MXMortem
         public void SalLine(string id, float vol = 1f)
         {
             if (!saidLines.Add(id)) return;
+            if (MXVoice.SalBusy()) { voiceQ.Add(new KeyValuePair<string, float>(id, vol)); return; }
             MXVoice.Sal(id, vol);
+        }
+        // lines that arrive while another recorded line is talking wait their turn instead of cutting it off
+        readonly List<KeyValuePair<string, float>> voiceQ = new List<KeyValuePair<string, float>>();
+        readonly List<KeyValuePair<string, string>> speakQ = new List<KeyValuePair<string, string>>();
+        void TickVoiceQ()
+        {
+            if (voiceQ.Count > 0 && !MXVoice.SalBusy()) { var q = voiceQ[0]; voiceQ.RemoveAt(0); MXVoice.Sal(q.Key, q.Value); }
+            if (speakQ.Count > 0 && subT <= 0.5f && state == "play") { var q = speakQ[0]; speakQ.RemoveAt(0); Speak(q.Key, q.Value); }
         }
 
         // QF12: scripted subtitle -> recorded line (Allas / Omega)
         static readonly Dictionary<string, string> LINE_CLIPS = new Dictionary<string, string>
         {
             { "You're under the kitchen. The vents lead to the Security Office.", "allas_07" },
+            { "I'm on the speakers, Saldgs. Power the shutter first. The entrance socket still works.", "allas_02" },
+            { "That voice... Stay away from Omega. Please.", "allas_03" },
+            { "The red keycard! The Theater's memory board runs the old doors.", "allas_04" },
+            { "Good! The Pups think you're one of them. Masks don't fool everyone, though.", "allas_05" },
+            { "You turned the lights back on. Now they can all see you.", "allas_06" },
+            { "I opened the Security Office for you. Watch your back. Hush moves when you don't look.", "allas_08" },
+            { "Omega 090 was the first of them. Nobody knows who's inside him. Omega 030 came right after, and she still thinks it's 1993.", "allas_09" },
             { "...Saldgs? I... I can see again. GO!", "allas_19" },
             { "...Saldgs? You actually came.", "allas_20" },
             { "Thank you. Really. I don't need you anymore.", "allas_21" },
@@ -716,13 +738,15 @@ namespace MXMortem
 
         public void Speak(string who, string text)
         {
-            if (string.IsNullOrEmpty(text) || subT > 0.5f) return;
+            if (string.IsNullOrEmpty(text)) return;
+            if (subT > 0.5f) { if (speakQ.Count < 6) speakQ.Add(new KeyValuePair<string, string>(who, text)); return; }
             LineVoice(text);
             msg = ""; msgT = 0f;   // dialogue supersedes a system message so they cannot overlap
             if (who == "allas") SalLine("saldgs_13", 0.9f);   // QF4: the first time Allas speaks
             subWho = who;
             sub = text;
             subT = 3.5f;
+            { string cid; AudioClip cc; if (LINE_CLIPS.TryGetValue(text, out cid) && (cc = MXVoice.Clip(cid)) != null) subT = Mathf.Max(3.5f, cc.length + 0.6f); }
         }
 
         public void Shake(float a) { shake = Mathf.Max(shake, a); }
@@ -891,7 +915,7 @@ namespace MXMortem
                     if (deadT > SCARE_LEN && fnaf != null) { fnaf.Stop(); Destroy(fnaf.gameObject); fnaf = null; }
                     if (deadT > SCARE_LEN && js != null) { js.Stop(); Destroy(js.gameObject); js = null; }
                     if (deadT > SCARE_LEN && scare != null) { StruggleEnd(); Destroy(scare); scare = null; }
-                    if (deadT > SCARE_LEN + 0.2f && (Inp.Down(K.R) || Inp.Down(K.Enter) || Inp.Down(K.Space))) RestartFromCheckpoint();
+                    if (deadT > SCARE_LEN + 0.05f && (Inp.Down(K.R) || Inp.Down(K.Enter) || Inp.Down(K.Space))) RestartFromCheckpoint();
                     return;
                 case "cutscene":
                     TickCutscene(dt);
@@ -957,6 +981,7 @@ namespace MXMortem
             nightT += dt;
             msgT -= dt;
             subT -= dt;
+            TickVoiceQ();
             shake = Mathf.Max(0f, shake - dt * 1.5f);
             SecDeskTick();                  // E at the security desk opens the six fixed feeds (SecurityCams.cs)
             bool camsHeld = (Inp.Held(K.C) || camsForce) && (player.battery > 0f || InOffice()) && !player.hidden;
@@ -1296,7 +1321,12 @@ namespace MXMortem
             else if (type == "mask" || type == "part_head" || type == "part_body") c = new Color(0.72f, 0.48f, 1f);
             else c = new Color(0, 0, 0, 0);                                   // keep the asset's own colours
             // SESSION QF2: the owner's real models first; the old primitives only when a file is missing.
-            var real = MXItems.Build(type, it.go.transform, c);
+            // the cells and the utility rig are built here (no usable downloaded asset): glowing canister, and one rig with all three tools
+            GameObject real = null; bool custom = false;
+            if (type == "cell") { CollectModels.Cell(it.go.transform, new Color(0.3f, 0.9f, 1f)); custom = true; }
+            else if (type == "part_battery") { CollectModels.Cell(it.go.transform, new Color(1f, 0.55f, 0.15f)); custom = true; }
+            else if (type == "hands" || type == "laser" || type == "grapple") { CollectModels.Rig(it.go.transform); custom = true; }
+            else real = MXItems.Build(type, it.go.transform, c);
             if (real != null && type == "hands")
             {
                 var l2 = MXItems.Build("laser", it.go.transform, c); if (l2 != null) l2.transform.localPosition += new Vector3(-0.28f, 0, 0);
@@ -1304,7 +1334,7 @@ namespace MXMortem
             }
             if (real != null && type == "cassette")
                 MX.Text(it.go.transform, new Vector3(0, 0.11f, 0), "VHS " + id, new Color(0.8f, 0.1f, 0.15f), 0.010f).transform.localRotation = Quaternion.Euler(90, 0, 0);
-            if (real == null)
+            if (real == null && !custom)
             switch (type)
             {
                 case "toy": MX.Prim(PrimitiveType.Sphere, it.go.transform, Vector3.zero, Vector3.one * 0.35f, MX.Mat(new Color(1f, 0.85f, 0.2f), 0.6f, 0.5f)); break;
@@ -1962,6 +1992,12 @@ namespace MXMortem
             if (J.Has(d, "need") && p.type != "socket" && p.type != "fusebox" && !Flag(J.GS(d, "need")))   // the fuse box's "need" is a fuse count, not a step
             {
                 Say("Not yet. There's something else to do first.", 2f);
+                Sfx.Play("buzz", 0.3f);
+                return;
+            }
+            if (J.Has(d, "need2") && !Flag(J.GS(d, "need2")))
+            {
+                Say("Not yet. You're missing something from earlier - finish the other steps first.", 2.5f);
                 Sfx.Play("buzz", 0.3f);
                 return;
             }

@@ -387,11 +387,12 @@ namespace MXMortem
                 if (!G.chaseMode && roarCd <= 0f && kind != "pup") { roarT = kind == "omega" ? 1.8f : 1.4f; roarCd = 12f; Sfx.At(kind, transform.position, 1f); }
             }
             talk -= dt;
+            if (state == "chase" && wasChasing && dist < 40f) MXVoice.MX(this, "chase");   // keeps talking while it hunts you
             if (talk <= 0f)
             {
-                talk = Random.Range(9f, 15f);
+                talk = Random.Range(7f, 12f);
                 if (dist < 15f) SpeakR(MXData.Line(kind, "idle"));
-                if (dist < 18f) MXVoice.MX(this, "wander");   // QF4: the wandering recording, on its own 9-15 s clock
+                if (dist < 30f) MXVoice.MX(this, "wander");   // QF4: the wandering recording, on its own 9-15 s clock
             }
 
             // teacher's stick
@@ -495,7 +496,7 @@ namespace MXMortem
             switch (kind)
             {
                 case "omega":
-                    s = chasing ? 135f : 70f;
+                    s = chasing ? 135f : (creep ? 42f : 70f);
                     if (G.chaseMode) s = dist > 16f ? 235f : (dist > 12f ? 190f : 150f);
                     break;
                 case "snicker": s = chasing ? 150f : 60f; break;
@@ -506,7 +507,7 @@ namespace MXMortem
                 case "tick": s = chasing ? 175f : 100f; break;
                 case "x": s = chasing ? 140f : 70f; break;
                 case "echo": s = chasing ? 165f : 70f; break;
-                case "teacher": s = chasing ? 135f : 70f; break;
+                case "teacher": s = chasing ? 135f : (creep ? 42f : 70f); break;
                 case "exceller": s = chasing ? 160f : 55f; break;
                 case "guard": s = chasing ? 165f : 75f; break;
                 case "allas": s = chasing ? 200f : 90f; break;
@@ -521,7 +522,7 @@ namespace MXMortem
             path.Clear();
         }
 
-        public bool hunter;
+        public bool hunter; bool creep;
         public void ForceChase(float lostT)
         {
             if (sleeping) Wake(true);
@@ -536,6 +537,25 @@ namespace MXMortem
         {
             Vector2Int goal;
             var me = MX.Tile(transform.position);
+            creep = false;
+            // Omega 090 and Omega 030 drift towards you, slowly and never in a straight line: an offset
+            // wander that reads as patrolling, with no roar, no alert and nothing that says they are looking for you
+            if ((kind == "omega" || kind == "teacher") && !sleeping && !frozen && !G.chaseMode && G.state == "play" && P != null && !P.hidden && Random.value < 0.75f)
+            {
+                var pt = MX.Tile(P.transform.position);
+                float gap = Vector2Int.Distance(me, pt);
+                if (gap > 14f)
+                {
+                    var mid = new Vector2Int(Mathf.RoundToInt(Mathf.Lerp(me.x, pt.x, 0.35f)), Mathf.RoundToInt(Mathf.Lerp(me.y, pt.y, 0.35f)));
+                    var cg = Pathfinder.RandomIn(new RectInt(mid.x - 5, mid.y - 5, 10, 10));
+                    if (cg != me && Vector2Int.Distance(cg, pt) > 10f)
+                    {
+                        creep = true; SetPath(cg); target = MX.W(cg);
+                        state = path.Count > 0 ? "patrol" : "linger"; wait = Random.Range(2f, 5f);
+                        return;
+                    }
+                }
+            }
             if (hasHome && !unleashed) goal = Pathfinder.RandomIn(home);
             else
             {

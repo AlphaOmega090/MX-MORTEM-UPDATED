@@ -64,5 +64,58 @@ namespace MXMortem
             P(PrimitiveType.Cube, t, new Vector3(0, -0.14f, 0), new Vector3(0.3f, 0.04f, 0.17f), dark);
             foreach (float x in new[] { -0.17f, 0.17f }) P(PrimitiveType.Sphere, t, new Vector3(x, 0.14f, 0), Vector3.one * 0.1f, dark);
         }
+
+        // power cell: glass canister of glowing cyan fluid between steel caps, terminals on top, hazard band
+        public static void Cell(Transform t, Color glow)
+        {
+            var steel = M(new Color(0.55f, 0.57f, 0.62f), 0.7f, 0f, 0.9f);
+            var dark = M(new Color(0.08f, 0.09f, 0.11f), 0.6f);
+            var fluid = M(glow, 0.6f, 2.6f);
+            var yel = M(new Color(0.95f, 0.75f, 0.1f), 0.5f);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.2f, 0), new Vector3(0.2f, 0.17f, 0.2f), fluid);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.02f, 0), new Vector3(0.24f, 0.03f, 0.24f), steel);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.395f, 0), new Vector3(0.24f, 0.03f, 0.24f), steel);
+            for (int i = 0; i < 4; i++) { float a = i * Mathf.PI * 0.5f + 0.4f; P(PrimitiveType.Cube, t, new Vector3(Mathf.Cos(a) * 0.115f, 0.2f, Mathf.Sin(a) * 0.115f), new Vector3(0.02f, 0.34f, 0.02f), steel); }
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.1f, 0), new Vector3(0.245f, 0.018f, 0.245f), yel);
+            P(PrimitiveType.Cylinder, t, new Vector3(-0.05f, 0.44f, 0), new Vector3(0.05f, 0.025f, 0.05f), dark);
+            P(PrimitiveType.Cylinder, t, new Vector3(0.05f, 0.44f, 0), new Vector3(0.05f, 0.025f, 0.05f), dark);
+            P(PrimitiveType.Sphere, t, new Vector3(0, 0.2f, 0), Vector3.one * 0.13f, M(Color.white, 0.3f, 3.2f));
+            var l = new GameObject("glow").AddComponent<Light>(); l.transform.SetParent(t, false); l.transform.localPosition = new Vector3(0, 0.25f, 0);
+            l.type = LightType.Point; l.color = glow; l.range = 2.2f; l.intensity = 0.8f;
+        }
+
+        // the Utility Rig: one chest-pack with the magnet gloves, laser pistol and grapple gun clipped on
+        public static void Rig(Transform t)
+        {
+            var body = M(new Color(0.14f, 0.15f, 0.18f), 0.55f, 0f, 0.5f);
+            var steel = M(new Color(0.55f, 0.57f, 0.62f), 0.7f, 0f, 0.9f);
+            var yel = M(new Color(0.95f, 0.75f, 0.1f), 0.5f);
+            var cyan = M(new Color(0.2f, 0.95f, 1f), 0.3f, 3f);
+            var blue = M(new Color(0.2f, 0.45f, 0.95f), 0.5f, 0.8f);
+            var red = M(new Color(1f, 0.2f, 0.15f), 0.5f, 2.5f);
+            P(PrimitiveType.Cube, t, new Vector3(0, 0.12f, 0), new Vector3(0.42f, 0.3f, 0.16f), body);              // pack
+            P(PrimitiveType.Cube, t, new Vector3(0, 0.12f, -0.085f), new Vector3(0.3f, 0.2f, 0.01f), M(new Color(0.05f, 0.06f, 0.08f), 0.8f));
+            P(PrimitiveType.Sphere, t, new Vector3(0, 0.14f, -0.095f), new Vector3(0.07f, 0.07f, 0.03f), cyan);     // status light
+            for (int i = 0; i < 5; i++) P(PrimitiveType.Cube, t, new Vector3(-0.16f + i * 0.08f, 0.275f, 0), new Vector3(0.035f, 0.02f, 0.17f), i % 2 == 0 ? yel : body);
+            foreach (float x in new[] { -0.15f, 0.15f })
+            {
+                P(PrimitiveType.Cube, t, new Vector3(x, 0.12f, 0.0f), new Vector3(0.05f, 0.34f, 0.18f), body);      // straps
+                P(PrimitiveType.Cylinder, t, new Vector3(x, 0.32f, -0.02f), new Vector3(0.05f, 0.035f, 0.05f), steel);
+            }
+            // magnet gloves, hanging off the pack's lower corners
+            foreach (float x in new[] { -0.27f, 0.27f })
+            {
+                P(PrimitiveType.Sphere, t, new Vector3(x, 0.07f, -0.02f), new Vector3(0.14f, 0.09f, 0.17f), blue);
+                P(PrimitiveType.Cylinder, t, new Vector3(x, 0.07f, -0.115f), new Vector3(0.07f, 0.012f, 0.07f), steel).transform.localRotation = Quaternion.Euler(90, 0, 0);
+                P(PrimitiveType.Cylinder, t, new Vector3(x * 0.8f, 0.02f, 0.02f), new Vector3(0.02f, 0.06f, 0.02f), steel).transform.localRotation = Quaternion.Euler(0, 0, 70f * Mathf.Sign(x));
+            }
+            // laser pistol (left clip) and grapple gun (right clip)
+            P(PrimitiveType.Cube, t, new Vector3(-0.17f, 0.26f, -0.09f), new Vector3(0.05f, 0.07f, 0.17f), steel);
+            P(PrimitiveType.Cylinder, t, new Vector3(-0.17f, 0.27f, -0.19f), new Vector3(0.025f, 0.03f, 0.025f), red).transform.localRotation = Quaternion.Euler(90, 0, 0);
+            P(PrimitiveType.Cylinder, t, new Vector3(0.17f, 0.26f, -0.09f), new Vector3(0.06f, 0.08f, 0.06f), yel).transform.localRotation = Quaternion.Euler(90, 0, 0);
+            for (int i = -1; i <= 1; i++) P(PrimitiveType.Cube, t, new Vector3(0.17f + i * 0.02f, 0.26f, -0.2f), new Vector3(0.008f, 0.008f, 0.07f), steel).transform.localRotation = Quaternion.Euler(0, i * 20f, 0);
+            var l = new GameObject("glow").AddComponent<Light>(); l.transform.SetParent(t, false); l.transform.localPosition = new Vector3(0, 0.3f, -0.2f);
+            l.type = LightType.Point; l.color = new Color(0.3f, 0.95f, 1f); l.range = 2.5f; l.intensity = 0.7f;
+        }
     }
 }

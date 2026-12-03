@@ -14,6 +14,20 @@ namespace MXMortem
     {
         public const float DECK_H = 5.6f;   // high enough for the tallest MX to walk underneath
 
+        // height of the deck over tile t from the map data (0 = none); usable before Build runs
+        public static float DeckHAt(Level lv, Vector2Int t)
+        {
+            if (!J.Has(MXData.Map, "decks") || lv.IsWall(t)) return 0f;
+            float best = 0f; var decks = J.L(MXData.Map["decks"]);
+            for (int i = 0; i < decks.Count; i++)
+            {
+                var l = J.L(decks[i]);
+                int x0 = Mathf.Min(J.I(l[0]), J.I(l[2])), y0 = Mathf.Min(J.I(l[1]), J.I(l[3])), x1 = Mathf.Max(J.I(l[0]), J.I(l[2])), y1 = Mathf.Max(J.I(l[1]), J.I(l[3]));
+                if (t.x >= x0 && t.x <= x1 && t.y >= y0 && t.y <= y1) best = l.Count > 4 ? J.F(l[4]) : DECK_H;
+            }
+            return best;
+        }
+
         public static void Build(Level lv)
         {
             lv.deck = new int[lv.W, lv.H];
