@@ -1296,6 +1296,11 @@ namespace MXMortem
             else c = new Color(0, 0, 0, 0);                                   // keep the asset's own colours
             // SESSION QF2: the owner's real models first; the old primitives only when a file is missing.
             var real = MXItems.Build(type, it.go.transform, c);
+            if (real != null && type == "hands")
+            {
+                var l2 = MXItems.Build("laser", it.go.transform, c); if (l2 != null) l2.transform.localPosition += new Vector3(-0.28f, 0, 0);
+                var g2 = MXItems.Build("grapple", it.go.transform, c); if (g2 != null) g2.transform.localPosition += new Vector3(0.28f, 0, 0);
+            }
             if (real != null && type == "cassette")
                 MX.Text(it.go.transform, new Vector3(0, 0.11f, 0), "VHS " + id, new Color(0.8f, 0.1f, 0.15f), 0.010f).transform.localRotation = Quaternion.Euler(90, 0, 0);
             if (real == null)
@@ -1383,7 +1388,10 @@ namespace MXMortem
                 // magnet hands pull items in
                 if (player.magnet && !it.raised && d.magnitude < 10f && Vector3.Angle(cam.forward, it.pos - cam.position) < 30f)
                     it.pos = Vector3.MoveTowards(it.pos, player.transform.position + Vector3.up * 1f, dt * 9f);
-                if (d.magnitude < 1.2f && (!it.raised || player.transform.position.y > it.pos.y - 1.3f)) TakeItem(it);
+                bool pulled = player.magnet && !it.raised && d.magnitude < 1.2f;   // the magnet hand hauls it into your palm
+                bool reach = d.magnitude < 2.0f && (!it.raised || player.transform.position.y > it.pos.y - 1.3f);
+                if (it.type == "laser" || it.type == "grapple") { it.taken = true; it.go.SetActive(false); if (it.ring != null) it.ring.SetActive(false); continue; }   // one utility rig, not three parts
+                if (reach && state == "play" && ui == "") { if (d.magnitude < 1.5f) Say("E - pick up", 0.3f); if (Inp.Down(K.E) || pulled) { TakeItem(it); } }
             }
         }
 
@@ -1433,10 +1441,8 @@ namespace MXMortem
             else if (tp == "fuse") { fuses++; Say("Fuse (" + fuses + ")", 2.5f); }
             else if (tp == "cell") { cells++; Say("Power cell (" + cells + "). Slot it into a cell bank.", 2.5f); }
             else if (tp == "cassette") { carriedTapes.Add(it.id); Sfx.Play("tape", 0.6f); Say("VHS tape #" + it.id + ". Find VHS station #" + it.id + " and press E to play it.", 3.5f); }
-            else if (tp == "laser") { player.hasLaserTool = true; SetFlag("got_laser"); Say("The LASER CUTTER. Press 3 to fit it, then left click to stun an MX for a few seconds (4 shots per battery).", 4f); }
-            else if (tp == "hands") { player.hasMagnet = true; SetFlag("got_hands"); Say("The MAGNETIC HAND. Press 1 to fit it, then HOLD E to pull items and drag heavy things. Charge it at sockets to carry power.", 4.5f); }
-            else if (tp == "grapple") { player.hasGrapple = true; SetFlag("got_grapple"); Say("The GRAPPLING HOOK. Press 2 to fit it, then right click a yellow hook to zip up to it.", 4f); }
-            else if (tp == "exitkey") { SetFlag("got_exitkey"); Say("The master key!", 2.5f); }
+                        else if (tp == "hands") { player.hasMagnet = player.hasGrapple = player.hasLaserTool = true; SetFlag("got_hands"); SetFlag("got_grapple"); SetFlag("got_laser"); Say("UTILITY RIG: 1 Magnetic hand (hold right click), 2 Grappling hook (right click a yellow hook), 3 Laser cutter (right click to stun).", 7f); }
+                        else if (tp == "exitkey") { SetFlag("got_exitkey"); Say("The master key!", 2.5f); }
             else if (tp == "tape")
             {
                 tapes++;
