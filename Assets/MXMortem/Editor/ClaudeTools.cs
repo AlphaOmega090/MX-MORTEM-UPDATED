@@ -237,6 +237,16 @@ namespace MXMortem.EditorTools
                 }
                 Write("ENEMYCHECK done wallH " + MXMortem.MX.WALL_H); return;
             }
+            if (parts[0] == "gtest")
+            {
+                var gg = MXMortem.Game.I; if (gg == null || gg.player == null || !EditorApplication.isPlaying) { Write("GTEST not playing"); return; }
+                var pl = gg.player; var cg = pl.GetComponent<CharacterController>();
+                if (parts.Length > 1 && parts[1].StartsWith("report")) { Write("GTEST pos " + pl.transform.position.ToString("0.00") + " grappling=" + pl.grappling); return; }
+                if (cg != null) cg.enabled = false;
+                pl.transform.position = MXMortem.MX.W(new Vector2Int(72, 46), 1.25f); if (cg != null) cg.enabled = true;
+                var land = MXMortem.MX.W(new Vector2Int(72, 36), 5.6f); var anc = MXMortem.MX.W(new Vector2Int(72, 43), 8.0f);
+                bool ok = pl.StartGrapple(anc, land); Write("GTEST started=" + ok); return;
+            }
             if (parts[0] == "scan")
             {
                 // scan: flood-fill the ground floor with a body-sized box; report blocked doorways and unreachable regions

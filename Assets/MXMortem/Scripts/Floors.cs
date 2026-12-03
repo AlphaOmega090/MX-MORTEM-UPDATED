@@ -159,6 +159,7 @@ namespace MXMortem
                             MX.Prim(PrimitiveType.Cube, seg, new Vector3(0, 0.08f, -0.05f), new Vector3(MX.S + 0.04f, 0.16f, 0.03f), yel);
                             MX.Prim(PrimitiveType.Cube, seg, new Vector3(-MX.S * 0.5f, 0.55f, -0.05f), new Vector3(0.06f, 1.1f, 0.06f), rail);
                             var bc = seg.gameObject.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 0.6f, -0.05f); bc.size = new Vector3(MX.S, 1.2f, 0.12f);
+                            string pv; if (MXData.Props.TryGetValue(n, out pv) && pv == "seat") { bc.center = new Vector3(0, 1.3f, -0.05f); bc.size = new Vector3(MX.S, 2.6f, 0.12f); }   // theater: nobody hops from the balcony onto the seats
                             seg.gameObject.layer = 2;   // a railing stops your body, but it is not a wall: casts (and the grapple) skip layer 2
                             // a post down to the floor every third edge tile (blocks that floor tile for the MXs)
                             if (((x + y) % 3) == 0)
