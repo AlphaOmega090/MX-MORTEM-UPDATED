@@ -27,7 +27,7 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
 | Part 2 — Pups / Exceller | fuse box gate, empty/incomplete attempt, door, checkpoint restart, `exceller_down`, `lift_down`, optional music box | `empty-attempt fuses=0 solved=False doorOpen=False`; `solved=True fuses=2`; `after-restart flag=True door=True open=True`; lift camera rebuilt; 0 exceptions |
 | Part 3 — Production / Generator Hall | `shutter`, `omega_wakes`, poster keypad, checkpoint restart, `lift_down` transition, 13 death retries | shutter builds in part 3; Omega hanging/landing/roar frames full-body; wrong code → `6419` → door; `after-restart flag=True door=True open=True`; all retry states `play`, `sunk=-0.02`; 0 exceptions |
 | Part 4 — Hook Yard / Greenhouse | stage-light cue, wrong-lamp reset, solved door, checkpoint restart, optional cache, full ending to THE END | `wrong-lamp pos=0 solved=False`; `solved=True pos=4 doorOpen=True`; `after-restart flag=True door=True open=True`; ending reached `black` then THE END; 0 exceptions |
-| Whole game | `playtest` from chapter 1 through the real ending and credits | reached THE END in 143 s, 70 screenshots, `0 Exception`, `0 MissingReference`, `0 SYNTH FALLBACK` |
+| Whole game | `playtest` from chapter 1 through the real ending and credits | reached THE END in 123 s, 70 screenshots, `0 Exception`, `0 MissingReference`, `0 SYNTH FALLBACK` |
 
 ### Fight and cutscenes
 
