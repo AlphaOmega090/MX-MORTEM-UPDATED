@@ -157,6 +157,86 @@ namespace MXMortem.EditorTools
                 pl.SetYawDebug(float.Parse(parts[4])); pl.SetPitchDebug(float.Parse(parts[5]));
                 tpName = parts[1]; tpAt = EditorApplication.timeSinceStartup + 1.0; return;
             }
+            if (parts[0] == "decktest")
+            {
+                var gd = MXMortem.Game.I; if (gd == null || !EditorApplication.isPlaying) { Write("DECKTEST not playing"); return; }
+                var mpd = MXMortem.J.D(MXMortem.MiniJson.Parse(System.IO.File.ReadAllText("Assets/MXMortem/Resources/mx_map.json")));
+                var grd = MXMortem.J.L(mpd["grid"]); var dks = MXMortem.J.L(mpd["decks"]);
+                var ok = new System.Collections.Generic.HashSet<Vector2Int>(); var all = new System.Collections.Generic.HashSet<Vector2Int>();
+                int nodeck = 0, head = 0; var nd = new System.Text.StringBuilder(); var bad = new System.Text.StringBuilder();
+                foreach (var dd in dks)
+                {
+                    var l = MXMortem.J.L(dd); int x0 = System.Convert.ToInt32(l[0]), y0 = System.Convert.ToInt32(l[1]), x1 = System.Convert.ToInt32(l[2]), y1 = System.Convert.ToInt32(l[3]); float h = System.Convert.ToSingle(l[4]);
+                    for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++)
+                    {
+                        if (System.Convert.ToInt32(MXMortem.J.L(grd[y])[x]) == 1) continue;
+                        var t = new Vector2Int(x, y); var w = MXMortem.MX.W(t, 0f);
+                        all.Add(t);
+                        RaycastHit hit;
+                        if (!Physics.Raycast(new Vector3(w.x, h + 0.9f, w.z), Vector3.down, out hit, 1.4f, ~(1 << 2), QueryTriggerInteraction.Ignore) || Mathf.Abs(hit.point.y - h) > 0.25f)
+                        { nodeck++; nd.Append("(" + x + "," + y + ") "); continue; }   // stair well hole or vent: not walkable deck
+                        if (Physics.CheckCapsule(new Vector3(w.x, h + 0.5f, w.z), new Vector3(w.x, h + 1.6f, w.z), 0.28f, ~(1 << 2), QueryTriggerInteraction.Ignore))
+                        { head++; if (head < 20) bad.Append("(" + x + "," + y + ") "); continue; }
+                        ok.Add(t);
+                    }
+                }
+                // connected components of walkable deck tiles
+                var seen = new System.Collections.Generic.HashSet<Vector2Int>(); int comps = 0; var sizes = new System.Collections.Generic.List<int>();
+                foreach (var t0 in ok)
+                {
+                    if (seen.Contains(t0)) continue; comps++; int sz = 0; int bx0 = 999, by0 = 999, bx1 = -1, by1 = -1;
+                    var q = new System.Collections.Generic.Queue<Vector2Int>(); q.Enqueue(t0); seen.Add(t0);
+                    while (q.Count > 0) { var c = q.Dequeue(); sz++; bx0 = Mathf.Min(bx0, c.x); by0 = Mathf.Min(by0, c.y); bx1 = Mathf.Max(bx1, c.x); by1 = Mathf.Max(by1, c.y); foreach (var d in new[] { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right }) { var n = c + d; if (ok.Contains(n) && seen.Add(n)) q.Enqueue(n); } }
+                    sizes.Add(sz); bad.Append(" C" + sz + "[" + bx0 + "," + by0 + "-" + bx1 + "," + by1 + "]");
+                }
+                Write("DECKNO " + nd); Write("DECKTEST tiles " + all.Count + " walkable " + ok.Count + " noDeckHit " + nodeck + " headBlocked " + head + " [" + bad + "] components " + comps + " sizes " + string.Join(",", sizes));
+                return;
+            }
+            if (parts[0] == "savetest")
+            {
+                var gs = MXMortem.Game.I; if (gs == null || !EditorApplication.isPlaying) { Write("SAVETEST not playing"); return; }
+                typeof(MXMortem.Game).GetMethod("SaveProgress", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(gs, null);
+                Write("SAVETEST has=" + MXMortem.Game.HasSave() + " data=" + PlayerPrefs.GetString("mx_save"));
+                return;
+            }
+            if (parts[0] == "loadtest")
+            {
+                var gl = MXMortem.Game.I; if (gl == null || !EditorApplication.isPlaying) { Write("LOADTEST not playing"); return; }
+                gl.ContinueGame();
+                Write("LOADTEST state=" + gl.state + " chapter=" + gl.chapter + " cards=" + string.Join(",", gl.cards) + " parts=" + string.Join(",", gl.parts) + " toys=" + gl.toys + " tools=" + gl.player.hasLaserTool + gl.player.hasGrapple + gl.player.hasMagnet);
+                return;
+            }
+            if (parts[0] == "keytest")
+            {
+                string a = MXMortem.Inp.KeyLabel(MXMortem.Inp.Bound(MXMortem.K.W));
+                MXMortem.Inp.Rebind(MXMortem.K.W, MXMortem.K.Up);
+                string b = MXMortem.Inp.KeyLabel(MXMortem.Inp.Bound(MXMortem.K.W)) + " / Up->" + MXMortem.Inp.KeyLabel(MXMortem.Inp.Bound(MXMortem.K.Up));
+                MXMortem.Inp.ResetKeys();
+                string c2 = MXMortem.Inp.KeyLabel(MXMortem.Inp.Bound(MXMortem.K.W));
+                Write("KEYTEST before=" + a + " after=" + b + " reset=" + c2);
+                return;
+            }
+            if (parts[0] == "uitest")
+            {
+                // uitest <inv|keys|pause|off>: open a pause-menu page so its drawing code runs for a while
+                var gu = MXMortem.Game.I; if (gu == null || !EditorApplication.isPlaying) { Write("UITEST not playing"); return; }
+                var T = typeof(MXMortem.Game); var bf = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance;
+                string w2 = parts.Length > 1 ? parts[1] : "off";
+                gu.paused = w2 != "off"; T.GetField("invOpen", bf).SetValue(gu, w2 == "inv"); T.GetField("keysOpen", bf).SetValue(gu, w2 == "keys");
+                Write("UITEST " + w2 + " paused=" + gu.paused); return;
+            }
+            if (parts[0] == "enemycheck")
+            {
+                var ge = MXMortem.Game.I; if (ge == null || !EditorApplication.isPlaying) { Write("ENEMYCHECK not playing"); return; }
+                foreach (var e in ge.enemies)
+                {
+                    if (e == null) continue;
+                    var rs = e.GetComponentsInChildren<Renderer>(); if (rs.Length == 0) continue;
+                    var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+                    Write("ENEMYCHECK " + e.kind + " feetY " + e.transform.position.y.ToString("0.00") + " topY " + b.max.y.ToString("0.00") + " height " + (b.max.y - b.min.y).ToString("0.00"));
+                }
+                Write("ENEMYCHECK done wallH " + MXMortem.MX.WALL_H); return;
+            }
             if (parts[0] == "scan")
             {
                 // scan: flood-fill the ground floor with a body-sized box; report blocked doorways and unreachable regions
