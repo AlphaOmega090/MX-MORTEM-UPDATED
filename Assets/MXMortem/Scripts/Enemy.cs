@@ -272,7 +272,7 @@ namespace MXMortem
                 Animate(0f, dt);
                 return;
             }
-            if (kind == "vellum" && G.TickVellum(this, dt))
+            if (false && kind == "vellum" && G.TickVellum(this, dt))
             {
                 roarT = 0f;
                 curSpd = 0f;
@@ -304,6 +304,7 @@ namespace MXMortem
                 case "kabob": sees = !concealed && dist < 10.8f && LOS(ph); break;
                 case "pup": sees = !concealed && dist < 7f && LOS(ph); break;
                 case "aagar": sees = G.noiseRadius > 0f && dist < G.noiseRadius; break;
+                case "vellum": sees = !P.hidden && G.noiseRadius > 0f && dist < G.noiseRadius * 1.15f; break;   // blind like the Figure in Doors: she only hears you
                 case "hush": sees = !concealed && dist < 12.5f && LOS(ph); break;
                 case "tick": sees = P.FlashOn() && !P.hidden && dist < 15.8f && LOS(ph); break;
                 case "echo": sees = false; break;
@@ -477,14 +478,14 @@ namespace MXMortem
             {
                 windT -= dt;
                 // QF12: touching it mid wind-up is fatal - you cannot run through an MX
-                if (windT >= 0f && canGrab && dist < 1.0f && state == "chase") Kill(kind, kind == "vellum" ? "Vellum's imitation turned into an attack." : null);
+                if (windT >= 0f && canGrab && dist < 1.0f && state == "chase") Kill(kind, kind == "vellum" ? "Vellum heard you." : null);
                 if (windT < 0f)
                 {
-                    if (canGrab && dist < 2.1f) Kill(kind, kind == "vellum" ? "Vellum's imitation turned into an attack." : null);
+                    if (canGrab && dist < 2.1f) Kill(kind, kind == "vellum" ? "Vellum heard you." : null);
                     windT = -1f;
                 }
             }
-            else if (canGrab && dist < 1.0f) Kill(kind, kind == "vellum" ? "Vellum's imitation turned into an attack." : null);   // ran straight into it
+            else if (canGrab && dist < 1.0f) Kill(kind, kind == "vellum" ? "Vellum heard you." : null);   // ran straight into it
             if (P.hidden && sawEnter && state == "chase" && MX.Flat(transform.position, P.transform.position) < 1.6f)
                 Kill(kind, MXData.Name(kind) + " saw you hide and pulled you out of the locker.");
         }
