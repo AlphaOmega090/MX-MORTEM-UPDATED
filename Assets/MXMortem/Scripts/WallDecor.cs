@@ -86,11 +86,11 @@ namespace MXMortem
                     switch (pick)
                     {
                         case 0: case 1: case 2: Clock(d, h + 11); break;
-                        case 3: case 4: case 5: Portrait(d, h + 23); break;
+                        case 3: case 4: case 5: Clock(d, h + 23); break;
                         case 6: Clock(d, h); break;
-                        case 7: Portrait(d, h); break;
-                        case 8: CrayonDrawings(d, h); break;
-                        default: Bulletin(d, h); break;
+                        case 7: Clock(d, h + 5); break;
+                        case 8: Clock(d, h + 9); break;
+                        default: Clock(d, h + 13); break;
                     }
                 }
             }

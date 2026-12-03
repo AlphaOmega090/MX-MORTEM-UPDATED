@@ -901,7 +901,7 @@ namespace MXMortem
                 Lbl(new Rect(132, h - 70, ow - 130, 32), obj, objStyle, new Color(1f, 0.93f, 0.7f, objA));
             }
             Lbl(new Rect(w * 0.5f - 260, 8, 520, 22), "LIFE CO.  -  TOYS THAT LOVE YOU BACK", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = false }, new Color(0.8f, 0.6f, 1f, 0.35f));
-            if (ctrlA > 0.01f) Lbl(new Rect(16, h - 34, w - 32, 22), "WASD move | Shift sprint | Space jump | Ctrl sneak | E use | F light | 1/2/3 switch tool | Hold E magnet | R-click grapple | Click laser | Q throw | M mask | TAB cams | Esc pause", sSmall, new Color(0.7f, 0.7f, 0.7f, 0.8f * ctrlA));
+            if (ctrlA > 0.01f) Lbl(new Rect(16, h - 34, w - 32, 22), "WASD move | Shift sprint | Space jump | Ctrl sneak | E use | F light | 1/2/3 switch tool | Right-click use tool | Q throw | M mask | Hold C cams | Tab/P pause", sSmall, new Color(0.7f, 0.7f, 0.7f, 0.8f * ctrlA));
 
             switch (ui)
             {
