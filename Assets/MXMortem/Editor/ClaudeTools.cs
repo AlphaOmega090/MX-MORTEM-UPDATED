@@ -157,6 +157,22 @@ namespace MXMortem.EditorTools
                 pl.SetYawDebug(float.Parse(parts[4])); pl.SetPitchDebug(float.Parse(parts[5]));
                 tpName = parts[1]; tpAt = EditorApplication.timeSinceStartup + 1.0; return;
             }
+            if (parts[0] == "wallscan")
+            {
+                var gw = MXMortem.Game.I; if (gw == null || !EditorApplication.isPlaying) { Write("WALLSCAN not playing"); return; }
+                var lvw = MXMortem.Level.I; int n = 0;
+                foreach (var r in UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+                {
+                    if (r.GetComponent<TextMesh>() != null || r.GetComponent<Collider>() != null) continue;
+                    var b = r.bounds; if (b.size.y < 1.0f || Mathf.Max(b.size.x, b.size.z) < 1.2f || Mathf.Min(b.size.x, b.size.z) > 1.0f) continue;
+                    var tt = MXMortem.MX.Tile(b.center); if (!lvw.OnDeck(tt)) continue;
+                    float dh = lvw.FloorY(tt, 1);
+                    if (b.min.y > dh + 0.8f || b.max.y < dh + 0.8f) continue;
+                    var t = r.transform; string path = t.name; for (int d = 0; d < 4 && t.parent != null; d++) { t = t.parent; path = t.name + "/" + path; }
+                    Write("WALLCAND " + tt + " " + path + " b=" + b.center.ToString("0.0") + " s=" + b.size.ToString("0.0")); n++;
+                }
+                Write("WALLSCAN done " + n); return;
+            }
             if (parts[0] == "decktest")
             {
                 var gd = MXMortem.Game.I; if (gd == null || !EditorApplication.isPlaying) { Write("DECKTEST not playing"); return; }

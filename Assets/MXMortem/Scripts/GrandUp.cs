@@ -237,7 +237,8 @@ namespace MXMortem
             // ---------------- the entrance marquee outside the west doorway
             {
                 var ent = new GameObject("theater_entrance").transform; ent.SetParent(th, false);
-                ent.position = new Vector3(xW - 2.25f, 4.4f, zc);   // on the corridor face of the west wall ent.rotation = Quaternion.Euler(0, -90f, 0);   // faces west, out of the theater
+                ent.position = new Vector3(xW - 2.25f, 4.4f, zc);   // on the corridor face of the west wall
+                ent.rotation = Quaternion.Euler(0, 90f, 0);   // parallel to the wall; the readable side (-Z) faces west, out into the corridor
                 Box(ent, Vector3.zero, new Vector3(7.5f, 1.8f, 0.2f), black);
                 Box(ent, new Vector3(0, 0, 0.06f), new Vector3(7.9f, 2.2f, 0.08f), velvet);
                 MX.Text(ent, new Vector3(0, 0.05f, -0.12f), "THEATER", new Color(1f, 0.85f, 0.4f), 0.13f, 128);

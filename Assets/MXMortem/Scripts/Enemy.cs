@@ -1028,10 +1028,48 @@ namespace MXMortem
 
         // Under a catwalk a tall MX would poke through the deck above it: squeeze it just enough to fit under the slab.
         float fitK = 1f, fitT, fitH0; Vector3 fitBase; bool fitInit; Renderer[] fitRs;
+        // ---- grounding: an MX whose feet hover (a pose or a model offset) is dropped onto the floor / its podium once, by measuring the posed mesh
+        float gT = 1f; Transform gRoot; bool gTried; string gStateSeen = ""; int gRuns;
+        void GroundFix()
+        {
+            if (kind == "sudden" || kind == "pup" && false) return;
+            gT -= Time.deltaTime; if (gT > 0f) return; gT = 1.5f;
+            string st = sleeping ? "s" : "w";
+            if (st == gStateSeen && gRuns >= 2) return;
+            if (st != gStateSeen) { gStateSeen = st; gRuns = 0; }
+            gRuns++;
+            if (!gTried)
+            {
+                gTried = true;
+                var an = GetComponentInChildren<Animator>();
+                gRoot = an != null && an.transform != transform ? an.transform : (transform.childCount > 0 ? transform.GetChild(0) : null);
+            }
+            if (gRoot == null) return;
+            float minY = float.MaxValue; var tmp = new Mesh();
+            foreach (var r in GetComponentsInChildren<Renderer>())
+            {
+                if (!r.enabled || r is ParticleSystemRenderer || r is TrailRenderer || r is LineRenderer || r.GetComponent<TextMesh>() != null || r.name == "eye") continue;
+                var sk = r as SkinnedMeshRenderer;
+                if (sk != null)
+                {
+                    sk.BakeMesh(tmp); var vs = tmp.vertices; var m = sk.transform.localToWorldMatrix;
+                    // BakeMesh output is in the renderer's local space without its scale; apply lossy scale
+                    var sc = sk.transform.lossyScale; var rot = sk.transform.rotation; var pos = sk.transform.position;
+                    for (int i = 0; i < vs.Length; i++) { float wy = (pos + rot * Vector3.Scale(vs[i], sc)).y; if (wy < minY) minY = wy; }
+                }
+                else { var bb = r.bounds; if (bb.size.y > 0.05f) minY = Mathf.Min(minY, bb.min.y); }
+            }
+            Object.Destroy(tmp);
+            if (minY == float.MaxValue) return;
+            float gap = minY - transform.position.y;
+            if (gap > 0.15f && gap < 2.6f) { gRoot.position += Vector3.down * gap; Debug.Log("MXFLOAT " + kind + " dropped " + gap.ToString("0.00")); }
+        }
+
         void LateUpdate()
         {
             var g = Game.I;
             if (g == null || g.level == null || g.level.deck == null) return;
+            GroundFix();
             if (!fitInit) { fitInit = true; fitBase = transform.localScale; }
             var t = MX.Tile(transform.position);
             float target = 1f;

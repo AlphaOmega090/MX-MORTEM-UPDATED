@@ -279,6 +279,29 @@ namespace MXMortem
             RoomDress.Build(this);   // downloaded model packs: the rooms filled with their own furniture
             WallArt.Build(this);     // posters, stripe bands, arrows and room plates (WallArt.cs)
             SecurityOffice.Build(this);   // the night guard's room: desk, monitors, fan, corkboard, plate, lamp
+            FixDeckWalls();
+        }
+
+        // anything wall-like standing on a catwalk with no collider is a wall you could walk through: long thin boards
+        // are taken down (they only blocked the view and the walkway), thick pillars and machines get a real collider
+        void FixDeckWalls()
+        {
+            int hid = 0, solid = 0;
+            foreach (var r in GetComponentsInChildren<MeshRenderer>())
+            {
+                if (r == null || r.GetComponent<TextMesh>() != null || r.GetComponent<Collider>() != null) continue;
+                var b = r.bounds;
+                if (b.size.y < 1.0f || Mathf.Max(b.size.x, b.size.z) < 1.2f || Mathf.Min(b.size.x, b.size.z) > 1.0f) continue;
+                var tt = MX.Tile(b.center); if (!OnDeck(tt)) continue;
+                float dh = FloorY(tt, 1);
+                if (b.min.y > dh + 0.8f || b.max.y < dh + 0.8f) continue;
+                bool wallDecor = false; for (var q = r.transform; q != null; q = q.parent) if (q.name == "WallDecor") { wallDecor = true; break; }
+                if (wallDecor) continue;   // pipes and plates hugging a wall: flush, nothing to walk into
+                float thin = Mathf.Min(b.size.x, b.size.z), longest = Mathf.Max(b.size.x, b.size.z);
+                if (thin <= 0.25f && longest >= 4f) { r.gameObject.SetActive(false); hid++; }
+                else { r.gameObject.AddComponent<BoxCollider>(); solid++; }
+            }
+            Debug.Log("DECKWALLS hid " + hid + " solid " + solid);
         }
 
         static void AddBox(Transform parent, Vector3 center, Vector3 size)
