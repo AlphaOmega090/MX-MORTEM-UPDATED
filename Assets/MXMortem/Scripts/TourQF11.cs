@@ -71,22 +71,6 @@ namespace MXMortem
             yield return null;
         }
 
-        IEnumerator Q11PauseObjective(string dir, string flag, string name)
-        {
-            string text = "";
-            foreach (var item in J.L(J.Get(ch, "steps")))
-            {
-                var st = J.D(item);
-                if (J.GS(st, "flag") == flag) { text = J.GS(st, "text"); break; }
-            }
-            qf11ObjectivePreview = text;
-            paused = true; gfxOpen = false;
-            yield return PTWait(6);
-            yield return PTShot(dir, name);
-            paused = false; qf11ObjectivePreview = "";
-            yield return PTWait(3);
-        }
-
         IEnumerator QF11(string dir, string what)
         {
             Application.runInBackground = true;
@@ -109,6 +93,7 @@ namespace MXMortem
             else if (what.StartsWith("deaths")) yield return Q11Deaths(dir);
             else if (what.StartsWith("menus")) yield return Q11Menus(dir);
             else if (what.StartsWith("sweep")) yield return Q11Sweep(dir);
+            else if (what.StartsWith("pauseproof")) yield return Q11PauseProof(dir);
             else Debug.Log("QF11 unknown sub-run " + what);
         }
 
@@ -522,7 +507,7 @@ namespace MXMortem
                     Vector3 np = note2.go.transform.position, nf = -note2.go.transform.forward;
                     Q11Shot(np + nf * 2.2f + Vector3.up * 1.55f, np + Vector3.up * 1.35f, dir, "puzzle_ch2_clue", 48f);
                 }
-                yield return Q11PauseObjective(dir, "pupfuse_power", "puzzle_ch2_pause_objectives");
+
                 fuses = 0; UsePuzzle(box); yield return PTWait(3);
                 Debug.Log("QF11 PUZZLE ch2 empty-attempt fuses=0 solved=" + Flag("pupfuse_power") + " doorOpen=" + DoorShouldOpen(door2));
                 fuses = 2; UsePuzzle(box); yield return PTWait(6);
@@ -563,7 +548,7 @@ namespace MXMortem
                     Vector3 cpos = cp.go.transform.position, cdir = -cp.go.transform.forward;
                     Q11Shot(cpos + cdir * 2.2f + Vector3.up * 1.55f, cpos + Vector3.up * 1.55f, dir, "puzzle_ch3_" + cd.Substring(cd.Length - 1), 45f);
                 }
-                yield return Q11PauseObjective(dir, "genhall_code", "puzzle_ch3_pause_objectives");
+
                 uiPuzzle = pad3; keyEntry = "";
                 KeypadPress("0"); KeypadPress("0"); KeypadPress("0"); KeypadPress("0"); KeypadPress("OK");
                 yield return PTWait(3);
@@ -596,7 +581,7 @@ namespace MXMortem
                     Q11Shot(cp4 + cf4 * 2.2f + Vector3.up * 1.55f, cp4 + Vector3.up * 1.35f, dir, "puzzle_ch4_clue", 48f);
                 }
                 else Q11Shot(MX.W(new Vector2(105f, 37f), 1.9f) + Vector3.forward * 1.2f, MX.W(new Vector2(105f, 37f), 1.7f), dir, "puzzle_ch4_clue", 55f);
-                yield return Q11PauseObjective(dir, "yard_lights_done", "puzzle_ch4_pause_objectives");
+
                 var lpads = pads.FindAll(x => x.p == lights);
                 lpads.Sort((a, b) => a.idx.CompareTo(b.idx));
                 if (lpads.Count == 4)
@@ -682,6 +667,39 @@ namespace MXMortem
         }
 
         // ---------------------------------------------------------------- 6: boot / menus / credits
+        IEnumerator Q11PauseProof(string dir)
+        {
+            // No preview: set every real prerequisite step, let Objective() choose the current step,
+            // then capture the pause menu. This proves the actual chapter data path.
+            ptShot = 0;
+            string[] target = { "pupfuse_power", "genhall_code", "yard_lights_done" };
+            string[] names = { "puzzle_ch2_pause_objectives", "puzzle_ch3_pause_objectives", "puzzle_ch4_pause_objectives" };
+            for (int part = 1; part <= 3; part++)
+            {
+                yield return Q11Ch(part);
+                bool reached = false;
+                foreach (var item in J.L(J.Get(ch, "steps")))
+                {
+                    var st = J.D(item);
+                    string f = J.GS(st, "flag");
+                    if (f == target[part - 1]) { reached = true; break; }
+                    if (!string.IsNullOrEmpty(f)) SetFlag(f);
+                }
+                yield return PTWait(10);
+                string real = Objective();
+                Debug.Log("QF11 PAUSEPROOF part=" + (part + 1) + " flag=" + target[part - 1] + " reached=" + reached + " objective='" + real + "'");
+                paused = true; gfxOpen = false;
+                yield return PTWait(6);
+                yield return PTShot(dir, names[part - 1]);
+                paused = false;
+                StartChapter(part, false);
+                for (int i = 0; i < 8; i++) yield return null;
+                Q11Lights();
+                yield return null;
+            }
+            Debug.Log("QF11 PAUSEPROOF DONE");
+        }
+
         IEnumerator Q11Sweep(string dir)
         {
             for (int part = 0; part < 4; part++)
