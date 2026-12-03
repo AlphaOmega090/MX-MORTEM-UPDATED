@@ -1196,8 +1196,13 @@ namespace MXMortem
             var tb = new GUIStyle(sBtn) { fontSize = 15 };
 
             // left: the mouse and the picture
-            SetRow(lx, y0, colW, "Sensitivity ~" + (11.5f / Mathf.Max(0.05f, player.sensitivity)).ToString("0") + " cm/360 (best 20-25)", player.sensitivity, 0.3f, 1.2f, "0.00", v =>
-            { player.sensitivity = v; PlayerPrefs.SetFloat("mx_sens", v); });
+            {
+                // Minecraft-style: 0-200 %, 100 % is the default (about 22 cm per 360); Roblox-style sub-1 % and 2x ends
+                float pct = Mathf.Clamp(player.sensitivity / 0.52f * 100f, 0f, 200f);
+                string word = pct <= 1f ? "*yawn*" : (pct >= 199f ? "HYPERSPEED!!!" : (Mathf.Abs(pct - 100f) < 1.5f ? "Default" : ""));
+                SetRow(lx, y0, colW, "Sensitivity " + word, pct, 0f, 200f, "0'%'", v =>
+                { v = Mathf.Round(v); player.sensitivity = Mathf.Max(0.005f, v / 100f * 0.52f); PlayerPrefs.SetFloat("mx_sens", player.sensitivity); });
+            }
             SetRow(lx, y0 + rowH, colW, "Field of view", player.fov, 60f, 100f, "0", v =>
             { player.fov = v; PlayerPrefs.SetFloat("mx_fov", v); });
             SetRow(lx, y0 + rowH * 2f, colW, "Brightness", brightness, 0.5f, 2f, "0.00", v =>
