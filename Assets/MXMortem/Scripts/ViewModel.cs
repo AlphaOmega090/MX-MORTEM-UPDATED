@@ -23,6 +23,8 @@ namespace MXMortem
         Camera ovCam;
         Light armLight;
         Transform root, mount, handR, handL;
+        public Transform HandRT { get { return handR; } }
+        public Transform HandLT { get { return handL; } }
         GameObject armsGo;
         readonly GameObject[] mods = new GameObject[4];
         Transform palm, lens, muzzleT;

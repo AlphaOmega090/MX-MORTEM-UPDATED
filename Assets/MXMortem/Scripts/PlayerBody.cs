@@ -26,6 +26,7 @@ namespace MXMortem
         bool ok = true, visible = true;
         Light fill;                             // lights the suit and nothing else (SESSION K1c)
         float phase, speed, crouch, sway;
+        Transform harness; LineRenderer cableL, cableR;
 
         public float demoSpeed = -1f;           // the tour pins a speed so it can photograph the walk
         // the hand the tool rides: whichever of the rig's hands is on the model's +x side, so the
@@ -104,8 +105,8 @@ namespace MXMortem
             foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
             {
                 r.sharedMaterial = mat;
-                r.shadowCastingMode = ShadowCastingMode.On;
-                r.receiveShadows = true;
+                r.shadowCastingMode = ShadowCastingMode.Off;   // the body's shadow read as a black hole in the floor when looking down
+                r.receiveShadows = false;   // the camera sits inside the torso: self-shadow turned its inside black
                 var sm = r as SkinnedMeshRenderer;
                 if (sm != null) sm.updateWhenOffscreen = true;
             }
@@ -150,6 +151,21 @@ namespace MXMortem
             homeThighR = thighR.localRotation; homeShinR = shinR.localRotation;
             homeFootR = footR != null ? footR.localRotation : Quaternion.identity;
             hipsHome = hips.localPosition;
+
+            // utility rig: a chest harness the tool cables run from to each glove
+            if (chest != null)
+            {
+                harness = new GameObject("UtilityRig").transform;
+                harness.SetParent(root, false);
+                harness.gameObject.layer = LAYER;
+                var dk = new Material(Shader.Find("Universal Render Pipeline/Lit")); dk.SetColor("_BaseColor", new Color(0.09f, 0.09f, 0.11f)); dk.SetFloat("_Smoothness", 0.5f);
+                var cy = new Material(Shader.Find("Universal Render Pipeline/Lit")); cy.SetColor("_BaseColor", Color.black); cy.EnableKeyword("_EMISSION"); cy.SetColor("_EmissionColor", new Color(0.2f, 0.9f, 1f) * 2.5f);
+                Transform P(PrimitiveType t, Vector3 pos, Vector3 sc, Material m) { var g = GameObject.CreatePrimitive(t); Destroy(g.GetComponent<Collider>()); g.layer = LAYER; g.transform.SetParent(harness, false); g.transform.localPosition = pos; g.transform.localScale = sc; var r = g.GetComponent<Renderer>(); r.sharedMaterial = m; r.shadowCastingMode = ShadowCastingMode.Off; return g.transform; }
+                P(PrimitiveType.Cube, new Vector3(0, 1.28f, 0.12f - BACK), new Vector3(0.30f, 0.20f, 0.08f), dk);      // pack on the breastbone
+                P(PrimitiveType.Cube, new Vector3(0, 1.28f, 0.165f - BACK), new Vector3(0.18f, 0.04f, 0.01f), cy);       // status light
+                foreach (float sx in new[] { -0.17f, 0.17f }) P(PrimitiveType.Cube, new Vector3(sx, 1.36f, 0.08f - BACK), new Vector3(0.05f, 0.30f, 0.05f), dk);   // shoulder straps
+                cableL = MakeCable(harness, dk); cableR = MakeCable(harness, dk);
+            }
             // the overlay FP pair draws the hands now, so the body's own arms collapse into the
             // shoulders: otherwise two pairs of hands would reach for the same tool
             foreach (var t in inst.GetComponentsInChildren<Transform>(true))
@@ -246,9 +262,39 @@ namespace MXMortem
             // shows the legs and boots in front of you, the way first-person body games frame it
             float camPitch = p.cam != null ? Mathf.DeltaAngle(0f, p.cam.transform.localEulerAngles.x) : 0f;
             float down = Mathf.Clamp01((camPitch - 25f) / 55f);
-            back += down * 0.26f;
-            model.localPosition = new Vector3(0f, -down * 0.08f, -back);
+            back += down * 0.06f;
+            model.localPosition = new Vector3(0f, -down * 0.03f, -back);
             model.localRotation = UPRIGHT;
+            Cables();
+        }
+
+
+        static LineRenderer MakeCable(Transform parent, Material m)
+        {
+            var go = new GameObject("rig_cable"); go.layer = LAYER; go.transform.SetParent(parent, false);
+            var lr = go.AddComponent<LineRenderer>();
+            lr.useWorldSpace = true; lr.positionCount = 6; lr.startWidth = 0.022f; lr.endWidth = 0.018f;
+            lr.sharedMaterial = m; lr.shadowCastingMode = ShadowCastingMode.Off;
+            return lr;
+        }
+
+        // the cables sag from the harness to each glove, so the arms read as wired into the rig
+        void Cables()
+        {
+            if (harness == null || cableL == null || ViewModel.I == null) return;
+            bool on = visible && p != null && (p.hasMagnet || p.hasGrapple || p.hasLaserTool);
+            cableL.enabled = cableR.enabled = on;
+            harness.gameObject.SetActive(on);
+            if (!on) return;
+            Vector3 a = harness.parent.TransformPoint(new Vector3(0, 1.28f, 0.1f - BACK));
+            Draw(cableL, a + harness.parent.right * -0.1f, ViewModel.I.HandLT);
+            Draw(cableR, a + harness.parent.right * 0.1f, ViewModel.I.HandRT);
+        }
+        static void Draw(LineRenderer lr, Vector3 a, Transform hand)
+        {
+            if (hand == null) { lr.enabled = false; return; }
+            Vector3 b = hand.position;
+            for (int i = 0; i < 6; i++) { float t = i / 5f; lr.SetPosition(i, Vector3.Lerp(a, b, t) + Vector3.down * Mathf.Sin(t * Mathf.PI) * 0.12f); }
         }
 
         // bend this leg: thigh swings, knee folds against it, foot stays roughly level
