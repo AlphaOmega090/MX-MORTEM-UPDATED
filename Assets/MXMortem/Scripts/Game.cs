@@ -1582,8 +1582,21 @@ namespace MXMortem
                     break;
                 case "clue":
                     if (p.id.StartsWith("st_")) break;   // statue plaques: the statue itself is the clue
-                    MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 0.6f, 0), new Vector3(0.1f, 1.2f, 0.1f), metal);
-                    MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.35f, 0), new Vector3(0.7f, 0.9f, 0.04f), MX.Mat(new Color(0.95f, 0.9f, 0.75f), 0.1f, 0.25f));
+                    // SESSION QF11: the clue props were blank white boards until you pressed E. The
+                    // poster-code puzzle needs its digits readable in the world, so the board now
+                    // carries its own title and, where the JSON says so, a big painted digit.
+                    MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 0.7f, 0), new Vector3(0.12f, 1.4f, 0.12f), metal);
+                    MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.55f, 0), new Vector3(0.98f, 1.25f, 0.05f), MX.Mat(new Color(0.95f, 0.9f, 0.75f), 0.1f, 0.3f));
+                    MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.55f, -0.03f), new Vector3(1.04f, 1.31f, 0.02f), MX.Mat(new Color(0.85f, 0.65f, 0.15f), 0.6f, 0f, 0.8f));
+                    MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.55f, -0.045f), new Vector3(0.93f, 1.2f, 0.01f), MX.Mat(new Color(0.95f, 0.9f, 0.75f), 0.1f, 0.3f));
+                    string ctitle = J.GS(d, "title", "CLUE").Replace("\n", " ").Trim();
+                    if (ctitle.Length > 28) ctitle = ctitle.Substring(0, 28);
+                    var ct = MX.Text(t, new Vector3(0, 1.9f, -0.06f), ctitle.ToUpperInvariant(), new Color(0.16f, 0.08f, 0.24f), 0.0105f, 96);
+                    ct.anchor = TextAnchor.UpperCenter;
+                    if (J.Has(d, "digit"))
+                    {
+                        MX.Text(t, new Vector3(0, 1.32f, -0.06f), J.GS(d, "digit"), new Color(0.16f, 0.08f, 0.24f), 0.26f, 96);
+                    }
                     break;
                 case "office_btn":
                     MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 0.6f, 0), new Vector3(0.4f, 1.2f, 0.4f), metal);
@@ -1605,6 +1618,9 @@ namespace MXMortem
                     break;
                 case "simon":
                     BuildSimon3D(p, t, metal);
+                    break;
+                case "lights":
+                    BuildLights3D(p, t, metal);
                     break;
                 case "simon_old":
                     MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.3f, 0), new Vector3(1.4f, 1.4f, 0.2f), MX.Mat(new Color(0.15f, 0.15f, 0.18f)));
@@ -1767,6 +1783,7 @@ namespace MXMortem
                     case "purge": return Flag(J.GS(p.d, "flag")) ? "" : "E: PURGE THE MXM TANK";
                     case "keypad": return PadDone(p.d) ? "" : "E: use keypad";
                     case "simon": return Flag(J.GS(p.d, "flag")) ? "" : "E: memory board";
+                    case "lights": return Flag(J.GS(p.d, "flag")) ? "" : "E: stage-light cue board";
                     case "wires": return Flag(J.GS(p.d, "flag")) ? "" : "E: fix the wiring";
                     case "assembler": return Flag(J.GS(p.d, "flag")) ? "" : "E: " + J.GS(p.d, "label", "machine");
                     case "fusebox": return Flag(J.GS(p.d, "flag")) ? "" : "E: fuse box";
@@ -1885,6 +1902,10 @@ namespace MXMortem
                 case "simon":
                     if (Flag(J.GS(d, "flag"))) Say("The board shows a smiley face.", 1.5f);
                     else if (simonP != p) StartSimon(p);
+                    break;
+                case "lights":
+                    if (Flag(J.GS(d, "flag"))) Say("The stage lights hold their cue.", 1.5f);
+                    else Say("Press the four coloured lamps in the order on the cue sheet.", 3f);
                     break;
                 case "wires":
                     if (Flag(J.GS(d, "flag"))) Say("The wiring hums. Power is flowing.", 1.5f);

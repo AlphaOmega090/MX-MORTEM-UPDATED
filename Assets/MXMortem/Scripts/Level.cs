@@ -1432,28 +1432,53 @@ namespace MXMortem
             {
                 var l = J.L(o);
                 var v = new Vector2(J.F(l[0]), J.F(l[1]));
-                var vt = new Vector2Int(Mathf.FloorToInt(v.x), Mathf.FloorToInt(v.y));
-                bool dome = InB(vt) && (MXData.Theme[vt.x, vt.y] == 30 || MXData.Theme[vt.x, vt.y] == 31);
+                // SESSION QF11: every sign hangs flush on a real wall face, facing the room, instead of
+                // floating across the corridor with its ends buried in the walls. Pick the nearest
+                // full-height wall slot to the sign's map position and mount there.
+                Vector3 at = MX.W(v);
+                WallSlot best = default(WallSlot); float bestD = 99f; bool got = false;
+                float bestScore = 999f;
+                foreach (var s in wallSlots)
+                {
+                    float d = Vector2.Distance(new Vector2(at.x, at.z), new Vector2(s.pos.x, s.pos.z));
+                    if (d > 10f) continue;
+                    Vector3 sn = s.normal; sn.y = 0f; if (sn.sqrMagnitude < 0.01f) continue; sn.Normalize();
+                    // prefer a face with clear air in front of it: a pillar or a cabinet right under the
+                    // board hides the words even though the board itself is flush (QF11 sign sweep).
+                    float clear = 9f;
+                    RaycastHit ch;
+                    if (Physics.Raycast(new Vector3(s.pos.x, 2.45f, s.pos.z) + sn * 0.12f, sn, out ch, 5f, ~(1 << 2), QueryTriggerInteraction.Ignore)) clear = ch.distance;
+                    float score = d + (clear < 1.3f ? 50f : 0f) + (d > 4f ? (d - 4f) * 0.6f : 0f);
+                    if (score < bestScore) { bestScore = score; bestD = d; best = s; got = true; }
+                }
+                if (!got) continue;
+                Vector3 n = best.normal; n.y = 0f;
+                if (n.sqrMagnitude < 0.01f) continue;
+                n.Normalize();
                 var sg = new GameObject("Sign");
                 sg.transform.SetParent(root, false);
-                sg.transform.position = MX.W(v, 2.7f);
-                // hang it across the way people walk (it doesn't spin to face you); words on both faces
-                int runX = 0, runZ = 0;
-                for (int k = 1; k <= 4; k++)
-                {
-                    if (!IsWall(vt + new Vector2Int(k, 0))) runX++; if (!IsWall(vt + new Vector2Int(-k, 0))) runX++;
-                    if (!IsWall(vt + new Vector2Int(0, k))) runZ++; if (!IsWall(vt + new Vector2Int(0, -k))) runZ++;
-                }
-                sg.transform.rotation = runZ >= runX ? Quaternion.identity : Quaternion.Euler(0, 90f, 0);
                 string txt = J.S(l[2]);
-                float bw = 0.4f + txt.Length * 0.17f;
-                var board = MX.Prim(PrimitiveType.Cube, sg.transform, new Vector3(0, 0, 0.06f), new Vector3(bw, 0.5f, 0.06f), MX.Mat(new Color(0.12f, 0.1f, 0.16f), 0.4f));
-                MX.Prim(PrimitiveType.Cube, sg.transform, new Vector3(0, 0, 0.08f), new Vector3(bw + 0.1f, 0.6f, 0.04f), MX.Mat(new Color(0.85f, 0.65f, 0.15f), 0.6f, 0f, 0.8f));
-                if (!dome)
-                    foreach (float cx in new[] { -bw * 0.4f, bw * 0.4f })
-                        MX.Prim(PrimitiveType.Cylinder, sg.transform, new Vector3(cx, (MX.WALL_H - 2.7f) * 0.5f + 0.15f, 0.06f), new Vector3(0.025f, (MX.WALL_H - 2.7f) * 0.5f, 0.025f), MX.Mat(new Color(0.2f, 0.2f, 0.22f), 0.5f, 0f, 0.8f));
-                MX.Text(sg.transform, new Vector3(0, 0, -0.01f), txt, new Color(1f, 0.82f, 0.45f), 0.05f);
-                MX.Text(sg.transform, new Vector3(0, 0, 0.115f), txt, new Color(1f, 0.82f, 0.45f), 0.05f).transform.localRotation = Quaternion.Euler(0, 180f, 0);
+                // root forward points INTO the wall, so the readable side of the text (TextMesh's local
+                // -Z) faces the room. The board's back sits on the paint; the text 7 cm proud of it.
+                sg.transform.rotation = Quaternion.LookRotation(-n, Vector3.up);
+                float y = 2.45f;
+                // fit the board between the nearest corners on both sides
+                Vector3 tan = Vector3.Cross(Vector3.up, n).normalized;
+                float half = 2.2f;
+                foreach (float sd in new[] { -1f, 1f })
+                {
+                    RaycastHit h;
+                    if (Physics.Raycast(new Vector3(best.pos.x, y, best.pos.z), tan * sd, out h, 6f, ~(1 << 2), QueryTriggerInteraction.Ignore))
+                        half = Mathf.Min(half, Mathf.Max(0.45f, h.distance - 0.1f));
+                }
+                float bw = Mathf.Min(0.4f + txt.Length * 0.17f, half * 2f);
+                sg.transform.position = new Vector3(best.pos.x + n.x * 0.09f, y, best.pos.z + n.z * 0.09f);
+                var board = MX.Prim(PrimitiveType.Cube, sg.transform, new Vector3(0, 0, 0.06f), new Vector3(bw, 0.46f, 0.06f), MX.Mat(new Color(0.12f, 0.1f, 0.16f), 0.4f));
+                MX.Prim(PrimitiveType.Cube, sg.transform, new Vector3(0, 0, 0.075f), new Vector3(bw + 0.1f, 0.56f, 0.035f), MX.Mat(new Color(0.85f, 0.65f, 0.15f), 0.6f, 0f, 0.8f));
+                var tm = MX.Text(sg.transform, new Vector3(0, 0, 0.02f), txt, new Color(1f, 0.82f, 0.45f), 0.042f);
+                // squeeze the line into the board instead of letting it run off both ends
+                float nat = txt.Length * 0.042f * 64f / 10f * 0.5f;
+                if (nat > bw * 0.9f) tm.transform.localScale = new Vector3(bw * 0.9f / nat, 1f, 1f);
             }
         }
 

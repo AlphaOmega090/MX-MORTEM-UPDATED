@@ -19,6 +19,7 @@ namespace MXMortem
         Transform eRoot, eOmega, eKabob, eAllas, eTube, eCart, eCage, eGate, eCover, eRubble, eOmegaHead;
         OmegaRig eRig, eKRig;
         MXM2Body eOmegaBod;      // SESSION QF2: the Mixamo body the ending's Omega is seen in
+        MXM2Body eKabobBod;      // SESSION QF11: Kabob fights with a real Mixamo body too
         MXVentExit eOmegaVent;   // the climb-up / stand-up / roar he leaves the vent with
         string eOmegaClip = "";  // the clip currently on that body
         readonly Vector3 EO = new Vector3(-700f, -120f, 0f);
@@ -356,8 +357,11 @@ namespace MXMortem
             // Kabob, waiting behind his door
             eKabob = new GameObject("EndKabob").transform; eKabob.SetParent(eRoot, false);
             eKabob.localPosition = new Vector3(-11.5f, 0, 4f); eKabob.localRotation = Quaternion.Euler(0, 90, 0);
-            MXModel.Build("kabob", eKabob, 1f, null);
+            var eKabobHead = MXModel.Build("kabob", eKabob, 1f, null);
             eKRig = eKabob.GetComponentInChildren<OmegaRig>();
+            // SESSION QF11: the brawl had only the hidden rig, so every Kabob clip played to nothing.
+            eKabobBod = MXM2Body.Attach(eKabob, eKRig, eKabobHead, "kabob", 1f, true);
+            if (eKabobBod != null) MX.SetLayer(eKabobBod.gameObject, 2);
             MX.SetLayer(eKabob.gameObject, 2);
 
             // ======================= 2. the vent (Huggy-sized: you run it bent forward, he crawls it)

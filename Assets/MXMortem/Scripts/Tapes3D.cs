@@ -17,6 +17,7 @@ namespace MXMortem
             public int tapeId, part, indexInPart, partTotal, totalChars;
             public bool voiced;   // QF4: this tape has a recording in Voice/
             public Material scrM;
+            public float glassW, glassH;   // the visible glass, for fitting the caption inside it
             public List<string> lines = new List<string>();
             public string name;
             public float t, lineT;
@@ -67,6 +68,7 @@ namespace MXMortem
             q.GetComponent<Renderer>().sharedMaterial = tv.scrM;
             q.transform.localRotation = Quaternion.identity;
             tv.screen = q.GetComponent<Renderer>();
+            tv.glassW = 0.5f * k; tv.glassH = 0.4f * k;
             // SESSION QF5: everything inside the screen keeps 8% of its width as padding. The screen is
             // 0.5k wide (x = +-0.25k), so the text may only occupy |x| <= 0.21k, and it never grows off
             // the glass: the OSD sits in its own strip at the top, the speaker name on the line below it,
@@ -325,12 +327,19 @@ namespace MXMortem
             }
             // QF5: never more than three lines on the glass, and the rest of a long passage pages in
             // time with the recording (about 2.6 s a page) instead of running off the screen.
-            var bl = Wrap(rest, 26).Split('\n');
+            // SESSION QF11: 26 characters at this character size measured wider than the 0.5 m glass
+            // (the caption ran out past both bezels). 18 keeps every line inside the safe area.
+            var bl = Wrap(rest, 18).Split('\n');
             int pages = Mathf.Max(1, (bl.Length + 2) / 3);
             int pg = pages > 1 ? Mathf.FloorToInt(tv.t / 2.6f) % pages : 0;
             string show = "";
             for (int i = pg * 3; i < Mathf.Min(bl.Length, pg * 3 + 3); i++) show += (show.Length > 0 ? "\n" : "") + bl[i];
             tv.body.text = show;
+            // a second guard for a line of unusually wide glyphs: squeeze the whole block into the glass
+            float nat = 0f;
+            foreach (var line in show.Split('\n')) nat = Mathf.Max(nat, line.Length * tv.body.characterSize * tv.body.fontSize * 0.05f);
+            float fit = nat > tv.glassW * 0.84f && nat > 0.0001f ? tv.glassW * 0.84f / nat : 1f;
+            tv.body.transform.localScale = new Vector3(fit, fit, 1f);
             // the bottom-of-screen subtitle keeps the same colour, so the two read as one voice
             string plain = who != "" ? who + ": " + rest : rest;
             SayC(plain, tv.lineT, col);

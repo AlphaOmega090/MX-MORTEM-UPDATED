@@ -307,16 +307,6 @@ namespace MXMortem
             foreach (var t in cut)
                 if (t.name.Contains("_ind_")) ind.Add(t);
                 else if (t.name.Contains("_ent_")) ent.Add(t);
-
-            // the sheets that were never part of a collage
-            var single = Resources.LoadAll<Texture2D>("Posters");
-            System.Array.Sort(single, (a, b) => string.CompareOrdinal(a.name, b.name));
-            foreach (var t in single)
-            {
-                if (!t.name.StartsWith("lifeco_poster_")) continue;      // the Cut folder is listed above already
-                if (t.name == "lifeco_poster_06") ind.Add(t);            // the one dark sheet of the old set
-                else ent.Add(t);
-            }
         }
 
         static float Aspect(Texture2D t)

@@ -28,6 +28,23 @@ namespace MXMortem
         public bool cutscene;       // SESSION QF: MXCutAnim is driving the Animator, leave it alone
         public float animRate = 1f;  // the playback rate the speed matcher settled on
         public MXFace face;          // SESSION QF2: the eyes / lenses / jaw re-skinned onto this body
+        // SESSION QF11: the visible-foot skate check. The lower sole is the planted one; while the body
+        // travels, that sole should hold still against the floor. Its world speed is the slide.
+        public float slideAvg, slideMax;
+        public int slideSamples;
+        Vector3 slidePrevL, slidePrevR, slidePrevRoot;
+        int slideSide = -1;
+        float slideAcc, slidePeak;
+        int slideN;
+
+        public void ResetSlide()
+        {
+            slideAcc = slidePeak = 0f; slideN = 0; slideSide = -1;
+            slideAvg = slideMax = 0f; slideSamples = 0;
+            slidePrevRoot = transform.position;
+            if (footL != null) slidePrevL = footL.position;
+            if (footR != null) slidePrevR = footR.position;
+        }
 
         Enemy enemy;
         Vector3 lastPos;
@@ -65,15 +82,17 @@ namespace MXMortem
             // properly its walk covers 1.82 m/s and its run 3.37, which is what the clips actually do.
             // QF9: the qf9 slide check re-measured every walk against the table; three were off by more
             // than 10% (Hush +25%, Sudden -34%, Echo +15%), which is the skate you can see on the floor.
-            Set("Aagar", 2.57f, 3.38f); Set("Allas", 1.96f, 4.05f); Set("Echo", 0.48f, 4.73f);
-            Set("Exceller", 1.99f, 7.41f); Set("Hush", 1.96f, 1.59f); Set("Kabob", 2.14f, 3.20f);
+            // QF11: re-measured with the same planted-ankle method. Three RUN entries were still off by
+            // more than 15%: Vellum read 4.05 (table 1.63), Hush 2.00 (1.59), Omega 3.56 (4.30).
+            Set("Aagar", 2.57f, 3.38f); Set("Allas", 1.96f, 4.05f); Set("Echo", 0.43f, 4.73f);
+            Set("Exceller", 1.99f, 7.41f); Set("Hush", 1.96f, 2.00f); Set("Kabob", 2.14f, 3.20f);
             // QF5: re-measured on the borrowed upright clips (mxchase omega): his walk covers 1.75 m/s
             // and his run 3.46 at anim.speed 1 (the old 0.73/4.73 belonged to the crouched clips). His
             // speed matcher now animates at 1.07/1.75 = 0.61 plant, instead of sliding 0.9 m a step.
             // QF7: the walk is Vellum's now (15.13 s loop) - the speed matcher re-measures it at runtime
-            Set("Omega090", 1.80f, 4.30f); Set("Snickee", 0.89f, 3.42f); Set("Sudden", 1.08f, 7.49f);
+            Set("Omega090", 1.80f, 3.56f); Set("Snickee", 0.89f, 3.42f); Set("Sudden", 1.08f, 7.49f);
             Set("Omega030", 0.48f, 3.01f); Set("Tick", 1.00f, 2.68f); Set("X", 1.82f, 3.37f);
-            Set("Vellum", 2.02f, 1.63f);
+            Set("Vellum", 2.02f, 4.05f);
         }
         static void Set(string mx, float walk, float run)
         {
@@ -501,6 +520,29 @@ namespace MXMortem
             if (enemy == null) enemy = GetComponentInParent<Enemy>();
             var src = enemy != null ? enemy.transform : transform;
             float dt = Mathf.Max(Time.deltaTime, 0.0001f);
+
+            // SESSION QF11: measure the skate on the body that is actually drawn. MXFeet reads the hidden
+            // rig, whose feet never move, so the old footSlide test was always 0 samples.
+            if (footL != null && footR != null)
+            {
+                Vector3 rootNow = src.position;
+                float travelled = Vector3.Distance(new Vector3(rootNow.x, 0f, rootNow.z), new Vector3(slidePrevRoot.x, 0f, slidePrevRoot.z)) / dt;
+                float vl = Vector3.Distance(new Vector3(footL.position.x, 0f, footL.position.z), new Vector3(slidePrevL.x, 0f, slidePrevL.z)) / dt;
+                float vr = Vector3.Distance(new Vector3(footR.position.x, 0f, footR.position.z), new Vector3(slidePrevR.x, 0f, slidePrevR.z)) / dt;
+                if (travelled > 0.45f && slideSide >= 0)
+                {
+                    // the more stationary sole is the planted one; its world speed is the skate. Picking
+                    // the LOWER sole instead mis-read the swing foot passing the planted one (QF11: it
+                    // reported 2-3 m/s on bodies whose stride matched the table exactly).
+                    float sp = Mathf.Min(vl, vr);
+                    slideAcc += sp; slideN++;
+                    if (sp > slidePeak) slidePeak = sp;
+                }
+                slideSide = travelled > 0.45f ? 0 : -1;
+                slideAvg = slideN > 0 ? slideAcc / slideN : 0f;
+                slideMax = slidePeak; slideSamples = slideN;
+                slidePrevL = footL.position; slidePrevR = footR.position; slidePrevRoot = rootNow;
+            }
 
             if (forceState.Length > 0) { speed = forceSpeed; }
             else

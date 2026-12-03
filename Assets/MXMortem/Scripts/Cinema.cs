@@ -25,7 +25,7 @@ namespace MXMortem
         string cinAfter = "play", cinId = "";
         Transform cinRoot;
         Transform camParent; Vector3 camLP; Quaternion camLR; Light cinFill;
-        Enemy cinExceller; Vector3 cinBone; string cinPrev = "play";
+        Enemy cinExceller; Vector3 cinBone; string cinPrev = "play"; float c11CamLogT;
         readonly List<Action> cinEnd = new List<Action>();
         readonly List<Enemy> cinActors = new List<Enemy>();   // actors spawned for this cutscene, driven by Shot.pose
         // SESSION QF2: the cutscene clip each actor's Mixamo body is currently performing, so a pose is
@@ -218,6 +218,341 @@ namespace MXMortem
         Vector3 Eye() { return player.transform.position + Vector3.up * 1.6f; }
         Vector3 EyeLook() { var f = player.transform.forward; f.y = 0; return Eye() + f.normalized * 3f; }
 
+        // SESSION QF11: the fight contract is that BOTH fighters are fully in frame on every beat. The
+        // camera is placed for the composition, then this pulls it straight back along its own view
+        // direction until every corner of both skinned meshes sits inside the picture between the bars.
+        void C11FrameBoth(float xm = 0.045f, float ym = 0.13f)
+        {
+            if (eOmega == null || eKabob == null || player.cam == null) return;
+            var cam = player.cam;
+            Vector3 mid = (eOmega.position + eKabob.position) * 0.5f + Vector3.up * 1.25f;
+            Vector3 dir = mid - cam.transform.position;
+            if (dir.sqrMagnitude < 0.0001f) return;
+            cam.transform.rotation = Quaternion.LookRotation(dir);
+            for (int it = 0; it < 10; it++)
+            {
+                bool ok = true;
+                foreach (var t in new[] { eOmega, eKabob })
+                {
+                    var rend = t.GetComponentInChildren<Renderer>();
+                    if (rend == null) continue;
+                    var b = rend.bounds;
+                    for (int ci = 0; ci < 8; ci++)
+                    {
+                        var p = new Vector3((ci & 1) == 0 ? b.min.x : b.max.x,
+                                            (ci & 2) == 0 ? b.min.y : b.max.y,
+                                            (ci & 4) == 0 ? b.min.z : b.max.z);
+                        var vp = cam.WorldToViewportPoint(p);
+                        if (vp.z <= 0.05f || vp.x < xm || vp.x > 1f - xm || vp.y < ym || vp.y > 1f - ym) { ok = false; break; }
+                    }
+                    if (!ok) break;
+                }
+                if (ok) return;
+                cam.transform.position -= (mid - cam.transform.position).normalized * 0.4f;
+            }
+        }
+
+        // SESSION QF11: keep one actor fully inside the frame (face and feet included) for the
+        // cutscenes where the composition used to crop him. Same idea as the fight helper.
+        void CinemaFrameOne(Enemy a, float xm = 0.055f, float ym = 0.12f)
+        {
+            if (a == null || player.cam == null) return;
+            var cam = player.cam;
+            var rend = a.GetComponentInChildren<Renderer>();
+            if (rend == null) return;
+            var b = rend.bounds;
+            Vector3 mid = b.center;
+            Vector3 dir = mid - cam.transform.position;
+            if (dir.sqrMagnitude < 0.0001f) return;
+            cam.transform.rotation = Quaternion.LookRotation(dir);
+            for (int it = 0; it < 12; it++)
+            {
+                bool ok = true;
+                for (int ci = 0; ci < 8; ci++)
+                {
+                    var p = new Vector3((ci & 1) == 0 ? b.min.x : b.max.x,
+                                        (ci & 2) == 0 ? b.min.y : b.max.y,
+                                        (ci & 4) == 0 ? b.min.z : b.max.z);
+                    var vp = cam.WorldToViewportPoint(p);
+                    if (vp.z <= 0.04f || vp.x < xm || vp.x > 1f - xm || vp.y < ym || vp.y > 1f - ym) { ok = false; break; }
+                }
+                if (ok) return;
+                cam.transform.position -= (mid - cam.transform.position).normalized * 0.45f;
+            }
+        }
+
+        // SESSION QF11: pick a camera that actually has a clear line to the fight. The old hard-coded
+        // positions sat inside the lab's tank and behind its west wall, so the clamp in TickCinema put
+        // the camera against blue geometry for two of the six beats. This samples a ring around the
+        // fighters and keeps the closest clear position where both whole bodies fit.
+        Vector3 C11PickFightCam(float minR, float maxR, float prefDeg, float spread, float targetH)
+        {
+            if (eOmega == null || eKabob == null || player.cam == null) return Vector3.zero;
+            var cam = player.cam;
+            Vector3 mid = (eOmega.position + eKabob.position) * 0.5f + Vector3.up * 1.9f;
+            Vector3 best = Vector3.zero; float bestScore = -1e9f;
+            for (int ri = 0; ri <= 3; ri++)
+            {
+                float r = Mathf.Lerp(minR, maxR, ri / 3f);
+                for (float off = -spread; off <= spread + 0.1f; off += 15f)
+                {
+                    float ang = (prefDeg + off) * Mathf.Deg2Rad;
+                    for (int hi = 0; hi < 2; hi++)
+                    {
+                        Vector3 pos = mid + new Vector3(Mathf.Cos(ang) * r, 0f, Mathf.Sin(ang) * r) + Vector3.up * (hi == 0 ? 0.3f : 1.1f);
+                        if (Physics.CheckSphere(pos, 0.28f, ~(1 << 2), QueryTriggerInteraction.Ignore)) continue;
+                        if (Physics.Linecast(mid, pos, out RaycastHit h1, ~(1 << 2), QueryTriggerInteraction.Ignore) && !FighterCol(h1.collider)) continue;
+                        cam.transform.position = pos;
+                        cam.transform.rotation = Quaternion.LookRotation(mid - pos);
+                        float minH = 1f;
+                        bool ok = true;
+                        foreach (var t in new[] { eOmega, eKabob })
+                        {
+                            var rend = t.GetComponentInChildren<Renderer>();
+                            if (rend == null) { ok = false; break; }
+                            var b = rend.bounds;
+                            float lo = 1f, hiY = 0f;
+                            for (int ci = 0; ci < 8; ci++)
+                            {
+                                var p = new Vector3((ci & 1) == 0 ? b.min.x : b.max.x,
+                                                    (ci & 2) == 0 ? b.min.y : b.max.y,
+                                                    (ci & 4) == 0 ? b.min.z : b.max.z);
+                                var vp = cam.WorldToViewportPoint(p);
+                                if (vp.z <= 0.05f || vp.x < 0.06f || vp.x > 0.94f || vp.y < 0.09f || vp.y > 0.91f) { ok = false; break; }
+                                lo = Mathf.Min(lo, vp.y); hiY = Mathf.Max(hiY, vp.y);
+                            }
+                            if (!ok) break;
+                            minH = Mathf.Min(minH, hiY - lo);
+                        }
+                        if (!ok) continue;
+                        float score = -Mathf.Abs(minH - targetH) - Mathf.Abs(off) * 0.0008f;
+                        if (score > bestScore) { bestScore = score; best = pos; }
+                    }
+                }
+            }
+            return best;
+        }
+
+        bool FighterCol(Collider c)
+        {
+            if (c == null) return false;
+            var t = c.transform;
+            return (eOmega != null && t.IsChildOf(eOmega.transform)) || (eKabob != null && t.IsChildOf(eKabob.transform));
+        }
+
+        // Pick a clear, front-on camera for a single walking actor. Used by exceller_down, whose old
+        // side camera sat behind a curtain and cropped the face at the frame edge.
+        Vector3 C11PickActorCam(Transform a, float minR, float maxR)
+        {
+            if (a == null || player.cam == null) return Vector3.zero;
+            Renderer best = null; float bv = 0f;
+            foreach (var r in a.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                var s = r.bounds.size; float v = s.x * s.y * s.z;
+                if (v > bv) { bv = v; best = r; }
+            }
+            if (best == null) foreach (var r in a.GetComponentsInChildren<Renderer>())
+            {
+                if (r is SkinnedMeshRenderer) continue;
+                var s = r.bounds.size; float v = s.x * s.y * s.z;
+                if (v > bv) { bv = v; best = r; }
+            }
+            if (best == null) return Vector3.zero;
+            Vector3 center = best.bounds.center;
+            Vector3 fwd = a.forward; fwd.y = 0f; if (fwd.sqrMagnitude < 0.01f) fwd = Vector3.forward; fwd.Normalize();
+            var cam = player.cam;
+            Vector3 found = Vector3.zero; float scoreBest = -1e9f;
+            for (float ang = 0f; ang < 360f; ang += 15f)
+            {
+                Vector3 rad = new Vector3(Mathf.Cos(ang * Mathf.Deg2Rad), 0f, Mathf.Sin(ang * Mathf.Deg2Rad));
+                float front = Vector3.Dot(rad, fwd);
+                if (front < 0.55f) continue;
+                for (int ri = 0; ri <= 2; ri++)
+                {
+                    float r = Mathf.Lerp(minR, maxR, ri / 2f);
+                    Vector3 pos = center + rad * r + Vector3.up * 0.15f;
+                    if (Physics.CheckSphere(pos, 0.25f, ~(1 << 2), QueryTriggerInteraction.Ignore)) continue;
+                    if (Physics.Linecast(center, pos, out RaycastHit h, ~(1 << 2), QueryTriggerInteraction.Ignore) && (h.collider == null || !h.collider.transform.IsChildOf(a))) continue;
+                    cam.transform.position = pos;
+                    cam.transform.rotation = Quaternion.LookRotation(center - pos);
+                    var b = best.bounds; bool ok = true;
+                    for (int ci = 0; ci < 8; ci++)
+                    {
+                        var p = new Vector3((ci & 1) == 0 ? b.min.x : b.max.x,
+                                            (ci & 2) == 0 ? b.min.y : b.max.y,
+                                            (ci & 4) == 0 ? b.min.z : b.max.z);
+                        var vp = cam.WorldToViewportPoint(p);
+                        if (vp.z <= 0.05f || vp.x < 0.07f || vp.x > 0.93f || vp.y < 0.1f || vp.y > 0.9f) { ok = false; break; }
+                    }
+                    if (!ok) continue;
+                    float sc = -Mathf.Abs(r - (minR + maxR) * 0.5f) + front * 1.5f;
+                    if (sc > scoreBest) { scoreBest = sc; found = pos; }
+                }
+            }
+            return found;
+        }
+
+        // A single-actor camera: frame the biggest visible mesh of the actor, not the pair.
+        void C11UseActorCam(Transform a, Vector3 pos)
+        {
+            if (a == null || pos == Vector3.zero || player.cam == null) return;
+            Renderer best = null; float bv = 0f;
+            // Only the skinned body: Omega can carry a screen/TV prop whose flat bounds sit
+            // metres away, which used to point the camera at the sign instead of at him.
+            foreach (var r in a.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                var sz = r.bounds.size; float v = sz.x * sz.y * sz.z;
+                if (v > bv) { bv = v; best = r; }
+            }
+            if (best == null) foreach (var r in a.GetComponentsInChildren<Renderer>())
+            {
+                if (r is SkinnedMeshRenderer) continue;
+                var sz = r.bounds.size; float v = sz.x * sz.y * sz.z;
+                if (v > bv) { bv = v; best = r; }
+            }
+            Vector3 look = best != null ? best.bounds.center : a.position + Vector3.up * 1.4f;
+            if (Time.realtimeSinceStartup - c11CamLogT > 0.5f)
+            {
+                c11CamLogT = Time.realtimeSinceStartup;
+                Debug.Log("QF11 ACTORCAM actor=" + a.name + " pos=" + pos.ToString("0.00") + " look=" + look.ToString("0.00") +
+                          " actorPos=" + a.position.ToString("0.00") + " bounds=" + (best != null ? best.bounds.size.ToString("0.00") : "none") +
+                          " fov=" + player.cam.fieldOfView.ToString("0.0") + " shot=" + cinI + " t=" + cinT.ToString("0.0"));
+            }
+            player.cam.transform.position = pos;
+            player.cam.transform.rotation = Quaternion.LookRotation(look - pos);
+            if (cinFill != null)
+            {
+                cinFill.transform.position = look + Vector3.up * 0.9f;
+                cinFill.range = 12f; cinFill.intensity = 5f;
+            }
+        }
+
+        bool C11Head(Transform a, out Vector3 head)
+        {
+            head = Vector3.zero;
+            if (a == null) return false;
+            var bod = a.GetComponentInChildren<MXM2Body>();
+            var hd = bod != null ? MXM2View.FindBone(bod.body, "mixamorig:Head", "Head") : null;
+            if (hd == null && bod != null) hd = MXM2View.FindBone(bod.body, "mixamorig:Neck", "Neck");
+            if (hd == null) return false;
+            head = hd.position;
+            return true;
+        }
+
+        // Pick a close, clear camera in front of an actor's face. This is for one-actor shots
+        // (the hanging Omega, the roar) where framing the full mesh put the camera in the ceiling.
+        Vector3 C11PickHeadCam(Transform a, float minR, float maxR)
+        {
+            Vector3 head;
+            if (!C11Head(a, out head) || player.cam == null) return Vector3.zero;
+            Vector3 fw = a.forward; fw.y = 0f; if (fw.sqrMagnitude < 0.01f) fw = Vector3.forward; fw.Normalize();
+            Vector3 best = Vector3.zero; float scoreBest = -1e9f;
+            for (float ang = -75f; ang <= 75f; ang += 15f)
+            {
+                Vector3 rad = Quaternion.AngleAxis(ang, Vector3.up) * fw;
+                for (int ri = 0; ri < 3; ri++)
+                {
+                    float r = Mathf.Lerp(minR, maxR, ri / 2f);
+                    Vector3 pos = head + rad * r + Vector3.up * 0.12f;
+                    if (Physics.CheckSphere(pos, 0.28f, ~(1 << 2), QueryTriggerInteraction.Ignore)) continue;
+                    if (Physics.Linecast(head, pos, out RaycastHit h, ~(1 << 2), QueryTriggerInteraction.Ignore) &&
+                        (h.collider == null || !h.collider.transform.IsChildOf(a))) continue;
+                    float sc = Mathf.Cos(ang * Mathf.Deg2Rad) * 2f - Mathf.Abs(r - (minR + maxR) * 0.5f) * 0.15f;
+                    if (sc > scoreBest) { scoreBest = sc; best = pos; }
+                }
+            }
+            return best;
+        }
+
+        Vector3 C11BodyCenter(Transform a)
+        {
+            if (a == null) return Vector3.zero;
+            Renderer best = null; float bv = 0f;
+            foreach (var r in a.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                var z = r.bounds.size; float v = z.x * z.y * z.z;
+                if (v > bv) { bv = v; best = r; }
+            }
+            return best != null ? best.bounds.center : a.position + Vector3.up * 1.4f;
+        }
+
+        // A clear side-on head camera. The roar happens in a stairwell where the only open
+        // line is the room side (proven by the QF11 angle test).
+        Vector3 C11HeadSideCam(Transform a, float dist, float up)
+        {
+            Vector3 head;
+            if (!C11Head(a, out head)) return Vector3.zero;
+            Vector3 fw = a.forward; fw.y = 0f; if (fw.sqrMagnitude < 0.01f) fw = Vector3.forward; fw.Normalize();
+            Vector3 sd = Vector3.Cross(Vector3.up, fw);
+            return head + sd * dist + Vector3.up * up;
+        }
+
+        void C11UseHeadCam(Transform a, Vector3 pos, float lookY = 0f)
+        {
+            Vector3 head;
+            if (a == null || pos == Vector3.zero || player.cam == null || !C11Head(a, out head)) return;
+            Vector3 look = lookY > 0f ? head + Vector3.up * lookY : head;
+            player.cam.transform.position = pos;
+            player.cam.transform.rotation = Quaternion.LookRotation(look - pos);
+            if (cinFill != null)
+            {
+                cinFill.transform.position = look + player.cam.transform.forward * 1.2f;
+                cinFill.range = 8f; cinFill.intensity = 4.5f;
+            }
+        }
+
+        void C11UseFightCam(Vector3 pos, float lookY = 1.72f)
+        {
+            if (pos == Vector3.zero || player.cam == null || eOmega == null || eKabob == null) return;
+            Vector3 mid = (eOmega.position + eKabob.position) * 0.5f + Vector3.up * lookY;
+            player.cam.transform.position = pos;
+            player.cam.transform.rotation = Quaternion.LookRotation(mid - pos);
+            if (cinFill != null)
+            {
+                cinFill.transform.position = mid + Vector3.up * 0.9f;
+                cinFill.range = 14f; cinFill.intensity = 6f;
+            }
+        }
+
+        // A closed, lit arena at an unused coordinate so no level prop can block a camera or clip a
+        // fighter. Concrete, hazard stripes, ceiling lamps: read as the lab's loading bay.
+        void C11BuildArena(Vector3 st)
+        {
+            var root = new GameObject("qf11_arena").transform;
+            root.SetParent(cinRoot, false); root.position = st;
+            var floor = MX.Mat(new Color(0.16f, 0.17f, 0.19f), 0.15f, 0.35f);
+            var wall = MX.Mat(new Color(0.24f, 0.25f, 0.28f), 0.1f, 0.2f);
+            var dark = MX.Mat(new Color(0.1f, 0.11f, 0.13f), 0.5f, 0.4f);
+            var stripe = MX.Mat(new Color(0.95f, 0.68f, 0.08f), 0.3f, 0f, 0.35f);
+            MX.Prim(PrimitiveType.Cube, root, new Vector3(0f, -0.15f, 0f), new Vector3(18f, 0.3f, 16f), floor);
+            MX.Prim(PrimitiveType.Cube, root, new Vector3(-5.5f, 3.5f, 0f), new Vector3(0.4f, 7f, 16f), wall);
+            MX.Prim(PrimitiveType.Cube, root, new Vector3(8.2f, 3.5f, 0f), new Vector3(0.4f, 7f, 16f), wall);
+            MX.Prim(PrimitiveType.Cube, root, new Vector3(0f, 3.5f, -8.2f), new Vector3(16f, 7f, 0.4f), wall);
+            MX.Prim(PrimitiveType.Cube, root, new Vector3(0f, 3.5f, 8.2f), new Vector3(16f, 7f, 0.4f), wall);
+            MX.Prim(PrimitiveType.Cube, root, new Vector3(0f, 6.6f, 0f), new Vector3(16f, 0.4f, 16f), dark);
+            // painted fight square and the pipes running along the back wall
+            for (int i = 0; i < 4; i++)
+            {
+                bool zs = i < 2;
+                MX.Prim(PrimitiveType.Cube, root, new Vector3(zs ? 0f : (i == 2 ? -4.2f : 4.2f), 0.012f, zs ? (i == 0 ? -3.1f : 3.1f) : 0f),
+                        zs ? new Vector3(8.6f, 0.024f, 0.14f) : new Vector3(0.14f, 0.024f, 6.2f), stripe);
+            }
+            for (int i = 0; i < 3; i++)
+                MX.Prim(PrimitiveType.Cube, root, new Vector3(-5.28f, 1.2f + i * 1.35f, -2.5f), new Vector3(0.12f, 0.14f, 10f), dark);
+            // three hanging work lamps, each with a real point light
+            for (int i = 0; i < 3; i++)
+            {
+                float x = -3f + i * 3f;
+                MX.Prim(PrimitiveType.Cube, root, new Vector3(x, 5.5f, 0f), new Vector3(0.5f, 0.12f, 0.5f), MX.Mat(new Color(1f, 0.95f, 0.8f), 0f, 0f, 2.2f));
+                var l = new GameObject("arena_lamp").AddComponent<Light>();
+                l.transform.SetParent(root, false); l.transform.position = new Vector3(x, 5.1f, 0f);
+                l.type = LightType.Point; l.range = 11f; l.intensity = i == 1 ? 3.6f : 2.8f; l.color = new Color(1f, 0.9f, 0.78f); l.shadows = LightShadows.None;
+            }
+            var rim = new GameObject("arena_rim").AddComponent<Light>();
+            rim.transform.SetParent(root, false); rim.transform.position = new Vector3(-4.2f, 3.2f, 5.6f);
+            rim.type = LightType.Point; rim.range = 12f; rim.intensity = 2.6f; rim.color = new Color(0.4f, 0.55f, 1f); rim.shadows = LightShadows.None;
+        }
+
         Dictionary<string, object> FindPuzzle(string type, string flag = null)
         {
             foreach (var o in J.L(J.Get(ch, "puzzles")))
@@ -350,13 +685,32 @@ namespace MXMortem
                     dir.Normalize();
                     Vector3 stop = bone - dir * 1.1f;
                     Vector3 side = Vector3.Cross(Vector3.up, dir);
-                    var a = S(3f, bone + side * 3.5f + Vector3.up * 0.5f, start + Vector3.up * 2.5f, bone + side * 3f + Vector3.up * 0.4f, stop + Vector3.up * 2.8f);
+                    // SESSION QF11: the side camera sat behind a curtain flat (the first frame showed a
+                    // cropped muzzle at the edge). Put the camera on the open path the bone was thrown
+                    // down, looking back at his face, and let the framing helper pull it back until the
+                    // whole body is inside the picture.
+                    Vector3 mid = (start + stop) * 0.5f;
+                    var a = S(3f, bone + dir * 2.2f + side * 1.3f + Vector3.up * 1.7f, mid + Vector3.up * 1.35f,
+                                 bone + dir * 1.6f + side * 1.1f + Vector3.up * 1.6f, mid + Vector3.up * 1.3f);
+                    Vector3 ecamOff = Vector3.zero;
                     a.tick = k =>
                     {
                         ex.transform.position = Vector3.Lerp(start, stop, k);
                         ex.transform.rotation = Quaternion.LookRotation(dir);
                         if (ex.rig != null) { ex.rig.Drive(k < 0.95f ? 1.4f : 0f, "patrol", Time.deltaTime); ex.rig.Express("lurch"); }
                         if (Mathf.Repeat(k * 4f, 1f) < 0.05f) Sfx.Play("stomp", 0.6f);
+                        var r0 = ex.GetComponentInChildren<Renderer>();
+                        if (ecamOff == Vector3.zero)
+                        {
+                            var p = C11PickActorCam(ex.transform, 5.0f, 7.5f);
+                            if (p != Vector3.zero && r0 != null) ecamOff = p - r0.bounds.center;
+                        }
+                        if (ecamOff != Vector3.zero && r0 != null && player.cam != null)
+                        {
+                            player.cam.transform.position = r0.bounds.center + ecamOff;
+                            player.cam.transform.rotation = Quaternion.LookRotation(r0.bounds.center - player.cam.transform.position);
+                        }
+                        else CinemaFrameOne(ex);
                     };
                     L.Add(a);
                     // the Pups come running from every side
@@ -449,7 +803,12 @@ namespace MXMortem
                 case "lift_down":
                 {
                     Vector3 lp = MX.W(J.T(ch["exit"]));
-                    var a = S(3.5f, lp + Vector3.up * 1.6f, lp + Vector3.up * 6f + Vector3.forward * 0.1f, lp + Vector3.up * 1.6f, lp + Vector3.up * 6f + Vector3.forward * 0.1f);
+                    // the old shot pointed straight up the shaft at the lift's underside. Step out
+                    // into the room and look back into the open car, high enough to see the floor.
+                    Vector2Int lt = J.T(ch["exit"]);
+                    Vector3 lf = level.FaceVec(lt); if (lf.sqrMagnitude < 0.01f) lf = Vector3.forward;
+                    var a = S(3.5f, lp + lf * 2.8f + Vector3.up * 2.2f, lp + Vector3.up * 1.1f,
+                                 lp + lf * 3.1f + Vector3.up * 2.15f, lp + Vector3.up * 1.15f);
                     a.on = () => Sfx.Play("drone", 0.7f);
                     a.tick = k => { cinFade = Mathf.Max(cinFade, k); if (k > 0.45f && k < 0.47f) Sfx.Play("stomp", 1f, 0.7f); };
                     a.who = "allas"; a.line = "You're under the kitchen. The vents lead to the Security Office."; a.dark = true;
@@ -492,7 +851,10 @@ namespace MXMortem
                     // QF10: the body used to hang entirely above the ceiling mesh, so the hole shot showed
                     // an empty ceiling. Hang him from the lip instead: feet at the hole, head and torso
                     // down in the room, which is what the camera (and the player) can actually see.
-                    var c = S(2.8f, op + look * 4.6f + side * 1.2f + Vector3.up * (ceil - 4.4f), op + Vector3.up * (ceil - 3.4f), op + look * 4.0f + side * 0.8f + Vector3.up * (ceil - 4.2f), op + Vector3.up * (ceil - 3.0f));
+                    // QF11: the old camera looked 2 m below the hanging body, so its frame was an empty
+                    // ceiling. Raise the eye and aim at the head and torso hanging through the hole.
+                    var c = S(2.8f, op + look * 3.2f + Vector3.up * (ceil - 2.2f), op + Vector3.up * (ceil - 2.0f), op + look * 3.0f + Vector3.up * (ceil - 2.2f), op + Vector3.up * (ceil - 2.0f));
+                    Vector3 hangCam = Vector3.zero;
                     c.on = () => { om = Actor("omega", op + Vector3.up * (ceil - 1.0f), look); om.transform.rotation = hanging; Sfx.Play("omega", 0.8f, 0.8f); };
                     c.tick = k =>
                     {
@@ -500,13 +862,16 @@ namespace MXMortem
                         om.transform.position = op + Vector3.up * (ceil - 1.0f - Mathf.SmoothStep(0f, 0.25f, k));
                         om.transform.rotation = hanging * Quaternion.Euler(0, Mathf.Sin(k * 9f) * 25f * (1f - k), 0);
                         if (om.rig != null) { om.rig.SetRed(true); om.rig.Drive(0f, "linger", Time.deltaTime); om.rig.Express("hang"); }
+                        // frame the hanging head/torso, from a clear line, not the curtain flat
+                        if (hangCam == Vector3.zero) hangCam = C11PickHeadCam(om.transform, 3.6f, 5.0f);
+                        C11UseHeadCam(om.transform, hangCam == Vector3.zero ? op + look * 2.7f + side * 1.0f + Vector3.up * (ceil - 2.6f) : hangCam);
                     };
                     L.Add(c);
                     // ...then shoves himself out, flips in the air and lands crouched
                     bool landed = false;
                     // the old 6.5 m + 2 m side camera sat behind the staircase; use the clear line the
                     // ceiling shot already has, lowered to the landing body (about 1.2 m up)
-                    var d = S(2.2f, op + look * 4.6f + side * 1.2f + Vector3.up * 2.2f, op + Vector3.up * 1.1f, op + look * 4.2f + side * 1.0f + Vector3.up * 1.9f, op + Vector3.up * 1.0f);
+                    var d = S(2.2f, op + look * 4.0f + side * 1.0f + Vector3.up * 1.9f, op + Vector3.up * 1.65f, op + look * 3.7f + side * 0.9f + Vector3.up * 1.8f, op + Vector3.up * 1.6f);
                     d.tick = k =>
                     {
                         if (om == null) return;
@@ -522,14 +887,35 @@ namespace MXMortem
                     L.Add(d);
                     // he roars at you
                     // the roar used to aim at 3.2-3.6 m, so Omega's face (about 1.6 m) sat under the frame
-                    var e = S(2.4f, op + look * 3.4f + Vector3.up * 1.1f, op + Vector3.up * 1.7f, op + look * 2.8f + Vector3.up * 1.0f, op + Vector3.up * 1.8f);
+                    // QF11: straight ahead is a window wall; frame the roar from the room's open diagonal.
+                    var e = S(2.4f, op + look * 3.4f + side * 3.2f + Vector3.up * 2.2f, op + Vector3.up * 2.5f, op + look * 3.2f + side * 3.0f + Vector3.up * 2.1f, op + Vector3.up * 2.45f);
                     e.who = "omega"; e.line = "Saldgs! Welcome back to the show.";
                     bool roared = false;
+                    Vector3 roarCam = Vector3.zero;
+                    // QF11: stair beams cross every side line. Move the roar two metres along his
+                    // own approach, into the open hall, and shoot him cleanly from the front.
+                    Vector3 roarSpot = op + look * 3.0f;
                     e.tick = k =>
                     {
                         if (om == null) return;
-                        om.transform.position = op + look * 0.8f; om.transform.rotation = upright;
+                        om.transform.position = roarSpot; om.transform.rotation = upright;
                         if (om.rig != null) { if (!roared) { roared = true; Sfx.Play("scream", 0.8f, 0.6f); } om.rig.Drive(0f, "chase", Time.deltaTime); om.rig.Express("scream"); }
+                        // the scripted look axis points into the stairwell; his own facing points into
+                        // the open corridor, which is the side the four-way camera test showed as clear
+                        if (roarCam == Vector3.zero)
+                        {
+                            Vector3 back = -om.transform.forward; back.y = 0f;
+                            if (back.sqrMagnitude < 0.01f) back = -look;
+                            back.Normalize();
+                            roarCam = roarSpot + back * 4.0f + Vector3.up * 2.2f;
+                        }
+                        player.cam.transform.position = roarCam;
+                        player.cam.transform.rotation = Quaternion.LookRotation(roarSpot + Vector3.up * 1.7f - roarCam);
+                        if (cinFill != null)
+                        {
+                            cinFill.transform.position = roarSpot + Vector3.up * 2.4f;
+                            cinFill.range = 12f; cinFill.intensity = 5f;
+                        }
                     };
                     L.Add(e);
                     // and comes for you, almost on all fours
@@ -549,7 +935,14 @@ namespace MXMortem
                 // -------------------------------------------------------- the chase shutter slams on Omega
                 case "shutter":
                 {
-                    if (cinGates == null || cinGates.Count == 0) return null;
+                    if (cinGates == null) cinGates = new List<Vector2Int>();
+                    if (cinGates.Count == 0 && ch != null)
+                    {
+                        var ccfg = J.D(J.Get(ch, "chase_cfg"));
+                        var fin = ccfg != null ? J.D(J.Get(ccfg, "final")) : null;
+                        if (fin != null && J.Has(fin, "gates")) foreach (var g in J.L(J.Get(fin, "gates"))) cinGates.Add(J.T(g));
+                    }
+                    if (cinGates.Count == 0) return null;
                     Vector3 gc = Vector3.zero; foreach (var t in cinGates) gc += MX.W(t); gc /= cinGates.Count;
                     Vector3 toP = player.transform.position - gc; toP.y = 0; if (toP.sqrMagnitude < 0.01f) toP = Vector3.back; toP.Normalize();
                     Enemy om = null;
@@ -565,74 +958,127 @@ namespace MXMortem
                 case "kabob_fight":
                 {
                     if (eOmega == null || eKabob == null) return null;
-                    Vector3 o0 = eOmega.position, k0 = eKabob.position;
-                    Vector3 hit = (o0 + k0) * 0.5f; hit.y = o0.y;
-                    Vector3 across = o0 - k0; across.y = 0; if (across.sqrMagnitude < 0.01f) across = Vector3.right; across.Normalize();
-                    Vector3 side = Vector3.Cross(Vector3.up, across);
-                    Vector3 tank = EW(0f, 0f, 12f);
-                    // 1. Kabob slams into him from the side
-                    var a = S(1.8f, hit + side * 4.5f + Vector3.up * 1.2f, hit + Vector3.up * 2.2f, hit + side * 3.8f + Vector3.up * 1.0f, hit + Vector3.up * 2.4f);
+                    // SESSION QF11: the whole fight is re-staged on the clear floor in front of the lab's
+                    // west wall, in seven beats, with the owner's real Mixamo performances. The old version
+                    // moved them around the tank and used the rig's muscle poses - on screen that was the
+                    // hidden rig, so both actors stood in an idle. Now every beat plays a downloaded clip.
+                    var kbBod = eKabobBod != null ? eKabobBod : eKabob.GetComponentInChildren<MXM2Body>();
+                    var omBod = eOmegaBod != null ? eOmegaBod : eOmega.GetComponentInChildren<MXM2Body>();
+                    // SESSION QF11: the lab floor around the tank is crowded with props, and every camera
+                    // that could see both fighters from the west wall sat inside one of them. Stage the fight
+                    // on a purpose-built arena far from the level, then put both actors back when it ends.
+                    Vector3 ST = new Vector3(500f, 200f, 500f);
+                    Vector3 eoHome = eOmega.position, ekHome = eKabob.position;
+                    Quaternion eoHomeR = eOmega.rotation, ekHomeR = eKabob.rotation;
+                    Vector3 K0 = ST + new Vector3(-1.35f, 0f, 0f), O0 = ST + new Vector3(1.35f, 0f, 0f);
+                    Vector3 KL = K0 + Vector3.right * 1.45f;    // end of the lunge (1.25 m gap: arms connect)
+                    Vector3 KH = K0 + Vector3.right * 0.6f;     // knocked back by the uppercut
+                    Vector3 K4 = K0 + Vector3.right * 1.1f;     // the hook
+                    Vector3 K5 = K0 - Vector3.right * 0.6f;     // after the shove
+                    Vector3 K6 = ST + new Vector3(-4.3f, 0f, 0f);   // into the arena wall
+                    Quaternion faceO = Quaternion.LookRotation(Vector3.right);
+                    Quaternion faceK = Quaternion.LookRotation(Vector3.left);
+                    float ground = O0.y;
+                    bool b1 = false, b2 = false, b2b = false, b3 = false, b3b = false, b4 = false, b4b = false, b4c = false;
+                    bool b5 = false, b6 = false, b6hit = false, b7 = false, b7up = false, b7pt = false;
+                    Vector3 c1 = Vector3.zero, c2 = Vector3.zero, c3 = Vector3.zero, c4 = Vector3.zero, c5 = Vector3.zero, c6 = Vector3.zero, c7 = Vector3.zero;
+                    // 1. stare-down: a wide, both feet on the floor, Taunt against Roar
+                    var a = S(2.3f, ST + new Vector3(0f, 2.8f, -6.2f), ST + Vector3.up * 1.75f, ST + new Vector3(0.3f, 2.75f, -6.0f), ST + Vector3.up * 1.75f);
                     a.who = "kabob"; a.line = "NOT THIS ONE, OMEGA!";
-                    bool smack = false;
+                    a.on = () =>
+                    {
+                        C11BuildArena(ST);
+                    };
                     a.tick = k =>
                     {
-                        float t = Mathf.Clamp01(k * 1.6f);
-                        eKabob.position = Vector3.Lerp(k0, hit - across * 0.6f, t);
-                        eKabob.rotation = Quaternion.LookRotation(across);
-                        if (eKRig != null) { eKRig.Loop("Run", 1.8f); eKRig.Express(t >= 1f ? "grab" : "lunge"); }
-                        if (eRig != null) eRig.Express(t >= 1f ? "scream" : "stare");
-                        if (t >= 1f)
-                        {
-                            if (!smack) { smack = true; Sfx.Play("slam", 1f, 0.5f); Sfx.Play("scream", 0.6f, 0.7f); }
-                            float s2 = Mathf.Clamp01((k - 0.62f) / 0.38f);
-                            eOmega.position = Vector3.Lerp(o0, o0 + across * 1.6f, s2);
-                            eOmega.rotation = Quaternion.LookRotation(-across) * Quaternion.Euler(-12f * Mathf.Sin(s2 * Mathf.PI), 0, 0);
-                            eKabob.position = Vector3.Lerp(hit - across * 0.6f, o0 + across * 0.5f, s2);
-                        }
-                        else { eOmega.rotation = Quaternion.LookRotation(-across); if (eRig != null) eRig.Loop("Roar", 0.6f); }
+                        eKabob.position = K0; eKabob.rotation = faceO;
+                        eOmega.position = O0; eOmega.rotation = faceK;
+                        if (!b1) { b1 = true; QF11Clips.Play(kbBod, QF11Clips.Fight.Stare, 0.15f); QF11Clips.Play(omBod, QF11Clips.Fight.OmegaRoar, 0.15f); }
+                        C11UseFightCam(c1 == Vector3.zero ? (c1 = ST + new Vector3(0f, 2.8f, -6.2f)) : c1);
                     };
                     L.Add(a);
-                    // 2. Omega grabs him and hurls him into the tank
-                    Vector3 o1 = o0 + across * 1.6f;
-                    bool crash = false;
-                    var b = S(2.6f, o1 + side * -5f + Vector3.up * 1.6f, o1 + Vector3.up * 2.4f, o1 + side * -5.5f - across * 1f + Vector3.up * 2f, tank + Vector3.up * 1.6f);
+                    // 2. Kabob lunges with a jab; Omega blocks (over-shoulder)
+                    var b = S(2.1f, ST + new Vector3(-5.0f, 3.0f, -4.2f), O0 + Vector3.up * 1.8f, ST + new Vector3(-4.8f, 2.95f, -4.0f), O0 + Vector3.up * 1.8f);
                     b.tick = k =>
                     {
-                        eOmega.position = o1;
-                        Vector3 tt = tank - o1; tt.y = 0;
-                        eOmega.rotation = Quaternion.Slerp(Quaternion.LookRotation(-across), Quaternion.LookRotation(tt), Mathf.Clamp01(k * 2f));
-                        if (eRig != null) { eRig.Loop("Roar", 1.1f); eRig.Express("grab"); }
-                        if (eKRig != null) eKRig.Express("scream");
-                        if (k < 0.35f) eKabob.position = o1 + across * 0.5f + Vector3.up * k * 3f;
-                        else
-                        {
-                            float f = Mathf.Clamp01((k - 0.35f) / 0.35f);
-                            eKabob.position = Vector3.Lerp(o1 + across * 0.5f + Vector3.up * 1.05f, tank + (o1 - tank).normalized * 1.1f, f) + Vector3.up * Mathf.Sin(f * Mathf.PI) * 1.5f;
-                            eKabob.rotation = Quaternion.LookRotation(tt) * Quaternion.Euler(-60f * f, 0, 0);
-                            if (f >= 1f && !crash) { crash = true; Sfx.Play("slam", 1f, 0.4f); Sfx.Play("knock", 1f, 0.5f); }
-                        }
+                        eKabob.position = Vector3.Lerp(K0, KL, Ease(Mathf.Clamp01(k * 1.5f)));
+                        eKabob.rotation = faceO;
+                        eOmega.position = O0; eOmega.rotation = faceK;
+                        if (!b2) { b2 = true; QF11Clips.Play(kbBod, QF11Clips.Fight.KabobLunge, 0.1f); }
+                        if (k > 0.42f && !b2b) { b2b = true; QF11Clips.Play(omBod, QF11Clips.Fight.OmegaBlock, 0.1f); Sfx.Play("knock", 0.7f, 0.8f); }
+                        C11UseFightCam(c2 == Vector3.zero ? (c2 = ST + new Vector3(-5.0f, 3.0f, -4.2f)) : c2, 2.25f);
                     };
                     L.Add(b);
-                    // 3. Kabob gets back up and drags Omega down by the arm
-                    Vector3 kb = tank + (o1 - tank).normalized * 1.1f; kb.y = o1.y;
-                    var c = S(2.4f, (kb + o1) * 0.5f + side * 4f + Vector3.up * 1.4f, (kb + o1) * 0.5f + Vector3.up * 1.8f, (kb + o1) * 0.5f + side * 3.2f + Vector3.up * 1.2f, (kb + o1) * 0.5f + Vector3.up * 1.6f);
+                    // 3. Omega's uppercut; Kabob's hit reaction (close-up)
+                    var c = S(1.8f, ST + new Vector3(0f, 2.6f, -5.1f), ST + Vector3.up * 1.85f, ST + new Vector3(0.2f, 2.55f, -4.8f), ST + Vector3.up * 1.8f);
                     c.tick = k =>
                     {
-                        eKabob.position = Vector3.Lerp(kb, o1 - (o1 - kb).normalized * 0.9f, Mathf.Clamp01(k * 1.5f));
-                        eKabob.rotation = Quaternion.LookRotation(o1 - kb);
-                        float pull = Mathf.Clamp01((k - 0.55f) / 0.45f);
-                        if (eKRig != null) { eKRig.Loop("Run", 2.2f); eKRig.Express(pull > 0.1f ? "claw" : "lunge"); }
-                        if (eRig != null) eRig.Express(pull > 0.1f ? "scream" : "stare");
-                        eOmega.position = o1 + Vector3.up * Mathf.Sin(Time.time * 30f) * 0.03f;
-                        eOmega.rotation = Quaternion.LookRotation(kb - o1) * Quaternion.Euler(25f * pull, 0, 10f * pull);
-                        if (pull > 0f && pull < 0.05f) { Sfx.Play("slam", 0.9f, 0.6f); Sfx.Play("omega", 0.8f, 0.7f); }
+                        eKabob.position = Vector3.Lerp(KL, KH, Ease(Mathf.Clamp01(k * 1.1f)));
+                        eKabob.rotation = faceO;
+                        eOmega.position = O0; eOmega.rotation = faceK;
+                        if (!b3) { b3 = true; QF11Clips.Play(omBod, QF11Clips.Fight.OmegaCounter, 0.1f); }
+                        if (k > 0.2f && !b3b) { b3b = true; QF11Clips.Play(kbBod, QF11Clips.Fight.KabobHit, 0.08f); Sfx.Play("slam", 0.8f, 0.7f); Sfx.Play("scream", 0.4f, 0.9f); }
+                        C11UseFightCam(c3 == Vector3.zero ? (c3 = ST + new Vector3(0f, 2.6f, -5.1f)) : c3, 1.9f);
                     };
                     L.Add(c);
-                    // 4. "GO, KID!" - and you run
-                    var d = S(2.4f, Eye(), (kb + o1) * 0.5f + Vector3.up * 1.8f, Eye(), (kb + o1) * 0.5f + Vector3.up * 1.6f);
-                    d.who = "kabob"; d.line = "GO, KID! The vent behind the tank - GO!";
-                    d.tick = k => { eOmega.position = o1 + Vector3.up * Mathf.Sin(Time.time * 30f) * 0.03f; if (eRig != null) { eRig.Loop("Roar", 1.3f); eRig.Express("stare"); } if (eKRig != null) { eKRig.Loop("Run", 2.4f); eKRig.Express("point"); } };
+                    // 4. Kabob hooks; Omega blocks, then shoves him off
+                    var d = S(2.1f, ST + new Vector3(0f, 2.85f, 6.2f), ST + Vector3.up * 1.78f, ST + new Vector3(-0.2f, 2.8f, 6.0f), ST + Vector3.up * 1.78f);
+                    d.tick = k =>
+                    {
+                        eKabob.position = Vector3.Lerp(KH, K4, Ease(Mathf.Clamp01(k * 1.3f)));
+                        eKabob.rotation = faceO;
+                        eOmega.position = O0; eOmega.rotation = faceK;
+                        if (!b4) { b4 = true; QF11Clips.Play(kbBod, QF11Clips.Fight.KabobHook, 0.1f); }
+                        if (k > 0.22f && !b4b) { b4b = true; QF11Clips.Play(omBod, QF11Clips.Fight.OmegaBlock, 0.1f); Sfx.Play("knock", 0.8f, 0.7f); }
+                        if (k > 0.58f && !b4c) { b4c = true; QF11Clips.Play(omBod, QF11Clips.Fight.OmegaShove, 0.08f); Sfx.Play("whoosh", 0.8f, 0.7f); }
+                        C11UseFightCam(c4 == Vector3.zero ? (c4 = ST + new Vector3(0f, 2.85f, 6.2f)) : c4, 1.9f);
+                    };
                     L.Add(d);
+                    // 5. the shove drives Kabob back across the floor
+                    var e = S(1.9f, ST + new Vector3(0f, 2.6f, 5.0f), ST + Vector3.up * 1.85f, ST + new Vector3(0f, 2.55f, 4.8f), ST + Vector3.up * 1.8f);
+                    e.tick = k =>
+                    {
+                        eKabob.position = Vector3.Lerp(K4, K5, Ease(Mathf.Clamp01(k * 1.2f)));
+                        eKabob.rotation = faceO;
+                        eOmega.position = O0; eOmega.rotation = faceK;
+                        if (!b5) { b5 = true; QF11Clips.Play(kbBod, QF11Clips.Fight.KabobHit, 0.08f); }
+                        C11UseFightCam(c5 == Vector3.zero ? (c5 = ST + new Vector3(0f, 2.6f, 5.0f)) : c5, 2.0f);
+                    };
+                    L.Add(e);
+                    // 6. Omega hurls him into the wall (wide); the wall stops him
+                    var f = S(2.4f, ST + new Vector3(0.8f, 3.1f, -7.4f), ST + Vector3.up * 1.9f, ST + new Vector3(1.0f, 3.05f, -7.2f), ST + Vector3.up * 1.9f);
+                    f.tick = k =>
+                    {
+                        float fl = Mathf.Clamp01(k / 0.58f);
+                        eKabob.position = Vector3.Lerp(K5, K6, fl) + Vector3.up * Mathf.Sin(fl * Mathf.PI) * 1.15f;
+                        eKabob.rotation = faceO;
+                        eOmega.position = O0; eOmega.rotation = faceK;
+                        if (!b6) { b6 = true; QF11Clips.Play(kbBod, QF11Clips.Fight.KabobFly, 0.1f); }
+                        if (fl >= 1f && !b6hit) { b6hit = true; Sfx.Play("slam", 1f, 0.4f); Sfx.Play("knock", 1f, 0.5f); Shake(0.4f); }
+                        C11UseFightCam(c6 == Vector3.zero ? (c6 = ST + new Vector3(0.8f, 3.1f, -7.4f)) : c6, 1.85f);
+                    };
+                    L.Add(f);
+                    // 7. Omega roars over him; Kabob gets up and points to the vent
+                    var g = S(3.0f, ST + new Vector3(-1.0f, 2.8f, -6.6f), ST + Vector3.up * 1.75f, ST + new Vector3(-1.0f, 2.75f, -6.4f), ST + Vector3.up * 1.75f);
+                    g.who = "kabob"; g.line = "GO, KID! The vent behind the tank - GO!";
+                    g.tick = k =>
+                    {
+                        eKabob.position = K6; eKabob.rotation = faceO;
+                        eOmega.position = O0; eOmega.rotation = faceK;
+                        if (!b7) { b7 = true; QF11Clips.Play(omBod, QF11Clips.Fight.OmegaRoar, 0.12f); Sfx.Play("scream", 0.9f, 0.6f); }
+                        if (k > 0.12f && !b7up) { b7up = true; QF11Clips.Play(kbBod, QF11Clips.Fight.KabobGetUp, 0.1f); }
+                        if (k > 0.62f && !b7pt) { b7pt = true; QF11Clips.Play(kbBod, QF11Clips.Fight.KabobPoint, 0.1f); }
+                        C11UseFightCam(c7 == Vector3.zero ? (c7 = ST + new Vector3(-1.0f, 2.8f, -6.6f)) : c7, 1.9f);
+                    };
+                    L.Add(g);
+                    cinEnd.Add(() =>
+                    {
+                        // hand both bodies back so the brawl loop and the chase keep animating
+                        if (eOmegaBod != null) MXCutAnim.Stop(eOmegaBod, 0.2f);
+                        if (eKabobBod != null) MXCutAnim.Stop(eKabobBod, 0.2f);
+                        eOmega.position = eoHome; eOmega.rotation = eoHomeR;
+                        eKabob.position = ekHome; eKabob.rotation = ekHomeR;
+                    });
                     break;
                 }
                 default: return null;

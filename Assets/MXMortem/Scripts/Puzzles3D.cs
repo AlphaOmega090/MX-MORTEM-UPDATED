@@ -26,6 +26,8 @@ namespace MXMortem
         readonly Dictionary<Puzzle, List<Renderer>> roundLamps = new Dictionary<Puzzle, List<Renderer>>();
         Pad hoverPad;
         Puzzle simonP, keyP;
+        Puzzle lightsP;            // SESSION QF11: the stage-light cue board
+        int lightsPos;
         Material bulbOn, bulbOff, lampOn, lampOff;
 
         Pad AddPad(Puzzle p, Transform parent, PrimitiveType shape, Vector3 pos, Vector3 size, Quaternion rot, Color c, string key, string label, int idx)
@@ -162,6 +164,39 @@ namespace MXMortem
             p.lamp = MX.Prim(PrimitiveType.Sphere, t, new Vector3(0.72f, 2.55f, -0.05f), Vector3.one * 0.14f, MX.Mat(Color.red, 0.5f, 2f)).GetComponent<Renderer>();
         }
 
+        // ---------------------------------------------------------------- the stage-light cue board
+        // Four coloured lamps on a lighting-desk panel. The cue sheet in the world gives the order;
+        // a wrong lamp resets the sequence (no item is consumed, so it can never soft-lock).
+        void BuildLights3D(Puzzle p, Transform t, Material metal)
+        {
+            var dark = MX.Mat(new Color(0.08f, 0.08f, 0.1f), 0.45f, 0f, 0.6f);
+            var chrome = MX.Mat(new Color(0.75f, 0.76f, 0.8f), 0.85f, 0f, 1f);
+            MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 0.02f, 0), new Vector3(0.7f, 0.04f, 0.55f), metal);
+            MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 0.7f, 0.06f), new Vector3(0.22f, 1.4f, 0.22f), metal);
+            // the desk: an angled face toward the room
+            MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.5f, 0.04f), new Vector3(2.0f, 0.92f, 0.22f), dark);
+            MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.5f, -0.075f), new Vector3(1.9f, 0.8f, 0.03f), MX.Mat(new Color(0.15f, 0.16f, 0.2f), 0.5f));
+            string head = J.GS(p.d, "title", "STAGE LIGHT CUE");
+            MX.Text(t, new Vector3(0, 1.9f, -0.1f), head, new Color(1f, 0.86f, 0.4f), 0.016f, 96);
+            Color[] lc = { new Color(0.95f, 0.15f, 0.15f), new Color(1f, 0.62f, 0.08f), new Color(0.25f, 0.9f, 0.3f), new Color(0.2f, 0.45f, 1f) };
+            string[] names = { "RED", "AMBER", "GREEN", "BLUE" };
+            var rot = Quaternion.Euler(90, 0, 0);
+            for (int i = 0; i < 4; i++)
+            {
+                var pos = new Vector3(-0.66f + i * 0.44f, 1.47f, -0.12f);
+                MX.Prim(PrimitiveType.Cylinder, t, pos + new Vector3(0, 0, 0.02f), new Vector3(0.38f, 0.02f, 0.38f), chrome).transform.localRotation = rot;
+                var pad = AddPad(p, t, PrimitiveType.Sphere, pos, new Vector3(0.3f, 0.3f, 0.14f), Quaternion.identity, lc[i], i.ToString(), names[i], i);
+                var gl = new GameObject("lamp_glow").AddComponent<Light>();
+                gl.transform.SetParent(t, false);
+                gl.transform.localPosition = pos + new Vector3(0, 0, -0.35f);
+                gl.type = LightType.Point; gl.range = 3.5f; gl.intensity = 2.2f; gl.color = lc[i]; gl.shadows = LightShadows.None; gl.enabled = false;
+                pad.glow = gl;
+            }
+            MX.Prim(PrimitiveType.Cube, t, new Vector3(0, 1.02f, -0.1f), new Vector3(1.2f, 0.2f, 0.02f), MX.Mat(new Color(0.03f, 0.06f, 0.04f), 0.9f, 0.3f));
+            screens[p] = MX.Text(t, new Vector3(0, 1.02f, -0.115f), "CUE 0/4", new Color(0.55f, 1f, 0.6f), 0.008f, 96);
+            p.lamp = MX.Prim(PrimitiveType.Sphere, t, new Vector3(0.82f, 2.05f, -0.02f), Vector3.one * 0.13f, MX.Mat(Color.red, 0.5f, 2f)).GetComponent<Renderer>();
+        }
+
         // ---------------------------------------------------------------- pressing things
         void PressPad(Pad pad)
         {
@@ -187,6 +222,29 @@ namespace MXMortem
                 if (Flag(J.GS(p.d, "flag"))) { Say("The board shows a smiley face.", 1.5f); return; }
                 if (simonP != p || simonPhase == "") StartSimon(p);
                 else { uiPuzzle = p; SimonPress(pad.idx); }
+            }
+            else if (p.type == "lights")
+            {
+                if (Flag(J.GS(p.d, "flag"))) { Say("The stage lights hold their cue.", 1.5f); return; }
+                if (lightsP != p) { lightsP = p; lightsPos = 0; }
+                var seq = J.L(J.Get(p.d, "seq"));
+                int want = lightsPos < seq.Count ? J.I(seq[lightsPos]) : -1;
+                if (pad.idx != want)
+                {
+                    lightsPos = 0; Sfx.Play("buzz", 1f); Shake(0.2f); Alert(14f);
+                    Say("Wrong lamp. The cue resets - try again.", 2.5f);
+                }
+                else
+                {
+                    lightsPos++;
+                    Sfx.Play("tone" + pad.idx, 0.6f);
+                    if (seq.Count > 0 && lightsPos >= seq.Count)
+                    {
+                        SetFlag(J.GS(p.d, "flag"));
+                        Sfx.Play("chime", 1f);
+                        Say("The stage lights lock in. The Hook Yard door opens.", 3f);
+                    }
+                }
             }
         }
 
@@ -273,6 +331,8 @@ namespace MXMortem
                 string txt;
                 if (p.type == "keypad")
                     txt = PadDone(p.d) ? "OPEN" : keyErr > 0f && keyP == p ? "ERROR" : (keyP == p && keyEntry != "" ? keyEntry.PadRight(4, '_') : "----");
+                else if (p.type == "lights")
+                    txt = Flag(J.GS(p.d, "flag")) ? "CUE SOLVED" : "CUE " + Mathf.Clamp(lightsPos, 0, 4) + "/" + J.L(J.Get(p.d, "seq")).Count;
                 else
                     txt = Flag(J.GS(p.d, "flag")) ? "YOU WIN!  :)" : simonP == p && simonMsg != "" ? simonMsg.ToUpper() : "PRESS ANY PAD TO PLAY!";
                 if (kv.Value.text != txt) kv.Value.text = txt;
