@@ -1329,10 +1329,12 @@ namespace MXMortem
                     for (int i = 0; i < 3; i++) MX.Prim(PrimitiveType.Cube, it.go.transform, new Vector3(0, 0, 0.2f), new Vector3(0.04f, 0.04f, 0.3f), MX.Mat(new Color(0.6f, 0.62f, 0.66f), 0.7f, 0f, 0.9f)).transform.localRotation = Quaternion.Euler(0, -30 + i * 30, 0);
                     break;
                 case "fuse": MX.Prim(PrimitiveType.Cylinder, it.go.transform, Vector3.zero, new Vector3(0.14f, 0.2f, 0.14f), MX.Mat(new Color(1f, 0.25f, 0.15f), 0.6f, 1f)); break;
-                case "mask": MX.Prim(PrimitiveType.Sphere, it.go.transform, Vector3.zero, new Vector3(0.45f, 0.5f, 0.15f), MX.Mat(new Color(0.7f, 0.45f, 1f), 0.6f, 0.8f)); break;
+                case "mask": CollectModels.Mask(it.go.transform); break;
+                case "part_head": CollectModels.Head(it.go.transform); break;
+                case "part_body": CollectModels.Body(it.go.transform); break;
                 case "exitkey": MX.Prim(PrimitiveType.Cube, it.go.transform, Vector3.zero, new Vector3(0.5f, 0.1f, 0.15f), MX.Mat(new Color(1f, 0.8f, 0.2f), 0.9f, 1.5f, 1f)); break;
                 case "doc": MX.Prim(PrimitiveType.Cube, it.go.transform, Vector3.zero, new Vector3(0.3f, 0.02f, 0.4f), MX.Mat(new Color(0.95f, 0.92f, 0.8f), 0.1f, 0.6f)); break;
-                case "bone": MX.Prim(PrimitiveType.Capsule, it.go.transform, Vector3.zero, new Vector3(0.15f, 0.3f, 0.15f), MX.Mat(Color.white, 0.5f, 0.6f)).transform.localRotation = Quaternion.Euler(0, 0, 90); break;
+                case "bone": CollectModels.Bone(it.go.transform); break;
                 default:
                     if (type.StartsWith("card_")) KeycardModel(it.go.transform, c);
                     else MX.Prim(PrimitiveType.Cylinder, it.go.transform, Vector3.zero, new Vector3(0.3f, 0.06f, 0.3f), MX.Mat(new Color(0.6f, 0.62f, 0.66f), 0.7f, 0.4f, 0.9f)); // parts: gears
