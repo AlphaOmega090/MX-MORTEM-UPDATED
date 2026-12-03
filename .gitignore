@@ -124,3 +124,18 @@ _to_delete/
 
 # QF11 script backups
 _before_qf11/
+
+# QF13: dev screenshots, backups and scratch (keep the repo small)
+/Omega3D/tour/
+/Omega3D/script_backup/
+/Omega3D/_unused/
+/Omega3D/voice_raw/
+/Omega3D/voice_fx_tmp/
+/Omega3D/backup_1122/
+/Omega3D/mixamo_backup/
+/Omega3D/voice_final.zip
+/Omega3D/*.blend
+/Omega3D/claude_log.txt
+/_before_qf11/
+/_to_delete/
+/shotview/

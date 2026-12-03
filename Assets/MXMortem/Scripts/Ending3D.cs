@@ -760,7 +760,7 @@ namespace MXMortem
             {
                 var ln = eLines.Dequeue();
                 float d = float.Parse(ln[2], System.Globalization.CultureInfo.InvariantCulture);
-                subWho = ln[0]; sub = ln[1]; subT = d; eLineT = d;
+                subWho = ln[0]; sub = ln[1]; subT = d; eLineT = d; LineVoice(ln[1]);
             }
             // you can sprint for the whole ending (no stamina worries in the big chase)
             player.stamina = 100f; player.exhausted = false; player.maskOn = false;

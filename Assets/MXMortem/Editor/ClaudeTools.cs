@@ -55,6 +55,11 @@ namespace MXMortem.EditorTools
         {
             double now = EditorApplication.timeSinceStartup;
             if (now < nextTick) return;
+            if (tpAt > 0 && now > tpAt)
+            {
+                tpAt = -1; var dd = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Omega3D", "tour", "claude");
+                Directory.CreateDirectory(dd); ScreenCapture.CaptureScreenshot(Path.Combine(dd, tpName + ".png")); Write("TPSHOT saved " + tpName);
+            }
             nextTick = now + 0.1;
 
             if (File.Exists(CmdPath))
@@ -62,6 +67,15 @@ namespace MXMortem.EditorTools
                 string cmd = "";
                 try { cmd = File.ReadAllText(CmdPath).Trim(); File.Delete(CmdPath); } catch { }
                 if (cmd.Length > 0) Run(cmd);
+            }
+
+            if (EditorApplication.isPlaying && MXMortem.Game.I != null && now > nextEnemyDump)
+            {
+                nextEnemyDump = now + 5.0;
+                var gg = MXMortem.Game.I; var sbE = new System.Text.StringBuilder();
+                sbE.Append("ENEMYDUMP state=" + gg.state + " ch=" + gg.chapter + " dormant=" + gg.MXsDormant + " chase=" + gg.chaseMode + " n=" + gg.enemies.Count);
+                int k = 0; foreach (var e in gg.enemies) { if (e == null || k++ > 9) continue; sbE.Append(" | " + e.kind + ":" + e.state + (e.frozen ? ":FROZEN" : "") + (e.sleeping ? ":SLEEP" : "") + ":d=" + (gg.player != null ? Vector3.Distance(e.transform.position, gg.player.transform.position).ToString("0") : "?")); }
+                Write(sbE.ToString());
             }
 
             if (wantNewGame && EditorApplication.isPlaying)
@@ -130,6 +144,124 @@ namespace MXMortem.EditorTools
             Write("CLAUDE cmd " + cmd);
             var parts = cmd.Split(' ');
             if (parts[0] == "refresh") { AssetDatabase.Refresh(); return; }
+            if (parts[0] == "tpshot")
+            {
+                // tpshot <name> <tileX> <tileY> <yawDeg> <pitchDeg> [heightM]: teleport the player and photograph the view
+                var g2 = MXMortem.Game.I; if (g2 == null || g2.player == null || !EditorApplication.isPlaying) { Write("TPSHOT not playing"); return; }
+                var pl = g2.player; var cc2 = pl.GetComponent<CharacterController>();
+                if (cc2 != null) cc2.enabled = false;
+                float hh = parts.Length > 6 ? float.Parse(parts[6]) : pl.transform.position.y;
+                pl.transform.position = new Vector3(float.Parse(parts[2]) * 2f + 1f, hh, -float.Parse(parts[3]) * 2f - 1f);
+                pl.transform.rotation = Quaternion.Euler(0, float.Parse(parts[4]), 0);
+                if (cc2 != null) cc2.enabled = true;
+                pl.SetYawDebug(float.Parse(parts[4])); pl.SetPitchDebug(float.Parse(parts[5]));
+                tpName = parts[1]; tpAt = EditorApplication.timeSinceStartup + 1.0; return;
+            }
+            if (parts[0] == "scan")
+            {
+                // scan: flood-fill the ground floor with a body-sized box; report blocked doorways and unreachable regions
+                var g3 = MXMortem.Game.I; if (g3 == null || g3.player == null || !EditorApplication.isPlaying) { Write("SCAN not playing"); return; }
+                var mp = MXMortem.J.D(MXMortem.MiniJson.Parse(System.IO.File.ReadAllText("Assets/MXMortem/Resources/mx_map.json")));
+                var grid = MXMortem.J.L(mp["grid"]); int H = grid.Count, W = MXMortem.J.L(grid[0]).Count;
+                var floor = new bool[W, H];
+                for (int y = 0; y < H; y++) { var row = MXMortem.J.L(grid[y]); for (int x = 0; x < W; x++) floor[x, y] = System.Convert.ToInt32(row[x]) != 1; }
+                System.Func<int, int, bool> wallAt = (x, y) => x < 0 || y < 0 || x >= W || y >= H || !floor[x, y];
+                var free = new bool[W, H];
+                var tmp = new Collider[16];
+                for (int y = 0; y < H; y++) for (int x = 0; x < W; x++)
+                {
+                    if (!floor[x, y]) continue;
+                    var c = MXMortem.MX.W(new Vector2Int(x, y), 1.1f);
+                    int n = Physics.OverlapBoxNonAlloc(c, new Vector3(0.35f, 0.6f, 0.35f), tmp, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
+                    free[x, y] = true;
+                    for (int i = 0; i < n; i++) { if (tmp[i].GetComponentInParent<MXMortem.Player>() != null) continue;
+                        string pn = tmp[i].transform.parent != null ? tmp[i].transform.parent.name : ""; string nm = tmp[i].name + pn;
+                        if (nm.Contains("Door") || nm.Contains("Gate") || nm.Contains("hutter") || nm.Contains("Lift") || nm.Contains("Curtain")) continue;
+                        free[x, y] = false;
+                        bool choke = (wallAt(x - 1, y) && wallAt(x + 1, y)) || (wallAt(x, y - 1) && wallAt(x, y + 1));
+                        if (choke) Write("SCAN BLOCKED-DOOR tile " + x + "," + y + " by " + tmp[i].name + " / parent " + pn + " / gp " + (tmp[i].transform.parent != null && tmp[i].transform.parent.parent != null ? tmp[i].transform.parent.parent.name : "-")); break; }
+                }
+                var st = MXMortem.MX.Tile(g3.player.transform.position);
+                var seen = new bool[W, H]; var q = new System.Collections.Generic.Queue<Vector2Int>();
+                if (free[st.x, st.y]) { seen[st.x, st.y] = true; q.Enqueue(st); }
+                int reach = 0;
+                while (q.Count > 0) { var p = q.Dequeue(); reach++;
+                    foreach (var d in new[] { new Vector2Int(1, 0), new Vector2Int(-1, 0), new Vector2Int(0, 1), new Vector2Int(0, -1) }) { int nx = p.x + d.x, ny = p.y + d.y; if (nx < 0 || ny < 0 || nx >= W || ny >= H || seen[nx, ny] || !free[nx, ny]) continue; seen[nx, ny] = true; q.Enqueue(new Vector2Int(nx, ny)); } }
+                Write("SCAN start " + st + " reachable " + reach);
+                var seen2 = new bool[W, H];
+                for (int y = 0; y < H; y++) for (int x = 0; x < W; x++)
+                {
+                    if (!free[x, y] || seen[x, y] || seen2[x, y]) continue;
+                    int cnt = 0, x0 = x, x1 = x, y0 = y, y1 = y; var q2 = new System.Collections.Generic.Queue<Vector2Int>(); q2.Enqueue(new Vector2Int(x, y)); seen2[x, y] = true;
+                    while (q2.Count > 0) { var p = q2.Dequeue(); cnt++; x0 = Mathf.Min(x0, p.x); x1 = Mathf.Max(x1, p.x); y0 = Mathf.Min(y0, p.y); y1 = Mathf.Max(y1, p.y);
+                        foreach (var d in new[] { new Vector2Int(1, 0), new Vector2Int(-1, 0), new Vector2Int(0, 1), new Vector2Int(0, -1) }) { int nx = p.x + d.x, ny = p.y + d.y; if (nx < 0 || ny < 0 || nx >= W || ny >= H || seen2[nx, ny] || seen[nx, ny] || !free[nx, ny]) continue; seen2[nx, ny] = true; q2.Enqueue(new Vector2Int(nx, ny)); } }
+                    if (cnt >= 12) Write("SCAN UNREACHABLE region " + cnt + " tiles x" + x0 + ".." + x1 + " y" + y0 + ".." + y1);
+                }
+                Write("SCAN done"); return;
+            }
+            if (parts[0] == "fullbright")
+            {
+                var g4 = MXMortem.Game.I; if (g4 == null || g4.player == null || !EditorApplication.isPlaying) { Write("FULLBRIGHT not playing"); return; }
+                RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat; RenderSettings.ambientLight = new Color(0.75f, 0.75f, 0.8f); RenderSettings.fog = false;
+                var cam4 = g4.player.cam != null ? g4.player.cam : Camera.main;
+                var old = cam4.transform.Find("ClaudeLamp"); if (old != null) UnityEngine.Object.Destroy(old.gameObject);
+                var lg = new GameObject("ClaudeLamp"); lg.transform.SetParent(cam4.transform, false); var l = lg.AddComponent<Light>(); l.type = LightType.Point; l.range = 45f; l.intensity = 4f; l.shadows = LightShadows.None;
+                Write("FULLBRIGHT on"); return;
+            }
+            if (parts[0] == "freezebot")
+            {
+                var g5 = MXMortem.Game.I; if (g5 == null || !EditorApplication.isPlaying) { Write("FREEZE not playing"); return; }
+                g5.StopAllCoroutines(); foreach (var mb in UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None)) { if (mb != null && mb.GetType().Name == "Tour") mb.StopAllCoroutines(); }
+                Write("FREEZE bot stopped state=" + g5.state); return;
+            }
+            if (parts[0] == "chapter")
+            {
+                var g6 = MXMortem.Game.I; if (g6 == null || !EditorApplication.isPlaying) { Write("CHAPTER not playing"); return; }
+                g6.StartChapter(int.Parse(parts[1]), false); g6.state = "play"; Write("CHAPTER " + parts[1] + " state=" + g6.state); return;
+            }
+            if (parts[0] == "colliders")
+            {
+                // colliders <tx> <ty>: everything solid inside that tile (height 0.3..2.5)
+                var cs = Physics.OverlapBox(MXMortem.MX.W(new Vector2Int(int.Parse(parts[1]), int.Parse(parts[2])), 1.4f), new Vector3(0.95f, 1.1f, 0.95f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
+                foreach (var c in cs) { var t = c.transform; string path = t.name; for (int d = 0; d < 4 && t.parent != null; d++) { t = t.parent; path = t.name + "/" + path; } Write("COLLIDER " + parts[1] + "," + parts[2] + " " + path + " b=" + c.bounds.center.ToString("0.0") + " s=" + c.bounds.size.ToString("0.0")); }
+                Write("COLLIDER done " + cs.Length); return;
+            }
+            if (parts[0] == "signcheck")
+            {
+                int tot = 0, bad = 0;
+                foreach (var tmx in UnityEngine.Object.FindObjectsByType<TextMesh>(FindObjectsSortMode.None))
+                {
+                    var sgT = tmx.transform.parent; if (sgT == null || sgT.name != "Sign") continue; tot++;
+                    Vector3 nrm = -sgT.forward; Vector3 tp = tmx.transform.position;
+                    string why = "";
+                    var hits = Physics.OverlapSphere(tp + nrm * 0.12f, 0.06f, ~0, QueryTriggerInteraction.Ignore);
+                    foreach (var h in hits) { if (h.transform.IsChildOf(sgT)) continue; why += h.name + "/" + (h.transform.parent != null ? h.transform.parent.name : "") + " "; }
+                    var inWall = Physics.OverlapSphere(tp, 0.04f, ~0, QueryTriggerInteraction.Ignore);
+                    foreach (var h in inWall) { if (h.transform.IsChildOf(sgT)) continue; why += "[behind]" + h.name + " b=" + h.bounds.center.ToString("0.0") + " s=" + h.bounds.size.ToString("0.0") + " tp=" + tp.ToString("0.0") + " "; }
+                    Vector2Int tl = MXMortem.MX.Tile(tp);
+                    if (why != "") { bad++; Write("SIGN BAD '" + tmx.text + "' tile " + tl + " n=" + nrm.ToString("0.0") + " covered by " + why); }
+                    else Write("SIGN ok '" + tmx.text + "' tile " + tl);
+                }
+                Write("SIGN total " + tot + " bad " + bad); return;
+            }
+            if (parts[0] == "lockercheck")
+            {
+                var lv = MXMortem.Game.I.level; int n = 0;
+                Write("LOCKERS count " + lv.lockers.Count);
+                foreach (var lk in lv.lockers) { if (lk == null) { Write("LOCKER null"); continue; } var rs = lk.GetComponentsInChildren<Renderer>(); int en = 0; foreach (var r in rs) if (r.enabled) en++; if (n++ < 12) Write("LOCKER " + lk.tile + " pos " + lk.transform.position.ToString("0.0") + " renderers " + rs.Length + " enabled " + en + " active " + lk.gameObject.activeInHierarchy); }
+                return;
+            }
+            if (parts[0] == "itemcheck")
+            {
+                foreach (var tr in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None))
+                {
+                    if (!tr.name.StartsWith("Item_")) continue;
+                    var rs = tr.GetComponentsInChildren<MeshRenderer>(); string nm = "";
+                    foreach (var r in rs) { var mf = r.GetComponent<MeshFilter>(); nm += (mf != null && mf.sharedMesh != null ? mf.sharedMesh.name : "?") + ","; if (nm.Length > 70) break; }
+                    Write("ITEM " + tr.name + " tile " + MXMortem.MX.Tile(tr.position) + " renderers " + rs.Length + " meshes " + nm);
+                }
+                Write("ITEM done"); return;
+            }
             if (parts[0] == "teximport")
             {
                 // teximport <asset path> <normal|color> <maxSize>
@@ -187,6 +319,7 @@ namespace MXMortem.EditorTools
             }
         }
 
+        static double nextEnemyDump, tpAt = -1; static string tpName = "";
         static void RunNewGame(string[] parts)
         {
             {

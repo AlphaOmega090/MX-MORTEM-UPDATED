@@ -1447,8 +1447,9 @@ namespace MXMortem
                     // board hides the words even though the board itself is flush (QF11 sign sweep).
                     float clear = 9f;
                     RaycastHit ch;
-                    if (Physics.Raycast(new Vector3(s.pos.x, 2.45f, s.pos.z) + sn * 0.12f, sn, out ch, 5f, ~(1 << 2), QueryTriggerInteraction.Ignore)) clear = ch.distance;
-                    float score = d + (clear < 1.3f ? 50f : 0f) + (d > 4f ? (d - 4f) * 0.6f : 0f);
+                    if (Physics.Raycast(new Vector3(s.pos.x, 5.05f, s.pos.z) + sn * 0.12f, sn, out ch, 5f, ~(1 << 2), QueryTriggerInteraction.Ignore)) clear = ch.distance;
+                    bool onDoor = Physics.CheckSphere(new Vector3(s.pos.x, 5.05f, s.pos.z) + sn * 0.07f, 0.04f, ~(1 << 2), QueryTriggerInteraction.Ignore);
+                    float score = d + (onDoor ? 60f : 0f) + (clear < 1.3f ? 50f : 0f) + (d > 4f ? (d - 4f) * 0.6f : 0f);
                     if (score < bestScore) { bestScore = score; bestD = d; best = s; got = true; }
                 }
                 if (!got) continue;
@@ -1461,7 +1462,13 @@ namespace MXMortem
                 // root forward points INTO the wall, so the readable side of the text (TextMesh's local
                 // -Z) faces the room. The board's back sits on the paint; the text 7 cm proud of it.
                 sg.transform.rotation = Quaternion.LookRotation(-n, Vector3.up);
-                float y = 2.45f;
+                // QF13: tallest free height first (above door leaves, below deck slabs)
+                float y = 5.05f;
+                foreach (float cy in new[] { 5.05f, 4.75f, 3.9f, 3.2f, 2.45f })
+                {
+                    y = cy;
+                    if (!Physics.CheckSphere(new Vector3(best.pos.x, cy, best.pos.z) + n * 0.35f, 0.3f, ~(1 << 2), QueryTriggerInteraction.Ignore)) break;
+                }
                 // fit the board between the nearest corners on both sides
                 Vector3 tan = Vector3.Cross(Vector3.up, n).normalized;
                 float half = 2.2f;

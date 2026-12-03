@@ -57,6 +57,13 @@ namespace MXMortem
             inst.transform.localRotation = prefab.transform.localRotation;
             foreach (var c in inst.GetComponentsInChildren<Collider>()) Object.Destroy(c);
             PropFit.Materials(inst, kind);
+            // QF12: draw both faces of every placed model - single-sided meshes (seats, curtains) read as torn holes
+            foreach (var rr in inst.GetComponentsInChildren<Renderer>())
+            {
+                var ms = rr.materials;
+                foreach (var mm in ms) if (mm != null && mm.HasProperty("_Cull")) mm.SetFloat("_Cull", 0f);
+                rr.materials = ms;
+            }
             var b = PropFit.Measure(inst, holder);
             if (b.size.sqrMagnitude < 1e-8f) return holder;
             Vector3 k = new Vector3(size.x / Mathf.Max(0.001f, b.size.x), size.y / Mathf.Max(0.001f, b.size.y), size.z / Mathf.Max(0.001f, b.size.z));

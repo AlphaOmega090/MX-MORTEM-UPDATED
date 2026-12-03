@@ -205,6 +205,7 @@ namespace MXMortem
                 float a = Mathf.Clamp01(cinT / 0.3f) * Mathf.Clamp01((s.d - cinT) / 0.3f);
                 if (s.line != "")
                 {
+                    Game.I.LineVoice(s.line);
                     Color c = s.who != "" ? MXData.KindColor(s.who) : new Color(0.95f, 0.92f, 0.85f);
                     string nm = s.who != "" ? MXData.Name(s.who).ToUpper() + ":  " : "";
                     Lbl(new Rect(w * 0.1f, h - bar + 8, w * 0.8f, bar - 16), nm + s.line, new GUIStyle(sMid) { fontSize = 24, alignment = TextAnchor.MiddleCenter }, new Color(c.r, c.g, c.b, a));
@@ -819,6 +820,7 @@ namespace MXMortem
                 // -------------------------------------------------------- Part 3: the Lift Key drops, and Omega 090 gets out
                 case "omega_wakes":
                 {
+                    Game.I.SalLine("omega_10");
                     var asm = FindPuzzle("assembler", "liftkey_built");
                     Vector2Int at = asm != null ? J.T(asm["tile"]) : MX.Tile(player.transform.position);
                     Vector3 af = level.FaceVec(at); if (af.sqrMagnitude < 0.01f) af = Vector3.back;
@@ -948,6 +950,7 @@ namespace MXMortem
                 // -------------------------------------------------------- the chase shutter slams on Omega
                 case "shutter":
                 {
+                    Game.I.SalLine("omega_01");
                     if (cinGates == null) cinGates = new List<Vector2Int>();
                     if (cinGates.Count == 0 && ch != null)
                     {
@@ -1072,13 +1075,13 @@ namespace MXMortem
                     };
                     L.Add(f);
                     // 7. Omega roars over him; Kabob gets up and points to the vent
-                    var g = S(3.0f, ST + new Vector3(-1.0f, 2.8f, -6.6f), ST + Vector3.up * 1.75f, ST + new Vector3(-1.0f, 2.75f, -6.4f), ST + Vector3.up * 1.75f);
-                    g.who = "kabob"; g.line = "GO, KID! The vent behind the tank - GO!";
+                    var g = S(6.4f, ST + new Vector3(-1.0f, 2.8f, -6.6f), ST + Vector3.up * 1.75f, ST + new Vector3(-1.0f, 2.75f, -6.4f), ST + Vector3.up * 1.75f);
+                    g.who = "kabob"; g.line = "They don't know... they don't know when the time is right... Boss.";
                     g.tick = k =>
                     {
                         eKabob.position = K6; eKabob.rotation = faceO;
                         eOmega.position = O0; eOmega.rotation = faceK;
-                        if (!b7) { b7 = true; QF11Clips.Play(omBod, QF11Clips.Fight.OmegaRoar, 0.12f); Sfx.Play("scream", 0.9f, 0.6f); }
+                        if (!b7) { b7 = true; QF11Clips.Play(omBod, QF11Clips.Fight.OmegaRoar, 0.12f); Sfx.Play("scream", 0.9f, 0.6f); MXVoice.Sal("kabob_end", 1f, true); }
                         if (k > 0.12f && !b7up) { b7up = true; QF11Clips.Play(kbBod, QF11Clips.Fight.KabobGetUp, 0.1f); }
                         if (k > 0.62f && !b7pt) { b7pt = true; QF11Clips.Play(kbBod, QF11Clips.Fight.KabobPoint, 0.1f); }
                         C11UseFightCam(c7 == Vector3.zero ? (c7 = ST + new Vector3(-1.0f, 2.8f, -6.6f)) : c7, 1.9f);

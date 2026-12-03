@@ -37,10 +37,11 @@ namespace MXMortem
             }
             return null;
         }
-        public static bool Held(K k) { var c = Ctl(k); return FakeHeld(k) || c != null && c.isPressed || (k == K.Shift && Keyboard.current != null && Keyboard.current.rightShiftKey.isPressed); }
-        public static bool Down(K k) { var c = Ctl(k); return FakeDown(k) || c != null && c.wasPressedThisFrame; }
+        static bool RawHeld(K k) { var c = Ctl(k); return FakeHeld(k) || c != null && c.isPressed || (k == K.Shift && Keyboard.current != null && Keyboard.current.rightShiftKey.isPressed); }
+        static bool RawDown(K k) { var c = Ctl(k); return FakeDown(k) || c != null && c.wasPressedThisFrame; }
         public static Vector2 MouseDelta() { return Mouse.current == null ? Vector2.zero : Mouse.current.delta.ReadValue() * 0.08f; }
         public static bool MouseDown(int b) { if (FakeClick(b)) return true; if (Mouse.current == null) return false; return b == 0 ? Mouse.current.leftButton.wasPressedThisFrame : Mouse.current.rightButton.wasPressedThisFrame; }
+        public static bool MouseHeld(int b) { if (Mouse.current == null) return false; return b == 0 ? Mouse.current.leftButton.isPressed : Mouse.current.rightButton.isPressed; }
 #else
         static KeyCode Code(K k)
         {
@@ -59,11 +60,38 @@ namespace MXMortem
             }
             return KeyCode.None;
         }
-        public static bool Held(K k) { return FakeHeld(k) || Input.GetKey(Code(k)) || (k == K.Shift && Input.GetKey(KeyCode.RightShift)); }
-        public static bool Down(K k) { return FakeDown(k) || Input.GetKeyDown(Code(k)); }
+        static bool RawHeld(K k) { return FakeHeld(k) || Input.GetKey(Code(k)) || (k == K.Shift && Input.GetKey(KeyCode.RightShift)); }
+        static bool RawDown(K k) { return FakeDown(k) || Input.GetKeyDown(Code(k)); }
         public static Vector2 MouseDelta() { return new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * 2f; }
         public static bool MouseDown(int b) { return FakeClick(b) || Input.GetMouseButtonDown(b); }
+        public static bool MouseHeld(int b) { return Input.GetMouseButton(b); }
 #endif
+        // QF13: rebindable keys. Game code asks for an action key (K.W, K.E ...); the player's choice decides which physical key answers.
+        public static readonly K[] Rebindable = { K.W, K.S, K.A, K.D, K.Shift, K.Ctrl, K.Space, K.E, K.F, K.M, K.Q, K.R, K.N1, K.N2, K.N3, K.P, K.Tab };
+        public static readonly string[] RebindNames = { "Move forward", "Move back", "Move left", "Move right", "Sprint", "Crouch / sneak", "Jump", "Interact", "Flashlight", "Mask", "Throw toy", "Reload / extra", "Tool 1: Magnet", "Tool 2: Grapple", "Tool 3: Laser", "Pause", "Pause / cameras (Tab)" };
+        static readonly K[] bindable = { K.W, K.A, K.S, K.D, K.Shift, K.Ctrl, K.E, K.F, K.M, K.Q, K.R, K.Tab, K.Space, K.U, K.P, K.N1, K.N2, K.N3, K.N4, K.N5, K.C, K.L, K.O, K.H };
+        static K[] map;
+        static K Map(K k) { if (map == null) LoadMap(); return map[(int)k]; }
+        static void LoadMap()
+        {
+            map = new K[System.Enum.GetValues(typeof(K)).Length];
+            for (int i = 0; i < map.Length; i++) map[i] = (K)i;
+            foreach (var k in Rebindable) { int v = PlayerPrefs.GetInt("mx_key_" + k, (int)k); if (v >= 0 && v < map.Length) map[(int)k] = (K)v; }
+        }
+        public static K Bound(K k) { return Map(k); }
+        public static void Rebind(K action, K physical)
+        {
+            if (map == null) LoadMap();
+            // swap with whichever action already uses that key
+            foreach (var o in Rebindable) if (o != action && map[(int)o] == physical) { map[(int)o] = map[(int)action]; PlayerPrefs.SetInt("mx_key_" + o, (int)map[(int)o]); }
+            map[(int)action] = physical; PlayerPrefs.SetInt("mx_key_" + action, (int)physical);
+        }
+        public static void ResetKeys() { foreach (var k in Rebindable) PlayerPrefs.DeleteKey("mx_key_" + k); map = null; }
+        // the next key pressed (for the "press a key" prompt), or null
+        public static K? NextPressed() { foreach (var k in bindable) if (RawDown(k)) return k; return null; }
+        public static string KeyLabel(K k) { switch (k) { case K.Shift: return "Shift"; case K.Ctrl: return "Ctrl"; case K.N1: return "1"; case K.N2: return "2"; case K.N3: return "3"; case K.N4: return "4"; case K.N5: return "5"; default: return k.ToString(); } }
+        public static bool Held(K k) { return RawHeld(Map(k)); }
+        public static bool Down(K k) { return RawDown(Map(k)); }
     }
 
     public class Player : MonoBehaviour
@@ -215,6 +243,7 @@ namespace MXMortem
             cam.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
         }
 
+        public void SetYawDebug(float v) { yaw = v; transform.rotation = Quaternion.Euler(0, v, 0); }
         public void SetPitchDebug(float v) { pitch = v; if (cam != null) cam.transform.localRotation = Quaternion.Euler(pitch, 0, 0); }
 
         public void Face(Vector3 dir)
@@ -294,7 +323,7 @@ namespace MXMortem
             cc.center = new Vector3(0, cc.height * 0.5f, 0);
             bool moving = mv.sqrMagnitude > 0.01f;
             sprinting = control && moving && Inp.Held(K.Shift) && !sneaking && !exhausted && !maskOn;
-            if (sprinting) { stamina -= 20f * dt; if (stamina <= 0f) { stamina = 0f; exhausted = true; } }
+            if (sprinting) { /* QF12: infinite sprint */ stamina = 100f; exhausted = false; }
             else stamina = Mathf.Min(100f, stamina + (moving ? 10f : 18f) * dt);
             if (exhausted && stamina >= 40f) exhausted = false;
             // the mask's air filter runs out while you wear it, and slowly clears when it's off
@@ -316,10 +345,10 @@ namespace MXMortem
             bool grounded = cc.isGrounded;
             coyoteT = grounded ? 0.12f : coyoteT - dt;
             jumpBufT = (control && !lockMove && Inp.Down(K.Space)) ? 0.15f : jumpBufT - dt;
-            if (jumpBufT > 0f && coyoteT > 0f && !sneaking && !exhausted && !maskOn && stamina >= 10f)
+            if (jumpBufT > 0f && coyoteT > 0f && !sneaking && !maskOn)
             {
                 vel.y = 6.2f;              // ~1 m hop: clears low props, conveyor belts and rails
-                stamina -= 10f;
+                /* QF12: jumping is free */
                 jumpBufT = 0f; coyoteT = 0f;
                 grounded = false;
                 Sfx.Play("whoosh", 0.12f, 1.6f);
@@ -391,7 +420,7 @@ namespace MXMortem
             // magnet hands: hold E
             // the magnet hands have a strength limit: holding E drains it, letting go recharges it.
             // Run it dry and they overheat until they're back to a third.
-            magnet = control && hasMagnet && ViewModel.Sel(ViewModel.Tool.Magnet) && Inp.Held(K.E) && !magnetTired;
+            magnet = control && hasMagnet && ViewModel.Sel(ViewModel.Tool.Magnet) && Inp.MouseHeld(1) && !magnetTired;
             if (magnet) { magnetStr -= 22f * dt; if (magnetStr <= 0f) { magnetStr = 0f; magnetTired = true; Sfx.Play("buzz", 0.3f, 1.4f); } }
             else { magnetStr = Mathf.Min(100f, magnetStr + 28f * dt); if (magnetTired && magnetStr >= 35f) magnetTired = false; }
             handsCharge = Mathf.Max(0f, handsCharge - dt);
@@ -400,7 +429,7 @@ namespace MXMortem
             laserCd = Mathf.Max(0f, laserCd - dt);
             laserVis -= dt;
             laser.enabled = laserVis > 0f;
-            if (control && !noLaser && hasLaserTool && ViewModel.Sel(ViewModel.Tool.Laser) && Inp.MouseDown(0) && laserCd <= 0f)
+            if (control && !noLaser && hasLaserTool && ViewModel.Sel(ViewModel.Tool.Laser) && Inp.MouseDown(1) && laserCd <= 0f)
             {
                 if (laserShots <= 0) { g.Say("The laser's battery is flat. Charge it at a socket, or find a battery.", 2f); Sfx.Play("buzz", 0.4f, 1.2f); }
                 else FireLaser();
