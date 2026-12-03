@@ -923,12 +923,21 @@ namespace MXMortem
                     };
                     L.Add(e);
                     // and comes for you, almost on all fours
-                    var f2 = S(2.2f, op + look * 9f + Vector3.up * 0.7f, op + look * 1f + Vector3.up * 1.2f, op + look * 11f + Vector3.up * 0.6f, op + look * 8f + Vector3.up * 1.0f);
+                    // use the roar's proven clear stairwell line (the +look side crosses pillars)
+                    Vector3 chaseCam = roarSpot - look * 5.0f + Vector3.up * 2.2f;
+                    var f2 = S(2.2f, chaseCam, roarSpot + Vector3.up * 1.7f, chaseCam, roarSpot - look * 0.8f + Vector3.up * 1.7f);
                     f2.tick = k =>
                     {
-                        if (om == null) return;
-                        om.transform.position = op + look * (0.8f + k * 9.5f); om.transform.rotation = upright;
-                        if (om.rig != null) { if (om.rig.Has("Crawl")) om.rig.Loop("Crawl", 1.5f); else om.rig.Drive(5f, "chase", Time.deltaTime); om.rig.Express("lunge"); }
+                        // QF11: this shot used to move the hidden hanging body; drive the live grounded
+                        // Omega instead, or the cut ends on an empty room.
+                        if (roarActor == null) return;
+                        Vector3 fp = roarSpot - look * (k * 0.8f);
+                        roarActor.transform.position = fp;
+                        roarActor.transform.rotation = Quaternion.LookRotation(-look);
+                        // keep the feet planted: the Crawl loop lifted the whole body off the floor
+                        if (roarActor.rig != null) { roarActor.rig.Drive(0f, "chase", Time.deltaTime); roarActor.rig.Express("lunge"); }
+                        player.cam.transform.position = chaseCam;
+                        player.cam.transform.rotation = Quaternion.LookRotation(fp + Vector3.up * 1.4f - chaseCam);
                         if (Mathf.Repeat(k * 7f, 1f) < 0.1f) Sfx.Play("stomp", 0.6f, 1.2f);
                     };
                     L.Add(f2);

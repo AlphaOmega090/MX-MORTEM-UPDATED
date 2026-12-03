@@ -339,13 +339,13 @@ namespace MXMortem
             catch (System.Exception ex) { Debug.Log("QF11 CUT " + id + " EX " + ex.Message); }
             if (!ok) { Debug.Log("QF11 CUT " + id + " unavailable in part " + (part + 1)); yield break; }
             float total = 0f; foreach (var sh in cin) total += sh.d; total = Mathf.Max(0.2f, total);
-            float[] at = id == "omega_wakes" ? new[] { 0.39f, 0.63f, 0.72f } : new[] { 0.06f, 0.45f, 0.82f };
-            for (int s = 0; s < 3; s++)
+            float[] at = id == "omega_wakes" ? new[] { 0.39f, 0.63f, 0.72f, 0.91f } : new[] { 0.06f, 0.45f, 0.82f };
+            for (int s = 0; s < at.Length; s++)
             {
                 float t0 = Time.realtimeSinceStartup;
                 while (state == "cinema" && cinTotalT < total * at[s] && Time.realtimeSinceStartup - t0 < 20f) yield return null;
                 yield return new WaitForEndOfFrame();
-                if (id == "omega_wakes" && s != 1)
+                if (id == "omega_wakes" && s != 1 && s != 3)
                 {
                     Enemy ca = null;
                     foreach (var e in cinActors) if (e != null && e.kind == "omega") { ca = e; break; }
