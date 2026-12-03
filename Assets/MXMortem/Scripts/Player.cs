@@ -67,8 +67,8 @@ namespace MXMortem
         public static bool MouseHeld(int b) { return Input.GetMouseButton(b); }
 #endif
         // QF13: rebindable keys. Game code asks for an action key (K.W, K.E ...); the player's choice decides which physical key answers.
-        public static readonly K[] Rebindable = { K.W, K.S, K.A, K.D, K.Shift, K.Ctrl, K.Space, K.E, K.F, K.M, K.Q, K.R, K.N1, K.N2, K.N3, K.P, K.Tab };
-        public static readonly string[] RebindNames = { "Move forward", "Move back", "Move left", "Move right", "Sprint", "Crouch / sneak", "Jump", "Interact", "Flashlight", "Mask", "Throw toy", "Reload / extra", "Tool 1: Magnet", "Tool 2: Grapple", "Tool 3: Laser", "Pause", "Pause / cameras (Tab)" };
+        public static readonly K[] Rebindable = { K.W, K.S, K.A, K.D, K.Shift, K.Ctrl, K.Space, K.E, K.F, K.M, K.Q, K.R, K.N1, K.N2, K.N3, K.C, K.P, K.Tab };
+        public static readonly string[] RebindNames = { "Move forward", "Move back", "Move left", "Move right", "Sprint", "Crouch / sneak", "Jump", "Interact", "Flashlight", "Mask", "Throw toy", "Reload / extra", "Tool 1: Magnet", "Tool 2: Grapple", "Tool 3: Laser", "Cameras (hold)", "Pause", "Pause / inventory (Tab)" };
         static readonly K[] bindable = { K.W, K.A, K.S, K.D, K.Shift, K.Ctrl, K.E, K.F, K.M, K.Q, K.R, K.Tab, K.Space, K.U, K.P, K.N1, K.N2, K.N3, K.N4, K.N5, K.C, K.L, K.O, K.H };
         static K[] map;
         static K Map(K k) { if (map == null) LoadMap(); return map[(int)k]; }
@@ -306,7 +306,7 @@ namespace MXMortem
                 if (Inp.Held(K.D) || Inp.Held(K.Right)) mv.x += 1;
                 if (Inp.Held(K.A) || Inp.Held(K.Left)) mv.x -= 1;
             }
-            bool wantSneak = control && (Inp.Held(K.Ctrl) || Inp.Held(K.C));
+            bool wantSneak = control && (Inp.Held(K.Ctrl));
             // running at a low opening (a vent): duck and slide in without having to press Ctrl
             if (control && !wantSneak && mv.y > 0.1f)
             {
@@ -628,7 +628,7 @@ namespace MXMortem
             sv += (f * mv.y + r * mv.x) * 8.5f * dt;                            // ...and you pump with WASD to swing higher
             sv *= 1f - 0.1f * dt;
             if (control && Inp.Held(K.Shift)) gL = Mathf.Max(1.5f, gL - 4.5f * dt);                    // climb the rope
-            if (control && (Inp.Held(K.Ctrl) || Inp.Held(K.C))) gL = Mathf.Min(gMaxL, gL + 4.5f * dt);  // let rope out
+            if (control && (Inp.Held(K.Ctrl))) gL = Mathf.Min(gMaxL, gL + 4.5f * dt);  // let rope out
             if (gL > gMaxL) gL = Mathf.MoveTowards(gL, gMaxL, 9f * dt);        // grabbed from far away: the rope reels you in
             Vector3 nc = c + sv * dt, d = nc - gAnchor;
             if (d.magnitude > gL)

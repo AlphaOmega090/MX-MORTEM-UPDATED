@@ -945,7 +945,7 @@ namespace MXMortem
                         // you're not just a passenger: duck under the beams, and laser Omega to knock him back
                         if (phaseT < 4f) finPrompt = "CTRL: duck the beams   -   LEFT CLICK: laser Omega back!";
                         else finPrompt = "";
-                        bool ducking = Inp.Held(K.Ctrl) || Inp.Held(K.C);
+                        bool ducking = Inp.Held(K.Ctrl);
                         for (int bi = 0; bi < eBeams.Count; bi++)
                         {
                             float ahead = eBeams[bi] - eRideS;

@@ -154616,3 +154616,806 @@ ITEM Item_battery tile (47, 57) renderers 1 meshes Cylinder_Material.001_0,
 ITEM done
 ENEMYDUMP state=intro ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
 ENEMYDUMP state=intro ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=23
+DRESS greenhouse big=19 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=39
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=83
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=37/37 ind=13/13 sheets=108 unused=none
+POSTERPACK ent=37 ind=13 sheets=108
+WALLART pieces=4 posters=108
+MXVOICE sal allas_02
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF10 boot tape bounds=(18.891, 10.478, 2.653) scale=0.0106
+QF8 boot cam=(0.00, -398.92, 0.30) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=260
+ENEMYDUMP state=intro ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+MXVOICE sal intro_vo
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.60 footY=0.63
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+ENEMYDUMP state=intro ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+ENEMYDUMP state=intro ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+ENEMYDUMP state=intro ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+MXVOICE sal allas_02
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+MXVOICE sal saldgs_12
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+MXVOICE sal saldgs_13
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=68 | aagar:sleep:FROZEN:SLEEP:d=68 | tick:sleep:FROZEN:SLEEP:d=56 | pup:linger:FROZEN:d=80 | pup:linger:FROZEN:d=109 | secbot:linger:FROZEN:d=27 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=50 | omega:sleep:FROZEN:SLEEP:d=57 | vellum:linger:FROZEN:d=130
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=65 | aagar:sleep:FROZEN:SLEEP:d=64 | tick:sleep:FROZEN:SLEEP:d=52 | pup:linger:FROZEN:d=76 | pup:linger:FROZEN:d=107 | secbot:linger:FROZEN:d=25 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=46 | omega:sleep:FROZEN:SLEEP:d=53 | vellum:linger:FROZEN:d=127
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=67 | tick:sleep:FROZEN:SLEEP:d=55 | pup:linger:FROZEN:d=71 | pup:linger:FROZEN:d=99 | secbot:linger:FROZEN:d=35 | secbot:linger:FROZEN:d=68 | teacher:sleep:FROZEN:SLEEP:d=49 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=122
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=70 | aagar:sleep:FROZEN:SLEEP:d=67 | tick:sleep:FROZEN:SLEEP:d=55 | pup:linger:FROZEN:d=73 | pup:linger:FROZEN:d=101 | secbot:linger:FROZEN:d=33 | secbot:linger:FROZEN:d=65 | teacher:sleep:FROZEN:SLEEP:d=49 | omega:sleep:FROZEN:SLEEP:d=58 | vellum:linger:FROZEN:d=124
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=72 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=80 | pup:linger:FROZEN:d=108 | secbot:linger:FROZEN:d=32 | secbot:linger:FROZEN:d=61 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=61 | vellum:linger:FROZEN:d=131
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=76 | aagar:sleep:FROZEN:SLEEP:d=73 | tick:sleep:FROZEN:SLEEP:d=61 | pup:linger:FROZEN:d=76 | pup:linger:FROZEN:d=102 | secbot:linger:FROZEN:d=38 | secbot:linger:FROZEN:d=68 | teacher:sleep:FROZEN:SLEEP:d=55 | omega:sleep:FROZEN:SLEEP:d=64 | vellum:linger:FROZEN:d=127
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=79 | aagar:sleep:FROZEN:SLEEP:d=74 | tick:sleep:FROZEN:SLEEP:d=62 | pup:linger:FROZEN:d=74 | pup:linger:FROZEN:d=99 | secbot:linger:FROZEN:d=43 | secbot:linger:FROZEN:d=73 | teacher:sleep:FROZEN:SLEEP:d=56 | omega:sleep:FROZEN:SLEEP:d=66 | vellum:linger:FROZEN:d=125
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=79 | aagar:sleep:FROZEN:SLEEP:d=74 | tick:sleep:FROZEN:SLEEP:d=62 | pup:linger:FROZEN:d=74 | pup:linger:FROZEN:d=99 | secbot:linger:FROZEN:d=43 | secbot:linger:FROZEN:d=73 | teacher:sleep:FROZEN:SLEEP:d=56 | omega:sleep:FROZEN:SLEEP:d=66 | vellum:linger:FROZEN:d=125
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=70 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=80 | pup:linger:FROZEN:d=108 | secbot:linger:FROZEN:d=31 | secbot:linger:FROZEN:d=60 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=131
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=68 | aagar:sleep:FROZEN:SLEEP:d=70 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=85 | pup:linger:FROZEN:d=115 | secbot:linger:FROZEN:d=24 | secbot:linger:FROZEN:d=51 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=58 | vellum:linger:FROZEN:d=136
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=64 | aagar:sleep:FROZEN:SLEEP:d=64 | tick:sleep:FROZEN:SLEEP:d=52 | pup:linger:FROZEN:d=77 | pup:linger:FROZEN:d=108 | secbot:linger:FROZEN:d=24 | secbot:linger:FROZEN:d=56 | teacher:sleep:FROZEN:SLEEP:d=46 | omega:sleep:FROZEN:SLEEP:d=53 | vellum:linger:FROZEN:d=128
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=68 | tick:sleep:FROZEN:SLEEP:d=56 | pup:linger:FROZEN:d=71 | pup:linger:FROZEN:d=98 | secbot:linger:FROZEN:d=36 | secbot:linger:FROZEN:d=69 | teacher:sleep:FROZEN:SLEEP:d=50 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=122
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=66 | aagar:sleep:FROZEN:SLEEP:d=66 | tick:sleep:FROZEN:SLEEP:d=54 | pup:linger:FROZEN:d=77 | pup:linger:FROZEN:d=106 | secbot:linger:FROZEN:d=27 | secbot:linger:FROZEN:d=59 | teacher:sleep:FROZEN:SLEEP:d=48 | omega:sleep:FROZEN:SLEEP:d=55 | vellum:linger:FROZEN:d=128
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=50 | aagar:sleep:FROZEN:SLEEP:d=52 | tick:sleep:FROZEN:SLEEP:d=41 | pup:linger:FROZEN:d=74 | pup:linger:FROZEN:d=109 | secbot:linger:FROZEN:d=13 | secbot:linger:FROZEN:d=50 | teacher:sleep:FROZEN:SLEEP:d=36 | omega:sleep:FROZEN:SLEEP:d=40 | vellum:linger:FROZEN:d=124
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=52 | aagar:sleep:FROZEN:SLEEP:d=56 | tick:sleep:FROZEN:SLEEP:d=46 | pup:linger:FROZEN:d=81 | pup:linger:FROZEN:d=115 | secbot:linger:d=8 | secbot:linger:FROZEN:d=43 | teacher:sleep:FROZEN:SLEEP:d=41 | omega:sleep:FROZEN:SLEEP:d=43 | vellum:linger:FROZEN:d=131
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=52 | aagar:sleep:FROZEN:SLEEP:d=59 | tick:sleep:FROZEN:SLEEP:d=49 | pup:linger:FROZEN:d=86 | pup:linger:FROZEN:d=121 | secbot:linger:d=6 | secbot:linger:FROZEN:d=38 | teacher:sleep:FROZEN:SLEEP:d=44 | omega:sleep:FROZEN:SLEEP:d=45 | vellum:linger:FROZEN:d=135
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=52 | aagar:sleep:FROZEN:SLEEP:d=62 | tick:sleep:FROZEN:SLEEP:d=53 | pup:linger:FROZEN:d=94 | pup:linger:FROZEN:d=130 | secbot:linger:d=10 | secbot:linger:FROZEN:d=29 | teacher:sleep:FROZEN:SLEEP:d=49 | omega:sleep:FROZEN:SLEEP:d=47 | vellum:linger:FROZEN:d=142
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=64 | tick:sleep:FROZEN:SLEEP:d=55 | pup:linger:FROZEN:d=98 | pup:linger:FROZEN:d=134 | secbot:linger:d=15 | secbot:linger:FROZEN:d=24 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=48 | vellum:linger:FROZEN:d=146
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:FROZEN:SLEEP:d=55 | pup:linger:FROZEN:d=98 | pup:linger:FROZEN:d=134 | secbot:linger:d=15 | secbot:linger:FROZEN:d=24 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=48 | vellum:linger:FROZEN:d=146
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:FROZEN:SLEEP:d=55 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=48 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:FROZEN:SLEEP:d=55 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=48 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:FROZEN:SLEEP:d=55 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=48 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=48 | aagar:sleep:FROZEN:SLEEP:d=57 | tick:sleep:FROZEN:SLEEP:d=47 | pup:linger:FROZEN:d=88 | pup:linger:FROZEN:d=124 | secbot:chase:d=4 | secbot:linger:FROZEN:d=34 | teacher:sleep:FROZEN:SLEEP:d=43 | omega:sleep:FROZEN:SLEEP:d=42 | vellum:linger:FROZEN:d=137
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=46 | aagar:sleep:FROZEN:SLEEP:d=54 | tick:sleep:FROZEN:SLEEP:d=44 | pup:linger:FROZEN:d=83 | pup:linger:FROZEN:d=119 | secbot:chase:d=0 | secbot:linger:FROZEN:d=39 | teacher:sleep:FROZEN:SLEEP:d=39 | omega:sleep:FROZEN:SLEEP:d=39 | vellum:linger:FROZEN:d=132
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=36 | aagar:sleep:FROZEN:SLEEP:d=45 | tick:sleep:FROZEN:SLEEP:d=36 | pup:linger:FROZEN:d=80 | pup:linger:FROZEN:d=118 | secbot:chase:d=11 | secbot:linger:FROZEN:d=42 | teacher:sleep:FROZEN:SLEEP:d=32 | omega:sleep:FROZEN:SLEEP:d=30 | vellum:linger:FROZEN:d=127
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=37 | aagar:sleep:FROZEN:SLEEP:d=40 | tick:sleep:FROZEN:SLEEP:d=30 | pup:linger:FROZEN:d=70 | pup:linger:FROZEN:d=107 | secbot:chase:d=15 | secbot:linger:FROZEN:d=52 | teacher:sleep:FROZEN:SLEEP:d=25 | omega:sleep:FROZEN:SLEEP:d=27 | vellum:linger:FROZEN:d=118
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=37 | aagar:sleep:FROZEN:SLEEP:d=40 | tick:sleep:FROZEN:SLEEP:d=30 | pup:linger:FROZEN:d=70 | pup:linger:FROZEN:d=107 | secbot:chase:d=15 | secbot:linger:FROZEN:d=52 | teacher:sleep:FROZEN:SLEEP:d=25 | omega:sleep:FROZEN:SLEEP:d=27 | vellum:linger:FROZEN:d=118
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=37 | aagar:sleep:FROZEN:SLEEP:d=40 | tick:sleep:FROZEN:SLEEP:d=30 | pup:linger:FROZEN:d=70 | pup:linger:FROZEN:d=107 | secbot:chase:d=15 | secbot:linger:FROZEN:d=52 | teacher:sleep:FROZEN:SLEEP:d=25 | omega:sleep:FROZEN:SLEEP:d=27 | vellum:linger:FROZEN:d=118
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=39 | aagar:sleep:FROZEN:SLEEP:d=38 | tick:sleep:FROZEN:SLEEP:d=27 | pup:linger:FROZEN:d=63 | pup:linger:FROZEN:d=100 | secbot:chase:d=20 | secbot:linger:FROZEN:d=58 | teacher:sleep:FROZEN:SLEEP:d=21 | omega:sleep:FROZEN:SLEEP:d=27 | vellum:linger:FROZEN:d=112
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=45 | aagar:sleep:FROZEN:SLEEP:d=45 | tick:sleep:FROZEN:SLEEP:d=33 | pup:linger:FROZEN:d=65 | pup:linger:FROZEN:d=101 | secbot:chase:d=19 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=27 | omega:sleep:FROZEN:SLEEP:d=34 | vellum:linger:FROZEN:d=115
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=40 | aagar:sleep:FROZEN:SLEEP:d=38 | tick:sleep:FROZEN:SLEEP:d=26 | pup:linger:FROZEN:d=62 | pup:linger:FROZEN:d=99 | secbot:chase:d=22 | secbot:linger:FROZEN:d=60 | teacher:sleep:FROZEN:SLEEP:d=21 | omega:sleep:FROZEN:SLEEP:d=27 | vellum:linger:FROZEN:d=111
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=54 | aagar:sleep:FROZEN:SLEEP:d=48 | tick:sleep:FROZEN:SLEEP:d=36 | pup:linger:FROZEN:d=58 | pup:linger:FROZEN:d=91 | secbot:chase:d=30 | secbot:linger:FROZEN:d=68 | teacher:sleep:FROZEN:SLEEP:d=30 | omega:sleep:FROZEN:SLEEP:d=41 | vellum:linger:FROZEN:d=109
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=58 | aagar:sleep:FROZEN:SLEEP:d=55 | tick:sleep:FROZEN:SLEEP:d=43 | pup:linger:FROZEN:d=67 | pup:linger:FROZEN:d=99 | secbot:chase:d=25 | secbot:linger:FROZEN:d=62 | teacher:sleep:FROZEN:SLEEP:d=37 | omega:sleep:FROZEN:SLEEP:d=45 | vellum:linger:FROZEN:d=118
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=68 | aagar:sleep:FROZEN:SLEEP:d=64 | tick:sleep:FROZEN:SLEEP:d=52 | pup:linger:FROZEN:d=71 | pup:linger:FROZEN:d=99 | secbot:chase:d=32 | secbot:linger:FROZEN:d=66 | teacher:sleep:FROZEN:SLEEP:d=46 | omega:sleep:FROZEN:SLEEP:d=55 | vellum:linger:FROZEN:d=122
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=75 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=73 | pup:linger:FROZEN:d=99 | secbot:chase:d=39 | secbot:linger:FROZEN:d=71 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=63 | vellum:linger:FROZEN:d=124
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=75 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=73 | pup:linger:FROZEN:d=99 | secbot:chase:d=39 | secbot:linger:FROZEN:d=71 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=63 | vellum:linger:FROZEN:d=124
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=69 | aagar:sleep:FROZEN:SLEEP:d=68 | tick:sleep:FROZEN:SLEEP:d=56 | pup:linger:FROZEN:d=77 | pup:linger:FROZEN:d=105 | secbot:chase:d=30 | secbot:linger:FROZEN:d=61 | teacher:sleep:FROZEN:SLEEP:d=50 | omega:sleep:FROZEN:SLEEP:d=57 | vellum:linger:FROZEN:d=128
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=60 | aagar:sleep:FROZEN:SLEEP:d=59 | tick:sleep:FROZEN:SLEEP:d=48 | pup:linger:FROZEN:d=73 | pup:linger:FROZEN:d=105 | secbot:chase:d=22 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=42 | omega:sleep:FROZEN:SLEEP:d=49 | vellum:linger:FROZEN:d=124
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=55 | aagar:sleep:FROZEN:SLEEP:d=54 | tick:sleep:FROZEN:SLEEP:d=43 | pup:linger:FROZEN:d=70 | pup:linger:FROZEN:d=103 | secbot:chase:d=20 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=37 | omega:sleep:FROZEN:SLEEP:d=44 | vellum:linger:FROZEN:d=121
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=49 | aagar:sleep:FROZEN:SLEEP:d=47 | tick:sleep:FROZEN:SLEEP:d=36 | pup:linger:FROZEN:d=65 | pup:linger:FROZEN:d=100 | secbot:chase:d=20 | secbot:linger:FROZEN:d=59 | teacher:sleep:FROZEN:SLEEP:d=30 | omega:sleep:FROZEN:SLEEP:d=37 | vellum:linger:FROZEN:d=116
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=40 | aagar:sleep:FROZEN:SLEEP:d=39 | tick:sleep:FROZEN:SLEEP:d=28 | pup:linger:FROZEN:d=63 | pup:linger:FROZEN:d=100 | secbot:chase:d=20 | secbot:linger:FROZEN:d=59 | teacher:sleep:FROZEN:SLEEP:d=22 | omega:sleep:FROZEN:SLEEP:d=28 | vellum:linger:FROZEN:d=112
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=40 | aagar:sleep:FROZEN:SLEEP:d=38 | tick:sleep:FROZEN:SLEEP:d=26 | pup:linger:FROZEN:d=61 | pup:linger:FROZEN:d=98 | secbot:chase:d=22 | secbot:linger:FROZEN:d=60 | teacher:sleep:FROZEN:SLEEP:d=21 | omega:sleep:FROZEN:SLEEP:d=28 | vellum:linger:FROZEN:d=110
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=39 | aagar:sleep:FROZEN:SLEEP:d=45 | tick:sleep:FROZEN:SLEEP:d=35 | pup:linger:FROZEN:d=75 | pup:linger:FROZEN:d=112 | secbot:chase:d=10 | secbot:linger:FROZEN:d=47 | teacher:sleep:FROZEN:SLEEP:d=30 | omega:sleep:FROZEN:SLEEP:d=31 | vellum:linger:FROZEN:d=123
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=46 | aagar:sleep:FROZEN:SLEEP:d=51 | tick:sleep:FROZEN:SLEEP:d=41 | pup:linger:FROZEN:d=79 | pup:linger:FROZEN:d=115 | secbot:chase:d=5 | secbot:linger:FROZEN:d=44 | teacher:sleep:FROZEN:SLEEP:d=36 | omega:sleep:FROZEN:SLEEP:d=37 | vellum:linger:FROZEN:d=128
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=44 | aagar:sleep:FROZEN:SLEEP:d=48 | tick:sleep:FROZEN:SLEEP:d=38 | pup:linger:FROZEN:d=76 | pup:linger:FROZEN:d=112 | secbot:chase:d=8 | secbot:linger:FROZEN:d=46 | teacher:sleep:FROZEN:SLEEP:d=33 | omega:sleep:FROZEN:SLEEP:d=35 | vellum:linger:FROZEN:d=125
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=41 | aagar:sleep:FROZEN:SLEEP:d=46 | tick:sleep:FROZEN:SLEEP:d=35 | pup:linger:FROZEN:d=75 | pup:linger:FROZEN:d=111 | secbot:chase:d=9 | secbot:linger:FROZEN:d=47 | teacher:sleep:FROZEN:SLEEP:d=31 | omega:sleep:FROZEN:SLEEP:d=32 | vellum:linger:FROZEN:d=123
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=39 | aagar:sleep:FROZEN:SLEEP:d=39 | tick:sleep:FROZEN:SLEEP:d=28 | pup:linger:FROZEN:d=64 | pup:linger:FROZEN:d=101 | secbot:chase:d=19 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=22 | omega:sleep:FROZEN:SLEEP:d=27 | vellum:linger:FROZEN:d=113
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=42 | aagar:sleep:FROZEN:SLEEP:d=44 | tick:sleep:FROZEN:SLEEP:d=33 | pup:linger:FROZEN:d=70 | pup:linger:FROZEN:d=107 | secbot:chase:d=13 | secbot:linger:FROZEN:d=52 | teacher:sleep:FROZEN:SLEEP:d=28 | omega:sleep:FROZEN:SLEEP:d=32 | vellum:linger:FROZEN:d=119
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=62 | tick:sleep:FROZEN:SLEEP:d=53 | pup:linger:FROZEN:d=95 | pup:linger:FROZEN:d=131 | secbot:chase:d=11 | secbot:linger:FROZEN:d=27 | teacher:sleep:FROZEN:SLEEP:d=49 | omega:sleep:FROZEN:SLEEP:d=47 | vellum:linger:FROZEN:d=143
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:FROZEN:SLEEP:d=55 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=48 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=50 | aagar:sleep:FROZEN:SLEEP:d=61 | tick:sleep:FROZEN:SLEEP:d=52 | pup:linger:FROZEN:d=94 | pup:linger:FROZEN:d=130 | secbot:chase:d=10 | secbot:linger:FROZEN:d=28 | teacher:sleep:FROZEN:SLEEP:d=48 | omega:sleep:FROZEN:SLEEP:d=46 | vellum:linger:FROZEN:d=142
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=47 | aagar:sleep:FROZEN:SLEEP:d=55 | tick:sleep:FROZEN:SLEEP:d=45 | pup:linger:FROZEN:d=84 | pup:linger:FROZEN:d=120 | secbot:chase:d=1 | secbot:linger:FROZEN:d=38 | teacher:sleep:FROZEN:SLEEP:d=40 | omega:sleep:FROZEN:SLEEP:d=40 | vellum:linger:FROZEN:d=133
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:FROZEN:SLEEP:d=54 | pup:linger:FROZEN:d=96 | pup:linger:FROZEN:d=132 | secbot:chase:d=13 | secbot:linger:FROZEN:d=26 | teacher:sleep:FROZEN:SLEEP:d=50 | omega:sleep:FROZEN:SLEEP:d=47 | vellum:linger:FROZEN:d=144
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:FROZEN:SLEEP:d=54 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=47 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=64 | tick:sleep:FROZEN:SLEEP:d=56 | pup:linger:FROZEN:d=98 | pup:linger:FROZEN:d=135 | secbot:chase:d=15 | secbot:linger:FROZEN:d=23 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=48 | vellum:linger:FROZEN:d=147
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=53 | aagar:sleep:FROZEN:SLEEP:d=65 | tick:sleep:FROZEN:SLEEP:d=56 | pup:linger:FROZEN:d=99 | pup:linger:FROZEN:d=135 | secbot:chase:d=15 | secbot:linger:FROZEN:d=23 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=49 | vellum:linger:FROZEN:d=147
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=52 | aagar:sleep:FROZEN:SLEEP:d=64 | tick:sleep:FROZEN:SLEEP:d=56 | pup:linger:FROZEN:d=99 | pup:linger:FROZEN:d=135 | secbot:chase:d=16 | secbot:linger:FROZEN:d=23 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=49 | vellum:linger:FROZEN:d=147
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=56 | aagar:sleep:FROZEN:SLEEP:d=70 | tick:sleep:FROZEN:SLEEP:d=62 | pup:linger:FROZEN:d=105 | pup:linger:FROZEN:d=142 | secbot:chase:d=22 | secbot:linger:FROZEN:d=16 | teacher:sleep:FROZEN:SLEEP:d=59 | omega:sleep:FROZEN:SLEEP:d=54 | vellum:linger:FROZEN:d=153
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=53 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=62 | pup:linger:FROZEN:d=107 | pup:linger:FROZEN:d=144 | secbot:chase:d=25 | secbot:linger:d=16 | teacher:sleep:FROZEN:SLEEP:d=59 | omega:sleep:FROZEN:SLEEP:d=53 | vellum:linger:FROZEN:d=154
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=67 | aagar:sleep:FROZEN:SLEEP:d=83 | tick:sleep:FROZEN:SLEEP:d=76 | pup:linger:FROZEN:d=121 | pup:linger:FROZEN:d=157 | secbot:chase:d=38 | secbot:linger:d=1 | teacher:sleep:FROZEN:SLEEP:d=73 | omega:sleep:FROZEN:SLEEP:d=67 | vellum:linger:FROZEN:d=168
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=68 | aagar:sleep:FROZEN:SLEEP:d=84 | tick:sleep:FROZEN:SLEEP:d=77 | pup:linger:FROZEN:d=121 | pup:linger:FROZEN:d=158 | secbot:chase:d=38 | secbot:linger:d=0 | teacher:sleep:FROZEN:SLEEP:d=74 | omega:sleep:FROZEN:SLEEP:d=68 | vellum:linger:FROZEN:d=169
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=87 | tick:sleep:FROZEN:SLEEP:d=81 | pup:linger:FROZEN:d=126 | pup:linger:FROZEN:d=163 | secbot:chase:d=43 | secbot:linger:d=5 | teacher:sleep:FROZEN:SLEEP:d=78 | omega:sleep:FROZEN:SLEEP:d=72 | vellum:linger:FROZEN:d=173
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=75 | aagar:sleep:FROZEN:SLEEP:d=93 | tick:sleep:FROZEN:SLEEP:d=88 | pup:linger:FROZEN:d=134 | pup:linger:FROZEN:d=172 | secbot:chase:d=52 | secbot:linger:d=15 | teacher:sleep:FROZEN:SLEEP:d=86 | omega:sleep:FROZEN:SLEEP:d=78 | vellum:linger:FROZEN:d=181
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=81 | aagar:sleep:FROZEN:SLEEP:d=98 | tick:sleep:FROZEN:SLEEP:d=93 | pup:linger:FROZEN:d=138 | pup:linger:FROZEN:d=175 | secbot:chase:d=56 | secbot:linger:d=17 | teacher:sleep:FROZEN:SLEEP:d=90 | omega:sleep:FROZEN:SLEEP:d=83 | vellum:linger:FROZEN:d=185
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=92 | aagar:sleep:FROZEN:SLEEP:d=108 | tick:sleep:FROZEN:SLEEP:d=101 | pup:linger:FROZEN:d=143 | pup:linger:FROZEN:d=178 | secbot:chase:d=59 | secbot:linger:d=24 | teacher:sleep:FROZEN:SLEEP:d=97 | omega:sleep:FROZEN:SLEEP:d=92 | vellum:linger:FROZEN:d=192
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=91 | aagar:sleep:FROZEN:SLEEP:d=105 | tick:sleep:FROZEN:SLEEP:d=97 | pup:linger:FROZEN:d=136 | pup:linger:FROZEN:d=170 | secbot:chase:d=54 | secbot:linger:d=25 | teacher:sleep:FROZEN:SLEEP:d=93 | omega:sleep:FROZEN:SLEEP:d=90 | vellum:linger:FROZEN:d=186
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=86 | aagar:sleep:FROZEN:SLEEP:d=99 | tick:sleep:FROZEN:SLEEP:d=90 | pup:linger:FROZEN:d=127 | pup:linger:FROZEN:d=160 | secbot:chase:d=46 | secbot:linger:d=25 | teacher:sleep:FROZEN:SLEEP:d=85 | omega:sleep:FROZEN:SLEEP:d=83 | vellum:linger:FROZEN:d=177
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=78 | aagar:sleep:FROZEN:SLEEP:d=92 | tick:sleep:FROZEN:SLEEP:d=84 | pup:linger:FROZEN:d=126 | pup:linger:FROZEN:d=162 | secbot:chase:d=43 | secbot:linger:d=11 | teacher:sleep:FROZEN:SLEEP:d=81 | omega:sleep:FROZEN:SLEEP:d=77 | vellum:linger:FROZEN:d=175
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=76 | aagar:sleep:FROZEN:SLEEP:d=91 | tick:sleep:FROZEN:SLEEP:d=84 | pup:linger:FROZEN:d=126 | pup:linger:FROZEN:d=162 | secbot:chase:d=42 | secbot:linger:d=9 | teacher:sleep:FROZEN:SLEEP:d=80 | omega:sleep:FROZEN:SLEEP:d=76 | vellum:linger:FROZEN:d=175
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=76 | aagar:sleep:FROZEN:SLEEP:d=91 | tick:sleep:FROZEN:SLEEP:d=84 | pup:linger:FROZEN:d=126 | pup:linger:FROZEN:d=162 | secbot:chase:d=42 | secbot:linger:d=9 | teacher:sleep:FROZEN:SLEEP:d=80 | omega:sleep:FROZEN:SLEEP:d=76 | vellum:linger:FROZEN:d=175
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=76 | aagar:sleep:FROZEN:SLEEP:d=91 | tick:sleep:FROZEN:SLEEP:d=84 | pup:linger:FROZEN:d=126 | pup:linger:FROZEN:d=162 | secbot:chase:d=42 | secbot:linger:d=9 | teacher:sleep:FROZEN:SLEEP:d=80 | omega:sleep:FROZEN:SLEEP:d=76 | vellum:linger:FROZEN:d=175
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=73 | aagar:sleep:FROZEN:SLEEP:d=88 | tick:sleep:FROZEN:SLEEP:d=80 | pup:linger:FROZEN:d=122 | pup:linger:FROZEN:d=157 | secbot:chase:d=38 | secbot:linger:d=10 | teacher:sleep:FROZEN:SLEEP:d=76 | omega:sleep:FROZEN:SLEEP:d=72 | vellum:linger:FROZEN:d=170
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=54 | aagar:sleep:FROZEN:SLEEP:d=66 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=100 | pup:linger:FROZEN:d=136 | secbot:chase:d=17 | secbot:linger:d=22 | teacher:sleep:FROZEN:SLEEP:d=54 | omega:sleep:FROZEN:SLEEP:d=51 | vellum:linger:FROZEN:d=149
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=52 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:FROZEN:SLEEP:d=55 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=13 | secbot:linger:d=25 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=48 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=44 | aagar:sleep:FROZEN:SLEEP:d=52 | tick:sleep:FROZEN:SLEEP:d=43 | pup:linger:FROZEN:d=83 | pup:linger:FROZEN:d=120 | secbot:chase:d=2 | secbot:linger:d=38 | teacher:sleep:FROZEN:SLEEP:d=38 | omega:sleep:FROZEN:SLEEP:d=38 | vellum:linger:FROZEN:d=132
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=29 | aagar:sleep:FROZEN:SLEEP:d=32 | tick:sleep:FROZEN:SLEEP:d=22 | pup:linger:FROZEN:d=66 | pup:linger:FROZEN:d=104 | secbot:chase:d=22 | secbot:linger:d=57 | teacher:sleep:FROZEN:SLEEP:d=18 | omega:sleep:FROZEN:SLEEP:d=18 | vellum:linger:FROZEN:d=112
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=14 | aagar:sleep:FROZEN:SLEEP:d=16 | tick:sleep:SLEEP:d=12 | pup:linger:FROZEN:d=62 | pup:linger:FROZEN:d=103 | secbot:chase:d=39 | secbot:linger:d=68 | teacher:sleep:FROZEN:SLEEP:d=14 | omega:sleep:SLEEP:d=1 | vellum:linger:FROZEN:d=104
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=14 | aagar:sleep:FROZEN:SLEEP:d=15 | tick:sleep:SLEEP:d=12 | pup:linger:FROZEN:d=62 | pup:linger:FROZEN:d=103 | secbot:chase:d=40 | secbot:linger:d=69 | teacher:sleep:FROZEN:SLEEP:d=15 | omega:sleep:SLEEP:d=1 | vellum:linger:FROZEN:d=104
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=20 | aagar:sleep:SLEEP:d=13 | tick:sleep:SLEEP:d=6 | pup:linger:FROZEN:d=56 | pup:linger:FROZEN:d=97 | secbot:chase:d=41 | secbot:linger:d=73 | teacher:sleep:SLEEP:d=9 | omega:sleep:SLEEP:d=7 | vellum:linger:FROZEN:d=98
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=20 | aagar:sleep:SLEEP:d=13 | tick:sleep:SLEEP:d=6 | pup:linger:FROZEN:d=56 | pup:linger:FROZEN:d=97 | secbot:chase:d=41 | secbot:linger:d=73 | teacher:sleep:SLEEP:d=9 | omega:sleep:SLEEP:d=6 | vellum:linger:FROZEN:d=98
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=19 | aagar:sleep:SLEEP:d=13 | tick:sleep:SLEEP:d=7 | pup:linger:FROZEN:d=57 | pup:linger:FROZEN:d=98 | secbot:chase:d=41 | secbot:linger:d=72 | teacher:sleep:SLEEP:d=10 | omega:sleep:SLEEP:d=5 | vellum:linger:FROZEN:d=99
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=16 | aagar:sleep:SLEEP:d=27 | tick:sleep:SLEEP:d=22 | pup:linger:FROZEN:d=72 | pup:linger:FROZEN:d=112 | secbot:chase:d=31 | secbot:linger:d=57 | teacher:sleep:SLEEP:d=22 | omega:sleep:SLEEP:d=11 | vellum:linger:FROZEN:d=115
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=18 | aagar:sleep:SLEEP:d=32 | tick:sleep:SLEEP:d=28 | pup:linger:FROZEN:d=77 | pup:linger:FROZEN:d=118 | secbot:chase:d=28 | secbot:linger:d=52 | teacher:sleep:SLEEP:d=27 | omega:sleep:SLEEP:d=17 | vellum:linger:FROZEN:d=121
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=14 | aagar:sleep:SLEEP:d=29 | tick:sleep:SLEEP:d=26 | pup:linger:FROZEN:d=76 | pup:linger:FROZEN:d=117 | secbot:chase:d=33 | secbot:linger:d=56 | teacher:sleep:SLEEP:d=27 | omega:sleep:SLEEP:d=14 | vellum:linger:FROZEN:d=118
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=17 | aagar:sleep:SLEEP:d=11 | tick:sleep:SLEEP:d=8 | pup:linger:FROZEN:d=58 | pup:linger:FROZEN:d=99 | secbot:chase:d=44 | secbot:linger:d=74 | teacher:sleep:SLEEP:d=13 | omega:sleep:SLEEP:d=5 | vellum:linger:FROZEN:d=99
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=27 | aagar:sleep:SLEEP:d=5 | tick:sleep:SLEEP:d=14 | pup:linger:FROZEN:d=48 | pup:linger:FROZEN:d=89 | secbot:chase:d=57 | secbot:linger:d=88 | teacher:sleep:SLEEP:d=19 | omega:sleep:SLEEP:d=20 | vellum:linger:FROZEN:d=85
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=11 | aagar:sleep:SLEEP:d=11 | tick:sleep:SLEEP:d=18 | pup:linger:FROZEN:d=64 | pup:linger:FROZEN:d=105 | secbot:chase:d=51 | secbot:linger:d=77 | teacher:sleep:SLEEP:d=23 | omega:sleep:SLEEP:d=12 | vellum:linger:FROZEN:d=100
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=26 | aagar:sleep:SLEEP:d=27 | tick:sleep:SLEEP:d=17 | pup:linger:FROZEN:d=63 | pup:linger:FROZEN:d=102 | secbot:chase:d=27 | secbot:linger:d=61 | teacher:sleep:SLEEP:d=14 | omega:sleep:SLEEP:d=14 | vellum:linger:FROZEN:d=109
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=35 | aagar:sleep:SLEEP:d=34 | tick:sleep:SLEEP:d=23 | pup:linger:FROZEN:d=62 | pup:linger:FROZEN:d=100 | secbot:chase:d=22 | secbot:linger:d=59 | teacher:sleep:SLEEP:d=18 | omega:sleep:SLEEP:d=23 | vellum:linger:FROZEN:d=110
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=48 | aagar:sleep:SLEEP:d=40 | tick:sleep:SLEEP:d=29 | pup:linger:FROZEN:d=53 | pup:linger:FROZEN:d=88 | secbot:chase:d=32 | secbot:linger:d=70 | teacher:sleep:SLEEP:d=23 | omega:sleep:SLEEP:d=34 | vellum:linger:FROZEN:d=103
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=50 | aagar:sleep:SLEEP:d=41 | tick:sleep:SLEEP:d=29 | pup:linger:FROZEN:d=50 | pup:linger:FROZEN:d=85 | secbot:chase:d=35 | secbot:linger:d=74 | teacher:sleep:SLEEP:d=23 | omega:sleep:SLEEP:d=36 | vellum:linger:FROZEN:d=100
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=58 | aagar:sleep:SLEEP:d=53 | tick:sleep:SLEEP:d=41 | pup:linger:FROZEN:d=60 | pup:linger:FROZEN:d=91 | secbot:chase:d=32 | secbot:linger:d=69 | teacher:sleep:SLEEP:d=35 | omega:sleep:SLEEP:d=45 | vellum:linger:FROZEN:d=111
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=67 | aagar:sleep:SLEEP:d=66 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=76 | pup:linger:FROZEN:d=105 | secbot:chase:d=28 | secbot:linger:d=60 | teacher:sleep:SLEEP:d=48 | omega:sleep:SLEEP:d=56 | vellum:linger:FROZEN:d=127
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=58 | aagar:sleep:SLEEP:d=59 | tick:sleep:SLEEP:d=48 | pup:linger:FROZEN:d=77 | pup:linger:FROZEN:d=109 | secbot:chase:d=18 | secbot:linger:d=52 | teacher:sleep:SLEEP:d=42 | omega:sleep:SLEEP:d=48 | vellum:linger:FROZEN:d=127
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=50 | aagar:sleep:SLEEP:d=60 | tick:sleep:SLEEP:d=51 | pup:linger:FROZEN:d=92 | pup:linger:FROZEN:d=128 | secbot:chase:d=8 | secbot:linger:d=31 | teacher:sleep:SLEEP:d=47 | omega:sleep:SLEEP:d=45 | vellum:linger:FROZEN:d=140
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=57 | aagar:sleep:SLEEP:d=71 | tick:sleep:SLEEP:d=64 | pup:linger:FROZEN:d=108 | pup:linger:FROZEN:d=145 | secbot:chase:d=25 | secbot:linger:d=14 | teacher:sleep:SLEEP:d=61 | omega:sleep:SLEEP:d=56 | vellum:linger:FROZEN:d=155
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=69 | aagar:sleep:SLEEP:d=86 | tick:sleep:SLEEP:d=79 | pup:linger:FROZEN:d=125 | pup:linger:FROZEN:d=162 | secbot:chase:d=42 | secbot:linger:d=5 | teacher:sleep:SLEEP:d=77 | omega:sleep:SLEEP:d=70 | vellum:linger:FROZEN:d=172
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=83 | aagar:sleep:SLEEP:d=97 | tick:sleep:SLEEP:d=89 | pup:linger:FROZEN:d=129 | pup:linger:FROZEN:d=164 | secbot:chase:d=46 | secbot:linger:d=17 | teacher:sleep:SLEEP:d=85 | omega:sleep:SLEEP:d=81 | vellum:linger:FROZEN:d=179
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=83 | aagar:sleep:SLEEP:d=97 | tick:sleep:SLEEP:d=89 | pup:linger:FROZEN:d=129 | pup:linger:FROZEN:d=164 | secbot:chase:d=46 | secbot:linger:d=17 | teacher:sleep:SLEEP:d=85 | omega:sleep:SLEEP:d=81 | vellum:linger:FROZEN:d=179
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=83 | aagar:sleep:SLEEP:d=97 | tick:sleep:SLEEP:d=89 | pup:linger:FROZEN:d=129 | pup:linger:FROZEN:d=164 | secbot:chase:d=46 | secbot:linger:d=17 | teacher:sleep:SLEEP:d=85 | omega:sleep:SLEEP:d=81 | vellum:linger:FROZEN:d=179
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=86 | aagar:sleep:SLEEP:d=101 | tick:sleep:SLEEP:d=93 | pup:linger:FROZEN:d=134 | pup:linger:FROZEN:d=169 | secbot:chase:d=51 | secbot:linger:d=18 | teacher:sleep:SLEEP:d=89 | omega:sleep:SLEEP:d=85 | vellum:linger:FROZEN:d=183
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=87 | aagar:sleep:SLEEP:d=102 | tick:sleep:SLEEP:d=95 | pup:linger:FROZEN:d=137 | pup:linger:FROZEN:d=172 | secbot:chase:d=53 | secbot:linger:d=19 | teacher:sleep:SLEEP:d=91 | omega:sleep:SLEEP:d=87 | vellum:linger:FROZEN:d=185
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=81 | aagar:sleep:SLEEP:d=97 | tick:sleep:SLEEP:d=90 | pup:linger:FROZEN:d=132 | pup:linger:FROZEN:d=168 | secbot:chase:d=49 | secbot:linger:d=13 | teacher:sleep:SLEEP:d=86 | omega:sleep:SLEEP:d=81 | vellum:linger:FROZEN:d=181
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=75 | aagar:sleep:SLEEP:d=89 | tick:sleep:SLEEP:d=81 | pup:linger:FROZEN:d=122 | pup:linger:FROZEN:d=157 | secbot:chase:d=39 | secbot:linger:d=12 | teacher:sleep:SLEEP:d=77 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=171
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=73 | aagar:sleep:SLEEP:d=86 | tick:sleep:SLEEP:d=78 | pup:linger:FROZEN:d=119 | pup:linger:FROZEN:d=155 | secbot:chase:d=36 | secbot:linger:d=11 | teacher:sleep:SLEEP:d=74 | omega:sleep:SLEEP:d=71 | vellum:linger:FROZEN:d=168
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=64 | aagar:sleep:SLEEP:d=80 | tick:sleep:SLEEP:d=73 | pup:linger:FROZEN:d=118 | pup:linger:FROZEN:d=155 | secbot:chase:d=36 | secbot:linger:d=4 | teacher:sleep:SLEEP:d=71 | omega:sleep:SLEEP:d=64 | vellum:linger:FROZEN:d=166
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=68 | aagar:sleep:SLEEP:d=84 | tick:sleep:SLEEP:d=76 | pup:linger:FROZEN:d=120 | pup:linger:FROZEN:d=156 | secbot:chase:d=37 | secbot:linger:d=3 | teacher:sleep:SLEEP:d=73 | omega:sleep:SLEEP:d=68 | vellum:linger:FROZEN:d=168
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=74 | aagar:sleep:SLEEP:d=87 | tick:sleep:SLEEP:d=78 | pup:linger:FROZEN:d=118 | pup:linger:FROZEN:d=153 | secbot:chase:d=35 | secbot:linger:d=15 | teacher:sleep:SLEEP:d=74 | omega:sleep:SLEEP:d=71 | vellum:linger:FROZEN:d=168
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=78 | aagar:sleep:SLEEP:d=92 | tick:sleep:SLEEP:d=84 | pup:linger:FROZEN:d=125 | pup:linger:FROZEN:d=160 | secbot:chase:d=41 | secbot:linger:d=13 | teacher:sleep:SLEEP:d=80 | omega:sleep:SLEEP:d=76 | vellum:linger:FROZEN:d=174
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=84 | aagar:sleep:SLEEP:d=98 | tick:sleep:SLEEP:d=90 | pup:linger:FROZEN:d=131 | pup:linger:FROZEN:d=166 | secbot:chase:d=48 | secbot:linger:d=17 | teacher:sleep:SLEEP:d=86 | omega:sleep:SLEEP:d=82 | vellum:linger:FROZEN:d=180
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=77 | aagar:sleep:SLEEP:d=89 | tick:sleep:SLEEP:d=80 | pup:linger:FROZEN:d=120 | pup:linger:FROZEN:d=154 | secbot:chase:d=37 | secbot:linger:d=17 | teacher:sleep:SLEEP:d=76 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=169
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=85 | aagar:sleep:SLEEP:d=100 | tick:sleep:SLEEP:d=92 | pup:linger:FROZEN:d=133 | pup:linger:FROZEN:d=168 | secbot:chase:d=50 | secbot:linger:d=18 | teacher:sleep:SLEEP:d=88 | omega:sleep:SLEEP:d=84 | vellum:linger:FROZEN:d=182
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=76 | aagar:sleep:SLEEP:d=89 | tick:sleep:SLEEP:d=80 | pup:linger:FROZEN:d=120 | pup:linger:FROZEN:d=154 | secbot:chase:d=37 | secbot:linger:d=17 | teacher:sleep:SLEEP:d=76 | omega:sleep:SLEEP:d=73 | vellum:linger:FROZEN:d=169
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=79 | aagar:sleep:SLEEP:d=92 | tick:sleep:SLEEP:d=83 | pup:linger:FROZEN:d=123 | pup:linger:FROZEN:d=158 | secbot:chase:d=40 | secbot:linger:d=16 | teacher:sleep:SLEEP:d=79 | omega:sleep:SLEEP:d=76 | vellum:linger:FROZEN:d=173
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=86 | aagar:sleep:SLEEP:d=101 | tick:sleep:SLEEP:d=93 | pup:linger:FROZEN:d=134 | pup:linger:FROZEN:d=169 | secbot:chase:d=51 | secbot:linger:d=18 | teacher:sleep:SLEEP:d=89 | omega:sleep:SLEEP:d=85 | vellum:linger:FROZEN:d=183
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=86 | aagar:sleep:SLEEP:d=101 | tick:sleep:SLEEP:d=93 | pup:linger:FROZEN:d=134 | pup:linger:FROZEN:d=169 | secbot:chase:d=51 | secbot:linger:d=19 | teacher:sleep:SLEEP:d=90 | omega:sleep:SLEEP:d=85 | vellum:linger:FROZEN:d=184
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=85 | aagar:sleep:SLEEP:d=100 | tick:sleep:SLEEP:d=92 | pup:linger:FROZEN:d=133 | pup:linger:FROZEN:d=168 | secbot:chase:d=50 | secbot:linger:d=18 | teacher:sleep:SLEEP:d=88 | omega:sleep:SLEEP:d=84 | vellum:linger:FROZEN:d=182
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=83 | aagar:sleep:SLEEP:d=97 | tick:sleep:SLEEP:d=89 | pup:linger:FROZEN:d=130 | pup:linger:FROZEN:d=165 | secbot:chase:d=47 | secbot:linger:d=17 | teacher:sleep:SLEEP:d=86 | omega:sleep:SLEEP:d=82 | vellum:linger:FROZEN:d=179
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=85 | aagar:sleep:SLEEP:d=100 | tick:sleep:SLEEP:d=92 | pup:linger:FROZEN:d=133 | pup:linger:FROZEN:d=168 | secbot:chase:d=50 | secbot:linger:d=18 | teacher:sleep:SLEEP:d=88 | omega:sleep:SLEEP:d=84 | vellum:linger:FROZEN:d=182
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=78 | aagar:sleep:SLEEP:d=92 | tick:sleep:SLEEP:d=85 | pup:linger:FROZEN:d=127 | pup:linger:FROZEN:d=162 | secbot:chase:d=43 | secbot:linger:d=11 | teacher:sleep:SLEEP:d=81 | omega:sleep:SLEEP:d=77 | vellum:linger:FROZEN:d=176
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=79 | aagar:sleep:SLEEP:d=95 | tick:sleep:SLEEP:d=88 | pup:linger:FROZEN:d=131 | pup:linger:FROZEN:d=167 | secbot:chase:d=48 | secbot:linger:d=11 | teacher:sleep:SLEEP:d=85 | omega:sleep:SLEEP:d=79 | vellum:linger:FROZEN:d=179
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=75 | aagar:sleep:SLEEP:d=86 | tick:sleep:SLEEP:d=77 | pup:linger:FROZEN:d=115 | pup:linger:FROZEN:d=149 | secbot:chase:d=33 | secbot:linger:d=21 | teacher:sleep:SLEEP:d=73 | omega:sleep:SLEEP:d=71 | vellum:linger:FROZEN:d=165
+MXVOICE sal allas_04
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=82 | aagar:sleep:SLEEP:d=93 | tick:sleep:SLEEP:d=84 | pup:linger:FROZEN:d=120 | pup:linger:FROZEN:d=152 | secbot:chase:d=40 | secbot:linger:d=27 | teacher:sleep:SLEEP:d=79 | omega:sleep:SLEEP:d=78 | vellum:linger:FROZEN:d=170
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=71 | aagar:sleep:SLEEP:d=82 | tick:sleep:SLEEP:d=73 | pup:linger:FROZEN:d=112 | pup:linger:FROZEN:d=146 | secbot:chase:d=29 | secbot:linger:d=21 | teacher:sleep:SLEEP:d=69 | omega:sleep:SLEEP:d=67 | vellum:linger:FROZEN:d=161
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=50 | aagar:sleep:SLEEP:d=61 | tick:sleep:SLEEP:d=52 | pup:linger:FROZEN:d=93 | pup:linger:FROZEN:d=129 | secbot:chase:d=9 | secbot:linger:d=29 | teacher:sleep:SLEEP:d=48 | omega:sleep:SLEEP:d=46 | vellum:linger:FROZEN:d=141
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=40 | aagar:sleep:SLEEP:d=42 | tick:sleep:SLEEP:d=31 | pup:linger:FROZEN:d=68 | pup:linger:FROZEN:d=105 | secbot:chase:d=15 | secbot:linger:d=53 | teacher:sleep:SLEEP:d=26 | omega:sleep:SLEEP:d=30 | vellum:linger:FROZEN:d=117
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=48 | aagar:sleep:SLEEP:d=40 | tick:sleep:SLEEP:d=28 | pup:linger:FROZEN:d=50 | pup:linger:FROZEN:d=86 | secbot:chase:d=34 | secbot:linger:d=73 | teacher:sleep:SLEEP:d=22 | omega:sleep:SLEEP:d=34 | vellum:linger:FROZEN:d=100
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=57 | aagar:sleep:SLEEP:d=45 | tick:sleep:SLEEP:d=34 | pup:linger:FROZEN:d=42 | pup:linger:FROZEN:d=75 | secbot:chase:d=45 | secbot:linger:d=83 | teacher:sleep:SLEEP:d=29 | omega:sleep:SLEEP:d=43 | vellum:linger:FROZEN:d=93
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=56 | aagar:sleep:SLEEP:d=44 | tick:sleep:SLEEP:d=33 | pup:linger:FROZEN:d=41 | pup:linger:FROZEN:d=74 | secbot:chase:d=46 | secbot:linger:d=84 | teacher:sleep:SLEEP:d=28 | omega:sleep:SLEEP:d=42 | vellum:linger:FROZEN:d=91
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=56 | aagar:sleep:SLEEP:d=44 | tick:sleep:SLEEP:d=33 | pup:linger:FROZEN:d=41 | pup:linger:FROZEN:d=74 | secbot:chase:d=46 | secbot:linger:d=84 | teacher:sleep:SLEEP:d=28 | omega:sleep:SLEEP:d=42 | vellum:linger:FROZEN:d=91
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=54 | aagar:sleep:SLEEP:d=41 | tick:sleep:SLEEP:d=31 | pup:linger:FROZEN:d=39 | pup:linger:FROZEN:d=73 | secbot:chase:d=46 | secbot:linger:d=85 | teacher:sleep:SLEEP:d=26 | omega:sleep:SLEEP:d=40 | vellum:linger:FROZEN:d=89
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=54 | aagar:sleep:SLEEP:d=41 | tick:sleep:SLEEP:d=30 | pup:linger:FROZEN:d=39 | pup:linger:FROZEN:d=74 | secbot:chase:d=46 | secbot:linger:d=85 | teacher:sleep:SLEEP:d=25 | omega:sleep:SLEEP:d=40 | vellum:linger:FROZEN:d=89
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=54 | aagar:sleep:SLEEP:d=41 | tick:sleep:SLEEP:d=30 | pup:linger:FROZEN:d=39 | pup:linger:FROZEN:d=74 | secbot:chase:d=46 | secbot:linger:d=85 | teacher:sleep:SLEEP:d=25 | omega:sleep:SLEEP:d=40 | vellum:linger:FROZEN:d=89
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=54 | aagar:sleep:SLEEP:d=41 | tick:sleep:SLEEP:d=30 | pup:linger:FROZEN:d=39 | pup:linger:FROZEN:d=74 | secbot:chase:d=46 | secbot:linger:d=85 | teacher:sleep:SLEEP:d=25 | omega:sleep:SLEEP:d=40 | vellum:linger:FROZEN:d=89
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=54 | aagar:sleep:SLEEP:d=41 | tick:sleep:SLEEP:d=30 | pup:linger:FROZEN:d=39 | pup:linger:FROZEN:d=74 | secbot:chase:d=46 | secbot:linger:d=85 | teacher:sleep:SLEEP:d=25 | omega:sleep:SLEEP:d=40 | vellum:linger:FROZEN:d=89
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=62 | aagar:sleep:SLEEP:d=49 | tick:sleep:SLEEP:d=38 | pup:linger:FROZEN:d=39 | pup:linger:FROZEN:d=70 | secbot:chase:d=50 | secbot:linger:d=88 | teacher:sleep:SLEEP:d=34 | omega:sleep:SLEEP:d=48 | vellum:linger:FROZEN:d=90
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=70 | aagar:sleep:SLEEP:d=55 | tick:sleep:SLEEP:d=45 | pup:linger:FROZEN:d=33 | pup:linger:FROZEN:d=60 | secbot:chase:d=60 | secbot:linger:d=99 | teacher:sleep:SLEEP:d=41 | omega:sleep:SLEEP:d=56 | vellum:linger:FROZEN:d=83
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=80 | aagar:sleep:SLEEP:d=62 | tick:sleep:SLEEP:d=55 | pup:linger:FROZEN:d=24 | pup:linger:FROZEN:d=44 | secbot:chase:d=76 | secbot:linger:d=115 | teacher:sleep:SLEEP:d=52 | omega:sleep:SLEEP:d=67 | vellum:linger:FROZEN:d=70
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=80 | aagar:sleep:SLEEP:d=61 | tick:sleep:SLEEP:d=55 | pup:linger:FROZEN:d=19 | pup:linger:FROZEN:d=41 | secbot:chase:d=79 | secbot:linger:d=117 | teacher:sleep:SLEEP:d=53 | omega:sleep:SLEEP:d=67 | vellum:linger:FROZEN:d=65
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=79 | aagar:sleep:SLEEP:d=60 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=19 | pup:linger:FROZEN:d=42 | secbot:chase:d=78 | secbot:linger:d=116 | teacher:sleep:SLEEP:d=52 | omega:sleep:SLEEP:d=66 | vellum:linger:FROZEN:d=66
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=83 | aagar:sleep:SLEEP:d=64 | tick:sleep:SLEEP:d=58 | pup:linger:FROZEN:d=24 | pup:linger:FROZEN:d=42 | secbot:chase:d=79 | secbot:linger:d=117 | teacher:sleep:SLEEP:d=55 | omega:sleep:SLEEP:d=69 | vellum:linger:FROZEN:d=69
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=86 | aagar:sleep:SLEEP:d=71 | tick:sleep:SLEEP:d=62 | pup:linger:FROZEN:d=39 | pup:linger:FROZEN:d=53 | secbot:chase:d=74 | secbot:linger:d=111 | teacher:sleep:SLEEP:d=58 | omega:sleep:SLEEP:d=72 | vellum:linger:FROZEN:d=84
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=86 | aagar:sleep:SLEEP:d=71 | tick:sleep:SLEEP:d=62 | pup:linger:FROZEN:d=38 | pup:linger:FROZEN:d=53 | secbot:chase:d=74 | secbot:linger:d=111 | teacher:sleep:SLEEP:d=58 | omega:sleep:SLEEP:d=72 | vellum:linger:FROZEN:d=84
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=75 | aagar:sleep:SLEEP:d=59 | tick:sleep:SLEEP:d=50 | pup:linger:FROZEN:d=34 | pup:linger:FROZEN:d=58 | secbot:chase:d=64 | secbot:linger:d=102 | teacher:sleep:SLEEP:d=46 | omega:sleep:SLEEP:d=61 | vellum:linger:FROZEN:d=83
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=88 | aagar:sleep:SLEEP:d=72 | tick:sleep:SLEEP:d=63 | pup:linger:FROZEN:d=41 | pup:linger:FROZEN:d=54 | secbot:chase:d=74 | secbot:linger:d=111 | teacher:sleep:SLEEP:d=59 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=86
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=76 | aagar:sleep:SLEEP:d=58 | tick:sleep:SLEEP:d=51 | pup:linger:FROZEN:d=21 | pup:linger:FROZEN:d=46 | secbot:chase:d=74 | secbot:linger:d=112 | teacher:sleep:SLEEP:d=49 | omega:sleep:SLEEP:d=63 | vellum:linger:FROZEN:d=69
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=87 | aagar:sleep:SLEEP:d=68 | tick:sleep:SLEEP:d=62 | pup:linger:FROZEN:d=22 | pup:linger:FROZEN:d=34 | secbot:chase:d=86 | secbot:linger:d=124 | teacher:sleep:SLEEP:d=60 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=63
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=84 | aagar:sleep:SLEEP:d=65 | tick:sleep:SLEEP:d=60 | pup:linger:FROZEN:d=18 | pup:linger:FROZEN:d=35 | secbot:chase:d=85 | secbot:linger:d=123 | teacher:sleep:SLEEP:d=58 | omega:sleep:SLEEP:d=72 | vellum:linger:FROZEN:d=60
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=81 | aagar:sleep:SLEEP:d=62 | tick:sleep:SLEEP:d=56 | pup:linger:FROZEN:d=17 | pup:linger:FROZEN:d=39 | secbot:chase:d=81 | secbot:linger:d=119 | teacher:sleep:SLEEP:d=54 | omega:sleep:SLEEP:d=68 | vellum:linger:FROZEN:d=62
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=83 | aagar:sleep:SLEEP:d=65 | tick:sleep:SLEEP:d=58 | pup:linger:FROZEN:d=27 | pup:linger:FROZEN:d=45 | secbot:chase:d=77 | secbot:linger:d=115 | teacher:sleep:SLEEP:d=55 | omega:sleep:SLEEP:d=69 | vellum:linger:FROZEN:d=73
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=82 | aagar:sleep:SLEEP:d=64 | tick:sleep:SLEEP:d=57 | pup:linger:FROZEN:d=28 | pup:linger:FROZEN:d=47 | secbot:chase:d=75 | secbot:linger:d=114 | teacher:sleep:SLEEP:d=54 | omega:sleep:SLEEP:d=68 | vellum:linger:FROZEN:d=74
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=83 | aagar:sleep:SLEEP:d=66 | tick:sleep:SLEEP:d=58 | pup:linger:FROZEN:d=30 | pup:linger:FROZEN:d=47 | secbot:chase:d=76 | secbot:linger:d=114 | teacher:sleep:SLEEP:d=55 | omega:sleep:SLEEP:d=69 | vellum:linger:FROZEN:d=75
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=93 | aagar:sleep:SLEEP:d=77 | tick:sleep:SLEEP:d=68 | pup:linger:FROZEN:d=41 | pup:linger:FROZEN:d=49 | secbot:chase:d=80 | secbot:linger:d=118 | teacher:sleep:SLEEP:d=64 | omega:sleep:SLEEP:d=79 | vellum:linger:FROZEN:d=83
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=92 | aagar:sleep:SLEEP:d=74 | tick:sleep:SLEEP:d=67 | pup:linger:FROZEN:d=33 | pup:linger:FROZEN:d=40 | secbot:chase:d=85 | secbot:linger:d=123 | teacher:sleep:SLEEP:d=64 | omega:sleep:SLEEP:d=79 | vellum:linger:FROZEN:d=72
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=87 | aagar:sleep:SLEEP:d=68 | tick:sleep:SLEEP:d=62 | pup:linger:FROZEN:d=24 | pup:linger:FROZEN:d=37 | secbot:chase:d=84 | secbot:linger:d=123 | teacher:sleep:SLEEP:d=60 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=66
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=85 | aagar:sleep:SLEEP:d=66 | tick:sleep:SLEEP:d=61 | pup:linger:FROZEN:d=18 | pup:linger:FROZEN:d=34 | secbot:chase:d=87 | secbot:linger:d=125 | teacher:sleep:SLEEP:d=59 | omega:sleep:SLEEP:d=73 | vellum:linger:FROZEN:d=59
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=84 | aagar:sleep:SLEEP:d=65 | tick:sleep:SLEEP:d=59 | pup:linger:FROZEN:d=23 | pup:linger:FROZEN:d=40 | secbot:chase:d=81 | secbot:linger:d=120 | teacher:sleep:SLEEP:d=56 | omega:sleep:SLEEP:d=71 | vellum:linger:FROZEN:d=67
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=80 | aagar:sleep:SLEEP:d=61 | tick:sleep:SLEEP:d=55 | pup:linger:FROZEN:d=20 | pup:linger:FROZEN:d=42 | secbot:chase:d=78 | secbot:linger:d=117 | teacher:sleep:SLEEP:d=53 | omega:sleep:SLEEP:d=67 | vellum:linger:FROZEN:d=66
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=83 | aagar:sleep:SLEEP:d=66 | tick:sleep:SLEEP:d=58 | pup:linger:FROZEN:d=31 | pup:linger:FROZEN:d=49 | secbot:chase:d=74 | secbot:linger:d=112 | teacher:sleep:SLEEP:d=54 | omega:sleep:SLEEP:d=69 | vellum:linger:FROZEN:d=77
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=94 | aagar:sleep:SLEEP:d=77 | tick:sleep:SLEEP:d=69 | pup:linger:FROZEN:d=37 | pup:linger:FROZEN:d=43 | secbot:chase:d=85 | secbot:linger:d=122 | teacher:sleep:SLEEP:d=66 | omega:sleep:SLEEP:d=80 | vellum:linger:FROZEN:d=77
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=87 | aagar:sleep:SLEEP:d=68 | tick:sleep:SLEEP:d=62 | pup:linger:FROZEN:d=23 | pup:linger:FROZEN:d=35 | secbot:chase:d=86 | secbot:linger:d=124 | teacher:sleep:SLEEP:d=60 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=63
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=86 | aagar:sleep:SLEEP:d=67 | tick:sleep:SLEEP:d=61 | pup:linger:FROZEN:d=23 | pup:linger:FROZEN:d=38 | secbot:chase:d=83 | secbot:linger:d=122 | teacher:sleep:SLEEP:d=58 | omega:sleep:SLEEP:d=73 | vellum:linger:FROZEN:d=65
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=79 | aagar:sleep:SLEEP:d=59 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=17 | pup:linger:FROZEN:d=42 | secbot:chase:d=78 | secbot:linger:d=117 | teacher:sleep:SLEEP:d=51 | omega:sleep:SLEEP:d=65 | vellum:linger:FROZEN:d=64
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=71 | aagar:sleep:SLEEP:d=53 | tick:sleep:SLEEP:d=46 | pup:linger:FROZEN:d=19 | pup:linger:FROZEN:d=49 | secbot:chase:d=70 | secbot:linger:d=109 | teacher:sleep:SLEEP:d=44 | omega:sleep:SLEEP:d=58 | vellum:linger:FROZEN:d=69
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=71 | aagar:sleep:SLEEP:d=52 | tick:sleep:SLEEP:d=46 | pup:linger:FROZEN:d=19 | pup:linger:FROZEN:d=49 | secbot:chase:d=70 | secbot:linger:d=109 | teacher:sleep:SLEEP:d=44 | omega:sleep:SLEEP:d=58 | vellum:linger:FROZEN:d=69
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=58 | aagar:sleep:SLEEP:d=44 | tick:sleep:SLEEP:d=34 | pup:linger:FROZEN:d=38 | pup:linger:FROZEN:d=71 | secbot:chase:d=49 | secbot:linger:d=87 | teacher:sleep:SLEEP:d=30 | omega:sleep:SLEEP:d=44 | vellum:linger:FROZEN:d=89
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=81 | aagar:sleep:SLEEP:d=63 | tick:sleep:SLEEP:d=56 | pup:linger:FROZEN:d=28 | pup:linger:FROZEN:d=48 | secbot:chase:d=74 | secbot:linger:d=112 | teacher:sleep:SLEEP:d=52 | omega:sleep:SLEEP:d=67 | vellum:linger:FROZEN:d=75
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=82 | aagar:sleep:SLEEP:d=68 | tick:sleep:SLEEP:d=58 | pup:linger:FROZEN:d=44 | pup:linger:FROZEN:d=62 | secbot:chase:d=66 | secbot:linger:d=103 | teacher:sleep:SLEEP:d=54 | omega:sleep:SLEEP:d=68 | vellum:linger:FROZEN:d=91
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=85 | aagar:sleep:SLEEP:d=71 | tick:sleep:SLEEP:d=61 | pup:linger:FROZEN:d=45 | pup:linger:FROZEN:d=62 | secbot:chase:d=68 | secbot:linger:d=105 | teacher:sleep:SLEEP:d=57 | omega:sleep:SLEEP:d=71 | vellum:linger:FROZEN:d=92
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=92 | aagar:sleep:SLEEP:d=73 | tick:sleep:SLEEP:d=67 | pup:linger:FROZEN:d=30 | pup:linger:FROZEN:d=36 | secbot:chase:d=87 | secbot:linger:d=125 | teacher:sleep:SLEEP:d=64 | omega:sleep:SLEEP:d=79 | vellum:linger:FROZEN:d=69
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=91 | aagar:sleep:SLEEP:d=72 | tick:sleep:SLEEP:d=66 | pup:linger:FROZEN:d=26 | pup:linger:FROZEN:d=33 | secbot:chase:d=88 | secbot:linger:d=126 | teacher:sleep:SLEEP:d=64 | omega:sleep:SLEEP:d=78 | vellum:linger:FROZEN:d=65
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=93 | aagar:sleep:SLEEP:d=74 | tick:sleep:SLEEP:d=68 | pup:linger:FROZEN:d=30 | pup:linger:FROZEN:d=36 | secbot:chase:d=87 | secbot:linger:d=125 | teacher:sleep:SLEEP:d=65 | omega:sleep:SLEEP:d=79 | vellum:linger:FROZEN:d=69
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=88 | aagar:sleep:SLEEP:d=70 | tick:sleep:SLEEP:d=63 | pup:linger:FROZEN:d=29 | pup:linger:FROZEN:d=41 | secbot:chase:d=82 | secbot:linger:d=120 | teacher:sleep:SLEEP:d=60 | omega:sleep:SLEEP:d=75 | vellum:linger:FROZEN:d=71
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=88 | aagar:sleep:SLEEP:d=70 | tick:sleep:SLEEP:d=63 | pup:linger:FROZEN:d=30 | pup:linger:FROZEN:d=42 | secbot:chase:d=81 | secbot:linger:d=119 | teacher:sleep:SLEEP:d=60 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=73
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=88 | aagar:sleep:SLEEP:d=70 | tick:sleep:SLEEP:d=63 | pup:linger:FROZEN:d=30 | pup:linger:FROZEN:d=42 | secbot:chase:d=81 | secbot:linger:d=119 | teacher:sleep:SLEEP:d=60 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=73
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=88 | aagar:sleep:SLEEP:d=70 | tick:sleep:SLEEP:d=63 | pup:linger:FROZEN:d=30 | pup:linger:FROZEN:d=42 | secbot:chase:d=81 | secbot:linger:d=119 | teacher:sleep:SLEEP:d=60 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=73
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=88 | aagar:sleep:SLEEP:d=70 | tick:sleep:SLEEP:d=63 | pup:linger:FROZEN:d=30 | pup:linger:FROZEN:d=42 | secbot:chase:d=81 | secbot:linger:d=119 | teacher:sleep:SLEEP:d=60 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=73
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=88 | aagar:sleep:SLEEP:d=70 | tick:sleep:SLEEP:d=63 | pup:linger:FROZEN:d=30 | pup:linger:FROZEN:d=42 | secbot:chase:d=81 | secbot:linger:d=119 | teacher:sleep:SLEEP:d=60 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=73
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:SLEEP:d=88 | aagar:sleep:SLEEP:d=70 | tick:sleep:SLEEP:d=63 | pup:linger:FROZEN:d=30 | pup:linger:FROZEN:d=42 | secbot:chase:d=81 | secbot:linger:d=119 | teacher:sleep:SLEEP:d=60 | omega:sleep:SLEEP:d=74 | vellum:linger:FROZEN:d=73
+MXVOICE sal allas_06
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:chase:d=87 | aagar:chase:d=69 | tick:chase:d=62 | pup:chase:d=30 | pup:chase:d=42 | secbot:chase:d=81 | secbot:linger:d=119 | teacher:chase:d=59 | omega:chase:d=74 | vellum:linger:d=73
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:chase:d=87 | aagar:chase:d=69 | tick:chase:d=62 | pup:chase:d=30 | pup:chase:d=42 | secbot:chase:d=81 | secbot:linger:d=119 | teacher:chase:d=59 | omega:chase:d=74 | vellum:linger:d=73
+MXVOICE sal allas_03
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT exceller mx=Exceller target=3.50 drawn=3.49 footY=0.53
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.50
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.31 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.62 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.42 footY=0.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=31 | pup:linger:d=42 | pup:linger:d=27 | pup:linger:d=36 | exceller:sleep:SLEEP:d=59 | secbot:linger:d=31 | secbot:linger:d=2 | aagar:sleep:SLEEP:d=55 | echo:sleep:SLEEP:d=60 | tick:sleep:SLEEP:d=45
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=30 | pup:patrol:d=37 | pup:patrol:d=19 | pup:patrol:d=33 | exceller:linger:d=57 | secbot:patrol:d=26 | secbot:chase:d=2 | aagar:sleep:SLEEP:d=52 | echo:sleep:SLEEP:d=57 | tick:sleep:SLEEP:d=42
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=37 | pup:patrol:d=34 | pup:patrol:d=29 | pup:patrol:d=22 | exceller:patrol:d=80 | secbot:patrol:d=19 | secbot:chase:d=11 | aagar:linger:d=64 | echo:chase:d=69 | tick:linger:d=57
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=42 | pup:patrol:d=39 | pup:patrol:d=41 | pup:linger:d=33 | exceller:patrol:d=84 | secbot:patrol:d=21 | secbot:linger:d=18 | aagar:linger:d=64 | echo:chase:d=67 | tick:linger:d=59
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=42 | pup:patrol:d=39 | pup:patrol:d=41 | pup:linger:d=33 | exceller:patrol:d=84 | secbot:patrol:d=21 | secbot:linger:d=18 | aagar:linger:d=64 | echo:chase:d=67 | tick:linger:d=59
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=42 | pup:patrol:d=39 | pup:patrol:d=41 | pup:linger:d=33 | exceller:patrol:d=84 | secbot:patrol:d=21 | secbot:linger:d=18 | aagar:linger:d=64 | echo:chase:d=67 | tick:linger:d=59
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=43 | pup:patrol:d=40 | pup:patrol:d=41 | pup:linger:d=33 | exceller:patrol:d=84 | secbot:patrol:d=21 | secbot:linger:d=18 | aagar:linger:d=64 | echo:chase:d=67 | tick:linger:d=59
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=50 | pup:patrol:d=50 | pup:patrol:d=43 | pup:linger:d=23 | exceller:patrol:d=85 | secbot:patrol:d=24 | secbot:patrol:d=14 | aagar:linger:d=63 | echo:chase:d=53 | tick:linger:d=57
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=62 | pup:patrol:d=57 | pup:patrol:d=58 | pup:patrol:d=36 | exceller:patrol:d=81 | secbot:patrol:d=31 | secbot:patrol:d=24 | aagar:linger:d=62 | echo:chase:d=33 | tick:linger:d=56
+MXVOICE sal allas_05
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=78 | pup:patrol:d=76 | pup:patrol:d=72 | pup:patrol:d=44 | exceller:patrol:d=84 | secbot:patrol:d=41 | secbot:patrol:d=38 | aagar:linger:d=70 | echo:chase:d=42 | tick:linger:d=65
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=86 | pup:patrol:d=88 | pup:patrol:d=74 | pup:patrol:d=39 | exceller:patrol:d=78 | secbot:patrol:d=39 | secbot:patrol:d=39 | aagar:linger:d=71 | echo:chase:d=18 | tick:linger:d=65
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=83 | pup:patrol:d=86 | pup:patrol:d=64 | pup:patrol:d=21 | exceller:patrol:d=64 | secbot:patrol:d=23 | secbot:linger:d=28 | aagar:linger:d=60 | echo:chase:d=6 | tick:linger:d=54
+MXVOICE echo wander -> echo_02
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=63 | pup:linger:d=80 | pup:patrol:d=59 | pup:chase:d=8 | exceller:chase:d=46 | secbot:chase:d=7 | secbot:chase:d=11 | aagar:linger:d=47 | echo:chase:d=22 | tick:linger:d=38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=59 | pup:linger:d=87 | pup:patrol:d=72 | pup:search:d=17 | exceller:patrol:d=49 | secbot:patrol:d=17 | secbot:patrol:d=16 | aagar:linger:d=53 | echo:chase:d=8 | tick:linger:d=45
+MXVOICE echo wander -> echo_02
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=50 | pup:linger:d=86 | pup:patrol:d=80 | pup:patrol:d=18 | exceller:patrol:d=47 | secbot:patrol:d=19 | secbot:patrol:d=10 | aagar:linger:d=52 | echo:chase:d=12 | tick:linger:d=44
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=38 | pup:linger:d=80 | pup:patrol:d=83 | pup:chase:d=8 | exceller:patrol:d=34 | secbot:patrol:d=17 | secbot:chase:d=9 | aagar:linger:d=48 | echo:chase:d=9 | tick:linger:d=39
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=28 | pup:linger:d=80 | pup:patrol:d=96 | pup:linger:d=5 | exceller:patrol:d=28 | secbot:patrol:d=19 | secbot:patrol:d=11 | aagar:linger:d=48 | echo:chase:d=7 | tick:linger:d=39
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=29 | pup:linger:d=80 | pup:patrol:d=108 | pup:chase:d=6 | exceller:patrol:d=26 | secbot:patrol:d=18 | secbot:patrol:d=11 | aagar:linger:d=48 | echo:chase:d=6 | tick:linger:d=39
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=34 | pup:linger:d=79 | pup:patrol:d=113 | pup:chase:d=7 | exceller:patrol:d=25 | secbot:patrol:d=20 | secbot:patrol:d=11 | aagar:linger:d=47 | echo:chase:d=6 | tick:linger:d=38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=34 | pup:linger:d=79 | pup:patrol:d=113 | pup:chase:d=7 | exceller:patrol:d=25 | secbot:patrol:d=20 | secbot:patrol:d=11 | aagar:linger:d=47 | echo:chase:d=6 | tick:linger:d=38
+MXVOICE echo wander -> echo_02
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=41 | pup:linger:d=83 | pup:linger:d=124 | pup:search:d=10 | exceller:patrol:d=26 | secbot:patrol:d=24 | secbot:patrol:d=17 | aagar:linger:d=49 | echo:chase:d=8 | tick:linger:d=41
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=41 | pup:linger:d=88 | pup:patrol:d=127 | pup:patrol:d=27 | exceller:patrol:d=26 | secbot:patrol:d=30 | secbot:patrol:d=21 | aagar:linger:d=54 | echo:chase:d=15 | tick:linger:d=46
+MXVOICE exceller wander -> exceller_extra
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=29 | pup:linger:d=80 | pup:patrol:d=107 | pup:patrol:d=41 | exceller:chase:d=11 | secbot:patrol:d=45 | secbot:chase:d=18 | aagar:linger:d=43 | echo:chase:d=22 | tick:linger:d=38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=27 | pup:linger:d=75 | pup:patrol:d=97 | pup:patrol:d=48 | exceller:chase:d=4 | secbot:patrol:d=53 | secbot:chase:d=22 | aagar:linger:d=37 | echo:chase:d=32 | tick:linger:d=35
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+ENEMYDUMP state=dead ch=1 dormant=False chase=False n=13 | pup:patrol:d=29 | pup:linger:d=75 | pup:patrol:d=96 | pup:patrol:d=50 | exceller:chase:d=1 | secbot:patrol:d=52 | secbot:chase:d=21 | aagar:linger:d=37 | echo:chase:d=33 | tick:linger:d=35
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT exceller mx=Exceller target=3.50 drawn=3.50 footY=0.53
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.50
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.60 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.41 footY=0.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=30 | pup:patrol:d=27 | pup:linger:d=38 | pup:linger:d=32 | exceller:sleep:SLEEP:d=84 | secbot:patrol:d=21 | secbot:patrol:d=33 | aagar:sleep:SLEEP:d=70 | echo:sleep:SLEEP:d=77 | tick:sleep:SLEEP:d=65
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=20 | pup:patrol:d=31 | pup:patrol:d=25 | pup:linger:d=31 | exceller:patrol:d=74 | secbot:patrol:d=21 | secbot:patrol:d=23 | aagar:linger:d=59 | echo:sleep:SLEEP:d=66 | tick:sleep:SLEEP:d=53
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=18 | pup:linger:d=35 | pup:patrol:d=27 | pup:patrol:d=28 | exceller:patrol:d=79 | secbot:patrol:d=26 | secbot:patrol:d=28 | aagar:linger:d=61 | echo:chase:d=68 | tick:linger:d=54
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:chase:d=9 | pup:linger:d=37 | pup:chase:d=8 | pup:patrol:d=25 | exceller:patrol:d=63 | secbot:linger:d=49 | secbot:chase:d=9 | aagar:linger:d=47 | echo:chase:d=44 | tick:linger:d=37
+[Warning] In the render graph API, the output Render Texture must have a depth buffer. When you select a Render Texture in any camera's Output Texture property, the Depth Stencil Format property of the texture must be set to a value other than None.
+[Error] DrawOpaqueObjects/DrawTransparentObjects: Fake or uninitialized surface is not supported for attachment 0.
+    UnityEngine.Camera:Render ()
+    MXMortem.ImpactHost/<Run>d__2:MoveNext () (at Assets/MXMortem/Scripts/ImpactFrame.cs:58)
+    UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+    MXMortem.ImpactHost:Play (UnityEngine.Vector3,UnityEngine.Camera,single) (at Assets/MXMortem/Scripts/ImpactFrame.cs:37)
+[Error] EndRenderPass: Not inside a Renderpass
+    UnityEngine.Camera:Render ()
+    MXMortem.ImpactHost/<Run>d__2:MoveNext () (at Assets/MXMortem/Scripts/ImpactFrame.cs:58)
+    UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+    MXMortem.ImpactHost:Play (UnityEngine.Vector3,UnityEngine.Camera,single) (at Assets/MXMortem/Scripts/ImpactFrame.cs:37)
+ENEMYDUMP state=dead ch=1 dormant=False chase=False n=13 | pup:chase:d=1 | pup:patrol:d=34 | pup:chase:d=3 | pup:patrol:d=27 | exceller:patrol:d=59 | secbot:linger:d=51 | secbot:chase:d=1 | aagar:linger:d=42 | echo:chase:d=29 | tick:linger:d=31
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT exceller mx=Exceller target=3.50 drawn=3.50 footY=0.53
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.50
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.59 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.41 footY=0.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=30 | pup:linger:d=24 | pup:linger:d=39 | pup:patrol:d=33 | exceller:sleep:SLEEP:d=84 | secbot:patrol:d=21 | secbot:patrol:d=30 | aagar:sleep:SLEEP:d=70 | echo:sleep:SLEEP:d=76 | tick:sleep:SLEEP:d=65
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:chase:d=7 | pup:chase:d=14 | pup:chase:d=30 | pup:chase:d=33 | exceller:chase:d=70 | secbot:chase:d=8 | secbot:chase:d=13 | aagar:sleep:SLEEP:d=52 | echo:sleep:SLEEP:d=58 | tick:sleep:SLEEP:d=46
+[Warning] In the render graph API, the output Render Texture must have a depth buffer. When you select a Render Texture in any camera's Output Texture property, the Depth Stencil Format property of the texture must be set to a value other than None.
+[Error] DrawOpaqueObjects/DrawTransparentObjects: Fake or uninitialized surface is not supported for attachment 0.
+    UnityEngine.Camera:Render ()
+    MXMortem.ImpactHost/<Run>d__2:MoveNext () (at Assets/MXMortem/Scripts/ImpactFrame.cs:58)
+    UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+    MXMortem.ImpactHost:Play (UnityEngine.Vector3,UnityEngine.Camera,single) (at Assets/MXMortem/Scripts/ImpactFrame.cs:37)
+[Error] EndRenderPass: Not inside a Renderpass
+    UnityEngine.Camera:Render ()
+    MXMortem.ImpactHost/<Run>d__2:MoveNext () (at Assets/MXMortem/Scripts/ImpactFrame.cs:58)
+    UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+    MXMortem.ImpactHost:Play (UnityEngine.Vector3,UnityEngine.Camera,single) (at Assets/MXMortem/Scripts/ImpactFrame.cs:37)
+ENEMYDUMP state=dead ch=1 dormant=False chase=False n=13 | pup:chase:d=2 | pup:chase:d=1 | pup:search:d=45 | pup:search:d=43 | exceller:search:d=66 | secbot:chase:d=6 | secbot:chase:d=29 | aagar:linger:d=42 | echo:chase:d=46 | tick:sleep:SLEEP:d=40
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT exceller mx=Exceller target=3.50 drawn=3.50 footY=0.53
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.50
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.60 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.41 footY=0.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=30 | pup:linger:d=25 | pup:patrol:d=40 | pup:linger:d=33 | exceller:sleep:SLEEP:d=85 | secbot:patrol:d=22 | secbot:patrol:d=33 | aagar:sleep:SLEEP:d=71 | echo:sleep:SLEEP:d=77 | tick:sleep:SLEEP:d=65
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:chase:d=11 | pup:chase:d=13 | pup:chase:d=31 | pup:chase:d=35 | exceller:chase:d=72 | secbot:chase:d=10 | secbot:patrol:d=24 | aagar:sleep:SLEEP:d=54 | echo:sleep:SLEEP:d=60 | tick:sleep:SLEEP:d=48
+[Warning] In the render graph API, the output Render Texture must have a depth buffer. When you select a Render Texture in any camera's Output Texture property, the Depth Stencil Format property of the texture must be set to a value other than None.
+[Error] DrawOpaqueObjects/DrawTransparentObjects: Fake or uninitialized surface is not supported for attachment 0.
+    UnityEngine.Camera:Render ()
+    MXMortem.ImpactHost/<Run>d__2:MoveNext () (at Assets/MXMortem/Scripts/ImpactFrame.cs:58)
+    UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+    MXMortem.ImpactHost:Play (UnityEngine.Vector3,UnityEngine.Camera,single) (at Assets/MXMortem/Scripts/ImpactFrame.cs:37)
+[Error] EndRenderPass: Not inside a Renderpass
+    UnityEngine.Camera:Render ()
+    MXMortem.ImpactHost/<Run>d__2:MoveNext () (at Assets/MXMortem/Scripts/ImpactFrame.cs:58)
+    UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+    MXMortem.ImpactHost:Play (UnityEngine.Vector3,UnityEngine.Camera,single) (at Assets/MXMortem/Scripts/ImpactFrame.cs:37)
+ENEMYDUMP state=dead ch=1 dormant=False chase=False n=13 | pup:chase:d=1 | pup:chase:d=6 | pup:chase:d=29 | pup:chase:d=31 | exceller:chase:d=68 | secbot:chase:d=8 | secbot:patrol:d=21 | aagar:linger:d=48 | echo:sleep:SLEEP:d=55 | tick:sleep:SLEEP:d=43
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT exceller mx=Exceller target=3.50 drawn=3.50 footY=0.53
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.50
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.60 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.41 footY=0.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=26 | pup:linger:d=22 | pup:patrol:d=36 | pup:patrol:d=34 | exceller:sleep:SLEEP:d=80 | secbot:patrol:d=18 | secbot:patrol:d=29 | aagar:sleep:SLEEP:d=66 | echo:sleep:SLEEP:d=72 | tick:sleep:SLEEP:d=60
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=21 | pup:patrol:d=22 | pup:patrol:d=34 | pup:patrol:d=34 | exceller:patrol:d=78 | secbot:patrol:d=15 | secbot:patrol:d=32 | aagar:sleep:SLEEP:d=62 | echo:sleep:SLEEP:d=68 | tick:sleep:SLEEP:d=57
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:search:d=14 | pup:search:d=16 | pup:patrol:d=31 | pup:search:d=29 | exceller:chase:d=68 | secbot:sniff:d=0 | secbot:patrol:d=22 | aagar:linger:d=48 | echo:chase:d=52 | tick:linger:d=42
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=10 | pup:patrol:d=11 | pup:patrol:d=40 | pup:patrol:d=42 | exceller:search:d=73 | secbot:chase:d=6 | secbot:linger:d=34 | aagar:linger:d=51 | echo:chase:d=52 | tick:linger:d=48
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=38 | pup:linger:d=30 | pup:patrol:d=61 | pup:patrol:d=53 | exceller:patrol:d=80 | secbot:search:d=20 | secbot:patrol:d=47 | aagar:linger:d=65 | echo:chase:d=43 | tick:linger:d=62
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=52 | pup:patrol:d=48 | pup:patrol:d=82 | pup:patrol:d=68 | exceller:patrol:d=79 | secbot:patrol:d=33 | secbot:linger:d=57 | aagar:linger:d=72 | echo:chase:d=32 | tick:linger:d=71
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=62 | pup:patrol:d=61 | pup:patrol:d=83 | pup:patrol:d=80 | exceller:patrol:d=79 | secbot:patrol:d=40 | secbot:patrol:d=57 | aagar:patrol:d=72 | echo:chase:d=13 | tick:patrol:d=71
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=73 | pup:patrol:d=72 | pup:patrol:d=84 | pup:patrol:d=84 | exceller:patrol:d=81 | secbot:patrol:d=45 | secbot:patrol:d=53 | aagar:patrol:d=67 | echo:chase:d=4 | tick:patrol:d=59
+MXVOICE echo wander -> echo_02
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=61 | pup:patrol:d=60 | pup:patrol:d=58 | pup:patrol:d=60 | exceller:patrol:d=60 | secbot:patrol:d=30 | secbot:patrol:d=37 | aagar:patrol:d=38 | echo:chase:d=22 | tick:patrol:d=23
+MXVOICE tick wander -> tick_03c
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=64 | pup:patrol:d=50 | pup:patrol:d=57 | pup:patrol:d=47 | exceller:patrol:d=45 | secbot:sniff:d=13 | secbot:patrol:d=18 | aagar:patrol:d=23 | echo:chase:d=42 | tick:patrol:d=18
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=69 | pup:patrol:d=43 | pup:patrol:d=62 | pup:patrol:d=54 | exceller:search:d=28 | secbot:patrol:d=14 | secbot:chase:d=3 | aagar:patrol:d=33 | echo:chase:d=46 | tick:patrol:d=42
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=70 | pup:patrol:d=43 | pup:patrol:d=65 | pup:patrol:d=62 | exceller:patrol:d=32 | secbot:patrol:d=24 | secbot:search:d=12 | aagar:patrol:d=49 | echo:chase:d=39 | tick:patrol:d=68
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=72 | pup:linger:d=39 | pup:patrol:d=70 | pup:patrol:d=66 | exceller:patrol:d=51 | secbot:patrol:d=37 | secbot:patrol:d=34 | aagar:patrol:d=71 | echo:chase:d=35 | tick:patrol:d=98
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=71 | pup:patrol:d=33 | pup:patrol:d=72 | pup:patrol:d=66 | exceller:patrol:d=56 | secbot:patrol:d=40 | secbot:patrol:d=40 | aagar:patrol:d=77 | echo:chase:d=33 | tick:patrol:d=106
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=73 | pup:patrol:d=32 | pup:linger:d=75 | pup:patrol:d=69 | exceller:patrol:d=60 | secbot:patrol:d=41 | secbot:patrol:d=43 | aagar:patrol:d=81 | echo:chase:d=30 | tick:patrol:d=110
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=73 | pup:patrol:d=32 | pup:linger:d=75 | pup:patrol:d=69 | exceller:patrol:d=60 | secbot:patrol:d=41 | secbot:patrol:d=43 | aagar:patrol:d=81 | echo:chase:d=30 | tick:patrol:d=110
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=73 | pup:patrol:d=32 | pup:linger:d=75 | pup:patrol:d=69 | exceller:patrol:d=60 | secbot:patrol:d=41 | secbot:patrol:d=43 | aagar:patrol:d=81 | echo:chase:d=30 | tick:patrol:d=110
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=73 | pup:patrol:d=32 | pup:linger:d=75 | pup:patrol:d=69 | exceller:patrol:d=60 | secbot:patrol:d=41 | secbot:patrol:d=43 | aagar:patrol:d=81 | echo:chase:d=30 | tick:patrol:d=110
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=73 | pup:patrol:d=32 | pup:linger:d=75 | pup:patrol:d=69 | exceller:patrol:d=60 | secbot:patrol:d=41 | secbot:patrol:d=43 | aagar:patrol:d=81 | echo:chase:d=30 | tick:patrol:d=110
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=72 | pup:patrol:d=29 | pup:linger:d=73 | pup:patrol:d=67 | exceller:patrol:d=59 | secbot:patrol:d=38 | secbot:patrol:d=42 | aagar:patrol:d=79 | echo:chase:d=21 | tick:patrol:d=111
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=61 | pup:patrol:d=20 | pup:patrol:d=64 | pup:patrol:d=64 | exceller:patrol:d=48 | secbot:patrol:d=27 | secbot:patrol:d=32 | aagar:patrol:d=71 | echo:chase:d=13 | tick:patrol:d=110
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=71 | pup:patrol:d=33 | pup:patrol:d=65 | pup:patrol:d=89 | exceller:patrol:d=32 | secbot:patrol:d=17 | secbot:sniff:d=11 | aagar:patrol:d=54 | echo:chase:d=39 | tick:patrol:d=85
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=81 | pup:patrol:d=45 | pup:patrol:d=63 | pup:patrol:d=110 | exceller:patrol:d=15 | secbot:patrol:d=29 | secbot:chase:d=11 | aagar:patrol:d=40 | echo:chase:d=51 | tick:linger:d=57
+MXVOICE exceller spot -> exceller_04
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=97 | pup:patrol:d=52 | pup:patrol:d=66 | pup:linger:d=132 | exceller:chase:d=8 | secbot:patrol:d=42 | secbot:chase:d=21 | aagar:patrol:d=27 | echo:chase:d=51 | tick:linger:d=37
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=96 | pup:patrol:d=43 | pup:patrol:d=52 | pup:linger:d=131 | exceller:chase:d=2 | secbot:patrol:d=55 | secbot:patrol:d=30 | aagar:patrol:d=31 | echo:chase:d=37 | tick:patrol:d=37
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=101 | pup:patrol:d=32 | pup:linger:d=52 | pup:patrol:d=126 | exceller:chase:d=4 | secbot:patrol:d=42 | secbot:patrol:d=32 | aagar:patrol:d=39 | echo:chase:d=11 | tick:patrol:d=32
+MXVOICE exceller wander -> exceller_03
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=121 | pup:patrol:d=40 | pup:patrol:d=77 | pup:patrol:d=138 | exceller:search:d=13 | secbot:linger:d=55 | secbot:patrol:d=60 | aagar:patrol:d=24 | echo:chase:d=29 | tick:patrol:d=24
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=148 | pup:patrol:d=53 | pup:patrol:d=114 | pup:patrol:d=153 | exceller:patrol:d=46 | secbot:patrol:d=71 | secbot:patrol:d=87 | aagar:patrol:d=30 | echo:chase:d=45 | tick:patrol:d=21
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=162 | pup:patrol:d=55 | pup:patrol:d=128 | pup:patrol:d=154 | exceller:patrol:d=67 | secbot:patrol:d=80 | secbot:patrol:d=97 | aagar:patrol:d=49 | echo:chase:d=39 | tick:patrol:d=14
+MXVOICE tick spot -> tick_01a
+SYNTH FALLBACK tick
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=164 | pup:patrol:d=46 | pup:patrol:d=131 | pup:patrol:d=144 | exceller:patrol:d=75 | secbot:patrol:d=91 | secbot:patrol:d=95 | aagar:patrol:d=48 | echo:chase:d=17 | tick:chase:d=6
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=146 | pup:patrol:d=16 | pup:patrol:d=117 | pup:patrol:d=114 | exceller:patrol:d=67 | secbot:patrol:d=92 | secbot:patrol:d=78 | aagar:patrol:d=38 | echo:chase:d=22 | tick:patrol:d=22
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=128 | pup:patrol:d=29 | pup:patrol:d=97 | pup:patrol:d=86 | exceller:patrol:d=51 | secbot:linger:d=70 | secbot:patrol:d=50 | aagar:patrol:d=64 | echo:chase:d=37 | tick:patrol:d=20
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=141 | pup:patrol:d=48 | pup:patrol:d=104 | pup:linger:d=93 | exceller:patrol:d=70 | secbot:patrol:d=70 | secbot:patrol:d=52 | aagar:patrol:d=71 | echo:chase:d=25 | tick:patrol:d=19
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=141 | pup:patrol:d=56 | pup:patrol:d=108 | pup:patrol:d=102 | exceller:patrol:d=76 | secbot:patrol:d=66 | secbot:patrol:d=47 | aagar:patrol:d=76 | echo:chase:d=16 | tick:linger:d=22
+MXVOICE echo wander -> echo_03
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=141 | pup:linger:d=57 | pup:patrol:d=116 | pup:patrol:d=113 | exceller:patrol:d=76 | secbot:patrol:d=68 | secbot:patrol:d=47 | aagar:patrol:d=81 | echo:chase:d=12 | tick:patrol:d=19
+MXVOICE death echo -> echo_04
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+ENEMYDUMP state=dead ch=1 dormant=False chase=False n=13 | pup:linger:d=141 | pup:patrol:d=58 | pup:patrol:d=122 | pup:linger:d=114 | exceller:patrol:d=76 | secbot:patrol:d=72 | secbot:patrol:d=51 | aagar:patrol:d=83 | echo:search:d=2 | tick:patrol:d=18
+ENEMYDUMP state=dead ch=1 dormant=False chase=False n=13 | pup:linger:d=141 | pup:patrol:d=58 | pup:patrol:d=122 | pup:linger:d=114 | exceller:patrol:d=76 | secbot:patrol:d=72 | secbot:patrol:d=51 | aagar:patrol:d=83 | echo:search:d=2 | tick:patrol:d=18
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT exceller mx=Exceller target=3.50 drawn=3.50 footY=0.53
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.50
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.59 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.41 footY=0.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=36 | pup:linger:d=23 | pup:patrol:d=66 | pup:patrol:d=56 | exceller:linger:d=95 | secbot:patrol:d=27 | secbot:patrol:d=54 | aagar:sleep:SLEEP:d=75 | echo:sleep:SLEEP:d=81 | tick:sleep:SLEEP:d=73
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=49 | pup:linger:d=30 | pup:patrol:d=73 | pup:patrol:d=63 | exceller:patrol:d=105 | secbot:patrol:d=34 | secbot:patrol:d=62 | aagar:sleep:SLEEP:d=82 | echo:sleep:SLEEP:d=88 | tick:sleep:SLEEP:d=80
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=23
+DRESS greenhouse big=19 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=39
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=83
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=37/37 ind=13/13 sheets=108 unused=none
+POSTERPACK ent=37 ind=13 sheets=108
+WALLART pieces=4 posters=108
+MXVOICE sal allas_02
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF10 boot tape bounds=(18.891, 10.478, 2.653) scale=0.0106
+QF8 boot cam=(0.00, -398.92, 0.30) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=260
+ENEMYDUMP state=intro ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+MXVOICE sal intro_vo
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.60 footY=0.63
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+MXVOICE sal allas_02
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.39 footY=0.38
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+MXVOICE sal saldgs_12
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+MXVOICE sal saldgs_13
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=68 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=57 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=26 | secbot:linger:FROZEN:d=55 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=58 | vellum:linger:FROZEN:d=132
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=67 | aagar:sleep:FROZEN:SLEEP:d=70 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=86 | pup:linger:FROZEN:d=117 | secbot:linger:FROZEN:d=23 | secbot:linger:FROZEN:d=49 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=58 | vellum:linger:FROZEN:d=137
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=68 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=57 | pup:linger:FROZEN:d=83 | pup:linger:FROZEN:d=113 | secbot:linger:FROZEN:d=25 | secbot:linger:FROZEN:d=53 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=58 | vellum:linger:FROZEN:d=134
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=68 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=83 | pup:linger:FROZEN:d=113 | secbot:linger:FROZEN:d=25 | secbot:linger:FROZEN:d=53 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=58 | vellum:linger:FROZEN:d=134
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=69 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=81 | pup:linger:FROZEN:d=110 | secbot:linger:FROZEN:d=28 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=58 | vellum:linger:FROZEN:d=132
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=69 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=80 | pup:linger:FROZEN:d=109 | secbot:linger:FROZEN:d=28 | secbot:linger:FROZEN:d=58 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=131
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=72 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=57 | pup:linger:FROZEN:d=73 | pup:linger:FROZEN:d=100 | secbot:linger:FROZEN:d=36 | secbot:linger:FROZEN:d=68 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=124
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=70 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=79 | pup:linger:FROZEN:d=107 | secbot:linger:FROZEN:d=30 | secbot:linger:FROZEN:d=60 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=130
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=70 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=79 | pup:linger:FROZEN:d=107 | secbot:linger:FROZEN:d=30 | secbot:linger:FROZEN:d=60 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=130
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=69 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=57 | pup:linger:FROZEN:d=81 | pup:linger:FROZEN:d=110 | secbot:linger:FROZEN:d=27 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=58 | vellum:linger:FROZEN:d=132
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=72 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=57 | pup:linger:FROZEN:d=73 | pup:linger:FROZEN:d=100 | secbot:linger:FROZEN:d=36 | secbot:linger:FROZEN:d=68 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=123
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=56 | aagar:sleep:FROZEN:SLEEP:d=56 | tick:sleep:FROZEN:SLEEP:d=45 | pup:linger:FROZEN:d=73 | pup:linger:FROZEN:d=105 | secbot:linger:FROZEN:d=19 | secbot:linger:FROZEN:d=55 | teacher:sleep:FROZEN:SLEEP:d=39 | omega:sleep:FROZEN:SLEEP:d=45 | vellum:linger:FROZEN:d=123
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=47 | aagar:sleep:FROZEN:SLEEP:d=49 | tick:sleep:FROZEN:SLEEP:d=37 | pup:linger:FROZEN:d=72 | pup:linger:FROZEN:d=107 | secbot:linger:d=13 | secbot:linger:FROZEN:d=51 | teacher:sleep:FROZEN:SLEEP:d=32 | omega:sleep:FROZEN:SLEEP:d=36 | vellum:linger:FROZEN:d=121
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=33 | aagar:sleep:FROZEN:SLEEP:d=34 | tick:sleep:FROZEN:SLEEP:d=23 | pup:linger:FROZEN:d=65 | pup:linger:FROZEN:d=103 | secbot:linger:d=21 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=19 | omega:sleep:FROZEN:SLEEP:d=21 | vellum:linger:FROZEN:d=112
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=29 | aagar:sleep:FROZEN:SLEEP:d=27 | tick:sleep:FROZEN:SLEEP:d=17 | pup:linger:FROZEN:d=60 | pup:linger:FROZEN:d=99 | secbot:linger:d=28 | secbot:linger:FROZEN:d=62 | teacher:sleep:SLEEP:d=12 | omega:sleep:FROZEN:SLEEP:d=16 | vellum:linger:FROZEN:d=107
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=19 | aagar:sleep:FROZEN:SLEEP:d=15 | tick:sleep:SLEEP:d=8 | pup:linger:FROZEN:d=58 | pup:linger:FROZEN:d=99 | secbot:linger:d=39 | secbot:linger:FROZEN:d=70 | teacher:sleep:SLEEP:d=9 | omega:sleep:SLEEP:d=5 | vellum:linger:FROZEN:d=101
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=19 | aagar:sleep:FROZEN:SLEEP:d=15 | tick:sleep:SLEEP:d=8 | pup:linger:FROZEN:d=58 | pup:linger:FROZEN:d=99 | secbot:linger:d=39 | secbot:linger:FROZEN:d=70 | teacher:sleep:SLEEP:d=9 | omega:sleep:SLEEP:d=5 | vellum:linger:FROZEN:d=101
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=19 | aagar:sleep:FROZEN:SLEEP:d=15 | tick:sleep:SLEEP:d=8 | pup:linger:FROZEN:d=58 | pup:linger:FROZEN:d=99 | secbot:linger:d=39 | secbot:linger:FROZEN:d=70 | teacher:sleep:SLEEP:d=9 | omega:sleep:SLEEP:d=5 | vellum:linger:FROZEN:d=101
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=19 | aagar:sleep:FROZEN:SLEEP:d=15 | tick:sleep:SLEEP:d=8 | pup:linger:FROZEN:d=58 | pup:linger:FROZEN:d=99 | secbot:linger:d=39 | secbot:linger:FROZEN:d=70 | teacher:sleep:SLEEP:d=9 | omega:sleep:SLEEP:d=5 | vellum:linger:FROZEN:d=101
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=19 | aagar:sleep:FROZEN:SLEEP:d=15 | tick:sleep:SLEEP:d=8 | pup:linger:FROZEN:d=58 | pup:linger:FROZEN:d=99 | secbot:linger:d=39 | secbot:linger:FROZEN:d=70 | teacher:sleep:SLEEP:d=9 | omega:sleep:SLEEP:d=5 | vellum:linger:FROZEN:d=101
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=21 | aagar:sleep:FROZEN:SLEEP:d=22 | tick:sleep:SLEEP:d=14 | pup:linger:FROZEN:d=62 | pup:linger:FROZEN:d=103 | secbot:linger:d=32 | secbot:linger:FROZEN:d=63 | teacher:sleep:SLEEP:d=12 | omega:sleep:SLEEP:d=8 | vellum:linger:FROZEN:d=107
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=21 | aagar:sleep:FROZEN:SLEEP:d=22 | tick:sleep:SLEEP:d=14 | pup:linger:FROZEN:d=62 | pup:linger:FROZEN:d=103 | secbot:linger:d=32 | secbot:linger:FROZEN:d=63 | teacher:sleep:SLEEP:d=12 | omega:sleep:SLEEP:d=8 | vellum:linger:FROZEN:d=107
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=21 | aagar:sleep:FROZEN:SLEEP:d=22 | tick:sleep:SLEEP:d=14 | pup:linger:FROZEN:d=62 | pup:linger:FROZEN:d=103 | secbot:linger:d=32 | secbot:linger:FROZEN:d=63 | teacher:sleep:SLEEP:d=12 | omega:sleep:SLEEP:d=8 | vellum:linger:FROZEN:d=107
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=39 | aagar:sleep:FROZEN:SLEEP:d=45 | tick:sleep:SLEEP:d=35 | pup:linger:FROZEN:d=76 | pup:linger:FROZEN:d=113 | secbot:linger:d=9 | secbot:linger:FROZEN:d=46 | teacher:sleep:SLEEP:d=31 | omega:sleep:SLEEP:d=31 | vellum:linger:FROZEN:d=124
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=52 | aagar:sleep:FROZEN:SLEEP:d=64 | tick:sleep:SLEEP:d=56 | pup:linger:FROZEN:d=98 | pup:linger:FROZEN:d=134 | secbot:linger:d=15 | secbot:linger:FROZEN:d=24 | teacher:sleep:SLEEP:d=52 | omega:sleep:SLEEP:d=49 | vellum:linger:FROZEN:d=146
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=134 | secbot:linger:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:SLEEP:d=51 | omega:sleep:SLEEP:d=47 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:SLEEP:d=51 | omega:sleep:SLEEP:d=47 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:SLEEP:d=51 | omega:sleep:SLEEP:d=47 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:SLEEP:d=51 | omega:sleep:SLEEP:d=47 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:SLEEP:d=51 | omega:sleep:SLEEP:d=47 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:SLEEP:d=51 | omega:sleep:SLEEP:d=47 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:SLEEP:d=51 | omega:sleep:SLEEP:d=47 | vellum:linger:FROZEN:d=145
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:SLEEP:d=54 | pup:linger:FROZEN:d=97 | pup:linger:FROZEN:d=133 | secbot:chase:d=14 | secbot:linger:FROZEN:d=25 | teacher:sleep:SLEEP:d=51 | omega:sleep:SLEEP:d=47 | vellum:linger:FROZEN:d=145
+CLAUDE cmd stop
+CLAUDE cmd refresh
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2206,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(214,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(214,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(232,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(232,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(256,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(256,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+CLAUDETOOLS ready 2026-12-03T08:27:01.0763530-06:00
+[Warning] ADTM: Control thread waiting for realtime thread timed out, have to lock...
+[Warning] ADTM: Control thread waiting for realtime thread timed out, have to lock...
+CLAUDETOOLS ready 2026-12-03T08:27:14.6629590-06:00
+CLAUDETOOLS ready 2026-12-03T08:27:14.6648810-06:00
+[Warning] [Pipeline] Failed to restore console log buffer: Additional text encountered after finished reading JSON content: ]. Path '', line 1, position 7738.
+[Warning] [Pipeline] Failed to restore console log buffer: Additional text encountered after finished reading JSON content: ]. Path '', line 1, position 7738.
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).

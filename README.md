@@ -11,6 +11,7 @@ You are Saldgs. Wake the wrong MX and it hunts you. Solve the factory's puzzles,
 | Move / sprint / crouch / jump | W A S D / Shift / Ctrl / Space |
 | Interact | E |
 | Flashlight / mask / throw toy | F / M / Q |
+| Security cameras (hold) | C |
 | Tools: Magnet, Grapple, Laser | 1 / 2 / 3 to select, **right mouse button** to use |
 | Pause (settings, inventory, objectives) | Tab or P |
 

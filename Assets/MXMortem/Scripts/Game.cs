@@ -866,7 +866,7 @@ namespace MXMortem
                     if (Inp.Down(K.Enter)) { ResetRun(); GoTitle(); }
                     return;
             }
-            if (Inp.Down(K.Esc) || Inp.Down(K.P) || (Inp.Down(K.Tab) && !InOffice() && !secDeskOpen && ui != "cams"))
+            if (Inp.Down(K.Esc) || Inp.Down(K.P) || (Inp.Down(K.Tab) && !secDeskOpen && ui != "cams"))
             {
                 if (waitKey) { waitKey = false; return; }
                 if (paused && (invOpen || keysOpen)) { invOpen = false; keysOpen = false; return; }
@@ -908,7 +908,7 @@ namespace MXMortem
             subT -= dt;
             shake = Mathf.Max(0f, shake - dt * 1.5f);
             SecDeskTick();                  // E at the security desk opens the six fixed feeds (SecurityCams.cs)
-            bool camsHeld = ((Inp.Held(K.Tab) && InOffice()) || camsForce) && (player.battery > 0f || InOffice()) && !player.hidden;
+            bool camsHeld = (Inp.Held(K.C) || camsForce) && (player.battery > 0f || InOffice()) && !player.hidden;
             if (camsHeld && ui == "") ui = "cams";
             if (!camsHeld && ui == "cams") ui = "";
             if (Inp.Down(K.R))
