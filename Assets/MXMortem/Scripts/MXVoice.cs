@@ -121,6 +121,9 @@ namespace MXMortem
             return a;
         }
 
+        // true when this MX has recorded lines: its written captions are then skipped, so a caption never shows without its voice
+        public static bool HasLines(string kind) { return Spot.ContainsKey(kind) || Wander.ContainsKey(kind) || Hunt.ContainsKey(kind); }
+
         static string Pick(string kind, string why)
         {
             if (why == "spot")
