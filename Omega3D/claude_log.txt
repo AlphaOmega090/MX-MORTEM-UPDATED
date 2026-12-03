@@ -155419,3 +155419,542 @@ Error reason is 'NoSubscription' and no additional error information was provide
 Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
 Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
 Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Warning] Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus.
+CLAUDE cmd stop
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=23
+DRESS greenhouse big=19 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=39
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=83
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=37/37 ind=13/13 sheets=108 unused=none
+POSTERPACK ent=37 ind=13 sheets=108
+WALLART pieces=4 posters=108
+MXVOICE sal allas_02
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+QF9 UV Screen_TV.001 uv=0.000,0.000 .. 1.000,1.000 mesh=Screen_TV.001
+QF9 FACE glass=0.78x0.66 aspect=1.18 cell=1.00 cellUv=0.85x1.00
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF10 boot tape bounds=(18.891, 10.478, 2.653) scale=0.0106
+QF8 boot cam=(0.00, -398.92, 0.30) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=260
+ENEMYDUMP state=intro ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=133
+MXVOICE sal intro_vo
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.39 footY=0.38
+PLAYTEST opening cutscene skipped by QF5 (the VHS intro plays instead): True
+PLAYTEST part 1 start pos=(39, 55) enemies=10
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=66 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=86 | pup:linger:FROZEN:d=117 | secbot:linger:FROZEN:d=22 | secbot:linger:FROZEN:d=48 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=57 | vellum:linger:FROZEN:d=137
+PLAYTEST part 1 step 0 'Power the hall shutter: charge your hands at the entrance socket (E), then press E at the shutter panel' flag=shutter_on state=play
+PLAYTEST part 1 step 1 'Open the Kabob Kitchen keypad door. Read the Founders' Day poster and the statue plaques' flag=door_kitchen state=play
+PLAYTEST part 1 step 2 'Kabob's pantry is locked until the show is ON AIR. Read the camera sheet and set the 3 feed dials at the control desk' flag=pantry_open state=play
+MXVOICE sal allas_04
+MXVOICE sal saldgs_13
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=81 | aagar:sleep:FROZEN:SLEEP:d=91 | tick:sleep:FROZEN:SLEEP:d=81 | pup:linger:FROZEN:d=117 | pup:linger:FROZEN:d=149 | secbot:linger:FROZEN:d=37 | secbot:linger:FROZEN:d=29 | teacher:sleep:FROZEN:SLEEP:d=77 | omega:sleep:FROZEN:SLEEP:d=76 | vellum:linger:FROZEN:d=167
+PLAYTEST part 1 step 3 'Find the red keycard in Kabob's pantry (hold E to pull it in). Throw a toy (Q) to distract Kabob' flag=card_red state=play
+PLAYTEST part 1 step 4 'The stage has no power. Crank the Theater's backup generator (E, then spin the mouse in circles). It's LOUD' flag=theater_gen state=play
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=81 | aagar:sleep:FROZEN:SLEEP:d=62 | tick:sleep:FROZEN:SLEEP:d=56 | pup:linger:FROZEN:d=24 | pup:linger:FROZEN:d=44 | secbot:linger:FROZEN:d=76 | secbot:linger:FROZEN:d=115 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=67 | vellum:linger:FROZEN:d=70
+PLAYTEST part 1 step 5 'Fly the stage curtain: climb to the balcony and pull the CURTAIN RIG lever' flag=curtain_up state=play
+PLAYTEST cutscene START lights_out
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=84 | aagar:sleep:FROZEN:SLEEP:d=66 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=24 | pup:linger:FROZEN:d=40 | secbot:linger:FROZEN:d=80 | secbot:linger:FROZEN:d=119 | teacher:sleep:FROZEN:SLEEP:d=56 | omega:sleep:FROZEN:SLEEP:d=71 | vellum:linger:FROZEN:d=68
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=84 | aagar:sleep:FROZEN:SLEEP:d=66 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=24 | pup:linger:FROZEN:d=40 | secbot:linger:FROZEN:d=80 | secbot:linger:FROZEN:d=119 | teacher:sleep:FROZEN:SLEEP:d=56 | omega:sleep:FROZEN:SLEEP:d=71 | vellum:linger:FROZEN:d=68
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=84 | aagar:sleep:FROZEN:SLEEP:d=66 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=24 | pup:linger:FROZEN:d=40 | secbot:linger:FROZEN:d=80 | secbot:linger:FROZEN:d=119 | teacher:sleep:FROZEN:SLEEP:d=56 | omega:sleep:FROZEN:SLEEP:d=71 | vellum:linger:FROZEN:d=68
+MXVOICE sal allas_03
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+PLAYTEST cutscene END lights_out after 15.2s, state=play
+M2FIT exceller mx=Exceller target=3.50 drawn=3.50 footY=0.54
+M2FIT aagar mx=Aagar target=3.40 drawn=3.41 footY=0.63
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.50
+M2FIT tick mx=Tick target=3.20 drawn=3.21 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.31 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.62 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.42 footY=0.38
+PLAYTEST part 1 step 6 'Beat the memory board on the stage' flag=simon_done state=play
+PLAYTEST part 1 ended by its last step -> now part 2, standing at (71, 40)
+PLAYTEST part 2 start pos=(71, 40) enemies=13
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=25 | pup:patrol:d=15 | pup:patrol:d=46 | pup:linger:d=42 | exceller:sleep:SLEEP:d=82 | secbot:patrol:d=16 | secbot:patrol:d=34 | aagar:sleep:SLEEP:d=65 | echo:sleep:SLEEP:d=72 | tick:sleep:SLEEP:d=62
+PLAYTEST part 2 step 0 'Find the MX mask backstage in the Theater' flag=got_mask state=play
+CLAUDE cmd freezebot
+FREEZE bot stopped state=play
+STRIDE exceller MX_Walk_exceller spd=0.60 nat=1.82 rate=0.33 CLAMPED
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=138 | pup:patrol:d=100 | pup:patrol:d=145 | pup:patrol:d=132 | exceller:patrol:d=188 | secbot:patrol:d=126 | secbot:linger:d=139 | aagar:sleep:SLEEP:d=162 | echo:sleep:SLEEP:d=168 | tick:sleep:SLEEP:d=163
+CLAUDE cmd fullbright
+FULLBRIGHT on
+STRIDE exceller MX_Walk_exceller spd=1.63 nat=1.82 rate=0.89
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+CLAUDE cmd tpshot q1 68 38 90 15 7.3
+STRIDE echo MX_Walk_echo spd=0.60 nat=1.81 rate=0.33 CLAMPED
+TPSHOT saved q1
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=40 | pup:linger:d=32 | pup:patrol:d=32 | pup:patrol:d=29 | exceller:patrol:d=76 | secbot:patrol:d=12 | secbot:patrol:d=18 | aagar:linger:d=57 | echo:chase:d=61 | tick:linger:d=51
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE echo MX_Walk_echo spd=0.60 nat=1.81 rate=0.33 CLAMPED
+STRIDE teacher MX_Walk_teacher spd=0.60 nat=1.52 rate=0.39
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=42 | pup:patrol:d=29 | pup:patrol:d=32 | pup:patrol:d=26 | exceller:patrol:d=78 | secbot:patrol:d=15 | secbot:patrol:d=22 | aagar:linger:d=57 | echo:chase:d=63 | tick:linger:d=51
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+CLAUDE cmd tpshot q3 73 44 90 20 1.7
+STRIDE echo MX_Walk_echo spd=1.15 nat=1.81 rate=0.64
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+TPSHOT saved q3
+STRIDE exceller MX_Walk_exceller spd=1.56 nat=1.82 rate=0.86
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=51 | pup:patrol:d=32 | pup:patrol:d=48 | pup:patrol:d=35 | exceller:patrol:d=93 | secbot:patrol:d=33 | secbot:patrol:d=35 | aagar:linger:d=72 | echo:chase:d=74 | tick:linger:d=66
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=50 | pup:patrol:d=34 | pup:patrol:d=59 | pup:patrol:d=39 | exceller:patrol:d=91 | secbot:patrol:d=38 | secbot:patrol:d=39 | aagar:linger:d=72 | echo:chase:d=53 | tick:linger:d=66
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=54 | pup:patrol:d=40 | pup:patrol:d=68 | pup:patrol:d=49 | exceller:patrol:d=87 | secbot:patrol:d=37 | secbot:patrol:d=39 | aagar:linger:d=72 | echo:chase:d=34 | tick:linger:d=66
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.64 nat=1.82 rate=0.90
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=54 | pup:patrol:d=47 | pup:patrol:d=72 | pup:patrol:d=61 | exceller:patrol:d=80 | secbot:patrol:d=36 | secbot:patrol:d=37 | aagar:linger:d=72 | echo:chase:d=37 | tick:linger:d=66
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE teacher MX_Walk_teacher spd=2.05 nat=1.52 rate=1.35
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=50 | pup:patrol:d=53 | pup:patrol:d=74 | pup:patrol:d=68 | exceller:patrol:d=76 | secbot:patrol:d=31 | secbot:patrol:d=32 | aagar:linger:d=72 | echo:chase:d=29 | tick:linger:d=66
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=0.60 nat=1.52 rate=0.39
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=1.91 nat=1.52 rate=1.26
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=54 | pup:patrol:d=63 | pup:patrol:d=79 | pup:patrol:d=73 | exceller:patrol:d=74 | secbot:patrol:d=25 | secbot:patrol:d=34 | aagar:linger:d=72 | echo:chase:d=8 | tick:linger:d=66
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE echo MX_Walk_echo spd=0.60 nat=1.81 rate=0.33 CLAMPED
+STRIDE exceller MX_Walk_exceller spd=1.63 nat=1.82 rate=0.89
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=60 | pup:patrol:d=72 | pup:patrol:d=88 | pup:patrol:d=75 | exceller:patrol:d=73 | secbot:patrol:d=19 | secbot:patrol:d=36 | aagar:linger:d=72 | echo:chase:d=6 | tick:linger:d=66
+MXVOICE echo wander -> echo_03
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=66 | pup:linger:d=73 | pup:patrol:d=94 | pup:patrol:d=80 | exceller:patrol:d=71 | secbot:linger:d=17 | secbot:patrol:d=36 | aagar:linger:d=72 | echo:chase:d=6 | tick:linger:d=66
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=75 | pup:patrol:d=74 | pup:patrol:d=104 | pup:linger:d=90 | exceller:patrol:d=68 | secbot:patrol:d=21 | secbot:patrol:d=33 | aagar:linger:d=72 | echo:chase:d=6 | tick:linger:d=66
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+MXVOICE echo wander -> echo_03
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=85 | pup:patrol:d=76 | pup:patrol:d=113 | pup:patrol:d=97 | exceller:patrol:d=65 | secbot:patrol:d=27 | secbot:patrol:d=27 | aagar:linger:d=72 | echo:chase:d=6 | tick:linger:d=66
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.01 nat=1.52 rate=1.33
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=89 | pup:patrol:d=82 | pup:patrol:d=124 | pup:patrol:d=108 | exceller:patrol:d=59 | secbot:patrol:d=33 | secbot:patrol:d=21 | aagar:linger:d=72 | echo:chase:d=6 | tick:linger:d=66
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE teacher MX_Walk_teacher spd=2.10 nat=1.52 rate=1.38
+CLAUDE cmd stop
+CLAUDE cmd refresh
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Game.cs(2206,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-03T09:50:40.7941950-06:00
+[Warning] ADTM: Control thread waiting for realtime thread timed out, have to lock...
+[Warning] ADTM: Control thread waiting for realtime thread timed out, have to lock...
+CLAUDETOOLS ready 2026-12-03T09:50:54.1177280-06:00
+CLAUDETOOLS ready 2026-12-03T09:50:54.1443310-06:00
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+CLAUDE cmd stop
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=135 cand=8
+DRESS storage big=6 small=24 skipped=1
+DRESSSCAN greenhouse open=343 cand=23
+DRESS greenhouse big=19 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=226 cand=37
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=274 cand=39
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=349 cand=31
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=343 cand=41
+DRESS plaza big=16 small=26 skipped=2
+DRESSSCAN production open=451 cand=46
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=577 cand=83
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=166 cand=7
+DRESS innovation big=5 small=24 skipped=1
+DRESSSCAN depot open=488 cand=71
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=6
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=6
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=6
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=6
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=37/37 ind=13/13 sheets=108 unused=none
+POSTERPACK ent=37 ind=13 sheets=108
+WALLART pieces=4 posters=108
+MXVOICE sal allas_02
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+QF9 UV Screen_TV.001 uv=0.000,0.000 .. 1.000,1.000 mesh=Screen_TV.001
+QF9 FACE glass=0.78x0.66 aspect=1.18 cell=1.00 cellUv=0.85x1.00
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF10 boot tape bounds=(18.891, 10.478, 2.653) scale=0.0106
+QF8 boot cam=(0.00, -398.92, 0.30) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=260
+CLAUDE cmd tpshot r2 74 44 270 12 3.5
+ENEMYDUMP state=intro ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=93 | aagar:sleep:FROZEN:SLEEP:d=75 | tick:sleep:FROZEN:SLEEP:d=68 | pup:linger:FROZEN:d=33 | pup:linger:FROZEN:d=39 | secbot:linger:FROZEN:d=86 | secbot:linger:FROZEN:d=124 | teacher:sleep:FROZEN:SLEEP:d=65 | omega:sleep:FROZEN:SLEEP:d=80 | vellum:linger:FROZEN:d=73
+MXVOICE sal intro_vo
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+TPSHOT saved r2
+PLAYTEST opening cutscene skipped by QF5 (the VHS intro plays instead): True
+PLAYTEST part 1 start pos=(39, 55) enemies=10
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=66 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=86 | pup:linger:FROZEN:d=117 | secbot:linger:FROZEN:d=22 | secbot:linger:FROZEN:d=48 | teacher:sleep:FROZEN:SLEEP:d=52 | omega:sleep:FROZEN:SLEEP:d=57 | vellum:linger:FROZEN:d=137
+PLAYTEST part 1 step 0 'Power the hall shutter: charge your hands at the entrance socket (E), then press E at the shutter panel' flag=shutter_on state=play
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=76 | aagar:sleep:FROZEN:SLEEP:d=72 | tick:sleep:FROZEN:SLEEP:d=60 | pup:linger:FROZEN:d=74 | pup:linger:FROZEN:d=99 | secbot:linger:FROZEN:d=40 | secbot:linger:FROZEN:d=71 | teacher:sleep:FROZEN:SLEEP:d=54 | omega:sleep:FROZEN:SLEEP:d=64 | vellum:linger:FROZEN:d=124
+PLAYTEST part 1 step 1 'Open the Kabob Kitchen keypad door. Read the Founders' Day poster and the statue plaques' flag=door_kitchen state=play
+PLAYTEST part 1 step 2 'Kabob's pantry is locked until the show is ON AIR. Read the camera sheet and set the 3 feed dials at the control desk' flag=pantry_open state=play
+MXVOICE sal allas_04
+MXVOICE sal saldgs_13
+PLAYTEST part 1 step 3 'Find the red keycard in Kabob's pantry (hold E to pull it in). Throw a toy (Q) to distract Kabob' flag=card_red state=play
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=53 | aagar:sleep:FROZEN:SLEEP:d=40 | tick:sleep:FROZEN:SLEEP:d=29 | pup:linger:FROZEN:d=39 | pup:linger:FROZEN:d=74 | secbot:linger:FROZEN:d=46 | secbot:linger:FROZEN:d=84 | teacher:sleep:FROZEN:SLEEP:d=25 | omega:sleep:FROZEN:SLEEP:d=39 | vellum:linger:FROZEN:d=89
+PLAYTEST part 1 step 4 'The stage has no power. Crank the Theater's backup generator (E, then spin the mouse in circles). It's LOUD' flag=theater_gen state=play
+PLAYTEST part 1 step 5 'Fly the stage curtain: climb to the balcony and pull the CURTAIN RIG lever' flag=curtain_up state=play
+PLAYTEST cutscene START lights_out
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=83 | aagar:sleep:FROZEN:SLEEP:d=64 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=22 | pup:linger:FROZEN:d=40 | secbot:linger:FROZEN:d=80 | secbot:linger:FROZEN:d=119 | teacher:sleep:FROZEN:SLEEP:d=56 | omega:sleep:FROZEN:SLEEP:d=70 | vellum:linger:FROZEN:d=67
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=83 | aagar:sleep:FROZEN:SLEEP:d=64 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=22 | pup:linger:FROZEN:d=40 | secbot:linger:FROZEN:d=80 | secbot:linger:FROZEN:d=119 | teacher:sleep:FROZEN:SLEEP:d=56 | omega:sleep:FROZEN:SLEEP:d=70 | vellum:linger:FROZEN:d=67
+ENEMYDUMP state=cinema ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=83 | aagar:sleep:FROZEN:SLEEP:d=64 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=22 | pup:linger:FROZEN:d=40 | secbot:linger:FROZEN:d=80 | secbot:linger:FROZEN:d=119 | teacher:sleep:FROZEN:SLEEP:d=56 | omega:sleep:FROZEN:SLEEP:d=70 | vellum:linger:FROZEN:d=67
+CLAUDE cmd tpshot r1 40 30 0 5 1.7
+MXVOICE sal allas_03
+M2BODY exceller mx=Exceller authored=3.50 scale=1.00 drawn=3.50 measured=4.02
+MXFACE Exceller eye material rebuilt on 2 parts
+MXFACE Exceller eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY echo mx=Echo authored=3.20 scale=1.00 drawn=3.20 measured=3.60
+MXFACE Echo eye material rebuilt on 2 parts
+MXFACE Echo eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: the face plays on the TV glass itself (Screen_TV)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=1
+MXFACE Omega090 no kit, screens=1
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+PLAYTEST cutscene END lights_out after 13.8s, state=play
+TPSHOT saved r1
+M2FIT exceller mx=Exceller target=3.50 drawn=3.50 footY=0.54
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT echo mx=Echo target=3.20 drawn=3.21 footY=0.50
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.32 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.61 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.42 footY=0.38
+PLAYTEST part 1 step 6 'Beat the memory board on the stage' flag=simon_done state=play
+PLAYTEST part 1 ended by its last step -> now part 2, standing at (40, 30)
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=48 | pup:linger:d=64 | pup:patrol:d=71 | pup:linger:d=83 | exceller:sleep:SLEEP:d=12 | secbot:linger:d=56 | secbot:patrol:d=47 | aagar:sleep:SLEEP:d=22 | echo:sleep:SLEEP:d=22 | tick:sleep:SLEEP:d=13
+PLAYTEST part 2 start pos=(40, 30) enemies=13
+PLAYTEST part 2 step 0 'Find the MX mask backstage in the Theater' flag=got_mask state=play
+PLAYTEST part 2 step 1 'The Play Wing has no power. Crank all 4 generators: three in the POWER PLANT (east of the Daycare), and one up on the PLAZA catwalk (stairs or a grapple hook)' flag=plant_gens state=play
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:linger:d=133 | pup:patrol:d=127 | pup:linger:d=156 | pup:patrol:d=148 | exceller:linger:d=190 | secbot:patrol:d=133 | secbot:linger:d=155 | aagar:sleep:SLEEP:d=165 | echo:sleep:SLEEP:d=171 | tick:sleep:SLEEP:d=168
+PLAYTEST part 2 step 2 'Find 4 glowing power cells (Power Plant and Freight Depot) and slot them into the Plant's cell bank' flag=plant_bank state=play
+STRIDE exceller MX_Walk_exceller spd=0.60 nat=1.82 rate=0.33 CLAMPED
+PLAYTEST part 2 step 3 'The Daycare nap room is locked. Play the toy memory game outside it (E) to open it - one of the toy parts is inside' flag=naproom_open state=play
+STRIDE exceller MX_Walk_exceller spd=1.62 nat=1.82 rate=0.89
+STRIDE aagar MX_Walk_aagar spd=0.60 nat=2.70 rate=0.22 CLAMPED
+PLAYTEST part 2 step 4 'The MX Pups door has no power. Find the 2 fuses on the Plaza crates and slot them into the feed box by the door' flag=pupfuse_power state=play
+STRIDE echo MX_Walk_echo spd=0.60 nat=1.81 rate=0.33 CLAMPED
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+PLAYTEST part 2 step 5 'Wear the mask (M) and find 3 toy parts in the Daycare, MX Pups and Play Area. Don't run near the Pups' flag=parts_toybench state=play
+STRIDE aagar MX_Walk_aagar spd=1.65 nat=2.70 rate=0.61
+ENEMYDUMP state=play ch=1 dormant=False chase=False n=13 | pup:patrol:d=68 | pup:patrol:d=52 | pup:patrol:d=27 | pup:patrol:d=19 | exceller:patrol:d=103 | secbot:patrol:d=52 | secbot:patrol:d=38 | aagar:patrol:d=90 | echo:chase:d=95 | tick:sleep:SLEEP:d=85
+STRIDE echo MX_Jog_echo spd=4.95 nat=4.82 rate=1.03
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE tick MX_Walk_tick spd=0.99 nat=2.18 rate=0.45
+STRIDE aagar MX_Walk_aagar spd=1.65 nat=2.70 rate=0.61
+STRIDE echo MX_Jog_echo spd=4.94 nat=4.82 rate=1.03
+PLAYTEST part 2 step 6 'Build the Squeaky Bone at the toy bench in the Play Area (E)' flag=bone_built state=play
+STRIDE teacher MX_Walk_teacher spd=0.60 nat=1.52 rate=0.39
+STRIDE exceller MX_Walk_exceller spd=1.65 nat=1.82 rate=0.91
+STRIDE tick MX_Jog_tick spd=3.00 nat=5.41 rate=0.55
+STRIDE aagar MX_Walk_aagar spd=1.65 nat=2.70 rate=0.61
+PLAYTEST part 2 step 7 'Fix the wiring panel in MX Pups to power the service lift' flag=wires_done state=play
+CLAUDE cmd stop
+CLAUDE cmd refresh
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2206,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+CLAUDETOOLS ready 2026-12-03T09:53:49.0142480-06:00
+[Warning] ADTM: Control thread waiting for realtime thread timed out, have to lock...
+[Warning] ADTM: Control thread waiting for realtime thread timed out, have to lock...
+CLAUDETOOLS ready 2026-12-03T09:54:02.4318450-06:00
+CLAUDETOOLS ready 2026-12-03T09:54:02.4389190-06:00
+[Warning] [Pipeline] Failed to restore console log buffer: Additional text encountered after finished reading JSON content: }. Path '', line 1, position 1650.
+[Warning] [Pipeline] Failed to restore console log buffer: Additional text encountered after finished reading JSON content: }. Path '', line 1, position 1650.
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).

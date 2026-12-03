@@ -998,9 +998,7 @@ namespace MXMortem
                 foreach (float sx in new[] { -1f, 1f })
                 {
                     var cp = new Vector3(sx * 1.78f, 0, -0.2f);
-                    MX.Prim(PrimitiveType.Cylinder, p, cp + new Vector3(0, 2.6f, 0), new Vector3(0.16f, 2.6f, 0.16f), gold);
-                    MX.Prim(PrimitiveType.Sphere, p, cp + new Vector3(0, 5.3f, 0), Vector3.one * 0.3f, gold);
-                    MX.Prim(PrimitiveType.Cylinder, p, cp + new Vector3(0, 0.08f, 0), new Vector3(0.34f, 0.08f, 0.34f), darkBase);
+                    // QF13: gold end columns removed (they blocked the lobby)
                     MX.Prim(PrimitiveType.Sphere, p, new Vector3(sx * 1.55f, 2.4f, 0.5f), new Vector3(0.2f, 0.38f, 0.2f), gold);   // tie-back tassels
                 }
                 MX.Prim(PrimitiveType.Cylinder, p, new Vector3(0, 5.25f, 0.55f), new Vector3(3.9f, 0.08f, 2.6f), colM);
