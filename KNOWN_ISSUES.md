@@ -22,7 +22,7 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
 
 | Chapter | What was exercised | Result |
 |---|---|---|
-| Boot / title | boot tape, Life Co. boot screen, title, PLAY, OPTIONS back, CREDITS, glitch, credits → title | `after boot state=title`; `after OPTIONS back state=title paused=False`; `after credits state=title`; screenshots `pt_00…pt_06_menu_*` |
+| Boot / title | boot tape, Life Co. boot screen, title, PLAY, OPTIONS back, CREDITS, glitch, credits → title | `after boot state=title`; `after OPTIONS back state=title paused=False`; `after credits state=title`; screenshots `pt_00…pt_07_menu_*` |
 | Part 1 — The Return | opening/return cutscenes, objective HUD, pause objectives, signs, posters, VHS captions, `qf10_lights` optional board | 3/3 HUD states; 0 exceptions; 33 signs flush (`nearestWall=0.09 m`); TV text `inside=True`; `qf10_lights solved=True` |
 | Part 2 — Pups / Exceller | fuse box gate, empty/incomplete attempt, door, checkpoint restart, `exceller_down`, `lift_down`, optional music box | `empty-attempt fuses=0 solved=False doorOpen=False`; `solved=True fuses=2`; `after-restart flag=True door=True open=True`; lift camera rebuilt; 0 exceptions |
 | Part 3 — Production / Generator Hall | `shutter`, `omega_wakes`, poster keypad, checkpoint restart, `lift_down` transition, 13 death retries | shutter builds in part 3; Omega hanging/landing/roar frames full-body; wrong code → `6419` → door; `after-restart flag=True door=True open=True`; all retry states `play`, `sunk=-0.02`; 0 exceptions |
@@ -85,9 +85,10 @@ The sweep combined the in-game evidence routes (`qf11||…`), the real ending au
   `after OPTIONS back state=title paused=False`, `after credits state=title`.
 * Deaths: 13/13 `retryState=play`, `sunk=-0.02`, `OK=True`.
 * New puzzles: all three fail their wrong/empty attempt, then solve and open; Parts 2, 3 and 4 each
-  report `after-restart flag=True door=True open=True`. Pause screenshots show the current required
-  step (`The MX Pups door has no power...`, `The Generator Hall door needs a 4-digit code...`,
-  `The Hook Yard door has no light feed...`).
+  report `after-restart flag=True door=True open=True`. The pause proof sets the real prerequisite
+  flags and reads the normal `Objective()`; it logs the actual required steps
+  (`The MX Pups door has no power...`, `The Generator Hall door needs a 4-digit code...`,
+  `The Hook Yard door has no light feed...`) and the screen also lists the completed steps.
 * Sweep: `QF11 SWEEP DONE`; parts 1–4 report `nulls=0 dupIds=0 enemyNoRenderer=0` and the player on
   the floor (`playerY` equal to `floorY` within 0.08 m at chapter spawn).
 * Full playtest: `PLAYTEST DONE deaths-blocked, total screenshots 70`, then

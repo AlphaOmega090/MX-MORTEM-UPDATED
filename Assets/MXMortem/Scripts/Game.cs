@@ -641,13 +641,8 @@ namespace MXMortem
             return steps.Count;
         }
 
-        // Test-only: lets the QF11 evidence route render the exact next objective without pretending
-        // the earlier steps are complete. Always cleared again by the route.
-        public string qf11ObjectivePreview = "";
-
         public string Objective()
         {
-            if (!string.IsNullOrEmpty(qf11ObjectivePreview)) return qf11ObjectivePreview;
             string save = "";
             if (chaseMode) return (trapDone ? "Get to the EXIT!" : "RUN! Reach the lobby and hold E at the shutter lever") + save;
             var steps = J.L(J.Get(ch, "steps"));
@@ -737,7 +732,6 @@ namespace MXMortem
         // QF8: PLAY - Part 1 exactly as New Game started it, minus the tape intro.
         public void BeginGame()
         {
-            qf11ObjectivePreview = "";              // test-only objective preview never leaks into a run
             saidLines.Clear();                      // a new run gets every line again
             StartChapter(0, false);
             var c0 = J.D(MXData.Chapters[0]);

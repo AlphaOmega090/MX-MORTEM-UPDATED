@@ -125,9 +125,11 @@ is consumed, so a player can never be locked out.
 ## Verification (QF11)
 
 The three required puzzles were solved through the same functions the player's E/keypad/lamp input
-calls, in their real chapters, with the HUD and pause objectives visible. Each pause capture shows
-the actual next step for that puzzle (`pt_00_puzzle_ch2_pause_objectives.png`,
-`pt_01_puzzle_ch3_pause_objectives.png`, `pt_02_puzzle_ch4_pause_objectives.png`):
+calls, in their real chapters, with the HUD and pause objectives visible. The pause captures set the
+real prerequisite step flags and let `Objective()` select the current step; the screen also lists
+those completed steps. Each capture shows the actual next step for that puzzle
+(`pt_00_puzzle_ch2_pause_objectives.png`, `pt_01_puzzle_ch3_pause_objectives.png`,
+`pt_02_puzzle_ch4_pause_objectives.png`):
 
 * Part 2: `empty-attempt fuses=0 solved=False doorOpen=False`, then
   `solved=True doorOpen=True fuses=2`, then `after-restart flag=True door=True open=True`.
