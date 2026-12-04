@@ -233,6 +233,14 @@ namespace MXMortem.EditorTools
                 Write("VTEST timeout -> state=" + gv.state + " ui='" + ui("") + "' vwE=" + (get("vwE") != null));
                 return;
             }
+            if (parts[0] == "vcatch")
+            {
+                var gv2 = MXMortem.Game.I; if (gv2 == null || !EditorApplication.isPlaying) { Write("VCATCH not playing"); return; }
+                MXMortem.Enemy v2 = null; foreach (var en in UnityEngine.Object.FindObjectsByType<MXMortem.Enemy>(FindObjectsSortMode.None)) if (en.kind == "vellum") v2 = en;
+                if (v2 == null) { Write("VCATCH no vellum"); return; }
+                typeof(MXMortem.Game).GetField("vwT", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(gv2, 15f); float vt = parts.Length > 1 ? float.Parse(parts[1]) : 15f;
+                Write("VCATCH " + typeof(MXMortem.Game).GetMethod("VellumCatch", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(gv2, new object[] { v2 })); typeof(MXMortem.Game).GetField("vwT", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(gv2, vt); return;
+            }
             if (parts[0] == "itemlist")
             {
                 var gl = MXMortem.Game.I; if (gl == null || !EditorApplication.isPlaying) { Write("ITEMLIST not playing"); return; }
