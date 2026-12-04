@@ -1,0 +1,9 @@
+WebGL build — SUCCEEDED
+Output: Builds/WebGL/index.html
+Total size: 1,009,666,174 bytes (BuildReport), about 0.94 GiB on disk
+Files: Build/WebGL.data.unityweb 997,769,751 bytes (~951 MiB); WebGL.wasm.unityweb 10 MiB; WebGL.framework.js.unityweb 73 KiB; WebGL.loader.js 48 KiB
+Compression: gzip with decompression fallback enabled
+Command: Unity MX Mortem/Platform/Build WebGL (PlatformBuild.cs)
+Result line: PLATFORMBUILD WebGL result=Succeeded size=1009666174 errors=0
+Note: Unity migrated project settings during target switch; those changes were reverted after the build.
+Note: the 951 MiB data file is above GitHub's normal 100 MiB file limit; use the split GitHub output or itch.io.

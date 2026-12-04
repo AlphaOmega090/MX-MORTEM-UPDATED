@@ -531,6 +531,18 @@ namespace MXMortem
             "Press 3 for the laser, then LEFT CLICK: it stuns MXs for a few seconds",
             "Press 2 for the hook, then swing up to the balcony (H = handbook)",
         };
+        // The browser touch path cannot press a mouse or a keyboard; keep the same beat
+        // count and progression, but show instructions the overlay can actually perform.
+        static readonly string[] TUT_TOUCH = {
+            "DRAG THE RIGHT SIDE to look around",
+            "USE THE STICK on the left to walk",
+            "HOLD SPRINT to run",
+            "TAP CROUCH to sneak",
+            "TAP JUMP to jump",
+            "Grab your gear from the bench: tap 1 magnet, 2 hook, 3 laser to fit one",
+            "Tap 3 for the laser, then tap E: it stuns MXs for a few seconds",
+            "Tap 2 for the hook, then swing up to the balcony",
+        };
 
         void TutNext() { tutStep++; tutT = 0f; tutFrom = player.transform.position; if (tutStep < TUT.Length) Sfx.Play("chime", 0.4f, 1.6f); }
 
@@ -542,7 +554,8 @@ namespace MXMortem
             // QF11: the controls hint must be gone after 8 s even if the player never moves; the old
             // step timer advanced to another hint and left "W A S D to walk" on screen at 15 s.
             if (tutT > 8f) { tutText = ""; tutStep = -1; return; }
-            tutText = TUT[tutStep];
+            var hints = PlatformInput.TouchUi ? TUT_TOUCH : TUT;
+            tutText = hints[tutStep];
             switch (tutStep)
             {
                 case 0: tutLook += Inp.MouseDelta().magnitude; if (tutLook > 60f) TutNext(); break;

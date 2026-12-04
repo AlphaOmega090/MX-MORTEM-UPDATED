@@ -255,14 +255,27 @@ namespace MXMortem
         }
         static Shader lit;
 
+        // A player build may strip a shader that is only looked up by name at runtime.
+        // Never pass null to the Material constructor: keep the fallback visible and
+        // leave a clear log line for the platform build, instead of aborting Awake.
+        static Shader LitShader()
+        {
+            if (lit != null) return lit;
+            lit = Shader.Find("Universal Render Pipeline/Lit");
+            if (lit == null) lit = Shader.Find("Universal Render Pipeline/Unlit");
+            if (lit == null) lit = Shader.Find("Standard");
+            if (lit == null) lit = Shader.Find("Hidden/InternalErrorShader");
+            if (lit == null) Debug.LogError("MXData: no usable material shader in this player build");
+            return lit;
+        }
+
         public static Material Mat(Color c, float smooth = 0.15f, float emit = 0f, float metal = 0f)
         {
             string key = ColorUtility.ToHtmlStringRGBA(c) + smooth.ToString("0.00") + emit.ToString("0.00") + metal.ToString("0.00");
             Material m;
             if (mats.TryGetValue(key, out m) && m != null) return m;
-            if (lit == null) lit = Shader.Find("Universal Render Pipeline/Lit");
-            if (lit == null) lit = Shader.Find("Standard");
-            m = new Material(lit);
+            Shader shader = LitShader();
+            m = new Material(shader);
             m.SetColor("_BaseColor", c);
             m.color = c;
             m.SetFloat("_Smoothness", smooth);
@@ -286,8 +299,8 @@ namespace MXMortem
             string key = "glass" + ColorUtility.ToHtmlStringRGB(c) + alpha.ToString("0.00");
             Material m;
             if (mats.TryGetValue(key, out m) && m != null) return m;
-            if (lit == null) lit = Shader.Find("Universal Render Pipeline/Lit");
-            m = new Material(lit);
+            Shader shader = LitShader();
+            m = new Material(shader);
             m.SetFloat("_Surface", 1f);
             m.SetFloat("_Blend", 0f);
             m.SetFloat("_Cull", 0f);

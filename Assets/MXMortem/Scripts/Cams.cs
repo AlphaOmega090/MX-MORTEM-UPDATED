@@ -209,7 +209,7 @@ namespace MXMortem
                 GUI.color = sel ? Color.black : Color.white;
                 GUI.Label(br, "CAM" + (i + 1).ToString("00"), bs);
                 GUI.color = Color.white;
-                if (GUI.Button(br, GUIContent.none, GUIStyle.none) && i != camIdx) { camIdx = i; FlipCam(); }
+                if (PlatformUI.Button(br, GUIContent.none, GUIStyle.none) && i != camIdx) { camIdx = i; FlipCam(); }
             }
             Lbl(new Rect(r.x, r.yMax + 4, r.width, 18), "click a camera  -  A / D to flip  -  release C to close", new GUIStyle(sSmall) { fontSize = 11, wordWrap = false }, new Color(1, 1, 1, 0.6f));
         }
