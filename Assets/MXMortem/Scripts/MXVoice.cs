@@ -174,7 +174,7 @@ namespace MXMortem
             }
             a.Stop();
             a.clip = clip;
-            a.pitch = MXAudio.PitchFor(e.kind) * Random.Range(0.97f, 1.03f);
+            a.pitch = (e.kind == "omega" ? 1f : MXAudio.PitchFor(e.kind)) * Random.Range(0.98f, 1.02f);   // Omega's recorded voice plays at its natural pitch (0.62x made it sound far too deep)
             a.volume = 1f * Vol();
             a.Play();
             Debug.Log("MXVOICE " + e.kind + " " + why + " -> " + id);

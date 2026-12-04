@@ -253,7 +253,7 @@ namespace MXMortem
                 // QF9: released when the chapter-0 cutscene ends (Game clears it), when the chase starts, or
                 // when the player walks into its own sight range - not a hard-coded 7 m that could never fire.
                 bool near = P != null && !P.hidden && G.state != "cutscene" && G.state != "intro" && G.state != "boot" &&
-                            Vector3.Distance(transform.position, P.transform.position) < 12.5f;
+                            Vector3.Distance(transform.position, P.transform.position) < (kind == "omega" ? 30f : 12.5f);
                 if (near || G.chaseMode || G.chapter != 0) frozen = false;
                 else return;
             }
@@ -296,7 +296,7 @@ namespace MXMortem
             switch (kind)
             {
                 case "omega":
-                    sees = !concealed && dist < 13.3f && LOS(ph);
+                    sees = !concealed && dist < 30f && LOS(ph);   // Omega spots you from across the room, then stops, turns and roars before he runs
                     if (G.chaseMode)
                     {
                         var lead = G.AllasUnit();
