@@ -26,6 +26,24 @@ public static class PlatformBuild
         Build(BuildTarget.iOS, "Builds/iOS", "iOS");
     }
 
+    [MenuItem("MX Mortem/Platform/Build Windows x64")]
+    public static void BuildWindows()
+    {
+        Build(BuildTarget.StandaloneWindows64, "Builds/Windows/MX Mortem.exe", "Windows x64");
+    }
+
+    [MenuItem("MX Mortem/Platform/Build Linux x64")]
+    public static void BuildLinux()
+    {
+        Build(BuildTarget.StandaloneLinux64, "Builds/Linux/MX Mortem.x86_64", "Linux x64");
+    }
+
+    [MenuItem("MX Mortem/Platform/Build macOS")]
+    public static void BuildMacOS()
+    {
+        Build(BuildTarget.StandaloneOSX, "Builds/macOS/MX Mortem.app", "macOS");
+    }
+
     public static void BuildWebGLBatch()
     {
         BuildWebGL();
