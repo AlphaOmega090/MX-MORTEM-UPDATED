@@ -157,6 +157,30 @@ namespace MXMortem.EditorTools
                 pl.SetYawDebug(float.Parse(parts[4])); pl.SetPitchDebug(float.Parse(parts[5]));
                 tpName = parts[1]; tpAt = EditorApplication.timeSinceStartup + 1.0; return;
             }
+            if (parts[0] == "itemrow")
+            {
+                // itemrow <tileX> <tileY>: spawn one of every collectible in two rows starting at that tile
+                var gi = MXMortem.Game.I; if (gi == null || !EditorApplication.isPlaying) { Write("ITEMROW not playing"); return; }
+                string[] types = { "card_red", "card_green", "card_yellow", "card_blue", "exitkey", "cassette", "cassette", "cassette", "tape", "battery", "cell", "fuse",
+                    "toy", "doc", "note", "part_gear", "part_spring", "part_core", "part_battery", "part_head", "part_body", "mask", "bone", "hands" };
+                var mi = typeof(MXMortem.Game).GetMethod("AddItem", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                int x0 = int.Parse(parts[1]), y0 = int.Parse(parts[2]); int cid = 0;
+                for (int i = 0; i < types.Length; i++)
+                {
+                    var tile = new Vector2Int(x0 + (i % 12), y0 + (i / 12) * 2);
+                    try { mi.Invoke(gi, new object[] { types[i], tile, true, ++cid, null }); } catch (System.Exception ex) { Write("ITEMROW fail " + types[i] + " " + ex.InnerException); }
+                }
+                // lay them out in a wall in front of the camera: 12 across, 2 rows, 0.8 m apart
+                var cam0 = gi.player.cam.transform; var itl = (System.Collections.Generic.List<MXMortem.Item>)typeof(MXMortem.Game).GetField("items", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(gi);
+                int n0 = itl.Count - types.Length;
+                for (int i = 0; i < types.Length; i++)
+                {
+                    var it = itl[n0 + i]; int col = i % 8, row = i / 8;
+                    var wp = cam0.position + cam0.forward * 2.3f + cam0.right * ((col - 3.5f) * 0.33f) + Vector3.up * (0.3f - row * 0.32f);
+                    it.pos = wp; it.go.transform.position = wp; if (it.ring != null) it.ring.SetActive(false);
+                }
+                Write("ITEMROW spawned " + types.Length); return;
+            }
             if (parts[0] == "wallscan")
             {
                 var gw = MXMortem.Game.I; if (gw == null || !EditorApplication.isPlaying) { Write("WALLSCAN not playing"); return; }
