@@ -995,7 +995,7 @@ namespace MXMortem
                     Box(new Rect(c.x - 8, c.y - 8, 16, 16), lc);
                     if (GUI.Button(b, "", GUIStyle.none)) WiresRotate(x, y);
                 }
-            Lbl(new Rect(r.x, r.yMax - 44, r.width, 30), "Esc to leave", sSmall, Color.gray);
+            Lbl(new Rect(r.x, r.yMax - 44, r.width, 30), vwE != null ? "Click tiles to connect the power." : "Esc to leave", sSmall, Color.gray);
         }
 
         void DrawCamsMap(float w, float h)
