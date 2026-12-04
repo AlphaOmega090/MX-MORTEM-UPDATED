@@ -157,6 +157,82 @@ namespace MXMortem.EditorTools
                 pl.SetYawDebug(float.Parse(parts[4])); pl.SetPitchDebug(float.Parse(parts[5]));
                 tpName = parts[1]; tpAt = EditorApplication.timeSinceStartup + 1.0; return;
             }
+            if (parts[0] == "headroom")
+            {
+                var gh = MXMortem.Game.I; if (gh == null || !EditorApplication.isPlaying) { Write("HEADROOM not playing"); return; }
+                var lvh = MXMortem.Level.I; float minHr = 99f; int low = 0; string worst = "";
+                for (int x = 0; x < MXMortem.MXData.W; x++) for (int y = 0; y < MXMortem.MXData.H; y++)
+                {
+                    var t = new Vector2Int(x, y); if (lvh.IsWall(t) || !lvh.OnDeck(t)) continue;
+                    float hr = lvh.Ceil(t) - lvh.FloorY(t, 1); if (hr < minHr) { minHr = hr; worst = t.ToString(); }
+                    if (hr < 6.5f) low++;
+                }
+                int open = 0, tot = 0; string openAt = "";
+                for (int x = 0; x < MXMortem.MXData.W; x += 2) for (int y = 0; y < MXMortem.MXData.H; y += 2)
+                {
+                    var t = new Vector2Int(x, y); if (lvh.IsWall(t) || lvh.IsVent(t)) continue; tot++;
+                    float fy = lvh.OnDeck(t) ? lvh.FloorY(t, 1) : 0f;
+                    if (!Physics.Raycast(MXMortem.MX.W(t, fy + 1f), Vector3.up, 60f, ~(1 << 2), QueryTriggerInteraction.Ignore)) { open++; if (openAt.Length < 80) openAt += t.ToString(); }
+                }
+                Write("CEILRAY open=" + open + " of " + tot + " " + openAt); Write("HEADROOM min=" + minHr.ToString("0.00") + " at " + worst + " tilesUnder6.5=" + low);
+                foreach (var en in UnityEngine.Object.FindObjectsByType<MXMortem.Enemy>(FindObjectsSortMode.None))
+                {
+                    var rr = en.GetComponentsInChildren<Renderer>(); if (rr.Length == 0) continue; var bb = rr[0].bounds; foreach (var r in rr) bb.Encapsulate(r.bounds);
+                    Write("ENEMYH " + en.kind + " h=" + bb.size.y.ToString("0.0") + " tile=" + MXMortem.MX.Tile(en.transform.position));
+                }
+                Write("HEADROOM done"); return;
+            }
+            if (parts[0] == "reach")
+            {
+                var gr = MXMortem.Game.I; if (gr == null || !EditorApplication.isPlaying) { Write("REACH not playing"); return; }
+                var lv = MXMortem.Level.I; int W = lv.W, H = lv.H; var BF = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                var seen = new bool[W, H, 2]; var q = new System.Collections.Generic.Queue<Vector3Int>();
+                Vector2Int st = MXMortem.MX.Tile(gr.player.transform.position); int sf = lv.FloorAt(gr.player.transform.position);
+                System.Func<int, int, int, bool> can = (x, y, fl) => { var t = new Vector2Int(x, y); if (!lv.InB(t) || lv.IsWall(t)) return false; if (fl == 0) return MXMortem.MXData.Grid[x, y] != 1; return lv.OnDeck(t) && !(lv.staticBlock != null && lv.staticBlock[x, y]); };
+                System.Action<int, int, int> push = (x, y, fl) => { if (x < 0 || y < 0 || x >= W || y >= H || seen[x, y, fl]) return; seen[x, y, fl] = true; q.Enqueue(new Vector3Int(x, y, fl)); };
+                push(st.x, st.y, sf);
+                var hooks = new System.Collections.Generic.List<int[]>();
+                if (MXMortem.J.Has(MXMortem.MXData.Map, "hooks")) foreach (var o in MXMortem.J.L(MXMortem.MXData.Map["hooks"])) { var l = MXMortem.J.L(o); hooks.Add(new[] { MXMortem.J.I(l[0]), MXMortem.J.I(l[1]), MXMortem.J.I(l[3]), MXMortem.J.I(l[4]) }); }
+                while (q.Count > 0)
+                {
+                    var c = q.Dequeue();
+                    foreach (var d in new[] { new Vector2Int(1, 0), new Vector2Int(-1, 0), new Vector2Int(0, 1), new Vector2Int(0, -1) })
+                    { int nx = c.x + d.x, ny = c.y + d.y; if (nx >= 0 && ny >= 0 && nx < W && ny < H && can(nx, ny, c.z)) push(nx, ny, c.z); }
+                    foreach (var sr in lv.stairs) { if (c.z == 0 && Mathf.Abs(c.x - sr.bottom.x) + Mathf.Abs(c.y - sr.bottom.y) <= 1) push(sr.top.x, sr.top.y, 1); if (c.z == 1 && Mathf.Abs(c.x - sr.top.x) + Mathf.Abs(c.y - sr.top.y) <= 1) push(sr.bottom.x, sr.bottom.y, 0); }
+                    foreach (var hk in hooks) if (Mathf.Abs(c.x - hk[0]) + Mathf.Abs(c.y - hk[1]) <= 6) push(hk[2], hk[3], lv.OnDeck(new Vector2Int(hk[2], hk[3])) ? 1 : 0);
+                }
+                System.Func<Vector2Int, int, bool> near = (t, fl) => { for (int dx = -2; dx <= 2; dx++) for (int dy = -2; dy <= 2; dy++) { int x = t.x + dx, y = t.y + dy; if (x >= 0 && y >= 0 && x < W && y < H && seen[x, y, fl]) return true; } return false; };
+                int bad = 0, tot = 0;
+                var itl2 = (System.Collections.Generic.List<MXMortem.Item>)typeof(MXMortem.Game).GetField("items", BF).GetValue(gr);
+                foreach (var it in itl2) { if (it.type == "laser" || it.type == "grapple") continue; tot++; var t = MXMortem.MX.Tile(it.pos); int fl = (lv.OnDeck(t) && it.pos.y > 3f) ? 1 : 0; if (!near(t, fl)) { bad++; Write("UNREACHABLE item " + it.type + " id=" + it.id + " tile=" + t + " y=" + it.pos.y.ToString("0.0")); } }
+                var pzl = (System.Collections.IEnumerable)typeof(MXMortem.Game).GetField("puzzles", BF).GetValue(gr);
+                foreach (MXMortem.Puzzle p in pzl) { tot++; var t = p.tile; int fl = (lv.OnDeck(t) && p.go != null && p.go.transform.position.y > 3f) ? 1 : 0; if (!near(t, fl) && !near(t, 1 - fl)) { bad++; Write("UNREACHABLE puzzle " + p.type + " " + p.id + " tile=" + t); } }
+                Write("REACH start=" + st + " floor=" + sf + " targets=" + tot + " unreachable=" + bad); return;
+            }
+            if (parts[0] == "vtest")
+            {
+                var gv = MXMortem.Game.I; if (gv == null || !EditorApplication.isPlaying) { Write("VTEST not playing"); return; }
+                var BF = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+                var T = typeof(MXMortem.Game);
+                MXMortem.Enemy vel = null; foreach (var en in UnityEngine.Object.FindObjectsByType<MXMortem.Enemy>(FindObjectsSortMode.None)) if (en.kind == "vellum") vel = en;
+                if (vel == null) { Write("VTEST no vellum in this chapter"); return; }
+                System.Func<string, object> get = n => T.GetField(n, BF).GetValue(gv);
+                System.Func<string, string> ui = n => (string)T.GetField("ui", BF).GetValue(gv);
+                bool r1 = (bool)T.GetMethod("VellumCatch", BF).Invoke(gv, new object[] { vel });
+                Write("VTEST catch handled=" + r1 + " ui=" + ui("") + " vwE=" + (get("vwE") != null) + " vwT=" + get("vwT") + " stun=" + vel.stun);
+                var pt = MXMortem.MX.Tile(gv.player.transform.position);
+                T.GetMethod("VellumRepel", BF).Invoke(gv, null);
+                float dist = Vector2Int.Distance(MXMortem.MX.Tile(vel.transform.position), pt);
+                Write("VTEST repel ui='" + ui("") + "' vwE=" + (get("vwE") != null) + " cooldown=" + get("vwCool") + " distToPlayer=" + dist.ToString("0") + " stun=" + vel.stun + " state=" + vel.state);
+                bool r2 = (bool)T.GetMethod("VellumCatch", BF).Invoke(gv, new object[] { vel });
+                Write("VTEST catch during cooldown handled=" + r2 + " ui='" + ui("") + "' (should be no minigame)");
+                T.GetField("vwCool", BF).SetValue(gv, 0f);
+                T.GetMethod("VellumCatch", BF).Invoke(gv, new object[] { vel });
+                T.GetField("vwT", BF).SetValue(gv, 0.01f);
+                T.GetMethod("VellumWiresTick", BF).Invoke(gv, new object[] { 0.05f });
+                Write("VTEST timeout -> state=" + gv.state + " ui='" + ui("") + "' vwE=" + (get("vwE") != null));
+                return;
+            }
             if (parts[0] == "itemlist")
             {
                 var gl = MXMortem.Game.I; if (gl == null || !EditorApplication.isPlaying) { Write("ITEMLIST not playing"); return; }

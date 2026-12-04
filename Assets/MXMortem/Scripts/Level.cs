@@ -53,7 +53,37 @@ namespace MXMortem
         public float FloorY(Vector2Int t, int floor) { return floor == 0 || !OnDeck(t) ? 0f : deckH[deck[t.x, t.y] - 1]; }
         // which floor a point in the world is on: up on a deck, or the ground (under a deck counts as ground)
         public int FloorAt(Vector3 p) { var t = MX.Tile(p); return OnDeck(t) && p.y > deckH[deck[t.x, t.y] - 1] - 1.6f ? 1 : 0; }
-        public float Ceil(Vector2Int t) { return IsVent(t) ? MX.VENT_H : (InB(t) && ProductionHall.IsTall(MXData.Theme[t.x, t.y]) ? ProductionHall.TallH(MXData.Theme[t.x, t.y]) : MX.WALL_H); }
+        public float Ceil(Vector2Int t)
+        {
+            if (IsVent(t)) return MX.VENT_H;
+            float b = InB(t) && ProductionHall.IsTall(MXData.Theme[t.x, t.y]) ? ProductionHall.TallH(MXData.Theme[t.x, t.y]) : MX.WALL_H;
+            // over an upper deck or a stair flight the ceiling stands DECK_CLEAR above the walkway, so a 5-6 m MX walking up there never pokes through it
+            if (deckLift != null && InB(t) && deckLift[t.x, t.y] > 0f) b = Mathf.Max(b, deckLift[t.x, t.y] + DECK_CLEAR);
+            return b;
+        }
+        public const float DECK_CLEAR = 8.0f;
+        [System.NonSerialized] float[,] deckLift;
+        // the deck / stair rectangles from the map, read before the geometry is built (Floors.Build runs after it)
+        void PrepDeckLift()
+        {
+            deckLift = new float[W, H];
+            if (!J.Has(MXData.Map, "decks")) return;
+            var dl = new List<float>();
+            foreach (var o in J.L(MXData.Map["decks"]))
+            {
+                var l = J.L(o);
+                int x0 = Mathf.Min(J.I(l[0]), J.I(l[2])), y0 = Mathf.Min(J.I(l[1]), J.I(l[3])), x1 = Mathf.Max(J.I(l[0]), J.I(l[2])), y1 = Mathf.Max(J.I(l[1]), J.I(l[3]));
+                float h = l.Count > 4 ? J.F(l[4]) : Floors.DECK_H; dl.Add(h);
+                for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) if (InB(new Vector2Int(x, y))) deckLift[x, y] = Mathf.Max(deckLift[x, y], h);
+            }
+            if (!J.Has(MXData.Map, "stairs")) return;
+            foreach (var o in J.L(MXData.Map["stairs"]))
+            {
+                var l = J.L(o); int di = J.I(l[5]); if (di < 0 || di >= dl.Count) continue;
+                int x0 = Mathf.Min(J.I(l[0]), J.I(l[2])), y0 = Mathf.Min(J.I(l[1]), J.I(l[3])), x1 = Mathf.Max(J.I(l[0]), J.I(l[2])), y1 = Mathf.Max(J.I(l[1]), J.I(l[3]));
+                for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) if (InB(new Vector2Int(x, y))) deckLift[x, y] = Mathf.Max(deckLift[x, y], dl[di]);
+            }
+        }
         public List<WallSlot> WallSlots { get { return wallSlots; } }
 
         public bool Walkable(Vector2Int t)
@@ -177,6 +207,7 @@ namespace MXMortem
             dynBlock = new bool[W, H];
             deck = new int[W, H];
             staticBlock = new bool[W, H];
+            PrepDeckLift();
 
             var floors = new Dictionary<int, MB>();
             var walls = new Dictionary<int, MB>();
@@ -255,6 +286,19 @@ namespace MXMortem
                 for (int x = 0; x < W; x++)
                     if (IsVent(new Vector2Int(x, y)) && !IsWall(new Vector2Int(x, y)))
                         AddBox(cols, MX.W(new Vector2Int(x, y), (MX.VENT_H + MX.WALL_H) * 0.5f), new Vector3(MX.S, MX.WALL_H - MX.VENT_H, MX.S));
+            // a solid ceiling over every room, so a jump, a swing or a climbing MX can never get above it and see outside the map
+            for (int y = 0; y < H; y++)
+            {
+                int x = 0;
+                while (x < W)
+                {
+                    var tt = new Vector2Int(x, y);
+                    if (IsWall(tt) || IsVent(tt)) { x++; continue; }
+                    int x0 = x; float ch = Ceil(tt);
+                    while (x < W && !IsWall(new Vector2Int(x, y)) && !IsVent(new Vector2Int(x, y)) && Mathf.Abs(Ceil(new Vector2Int(x, y)) - ch) < 0.01f) x++;
+                    AddBox(cols, new Vector3((x0 + x) * 0.5f * MX.S, ch + 0.5f, -(y + 0.5f) * MX.S), new Vector3((x - x0) * MX.S, 1f, MX.S));
+                }
+            }
             AddBox(cols, new Vector3(W * MX.S * 0.5f, -2f, -H * MX.S * 0.5f), new Vector3(W * MX.S, 4f, H * MX.S));   // a thick slab: nothing falls through
 
             BuildDoors();
@@ -1150,7 +1194,7 @@ namespace MXMortem
                 var t = new Vector2Int(Mathf.FloorToInt(v.x), Mathf.FloorToInt(v.y));
                 bool dome = InB(t) && (MXData.Theme[t.x, t.y] == 30 || MXData.Theme[t.x, t.y] == 31);
                 bool hall = InB(t) && MXData.Theme[t.x, t.y] == 14;
-                float h = dome ? 2.9f : (hall ? 5.6f : Ceil(t) - 0.15f);   // hall lamps hang low on long chains
+                float h = dome ? 2.9f : (hall ? 5.6f : Mathf.Min(Ceil(t), (InB(t) && ProductionHall.IsTall(MXData.Theme[t.x, t.y]) ? ProductionHall.TallH(MXData.Theme[t.x, t.y]) : MX.WALL_H)) - 0.15f);   // hall lamps hang low on long chains
                 var g = new GameObject("Lamp");
                 g.transform.SetParent(root, false);
                 g.transform.position = MX.W(v, h);
