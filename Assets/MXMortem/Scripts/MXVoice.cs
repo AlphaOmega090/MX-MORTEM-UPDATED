@@ -83,7 +83,6 @@ namespace MXMortem
             a.playOnAwake = false;
             a.spatialBlend = 0f;
             a.dopplerLevel = 0f;
-            a.spatialBlend = 0.8f;
             return a;
         }
 
@@ -118,6 +117,14 @@ namespace MXMortem
             a.maxDistance = e.kind == "hush" ? 22f : 48f;
             a.dopplerLevel = 0f;
             a.spatialBlend = 0.8f;
+            if (e.kind == "omega")
+            {
+                // Mr Puzzles-style menace on top of the actor's own voice: a touch of doubling and a small cold room, nothing that changes who is speaking
+                var ch = go.AddComponent<AudioChorusFilter>();
+                ch.dryMix = 0.9f; ch.wetMix1 = 0.3f; ch.wetMix2 = 0.0f; ch.wetMix3 = 0.0f; ch.delay = 28f; ch.rate = 0.6f; ch.depth = 0.04f;
+                var rv = go.AddComponent<AudioReverbFilter>();
+                rv.reverbPreset = AudioReverbPreset.Hallway; rv.dryLevel = 0f; rv.room = -1500f; rv.reverbLevel = -900f; rv.decayTime = 1.3f;
+            }
             return a;
         }
 
@@ -174,7 +181,7 @@ namespace MXMortem
             }
             a.Stop();
             a.clip = clip;
-            a.pitch = (e.kind == "omega" ? 1f : MXAudio.PitchFor(e.kind)) * Random.Range(0.98f, 1.02f);   // Omega's recorded voice plays at its natural pitch (0.62x made it sound far too deep)
+            a.pitch = (e.kind == "omega" ? 0.94f : MXAudio.PitchFor(e.kind)) * Random.Range(0.99f, 1.01f);   // Omega: only a hair below the actor's natural voice (0.62x was far too deep)
             a.volume = 1f * Vol();
             a.Play();
             Debug.Log("MXVOICE " + e.kind + " " + why + " -> " + id);
@@ -191,7 +198,7 @@ namespace MXMortem
             if (c == null) return;
             flat.Stop();
             flat.clip = c;
-            flat.pitch = 1f;
+            flat.pitch = kind == "omega" ? 0.94f : 1f;
             flat.volume = 0.9f * Vol();
             flat.Play();
             Debug.Log("MXVOICE death " + kind + " -> " + id);
