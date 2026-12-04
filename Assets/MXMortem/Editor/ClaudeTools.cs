@@ -157,6 +157,19 @@ namespace MXMortem.EditorTools
                 pl.SetYawDebug(float.Parse(parts[4])); pl.SetPitchDebug(float.Parse(parts[5]));
                 tpName = parts[1]; tpAt = EditorApplication.timeSinceStartup + 1.0; return;
             }
+            if (parts[0] == "itemlist")
+            {
+                var gl = MXMortem.Game.I; if (gl == null || !EditorApplication.isPlaying) { Write("ITEMLIST not playing"); return; }
+                var il = (System.Collections.Generic.List<MXMortem.Item>)typeof(MXMortem.Game).GetField("items", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(gl);
+                foreach (var q in il)
+                {
+                    if (q.go == null) continue;
+                    var rs = q.go.GetComponentsInChildren<Renderer>(true); Bounds bb = new Bounds(q.go.transform.position, Vector3.zero); bool first = true;
+                    foreach (var r in rs) { if (first) { bb = r.bounds; first = false; } else bb.Encapsulate(r.bounds); }
+                    Write("ITEM " + q.type + " id=" + q.id + " tile=" + MXMortem.MX.Tile(q.pos) + " rend=" + rs.Length + " size=" + bb.size.ToString("0.00") + " taken=" + q.taken);
+                }
+                Write("ITEMLIST done " + il.Count); return;
+            }
             if (parts[0] == "itemrow")
             {
                 // itemrow <tileX> <tileY>: spawn one of every collectible in two rows starting at that tile
