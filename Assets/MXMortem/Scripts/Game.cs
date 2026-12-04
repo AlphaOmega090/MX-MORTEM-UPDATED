@@ -1333,6 +1333,7 @@ namespace MXMortem
             if (type == "cell") { CollectModels.Cell(it.go.transform, new Color(0.3f, 0.9f, 1f)); custom = true; }
             else if (type == "part_battery") { CollectModels.Cell(it.go.transform, new Color(1f, 0.55f, 0.15f)); custom = true; }
             else if (type == "hands" || type == "laser" || type == "grapple") { CollectModels.Rig(it.go.transform); custom = true; }
+            else if (type.StartsWith("card_")) { KeycardModel(it.go.transform, c); it.go.transform.position += Vector3.up * 0.25f; custom = true; }
             else if (type == "fuse") { CollectModels.Fuse(it.go.transform); custom = true; }
             else if (type == "battery") { CollectModels.Battery(it.go.transform); custom = true; }
             else if (type == "cassette") { CollectModels.Cassette(it.go.transform); MX.Text(it.go.transform, new Vector3(0, 0.07f, 0.02f), "VHS " + id, new Color(0.8f, 0.1f, 0.15f), 0.010f).transform.localRotation = Quaternion.Euler(90, 0, 0); custom = true; }
