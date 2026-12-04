@@ -156467,3 +156467,137 @@ CLAUDETOOLS ready 2026-12-04T11:21:39.8486890-06:00
 [Warning] Pipeline: Failed to refresh descriptor '/Users/adhiparamkusham/MX Mortem/Library/Pipeline/.unity-pipeline-port': Disk full. Path /Users/adhiparamkusham/MX Mortem/Library/Pipeline/.unity-pipeline-port.6b267453c2cb4b0cab03ac90e4163fd2.tmp
 [Warning] Pipeline: Failed to refresh descriptor '/Users/adhiparamkusham/MX Mortem/Library/Pipeline/.unity-pipeline-port': Disk full. Path /Users/adhiparamkusham/MX Mortem/Library/Pipeline/.unity-pipeline-port.385eeb7ec5d34075a42a26f19cd2caff.tmp
 [Warning] Pipeline: Failed to refresh descriptor '/Users/adhiparamkusham/MX Mortem/Library/Pipeline/.unity-pipeline-port': Disk full. Path /Users/adhiparamkusham/MX Mortem/Library/Pipeline/.unity-pipeline-port.9d2eceac0b5a4356a1c3377ded87ce89.tmp
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Warning] Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus.
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(178,89): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(178,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,116): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,63): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,115): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,62): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,116): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,63): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,115): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,62): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+CLAUDETOOLS ready 2026-12-04T15:26:47.2888280-06:00
+Exception after retry attempts: System.ArgumentNullException: Value cannot be null.
+Parameter name: userId
+  at AiEditorToolsSdk.Builder.ValidateArgs (System.String orgId, System.String userId, System.String projectId, System.Net.Http.HttpClient httpClient, System.String baseUrl, AiEditorToolsSdk.Domain.Abstractions.Services.ILogger logger, AiEditorToolsSdk.Domain.Abstractions.Services.IUnityAuthenticationTokenProvider unityAuthenticationTokenProvider) [0x0001b] in <22fd71ce3233479cb6a63c9a40e92903>:0 
+  at AiEditorToolsSdk.Builder.Build (System.String orgId, System.String userId, System.String projectId, System.Net.Http.HttpClient httpClient, System.String baseUrl, AiEditorToolsSdk.Domain.Abstractions.Services.ILogger logger, AiEditorToolsSdk.Domain.Abstractions.Services.IUnityAuthenticationTokenProvider unityAuthenticationTokenProvider, AiEditorToolsSdk.Domain.Abstractions.Services.ITraceIdProvider traceIdProvider, AiEditorToolsSdk.Domain.Abstractions.Services.IPackageInfoProvider packageInfoProvider, System.Nullable`1[T] defaultOperationTimeout, System.Boolean enableDebugLogging, System.String client) [0x00000] in <22fd71ce3233479cb6a63c9a40e92903>:0 
+  at Unity.AI.Toolkit.Accounts.Services.Core.AccountApi.Request[TResponse] (System.Func`3[T1,T2,TResult] callback) [0x000e3] in ./Library/PackageCache/com.unity.ai.assistant@b2c71963ca57/Modules/Unity.AI.Toolkit.Accounts/Services/Core/AccountApi.cs:150 
+CLAUDETOOLS ready 2026-12-04T15:26:52.9826030-06:00
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+1 URP assets included in build
+- PC_RPAsset - Assets/Settings/PC_RPAsset.asset
+	 - PC_Renderer - Assets/Settings/PC_Renderer.asset - UnityEngine.Rendering.Universal.UniversalRendererData
+
+Pipeline: this build does not include the Pipeline (Project Settings > Pipeline > Runtime), so its assemblies and settings are excluded from it.
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/PlatformInput.cs(109,17): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Game.cs(2312,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[Warning] Assets/MXMortem/Scripts/PlatformInput.cs(109,17): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Game.cs(2312,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/d58fb6c6ccaa04f2d9c572157a6e969c'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string) (at Assets/MXMortem/Editor/PlatformBuild.cs:91)
+    PlatformBuild:BuildMacOS () (at Assets/MXMortem/Editor/PlatformBuild.cs:44)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/dbe90b34a30ee470099d6dd43b921787'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string) (at Assets/MXMortem/Editor/PlatformBuild.cs:91)
+    PlatformBuild:BuildMacOS () (at Assets/MXMortem/Editor/PlatformBuild.cs:44)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/0cf1735d234e64a9ab2f7171be21c25c'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string) (at Assets/MXMortem/Editor/PlatformBuild.cs:91)
+    PlatformBuild:BuildMacOS () (at Assets/MXMortem/Editor/PlatformBuild.cs:44)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/9e5e431157f904840af1dd86530f4751'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string) (at Assets/MXMortem/Editor/PlatformBuild.cs:91)
+    PlatformBuild:BuildMacOS () (at Assets/MXMortem/Editor/PlatformBuild.cs:44)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/a2f1ee9267c2542678a931e759330bfb'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string) (at Assets/MXMortem/Editor/PlatformBuild.cs:91)
+    PlatformBuild:BuildMacOS () (at Assets/MXMortem/Editor/PlatformBuild.cs:44)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/452e6f41635e7481ebf480333f39b3c2'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string) (at Assets/MXMortem/Editor/PlatformBuild.cs:91)
+    PlatformBuild:BuildMacOS () (at Assets/MXMortem/Editor/PlatformBuild.cs:44)
+    
+[Assert] Assertion failed on expression: 'res'
+[Assert] Assertion failed on expression: 'res'
+[Assert] Assertion failed on expression: 'res'
+[Assert] Assertion failed on expression: 'res'
+[Assert] Assertion failed on expression: 'res'
+[Assert] Assertion failed on expression: 'res'
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/768 = 0% - Total = 0/768 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn Forward pass) (Fragment) - Remaining shader variants = 0/384 = 0% - Total = 0/1152 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/1248 = 0% - Total = 0/2400 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn ForwardAdd pass) (Fragment) - Remaining shader variants = 0/1248 = 0% - Total = 0/3648 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/128 = 0% - Total = 0/3776 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn Deferred pass) (Fragment) - Remaining shader variants = 0/128 = 0% - Total = 0/3904 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/4 = 0% - Total = 0/3908 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (ShadowCaster pass) (Fragment) - Remaining shader variants = 0/4 = 0% - Total = 0/3912 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/1536 = 0% - Total = 0/5450 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn Forward pass) (Fragment) - Remaining shader variants = 0/768 = 0% - Total = 0/6218 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/2496 = 0% - Total = 0/8714 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn ForwardAdd pass) (Fragment) - Remaining shader variants = 0/2496 = 0% - Total = 0/11210 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/256 = 0% - Total = 0/11466 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn Deferred pass) (Fragment) - Remaining shader variants = 0/256 = 0% - Total = 0/11722 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/8 = 0% - Total = 0/11730 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (ShadowCaster pass) (Fragment) - Remaining shader variants = 0/8 = 0% - Total = 0/11738 = 0%
