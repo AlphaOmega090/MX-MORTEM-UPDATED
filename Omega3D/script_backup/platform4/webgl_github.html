@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>MX Mortem | WebGL</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <style>
+      #chunk-status { font: 14px/1.4 system-ui, sans-serif; color: #ddd; margin: 12px 0; }
+      #unity-warning div { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <div id="unity-container" class="unity-desktop">
+      <div id="unity-fullscreen-container">
+        <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+        <div id="unity-loading-container">
+          <div id="unity-loading-bar">
+            <div id="unity-logo"></div>
+            <div id="unity-progress-bar-empty">
+              <div id="unity-progress-bar-full"></div>
+            </div>
+            <div id="chunk-status">Preparing data chunks…</div>
+          </div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+      <div id="unity-footer">
+        <div id="unity-logo-title-footer"></div>
+        <div id="unity-fullscreen-button"></div>
+        <div id="unity-build-title">MX Mortem</div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        const buildUrl = "Build";
+        const status = document.getElementById("chunk-status");
+        const loading = document.getElementById("unity-loading-container");
+        const progress = document.getElementById("unity-progress-bar-full");
+        const canvas = document.getElementById("unity-canvas");
+        const fullscreenContainer = document.getElementById("unity-fullscreen-container");
+
+        function unityShowBanner(msg, type) {
+          const warningBanner = document.querySelector("#unity-warning");
+          function updateBannerVisibility() {
+            warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+          }
+          const div = document.createElement("div");
+          div.innerHTML = msg;
+          warningBanner.appendChild(div);
+          if (type === "error") div.style = "background: red; padding: 10px;";
+          else if (type === "warning") div.style = "background: yellow; padding: 10px;";
+          if (type !== "error") setTimeout(function () {
+            if (div.parentNode) warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+          updateBannerVisibility();
+        }
+
+        async function prepareData() {
+          const manifestResponse = await fetch(buildUrl + "/data_chunks.json", { cache: "no-store" });
+          if (!manifestResponse.ok) throw new Error("Missing Build/data_chunks.json; run prepare_webgl_host.py.");
+          const manifest = await manifestResponse.json();
+          const parts = [];
+          let loaded = 0;
+          for (let i = 0; i < manifest.chunks.length; i++) {
+            // force-cache can make Chromium reject a large cross-origin-style Blob fetch
+          // after the first few chunks (Failed to fetch). GitHub Pages already sends its
+          // own cache headers; use no-store so the 90 MiB parts are streamed normally.
+          const response = await fetch(buildUrl + "/" + manifest.chunks[i], { cache: "no-store" });
+            if (!response.ok) throw new Error("Missing chunk " + manifest.chunks[i] + " (" + response.status + ")");
+            const blob = await response.blob();
+            parts.push(blob);
+            loaded += blob.size;
+            const pct = manifest.size ? Math.min(99, 100 * loaded / manifest.size) : 0;
+            progress.style.width = pct.toFixed(1) + "%";
+            status.textContent = "Preparing data chunks… " + pct.toFixed(0) + "%";
+          }
+          status.textContent = "Starting engine…";
+          return { dataUrl: URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" })), manifest: manifest };
+        }
+
+        async function start() {
+          if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+            const meta = document.createElement("meta");
+            meta.name = "viewport";
+            meta.content = "width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes";
+            document.head.appendChild(meta);
+            document.querySelector("#unity-container").className = "unity-mobile";
+            canvas.className = "unity-mobile";
+          } else {
+            fullscreenContainer.style.width = "960px";
+            fullscreenContainer.style.height = "600px";
+          }
+
+          const prepared = await prepareData();
+          const dataUrl = prepared.dataUrl;
+          const manifest = prepared.manifest;
+          loading.style.display = "block";
+
+          const loader = document.createElement("script");
+          loader.src = buildUrl + "/WebGL.loader.js";
+          loader.onload = function () {
+            const config = {
+              arguments: [],
+              dataUrl: dataUrl,
+              frameworkUrl: buildUrl + "/" + (manifest.framework || "WebGL.framework.js.unityweb"),
+              codeUrl: buildUrl + "/" + (manifest.code || "WebGL.wasm.unityweb"),
+              streamingAssetsUrl: "StreamingAssets",
+              dataCaching: false,
+              fullscreenElementID: "unity-fullscreen-container",
+              companyName: "DefaultCompany",
+              productName: "MX Mortem",
+              productVersion: "0.1.0",
+              showBanner: unityShowBanner
+            };
+            const instance = createUnityInstance(canvas, config, function (p) {
+              if (p < 1) {
+                loading.style.display = "block";
+                progress.style.width = (100 * p).toFixed(1) + "%";
+              } else {
+                loading.style.display = "none";
+              }
+            });
+            instance.then(function (unityInstance) {
+              document.querySelector("#unity-fullscreen-button").onclick = function () {
+                unityInstance.SetFullscreen(1);
+              };
+            }).catch(function (message) {
+              unityShowBanner(String(message), "error");
+            }).finally(function () {
+              URL.revokeObjectURL(dataUrl);
+            });
+          };
+          loader.onerror = function () { unityShowBanner("Could not load Build/WebGL.loader.js.", "error"); };
+          document.body.appendChild(loader);
+        }
+
+        start().catch(function (err) {
+          unityShowBanner(String(err && err.message ? err.message : err), "error");
+          status.textContent = "Could not start the WebGL build.";
+        });
+      })();
+    </script>
+  </body>
+</html>

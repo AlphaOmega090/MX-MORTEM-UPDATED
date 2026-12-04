@@ -185,6 +185,41 @@ namespace MXMortem
             foreach (var t in rig.GetComponentsInChildren<Transform>(true))
                 if (t != null && t.name.StartsWith("Screen_Expression_Panel")) { panel = t; break; }
             if (panel == null || rig.head == null) return;
+            // The live Mixamo body has its own TV glass; use its real opening instead of the
+            // old body's head-relative offset. The expression panel then covers the whole tube.
+            Renderer glass = null;
+            foreach (var r in body.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r == null) continue;
+                if (!r.name.StartsWith("Screen_TV")) continue;
+                glass = r; break;
+            }
+            if (glass != null)
+            {
+                Bounds gb = glass.bounds;
+                Vector3 panelWorld = panel.lossyScale;
+                Quaternion panelRot = Quaternion.Inverse(rig.head.rotation) * panel.rotation;
+                panel.SetParent(head, false);
+                panel.rotation = head.rotation * panelRot;
+                panel.position = gb.center + head.forward * 0.008f;
+                Vector3 hs = head.lossyScale;
+                // leave a thin dark lip of the TV bezel all the way around, so the face reads
+                // as a screen set into the head instead of a white panel sitting on top of it
+                const float inset = 0.80f;
+                panel.localScale = new Vector3(gb.size.x * inset / Mathf.Max(1e-5f, Mathf.Abs(hs.x)),
+                                               gb.size.y * inset / Mathf.Max(1e-5f, Mathf.Abs(hs.y)),
+                                               panelWorld.z / Mathf.Max(1e-5f, Mathf.Abs(hs.z)));
+                var pr = panel.GetComponent<Renderer>();
+                var pm = pr != null ? pr.sharedMaterial : null;
+                if (pm != null)
+                {
+                    if (pm.HasProperty("_EmissionColor")) pm.SetColor("_EmissionColor", Color.white * 0.45f);
+                    if (pm.HasProperty("_BaseColor")) pm.SetColor("_BaseColor", new Color(0.48f, 0.48f, 0.48f, 1f));
+                }
+                Debug.Log("M2SCREEN " + rig.name + " panel fitted to glass " + gb.size.ToString("F2") +
+                          " at " + panel.position.ToString("F2"));
+                return;
+            }
             float oldH = 0f;
             {
                 Bounds b = default(Bounds); bool any = false;

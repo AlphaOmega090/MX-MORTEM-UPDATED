@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{background:#111;color:#eee;font:16px -apple-system,Helvetica,Arial;margin:8px}
+.row{display:flex;align-items:center;margin-bottom:4px}
+.lab{width:96px;font-weight:700;text-transform:capitalize}
+.row img{width:400px;height:225px;object-fit:cover;margin-right:4px;background:#000}
+</style></head><body>
+<div id="rows"></div>
+<script>
+const kinds=["aagar","kabob","snicker","vellum","teacher","hush","echo","tick","exceller","sudden","allas","omega","pup"];
+const rows=document.getElementById('rows');
+for(const k of kinds){
+  const d=document.createElement('div');d.className='row';
+  const l=document.createElement('div');l.className='lab';l.textContent=k;d.appendChild(l);
+  for(let i=1;i<=3;i++){const im=document.createElement('img');im.src='kill_'+k+'_'+i+'.png';d.appendChild(im);}
+  rows.appendChild(d);
+}
+</script></body></html>

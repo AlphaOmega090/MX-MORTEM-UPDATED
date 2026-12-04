@@ -1,0 +1,1016 @@
+// MX Mortem - HUD and puzzle screens (keypad, memory board, wiring), notes, tapes, cameras, title/death/cutscene screens
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace MXMortem
+{
+    public partial class Game
+    {
+        // ---------------------------------------------------------------- puzzle-screen state
+        Puzzle uiPuzzle;
+        string noteTitle = "", noteText = "", keyEntry = "";
+        int tapeId;
+        float keyErr, keyOk;
+        // memory board (simon)
+        readonly List<int> simonSeq = new List<int>();
+        int simonRound, simonI, simonPos, simonLit = -1;
+        float simonT, simonLitT;
+        string simonPhase = "", simonMsg = "";
+        // wiring
+        int wn, wsr, wer;
+        int[,] wtiles;
+        readonly HashSet<Vector2Int> wlit = new HashSet<Vector2Int>();
+        float wwon = -1f;
+        // camera monitor
+        float camSnapT;
+        readonly List<KeyValuePair<string, Vector3>> camSnap = new List<KeyValuePair<string, Vector3>>();
+
+        void OpenUI(string name) { ui = name; }
+
+        void CloseUI()
+        {
+            ui = "";
+            uiPuzzle = null;
+        }
+
+        void Alert(float radius)
+        {
+            // a wrong answer makes noise: nearby MXs come running
+            foreach (var e in enemies)
+                if (e != null && e.kind != "sudden" && e.Dist() < radius) { e.state = "chase"; e.target = player.transform.position; e.lost = 2.5f; }
+        }
+
+        void UpdateUI(float dt)
+        {
+            switch (ui)
+            {
+                case "note":
+                case "tape":
+                    if (Inp.Down(K.E) || Inp.Down(K.Enter) || Inp.Down(K.Space)) CloseUI();
+                    break;
+                case "keypad":
+                    keyErr -= dt;
+                    for (int i = 0; i < 10; i++)
+                        if (Inp.Down(i == 0 ? K.N0 : K.N1 + (i - 1))) KeypadPress(i.ToString());
+                    if (Inp.Down(K.Back)) KeypadPress("C");
+                    if (Inp.Down(K.Enter)) KeypadPress("OK");
+                    break;
+                case "simon":
+                    for (int i = 0; i < 4; i++) if (Inp.Down(K.N1 + i)) SimonPress(i);
+                    SimonTick(dt);
+                    break;
+                case "vellum":
+                    if (Inp.Down(K.Up)) VellumSubmitGesture(0);
+                    else if (Inp.Down(K.Right)) VellumSubmitGesture(1);
+                    else if (Inp.Down(K.Down)) VellumSubmitGesture(2);
+                    break;
+                case "wires":
+                    if (wwon >= 0f)
+                    {
+                        wwon -= dt;
+                        if (wwon < 0f) { SetFlag(J.GS(uiPuzzle.d, "flag")); Say("The wiring hums. Power is flowing!", 2.5f); CloseUI(); }
+                    }
+                    break;
+            }
+            CamsTick(dt);
+            camSnapT -= dt;
+            if (ui == "cams" && camSnapT <= 0f)
+            {
+                camSnapT = 1.5f;
+                camSnap.Clear();
+                foreach (var e in enemies)
+                    if (e != null && e.kind != "omega" && e.kind != "sudden") camSnap.Add(new KeyValuePair<string, Vector3>(e.kind, e.transform.position));
+            }
+        }
+
+        void KeypadPress(string b)
+        {
+            var p = uiPuzzle;
+            if (p == null) return;
+            Sfx.Play("tone0", 0.3f);
+            if (b == "C") keyEntry = "";
+            else if (b == "OK")
+            {
+                if (keyEntry == J.GS(p.d, "code"))
+                {
+                    Sfx.Play("chime", 1f);
+                    string kf = J.GS(p.d, "flag");
+                    if (!string.IsNullOrEmpty(kf)) { SetFlag(kf); Say("Correct! The panel unlocks.", 2.5f); }
+                    else { SetFlag("door_" + J.GS(p.d, "door")); Say("Correct! The door unlocks.", 2.5f); }
+                    CloseUI();
+                    return;
+                }
+                keyErr = 0.8f;
+                Sfx.Play("buzz", 1f);
+                Alert(16f);
+                keyEntry = "";
+            }
+            else if (keyEntry.Length < 4) keyEntry += b;
+        }
+
+        void SimonNew()
+        {
+            simonRound = 0;
+            simonSeq.Clear();
+            SimonRound();
+        }
+
+        void SimonRound()
+        {
+            var rounds = J.L(J.Get(uiPuzzle.d, "rounds"));
+            int len = rounds.Count > simonRound ? J.I(rounds[simonRound]) : 3 + simonRound;
+            simonSeq.Clear();
+            for (int i = 0; i < len; i++) simonSeq.Add(Random.Range(0, 4));
+            simonPhase = "show";
+            simonI = 0;
+            simonT = 0.8f;
+            simonMsg = "Watch the lights... (round " + (simonRound + 1) + " of " + Mathf.Max(1, rounds.Count) + ")";
+        }
+
+        void SimonTick(float dt)
+        {
+            simonLitT -= dt;
+            if (simonLitT <= 0f) simonLit = -1;
+            simonT -= dt;
+            switch (simonPhase)
+            {
+                case "show":
+                    if (simonT <= 0f)
+                    {
+                        if (simonI < simonSeq.Count)
+                        {
+                            simonLit = simonSeq[simonI];
+                            simonLitT = 0.45f;
+                            Sfx.Play("tone" + simonLit, 0.6f);
+                            simonI++;
+                            simonT = 0.65f;
+                        }
+                        else { simonPhase = "input"; simonPos = 0; simonMsg = "Your turn! Click the pads or press 1-4."; }
+                    }
+                    break;
+                case "next":
+                    if (simonT <= 0f) SimonRound();
+                    break;
+                case "fail":
+                    if (simonT <= 0f) SimonNew();
+                    break;
+                case "won":
+                    if (simonT <= 0f) { SetFlag(J.GS(uiPuzzle.d, "flag")); CloseUI(); }
+                    break;
+            }
+        }
+
+        void SimonPress(int i)
+        {
+            if (simonPhase != "input") return;
+            simonLit = i;
+            simonLitT = 0.25f;
+            Sfx.Play("tone" + i, 0.6f);
+            if (simonSeq[simonPos] != i)
+            {
+                Sfx.Play("buzz", 1f);
+                Shake(0.3f);
+                Alert(20f);
+                simonMsg = "WRONG! The board blares. Something heard that...";
+                simonPhase = "fail";
+                simonT = 1.2f;
+                return;
+            }
+            simonPos++;
+            if (simonPos >= simonSeq.Count)
+            {
+                simonRound++;
+                var rounds = J.L(J.Get(uiPuzzle.d, "rounds"));
+                if (simonRound >= Mathf.Max(1, rounds.Count)) { simonPhase = "won"; simonT = 0.9f; simonMsg = "PERFECT!"; Sfx.Play("chime", 1f); }
+                else { simonPhase = "next"; simonT = 0.8f; simonMsg = "Nice!"; }
+            }
+        }
+
+        // ---------------------------------------------------------------- wiring puzzle (rotate tiles to connect left to right)
+        static readonly Vector2Int[] SIDE = { new Vector2Int(0, -1), new Vector2Int(1, 0), new Vector2Int(0, 1), new Vector2Int(-1, 0) };
+
+        static int[] WireConns(int tp, int rot)
+        {
+            if (tp == 0) return new[] { (3 + rot) % 4, (1 + rot) % 4 };   // straight
+            return new[] { (0 + rot) % 4, (1 + rot) % 4 };                 // corner
+        }
+
+        void WiresNew(int n)
+        {
+            wn = n;
+            wwon = -1f;
+            wsr = Random.Range(0, n);
+            var path = new List<Vector2Int>();
+            for (int attempt = 0; attempt < 200; attempt++)
+            {
+                path.Clear();
+                path.Add(new Vector2Int(0, wsr));
+                var seen = new HashSet<Vector2Int> { path[0] };
+                bool ok = false;
+                for (int s = 0; s < n * n; s++)
+                {
+                    var cur = path[path.Count - 1];
+                    if (cur.x == n - 1 && Random.value < 0.6f) { ok = true; break; }
+                    var opts = new List<Vector2Int>();
+                    for (int k = 0; k < 3; k++)
+                    {
+                        var nx = cur + SIDE[k];
+                        if (nx.x >= 0 && nx.y >= 0 && nx.x < n && nx.y < n && !seen.Contains(nx)) opts.Add(nx);
+                    }
+                    if (opts.Count == 0) break;
+                    var nxt = opts[Random.Range(0, opts.Count)];
+                    seen.Add(nxt);
+                    path.Add(nxt);
+                }
+                if (ok && path.Count >= n + 1) break;
+            }
+            if (path[path.Count - 1].x != n - 1)
+            {
+                path.Clear();
+                for (int x = 0; x < n; x++) path.Add(new Vector2Int(x, wsr));
+            }
+            wtiles = new int[n * n, 2];
+            for (int i = 0; i < n * n; i++) { wtiles[i, 0] = Random.Range(0, 2); wtiles[i, 1] = Random.Range(0, 4); }
+            for (int i = 0; i < path.Count; i++)
+            {
+                var c = path[i];
+                int sin = 3;
+                if (i > 0) sin = System.Array.IndexOf(SIDE, path[i - 1] - c);
+                int sout = 1;
+                if (i < path.Count - 1) sout = System.Array.IndexOf(SIDE, path[i + 1] - c);
+                int tp = (sin + 2) % 4 == sout ? 0 : 1;
+                int solve = 0;
+                for (int r = 0; r < 4; r++)
+                {
+                    var cn = WireConns(tp, r);
+                    if ((cn[0] == sin || cn[1] == sin) && (cn[0] == sout || cn[1] == sout)) solve = r;
+                }
+                wtiles[c.y * n + c.x, 0] = tp;
+                wtiles[c.y * n + c.x, 1] = (solve + Random.Range(1, 4)) % 4;
+            }
+            wer = path[path.Count - 1].y;
+            WiresTrace();
+        }
+
+        bool WiresTrace()
+        {
+            wlit.Clear();
+            var pos = new Vector2Int(0, wsr);
+            int came = 3;
+            for (int i = 0; i <= wn * wn; i++)
+            {
+                if (pos.x < 0 || pos.y < 0 || pos.x >= wn || pos.y >= wn) break;
+                var cn = WireConns(wtiles[pos.y * wn + pos.x, 0], wtiles[pos.y * wn + pos.x, 1]);
+                if (cn[0] != came && cn[1] != came) break;
+                wlit.Add(pos);
+                int outS = cn[1] == came ? cn[0] : cn[1];
+                if (pos.x == wn - 1 && outS == 1 && pos.y == wer) return true;
+                pos += SIDE[outS];
+                came = (outS + 2) % 4;
+            }
+            return false;
+        }
+
+        void WiresRotate(int x, int y)
+        {
+            if (wwon >= 0f) return;
+            wtiles[y * wn + x, 1] = (wtiles[y * wn + x, 1] + 1) % 4;
+            Sfx.Play("creak", 0.3f, 1.5f);
+            if (WiresTrace()) { wwon = 0.9f; Sfx.Play("zap", 1f); }
+        }
+
+        // ---------------------------------------------------------------- drawing
+        static Texture2D white, tri;
+        GUIStyle sWarn;
+        GUIStyle sBig, sMid, sText, sSmall, sCenter, sBtn;
+        float uiScale = 1f;
+        float VW { get { return Screen.width / uiScale; } }
+        float VH { get { return Screen.height / uiScale; } }
+
+        void Styles()
+        {
+            if (white == null) { white = new Texture2D(1, 1); white.SetPixel(0, 0, Color.white); white.Apply(); }
+            if (tri == null)
+            {
+                tri = new Texture2D(64, 64, TextureFormat.RGBA32, false);
+                for (int y = 0; y < 64; y++)
+                    for (int x = 0; x < 64; x++)
+                    {
+                        float half = y * 0.5f;
+                        bool inside = Mathf.Abs(x - 31.5f) <= half && y > 2;
+                        bool bang = Mathf.Abs(x - 31.5f) < 3.5f && ((y > 22 && y < 46) || (y > 8 && y < 16));
+                        tri.SetPixel(x, y, inside ? (bang ? Color.black : new Color(1f, 0.82f, 0.1f)) : new Color(0, 0, 0, 0));
+                    }
+                tri.Apply();
+            }
+            if (sBig != null) return;
+            Font body = Resources.Load<Font>("Fonts/Poppins-Medium");
+            Font bold = Resources.Load<Font>("Fonts/Poppins-Bold");
+            sBig = new GUIStyle(GUI.skin.label) { fontSize = 64, alignment = TextAnchor.MiddleCenter, font = bold };
+            sMid = new GUIStyle(GUI.skin.label) { fontSize = 26, alignment = TextAnchor.MiddleCenter, wordWrap = true, font = bold };
+            sText = new GUIStyle(GUI.skin.label) { fontSize = 19, wordWrap = true, font = body };
+            sSmall = new GUIStyle(GUI.skin.label) { fontSize = 15, wordWrap = true, font = body };
+            sCenter = new GUIStyle(GUI.skin.label) { fontSize = 20, alignment = TextAnchor.MiddleCenter, wordWrap = true, font = body };
+            sBtn = new GUIStyle(GUI.skin.button) { fontSize = 24, font = bold };
+            sWarn = new GUIStyle(GUI.skin.label) { fontSize = 18, alignment = TextAnchor.MiddleLeft, font = bold };
+        }
+
+        // text settings (pause menu): size of subtitles/messages/objective, and switches to hide them
+        public float textScale = 0.8f;
+        public bool subsOn = true, objOn = true, hintsOn = true;
+        GUIStyle SubStyle() { return new GUIStyle(sCenter) { fontSize = Mathf.RoundToInt(20 * textScale) }; }
+        float SubH() { return Mathf.Max(22f, 30f * textScale); }
+
+        static void Box(Rect r, Color c)
+        {
+            var old = GUI.color;
+            GUI.color = c;
+            GUI.DrawTexture(r, white);
+            GUI.color = old;
+        }
+
+        static void Lbl(Rect r, string t, GUIStyle s, Color c)
+        {
+            var old = GUI.color;
+            GUI.color = new Color(0, 0, 0, c.a * 0.8f);
+            GUI.Label(new Rect(r.x + 2, r.y + 2, r.width, r.height), t, s);
+            GUI.color = c;
+            GUI.Label(r, t, s);
+            GUI.color = old;
+        }
+
+        // MX Mortem branding colours
+        static readonly Color BRAND_RED = new Color(0.9f, 0.13f, 0.18f), BRAND_PURPLE = new Color(0.42f, 0.0f, 0.62f),
+                              BRAND_CYAN = new Color(0.35f, 0.95f, 1f), BRAND_GOLD = new Color(1f, 0.8f, 0.3f);
+
+        // the player's meters: five slim bars along the bottom of the screen. They fade back when full and idle,
+        // and light up while they're being used or running low.
+        readonly float[] stripLast = new float[5]; readonly float[] stripAlpha = { 0.35f, 0.35f, 0.35f, 0.35f, 0.35f };
+        void DrawStatStrip(float w, float h)
+        {
+            string ropeLbl = "GRAPPLE"; float rope = player.grappleCd > 0f ? 1f - player.grappleCd / 0.35f : 1f; bool ropeActive = false;
+            if (player.grappling) { rope = 1f - Mathf.Clamp01(player.RopeLen / Mathf.Max(1f, player.RopeMax)); ropeLbl = "ROPE"; ropeActive = true; }
+            else if (aimHook != null) { rope = 1f - Mathf.Clamp01(Vector3.Distance(player.cam.transform.position, aimHook.anchor) / Player.GRAPPLE_RANGE); ropeLbl = "IN RANGE"; ropeActive = true; }
+            var bars = new[] {
+                new { l = player.exhausted ? "OUT OF BREATH" : "SPRINT", f = player.stamina / 100f, c = player.exhausted ? new Color(1f, 0.45f, 0.15f) : new Color(0.35f, 0.82f, 1f), on = player.sprinting },
+                new { l = "POWER", f = player.battery / 100f, c = new Color(1f, 0.85f, 0.25f), on = false },
+                new { l = player.magnetTired ? "MAGNET HOT" : "MAGNET", f = player.magnetStr / 100f, c = player.magnetTired ? new Color(1f, 0.35f, 0.2f) : new Color(0.4f, 0.6f, 1f), on = player.magnet },
+                new { l = ropeLbl, f = rope, c = new Color(1f, 0.8f, 0.25f), on = ropeActive },
+                new { l = player.laserCd > 0f ? "LASER" : "LASER READY", f = 1f - player.laserCd / 4f, c = new Color(1f, 0.3f, 0.3f), on = player.laserCd > 0f },
+            };
+            float bw = 104f, gap = 18f, total = bars.Length * bw + (bars.Length - 1) * gap;
+            float x = w * 0.5f - total * 0.5f, y = h - 92f;
+            var ls = new GUIStyle(sSmall) { fontSize = 10, wordWrap = false, alignment = TextAnchor.LowerLeft };
+            for (int i = 0; i < bars.Length; i++)
+            {
+                var b = bars[i]; float f = Mathf.Clamp01(b.f);
+                bool loud = b.on || f < 0.98f || Mathf.Abs(f - stripLast[i]) > 0.0005f;
+                stripLast[i] = f;
+                stripAlpha[i] = Mathf.MoveTowards(stripAlpha[i], loud ? 1f : 0.35f, Time.deltaTime * (loud ? 6f : 1.2f));
+                float a = stripAlpha[i];
+                bool low = f < 0.2f && i != 3;
+                float bx = x + i * (bw + gap);
+                Lbl(new Rect(bx, y - 15, bw + 40, 14), b.l, ls, new Color(1f, 1f, 1f, 0.75f * a));
+                Box(new Rect(bx, y, bw, 5), new Color(0f, 0f, 0f, 0.55f * a));
+                Box(new Rect(bx, y, bw * f, 5), new Color(b.c.r, b.c.g, b.c.b, a));
+                if (low) Box(new Rect(bx - 1, y - 1, bw + 2, 7), new Color(1f, 0.15f, 0.1f, 0.35f * a * (0.5f + 0.5f * Mathf.Sin(Time.time * 8f))));
+            }
+        }
+
+        void Bar(float x, float y, string label, float frac, Color c)
+        {
+            const float BW = 230f;
+            float f = Mathf.Clamp01(frac);
+            Box(new Rect(x - 2, y - 1, BW + 4, 16), new Color(c.r, c.g, c.b, 0.3f));
+            Box(new Rect(x, y, BW, 14), new Color(0.04f, 0.02f, 0.06f, 0.88f));
+            Box(new Rect(x, y, BW * f, 14), c);
+            Box(new Rect(x, y, BW * f, 4), new Color(1f, 1f, 1f, 0.22f));
+            for (int i = 1; i < 10; i++) Box(new Rect(x + BW * i / 10f, y, 1, 14), new Color(0, 0, 0, 0.4f));
+            if (f < 0.2f) Box(new Rect(x - 2, y - 1, BW + 4, 16), new Color(1f, 0.1f, 0.1f, 0.25f * (0.5f + 0.5f * Mathf.Sin(Time.time * 8f))));
+            Lbl(new Rect(x + BW + 10, y - 4, 400, 22), label, sSmall, Color.Lerp(c, Color.white, 0.55f));
+        }
+
+        // the MX MORTEM wordmark: "MX" in red on a purple tag, "MORTEM" in white
+        void Logo(float x, float y, float scale)
+        {
+            var big = new GUIStyle(sMid) { alignment = TextAnchor.MiddleLeft, fontSize = Mathf.RoundToInt(26 * scale), wordWrap = false };
+            Box(new Rect(x, y, 46 * scale, 30 * scale), BRAND_PURPLE);
+            Box(new Rect(x, y + 27 * scale, 46 * scale, 3 * scale), BRAND_GOLD);
+            Lbl(new Rect(x + 5 * scale, y, 60 * scale, 30 * scale), "MX", big, BRAND_RED);
+            Lbl(new Rect(x + 52 * scale, y, 200 * scale, 30 * scale), "MORTEM", big, Color.white);
+        }
+
+        void OnGUI()
+        {
+            Styles();
+            if (dbgW > 0 && dbgH > 0) uiScale = Mathf.Min(Screen.width / (float)dbgW, Screen.height / (float)dbgH);
+            else uiScale = Mathf.Max(0.5f, Screen.height / 720f);
+            GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(uiScale, uiScale, 1f));
+            float w = dbgW > 0 ? dbgW : VW, h = dbgH > 0 ? dbgH : VH;
+            switch (state)
+            {
+                case "title": DrawTitle(w, h); return;
+                case "intro":
+                    {
+                        Box(new Rect(0, 0, w, h), Color.black);
+                        var pages = J.L(MXData.Story["INTRO"]);
+                        if (introPage < pages.Count) Lbl(new Rect(w * 0.15f, h * 0.2f, w * 0.7f, h * 0.5f), J.S(pages[introPage]), sMid, new Color(0.9f, 0.88f, 0.8f));
+                        Lbl(new Rect(0, h - 80, w, 30), "Press ENTER", sCenter, new Color(1, 1, 1, 0.5f + 0.5f * Mathf.Sin(Time.time * 3f)));
+                        return;
+                    }
+                case "card": DrawCard(w, h); return;
+                case "cinema": DrawCinema(w, h); return;
+                case "finale": DrawFinale(w, h); return;
+                case "cutscene":
+                    {
+                        Box(new Rect(0, 0, w, h), new Color(0, 0, 0, 0.92f));
+                        string who = CutSpeaker();
+                        Color cc = who != "" ? MXData.KindColor(who) : new Color(0.95f, 0.88f, 0.8f);
+                        Lbl(new Rect(w * 0.12f, h * 0.35f, w * 0.76f, h * 0.3f), CutText(), sMid, cc);
+                    }
+                    Lbl(new Rect(0, h - 60, w, 30), "ENTER to skip", sSmall, new Color(1, 1, 1, 0.4f));
+                    return;
+
+                case "end":
+                    {
+                        Box(new Rect(0, 0, w, h), Color.black);
+                        Lbl(new Rect(0, h * 0.2f, w, 70), "THE END", sBig, new Color(0.85f, 0.1f, 0.12f));
+                        Lbl(new Rect(0, h * 0.36f, w, 40), "MX MORTEM", sMid, new Color(1f, 0.6f, 0.8f));
+                        Lbl(new Rect(w * 0.15f, h * 0.48f, w * 0.7f, 100), "Saldgs fell into the dark beneath Life Co.\nAllas got what she wanted. Somewhere far below, a TV screen flickers back on.", sCenter, new Color(0.9f, 0.88f, 0.8f));
+                        Lbl(new Rect(0, h - 70, w, 30), "Thanks for playing MX MORTEM.  ENTER to return to the title.", sCenter, Color.gray);
+                        return;
+                    }
+            }
+            if (!paused)
+            {
+                if (state != "dead") DrawHUD(w, h);   // no HUD while an MX is killing you
+                if (ui == "vellum") DrawVellumWheel(w, h);
+                DrawMechUI(w, h);
+            }
+            if (fadeA > 0.001f) Box(new Rect(0, 0, w, h), new Color(0, 0, 0, fadeA));
+            if (state == "dead") DrawDeath(w, h);
+            if (paused) { if (gfxOpen) { Box(new Rect(0, 0, w, h), new Color(0.03f, 0.0f, 0.05f, 0.9f)); DrawGfx(w, h); } else DrawPause(w, h); }
+            DrawFpsCounter(w);
+        }
+
+        // the finale: no HUD, just the crosshair, subtitles, the big prompt and the fade
+        void DrawFinale(float w, float h)
+        {
+            Box(new Rect(w * 0.5f - 2f, h * 0.5f - 2f, 4f, 4f), new Color(1f, 1f, 1f, 0.8f));
+            if (subsOn && subT > 0f)
+            {
+                Color sc = MXData.KindColor(subWho);
+                Lbl(new Rect(w * 0.1f, h - 150, w * 0.8f, SubH()), MXData.Name(subWho) + ": " + sub, SubStyle(), new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
+            }
+            if (subsOn && msgT > 0f) Lbl(new Rect(w * 0.1f, h - 110, w * 0.8f, SubH()), msg, SubStyle(), new Color(1f, 1f, 1f, Mathf.Clamp01(msgT)));
+            if (finPrompt != "")
+            {
+                float a = 0.65f + 0.35f * Mathf.Sin(Time.unscaledTime * 8f);
+                Box(new Rect(w * 0.18f, h * 0.68f, w * 0.64f, 54), new Color(0.35f, 0f, 0.5f, 0.75f));
+                Lbl(new Rect(w * 0.18f, h * 0.68f, w * 0.64f, 54), finPrompt, sMid, new Color(1f, 0.9f, 0.4f, a));
+            }
+            if (fadeA > 0.001f) Box(new Rect(0, 0, w, h), new Color(0, 0, 0, fadeA));
+        }
+
+        void DrawTitle(float w, float h)
+        {
+            Box(new Rect(0, 0, w, h), new Color(0, 0, 0, 0.85f));
+            float fl = Random.value < 0.03f ? 0.4f : 1f;
+            // purple-and-gold stage frame with the MX MORTEM wordmark (flickers now and then)
+            Box(new Rect(0, h * 0.1f, w, h * 0.3f), new Color(0.2f * fl, 0f, 0.3f * fl, 0.55f));
+            Box(new Rect(0, h * 0.1f, w, 3), BRAND_GOLD);
+            Box(new Rect(0, h * 0.4f - 3, w, 3), BRAND_GOLD);
+            Logo(w / 2 - 230 * 1.0f, h * 0.15f, 3.2f);
+            string tagline = MXData.Story != null && MXData.Story.ContainsKey("TAGLINE")
+                ? J.S(MXData.Story["TAGLINE"]) : "There was no fire.";
+            Lbl(new Rect(0, h * 0.18f + 80, w, 40), tagline, sCenter, new Color(0.85f, 0.8f, 0.7f));
+            Lbl(new Rect(w * 0.25f, h * 0.45f, w * 0.5f, 200),
+                "WASD move   Mouse look   Shift sprint   Space jump   Ctrl/C sneak & crawl\nE use   Hold E magnet hands   F flashlight   Left click laser\nQ throw toy   M mask   TAB cameras   Esc pause   U mute",
+                sCenter, new Color(0.7f, 0.7f, 0.7f));
+            Lbl(new Rect(0, h - 110, w, 40), "Press ENTER", sMid, new Color(1, 1, 1, 0.5f + 0.5f * Mathf.Sin(Time.time * 3f)));
+        }
+
+        // the crank wheel, the tutorial hint and the grapple reticle
+        void DrawMechUI(float w, float h)
+        {
+            if (state != "play") return;
+            if (ui == "crank" && crankP != null && GenStage() == 0)
+            {
+                // the pull cord: a handle you yank down
+                float cx = w * 0.5f, top = h * 0.28f, len = h * 0.34f;
+                Box(new Rect(0, 0, w, h), new Color(0, 0, 0, 0.35f));
+                Box(new Rect(cx - 90, top - 70, 180, 60), new Color(0.55f, 0.18f, 0.12f, 0.95f));
+                Lbl(new Rect(cx - 90, top - 70, 180, 60), "ENGINE", sMid, new Color(1f, 0.85f, 0.5f));
+                float hy = top + len * cordShow;
+                Box(new Rect(cx - 2, top - 10, 4, hy - top + 10), new Color(0.85f, 0.85f, 0.8f, 0.95f));
+                Box(new Rect(cx - 50, hy, 100, 22), new Color(0.12f, 0.12f, 0.14f, 1f));
+                Box(new Rect(cx - 46, hy + 4, 92, 14), new Color(1f, 0.8f, 0.2f, 1f));
+                for (int i = 0; i < 3; i++) Box(new Rect(cx - 50 + i * 40, top + len + 70, 20, 20), i < cordGood ? new Color(0.3f, 1f, 0.45f) : new Color(0.25f, 0.25f, 0.28f));
+                Lbl(new Rect(0, top - 140, w, 34), "STEP 1/3: YANK THE CORD - drag the mouse DOWN hard and fast", sMid, new Color(1f, 0.85f, 0.3f));
+                Lbl(new Rect(0, top + len + 100, w, 26), "3 good pulls to start it. It's loud.   (E to let go)", sSmall, new Color(1f, 0.5f, 0.45f, 0.6f + 0.4f * Mathf.Sin(Time.time * 6f)));
+                return;
+            }
+            if (ui == "crank" && crankP != null && GenStage() == 1)
+            {
+                // the control panel: click the red (off) buttons until all are green
+                float pw = 520, ph = 400, px = w * 0.5f - pw * 0.5f, py = h * 0.5f - ph * 0.5f;
+                Box(new Rect(0, 0, w, h), new Color(0, 0, 0, 0.45f));
+                Box(new Rect(px, py, pw, ph), new Color(0.16f, 0.17f, 0.2f, 0.97f));
+                Box(new Rect(px, py, pw, 6), new Color(1f, 0.8f, 0.2f));
+                Lbl(new Rect(px, py + 12, pw, 34), "STEP 2/3: SWITCH ON EVERY BUTTON", sMid, new Color(1f, 0.85f, 0.3f));
+                for (int i = 0; i < genBtns.Length; i++)
+                {
+                    var r = new Rect(px + 40 + (i % 4) * 112, py + 70 + (i / 4) * 100, 88, 76);
+                    Box(new Rect(r.x - 4, r.y - 4, r.width + 8, r.height + 8), new Color(0.06f, 0.06f, 0.07f));
+                    Box(r, genBtns[i] ? new Color(0.25f, 0.95f, 0.4f) : new Color(0.9f, 0.15f, 0.12f, 0.75f + 0.25f * Mathf.Sin(Time.time * 7f + i)));
+                    Lbl(r, genBtns[i] ? "ON" : "OFF", sMid, new Color(0.05f, 0.05f, 0.05f));
+                    if (GUI.Button(r, "", GUIStyle.none)) PressGenButton(i);
+                }
+                Lbl(new Rect(px, py + ph - 44, pw, 30), "Click the red ones. Clicking a green one turns it back OFF.   (E to let go)", sSmall, new Color(0.8f, 0.85f, 0.9f));
+                return;
+            }
+            if (ui == "crank" && crankP != null)
+            {
+                float cx = w * 0.5f, cy = h * 0.5f, R = Mathf.Min(w, h) * 0.18f;
+                Box(new Rect(0, 0, w, h), new Color(0, 0, 0, 0.35f));
+                for (int i = 0; i < 48; i++)
+                {
+                    float a = i / 48f * Mathf.PI * 2f;
+                    Box(new Rect(cx + Mathf.Cos(a) * R - 3, cy - Mathf.Sin(a) * R - 3, 6, 6), new Color(0.8f, 0.8f, 0.85f, 0.55f));
+                }
+                float hx = cx + Mathf.Cos(crankA) * R, hy = cy - Mathf.Sin(crankA) * R;
+                for (int i = 0; i < 12; i++) { float k = i / 12f; Box(new Rect(cx + (hx - cx) * k - 4, cy + (hy - cy) * k - 4, 8, 8), new Color(0.3f, 0.3f, 0.33f, 0.9f)); }
+                Box(new Rect(hx - 16, hy - 16, 32, 32), new Color(1f, 0.8f, 0.2f, 0.95f));
+                Box(new Rect(cx - 10, cy - 10, 20, 20), new Color(0.4f, 0.4f, 0.45f, 1f));
+                float prog = crankProg.ContainsKey(crankP.id) ? crankProg[crankP.id] : 0f;
+                Box(new Rect(cx - 220, cy + R + 40, 440, 22), new Color(0.1f, 0.1f, 0.12f, 0.9f));
+                Box(new Rect(cx - 218, cy + R + 42, 436 * prog, 18), Color.Lerp(new Color(1f, 0.3f, 0.2f), new Color(0.3f, 1f, 0.45f), prog));
+                Lbl(new Rect(0, cy - R - 90, w, 34), "STEP 3/3: SPIN THE MOUSE IN CIRCLES TO CRANK!", sMid, new Color(1f, 0.85f, 0.3f));
+                Lbl(new Rect(0, cy + R + 70, w, 26), "It's loud. MXs will hear you.   (E to let go)", sSmall, new Color(1f, 0.5f, 0.45f, 0.6f + 0.4f * Mathf.Sin(Time.time * 6f)));
+                return;
+            }
+            if (tutText != "")
+            {
+                float a = 0.75f + 0.25f * Mathf.Sin(Time.time * 4f);
+                var ts = new GUIStyle(sMid) { fontSize = 22, wordWrap = false };
+                float tw = Mathf.Min(w - 40, ts.CalcSize(new GUIContent(tutText)).x + 50);
+                if (tw >= w - 40) ts.wordWrap = true;
+                float th2 = ts.wordWrap ? 70f : 46f;
+                Box(new Rect(w * 0.5f - tw / 2, h * 0.18f, tw, th2), new Color(0.12f, 0.02f, 0.18f, 0.85f));
+                Box(new Rect(w * 0.5f - tw / 2, h * 0.18f, 4, th2), new Color(1f, 0.8f, 0.2f, 1f));
+                Lbl(new Rect(w * 0.5f - tw / 2 + 10, h * 0.18f, tw - 20, th2), tutText, ts, new Color(1f, 0.92f, 0.6f, a));
+            }
+            if (aimHook != null)
+            {
+                float a = 0.6f + 0.4f * Mathf.Sin(Time.time * 10f);
+                foreach (var o in new[] { new Vector2(-14, 0), new Vector2(10, 0), new Vector2(0, -14), new Vector2(0, 10) })
+                    Box(new Rect(w * 0.5f + o.x - 2, h * 0.5f + o.y - 2, o.x == 0 ? 4 : 6, o.y == 0 ? 4 : 6), new Color(0.4f, 1f, 0.5f, a));
+            }
+        }
+
+        // the part title fading in over the game (replaces the old "press ENTER" card)
+        void DrawBanner(float w, float h)
+        {
+            float a = Mathf.Clamp01(bannerT / 1.5f) * Mathf.Clamp01((7f - bannerT) / 1f);
+            Box(new Rect(0, h * 0.26f, w, 150), new Color(0.05f, 0f, 0.08f, 0.55f * a));
+            Box(new Rect(0, h * 0.26f, w, 3), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, a));
+            Box(new Rect(0, h * 0.26f + 147, w, 3), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, a));
+            Lbl(new Rect(0, h * 0.26f + 8, w, 34), J.GS(ch, "name"), sMid, new Color(0.8f, 0.8f, 0.8f, a));
+            Lbl(new Rect(0, h * 0.26f + 40, w, 70), J.GS(ch, "title"), sBig, new Color(0.95f, 0.18f, 0.22f, a));
+            Lbl(new Rect(w * 0.15f, h * 0.26f + 108, w * 0.7f, 34), J.GS(ch, "tip"), sSmall, new Color(0.6f, 0.85f, 1f, a));
+        }
+
+        void DrawCard(float w, float h)
+        {
+            Box(new Rect(0, 0, w, h), new Color(0, 0, 0, 0.92f));
+            Lbl(new Rect(0, h * 0.16f, w, 40), J.GS(ch, "name"), sMid, new Color(0.75f, 0.75f, 0.75f));
+            Lbl(new Rect(0, h * 0.16f + 40, w, 80), J.GS(ch, "title"), sBig, new Color(0.9f, 0.15f, 0.2f));
+            Lbl(new Rect(w * 0.18f, h * 0.38f, w * 0.64f, 160), J.GS(ch, "card"), sCenter, new Color(0.9f, 0.88f, 0.8f));
+            Lbl(new Rect(w * 0.18f, h * 0.62f, w * 0.64f, 60), J.GS(ch, "tip"), sCenter, new Color(0.6f, 0.85f, 1f));
+            Lbl(new Rect(0, h - 90, w, 30), "Press ENTER to begin", sCenter, new Color(1, 1, 1, 0.5f + 0.5f * Mathf.Sin(Time.time * 3f)));
+        }
+
+        void DrawHUD(float w, float h)
+        {
+            if (player.hidden)
+            {
+                // looking out through the locker slits
+                for (int i = 0; i < 9; i++) Box(new Rect(0, i * h / 9f, w, h / 9f - 26), new Color(0.02f, 0.03f, 0.04f, 0.97f));
+                Lbl(new Rect(0, h * 0.85f, w, 30), "Hiding. Hold your breath... E to leave.", sCenter, new Color(0.6f, 0.8f, 1f));
+            }
+            if (ui == "cams") { DrawCams(w, h); DrawWarnings(w); return; }   // the camera screen takes over: no game HUD on top
+
+            // branded HUD panel (top left)
+            Box(new Rect(6, 6, 480, 76), new Color(0.06f, 0.02f, 0.09f, 0.55f));
+            Box(new Rect(6, 6, 4, 76), BRAND_RED);
+            Box(new Rect(6, 81, 480, 1), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, 0.5f));
+            Logo(16, 10, 0.9f);
+            Lbl(new Rect(170, 10, 320, 28), J.GS(ch, "name") + "  |  " + J.GS(ch, "title"), new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false }, new Color(0.9f, 0.85f, 1f));
+            DrawWarnings(w);
+            float y = 50;
+            DrawStatStrip(w, h);
+            // inventory
+            float ix = 16;
+            Lbl(new Rect(ix, y, 100, 22), "Inventory:", sSmall, Color.white);
+            ix += 80;
+            foreach (var c in cards) { Box(new Rect(ix, y + 4, 22, 14), CardCol(c)); ix += 26; }
+            string bits = "";
+            foreach (var pn in parts) bits += "[" + PartName(pn) + "] ";
+            if (toys > 0) bits += "[Toys x" + toys + "] ";
+            if (bone) bits += "[Squeaky Bone] ";
+            if (Flag("got_mask")) bits += "[Mask: " + (player.maskOn ? "ON" : "off") + "] ";
+            if (fuses > 0 && !Flag("power_on")) bits += "[Fuses x" + fuses + "] ";
+            if (Flag("got_exitkey")) bits += "[Master key] ";
+            bits += "[Tapes " + tapes + "/" + J.L(J.Get(ch, "tapes")).Count + "]";
+            Lbl(new Rect(ix + 4, y, 900, 22), bits, sSmall, Color.white);
+            y += 28;
+            if (player.handsCharge > 0f) { Bar(16, y, "HANDS CHARGED - " + Mathf.CeilToInt(player.handsCharge) + "s", player.handsCharge / player.handsMax, new Color(1f, 0.9f, 0.2f, 0.7f + 0.3f * Mathf.Sin(Time.time * 10f))); y += 20; }
+            if (Flag("got_mask") && (player.maskOn || player.maskTime < Player.MASK_MAX)) { Bar(16, y, player.maskOn ? "MASK ON - " + Mathf.CeilToInt(player.maskTime) + "s  (pups can't see you)" : (player.maskTime < Player.MASK_MAX * 0.2f ? "MASK - FILTER CLOGGED" : "MASK - CLEARING"), player.maskTime / Player.MASK_MAX, player.maskOn ? new Color(0.75f, 0.45f, 1f) : new Color(0.45f, 0.3f, 0.6f)); y += 18; }
+            if (player.sneaking) { Lbl(new Rect(16, y, 400, 22), "Sneaking", sSmall, new Color(0.6f, 0.85f, 1f)); y += 20; }
+            if (player.fear > 50f) { Bar(16, y, "FEAR", player.fear / 100f, new Color(0.8f, 0.1f, 0.15f)); y += 20; }
+            if (InOffice() && !OfficeLockedByStory())
+            {
+                Bar(16, y, "OFFICE DOOR " + (officeShut ? "SHUT" : "OPEN") + " - POWER", officePower / 100f, officeShut ? new Color(0.4f, 1f, 0.5f) : new Color(0.5f, 0.6f, 0.7f)); y += 18;
+                Lbl(new Rect(16, y, 500, 22), "Cameras are free in here (hold TAB). Your flashlight recharges.", sSmall, new Color(0.7f, 0.85f, 0.9f)); y += 20;
+                if (officeWarn != "") Lbl(new Rect(16, y, 600, 26), officeWarn, sText, new Color(1f, 0.35f, 0.3f, 0.6f + 0.4f * Mathf.Sin(Time.time * 9f)));
+            }
+            if (chaseMode) Lbl(new Rect(0, 12, w - 16, 30), "CHASE!", new GUIStyle(sMid) { alignment = TextAnchor.MiddleRight }, new Color(1f, 0.2f, 0.2f, 0.6f + 0.4f * Mathf.Sin(Time.time * 8f)));
+
+            // crosshair, prompt, lever progress
+            if (ui == "" && !player.hidden)
+            {
+                var cc = new Color(1f, 1f, 1f, 0.55f);
+                Box(new Rect(w / 2 - 1.5f, h / 2 - 1.5f, 3, 3), cc);
+                Box(new Rect(w / 2 - 10, h / 2 - 0.5f, 5, 1), cc); Box(new Rect(w / 2 + 5, h / 2 - 0.5f, 5, 1), cc);
+                Box(new Rect(w / 2 - 0.5f, h / 2 - 10, 1, 5), cc); Box(new Rect(w / 2 - 0.5f, h / 2 + 5, 1, 5), cc);
+            }
+            bool canUse = ui == "" && !player.hidden && (PromptText() != "" || LookDoor() != null);
+            if (canUse)
+            {
+                // a small pulsing ring and dot: "you can use this"
+                float pz = 1f + Mathf.Sin(Time.time * 5f) * 0.12f;
+                float r = 15f * pz;
+                var ic = new Color(1f, 0.85f, 0.35f, 0.9f);
+                for (int i = 0; i < 24; i++)
+                {
+                    float a = i / 24f * Mathf.PI * 2f;
+                    Box(new Rect(w / 2 + Mathf.Cos(a) * r - 1.5f, h / 2 + Mathf.Sin(a) * r - 1.5f, 3, 3), ic);
+                }
+                Box(new Rect(w / 2 - 3f, h / 2 - 3f, 6, 6), ic);
+            }
+            foreach (var lv in levers)
+                if (!lv.done && lv.prog > 0f) { Box(new Rect(w / 2 - 100, h * 0.66f, 200, 10), new Color(0, 0, 0, 0.6f)); Box(new Rect(w / 2 - 100, h * 0.66f, 200 * lv.prog / lv.hold, 10), Color.yellow); }
+
+            // subtitles and messages
+            float baseY = objOn ? h - 78 : (hintsOn ? h - 40 : h - 14);
+            if (subsOn && msgT > 0f && msg != "") { baseY -= SubH(); Lbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubH()), msg, SubStyle(), new Color(1, 1, 1, Mathf.Clamp01(msgT))); }
+            if (subsOn && subT > 0f && sub != "")
+            {
+                baseY -= SubH() + 4f;
+                Color sc = MXData.KindColor(subWho);
+                Lbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubH()), MXData.Name(subWho) + ": " + sub, SubStyle(), new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
+            }
+            if (objOn)
+            {
+                string obj = Objective();
+                var objStyle = new GUIStyle(sText) { alignment = TextAnchor.MiddleLeft, wordWrap = false, fontSize = Mathf.RoundToInt(19 * Mathf.Min(1f, textScale + 0.1f)) };
+                float ow = Mathf.Min(w - 150, objStyle.CalcSize(new GUIContent(obj)).x + 150);
+                Box(new Rect(10, h - 70, ow, 32), new Color(0.06f, 0.02f, 0.09f, 0.65f));
+                Box(new Rect(10, h - 70, 112, 32), BRAND_PURPLE);
+                Box(new Rect(10, h - 40, ow, 2), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, 0.6f));
+                Lbl(new Rect(18, h - 70, 110, 32), "OBJECTIVE", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false, font = sMid.font }, BRAND_GOLD);
+                Lbl(new Rect(132, h - 70, ow - 130, 32), obj, objStyle, new Color(1f, 0.93f, 0.7f));
+            }
+            Lbl(new Rect(w * 0.5f - 260, 8, 520, 22), "LIFE CO.  -  TOYS THAT LOVE YOU BACK", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = false }, new Color(0.8f, 0.6f, 1f, 0.35f));
+            if (hintsOn) Lbl(new Rect(16, h - 34, w - 32, 22), "WASD move | Shift sprint | Space jump | Ctrl sneak | E use | Hold E magnet | F light | Click laser | R-click grapple | Q throw | M mask | TAB cams | Esc pause", sSmall, new Color(0.7f, 0.7f, 0.7f, 0.8f));
+
+            switch (ui)
+            {
+                case "note": DrawNote(w, h, noteTitle, noteText); break;
+                case "book": DrawBook(w, h); break;
+                case "tape":
+                    {
+                        var tp = J.D(MXData.Story["TAPES"]);
+                        var t = J.L(J.Get(tp, tapeId.ToString()));
+                        DrawNote(w, h, t.Count > 0 ? J.S(t[0]) : "VHS tape", t.Count > 1 ? J.S(t[1]) : "");
+                    }
+                    break;
+                case "keypad": DrawKeypad(w, h); break;
+                case "simon": DrawSimon(w, h); break;
+                case "wires": DrawWires(w, h); break;
+            }
+        }
+
+        void DrawNote(float w, float h, string title, string text)
+        {
+            var r = new Rect(w / 2 - 330, h / 2 - 220, 660, 440);
+            Box(new Rect(0, 0, w, h), new Color(0, 0, 0, 0.6f));
+            Box(r, new Color(0.93f, 0.9f, 0.8f));
+            Lbl(new Rect(r.x + 30, r.y + 20, r.width - 60, 40), title, new GUIStyle(sMid) { alignment = TextAnchor.MiddleLeft }, new Color(0.2f, 0.15f, 0.1f));
+            var old = GUI.color;
+            GUI.color = new Color(0.15f, 0.12f, 0.1f);
+            GUI.Label(new Rect(r.x + 30, r.y + 75, r.width - 60, r.height - 120), text, sText);
+            GUI.color = old;
+            GUI.Label(new Rect(r.x + 30, r.yMax - 40, r.width - 60, 30), "E / ENTER to close", sSmall);
+        }
+
+        void DrawKeypad(float w, float h)
+        {
+            var r = new Rect(w / 2 - 160, h / 2 - 250, 320, 480);
+            Box(r, new Color(0.12f, 0.13f, 0.15f, 0.97f));
+            Box(new Rect(r.x + 20, r.y + 20, 280, 70), keyErr > 0f ? new Color(0.5f, 0.05f, 0.05f) : new Color(0.05f, 0.2f, 0.08f));
+            Lbl(new Rect(r.x + 20, r.y + 20, 280, 70), keyEntry.PadRight(4, '_'), sBig, new Color(0.4f, 1f, 0.5f));
+            string[] keys = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "OK" };
+            for (int i = 0; i < 12; i++)
+            {
+                var b = new Rect(r.x + 20 + (i % 3) * 95, r.y + 110 + (i / 3) * 80, 85, 70);
+                if (GUI.Button(b, keys[i], sBtn)) KeypadPress(keys[i]);
+            }
+            Lbl(new Rect(r.x, r.yMax - 40, r.width, 30), "Number keys work too. Esc to leave.", sSmall, Color.gray);
+        }
+
+        void DrawSimon(float w, float h)
+        {
+            var r = new Rect(w / 2 - 220, h / 2 - 260, 440, 500);
+            Box(r, new Color(0.1f, 0.1f, 0.12f, 0.97f));
+            Color[] c = { new Color(0.9f, 0.2f, 0.2f), new Color(0.2f, 0.8f, 0.3f), new Color(0.2f, 0.4f, 0.95f), new Color(1f, 0.85f, 0.2f) };
+            for (int i = 0; i < 4; i++)
+            {
+                var b = new Rect(r.x + 30 + (i % 2) * 195, r.y + 30 + (i / 2) * 195, 185, 185);
+                Box(b, simonLit == i ? Color.Lerp(c[i], Color.white, 0.5f) : c[i] * 0.55f);
+                Lbl(b, (i + 1).ToString(), sBig, new Color(1, 1, 1, 0.4f));
+                if (GUI.Button(b, "", GUIStyle.none)) SimonPress(i);
+            }
+            Lbl(new Rect(r.x + 20, r.yMax - 80, r.width - 40, 60), simonMsg, sCenter, Color.white);
+        }
+
+        void DrawWires(float w, float h)
+        {
+            float cs = 90f;
+            float gw = wn * cs;
+            var r = new Rect(w / 2 - gw / 2 - 40, h / 2 - gw / 2 - 70, gw + 80, gw + 150);
+            Box(r, new Color(0.1f, 0.1f, 0.12f, 0.97f));
+            float ox = r.x + 40, oy = r.y + 60;
+            Lbl(new Rect(r.x, r.y + 12, r.width, 36), "Rotate the wires to connect power (click tiles)", sCenter, Color.white);
+            Box(new Rect(ox - 30, oy + wsr * cs + cs / 2 - 8, 30, 16), new Color(1f, 0.85f, 0.2f));
+            Box(new Rect(ox + gw, oy + wer * cs + cs / 2 - 8, 30, 16), wwon >= 0f ? new Color(0.3f, 1f, 0.4f) : new Color(0.5f, 0.5f, 0.5f));
+            for (int y = 0; y < wn; y++)
+                for (int x = 0; x < wn; x++)
+                {
+                    var b = new Rect(ox + x * cs, oy + y * cs, cs - 4, cs - 4);
+                    Box(b, new Color(0.2f, 0.21f, 0.24f));
+                    bool lit = wlit.Contains(new Vector2Int(x, y));
+                    Color lc = lit ? (wwon >= 0f ? new Color(0.3f, 1f, 0.4f) : new Color(1f, 0.85f, 0.2f)) : new Color(0.5f, 0.5f, 0.55f);
+                    var cn = WireConns(wtiles[y * wn + x, 0], wtiles[y * wn + x, 1]);
+                    Vector2 c = b.center;
+                    foreach (int s in cn)
+                    {
+                        Vector2 d = SIDE[s];
+                        float half = cs / 2f;
+                        if (d.x != 0) Box(new Rect(d.x > 0 ? c.x : c.x - half, c.y - 6, half, 12), lc);
+                        else Box(new Rect(c.x - 6, d.y > 0 ? c.y : c.y - half, 12, half), lc);
+                    }
+                    Box(new Rect(c.x - 8, c.y - 8, 16, 16), lc);
+                    if (GUI.Button(b, "", GUIStyle.none)) WiresRotate(x, y);
+                }
+            Lbl(new Rect(r.x, r.yMax - 44, r.width, 30), "Esc to leave", sSmall, Color.gray);
+        }
+
+        void DrawCamsMap(float w, float h)
+        {
+            // a Life Co. security monitor: bezel, header, map with area names, MX blips, REC, clock and CRT lines
+            Box(new Rect(0, 0, w, h), new Color(0.02f, 0.01f, 0.03f, 0.97f));
+            var bez = new Rect(24, 18, w - 48, h - 36);
+            Box(bez, new Color(0.12f, 0.1f, 0.14f));
+            Box(new Rect(bez.x + 4, bez.y + 4, bez.width - 8, bez.height - 8), new Color(0.01f, 0.05f, 0.03f));
+            Box(new Rect(bez.x + 4, bez.y + 4, bez.width - 8, 40), new Color(0.2f, 0.0f, 0.3f, 0.9f));
+            Box(new Rect(bez.x + 4, bez.y + 43, bez.width - 8, 2), BRAND_GOLD);
+            Logo(bez.x + 14, bez.y + 9, 0.85f);
+            Lbl(new Rect(bez.x + 175, bez.y + 4, 500, 40), "LIFE CO. SECURITY  -  CAM SYSTEM", new GUIStyle(sMid) { alignment = TextAnchor.MiddleLeft, fontSize = 20, wordWrap = false }, new Color(0.85f, 0.95f, 0.9f));
+            bool rec = Mathf.Repeat(Time.unscaledTime, 1f) < 0.6f;
+            if (rec) Box(new Rect(bez.xMax - 205, bez.y + 18, 12, 12), new Color(1f, 0.15f, 0.15f));
+            Lbl(new Rect(bez.xMax - 188, bez.y + 4, 80, 40), "REC", new GUIStyle(sMid) { alignment = TextAnchor.MiddleLeft, fontSize = 18 }, new Color(1f, 0.3f, 0.3f));
+            var now = System.DateTime.Now;
+            Lbl(new Rect(bez.xMax - 120, bez.y + 4, 110, 40), now.ToString("hh:mm:ss"), new GUIStyle(sMid) { alignment = TextAnchor.MiddleRight, fontSize = 18 }, new Color(0.5f, 1f, 0.6f));
+
+            var tex = level.mapTex;
+            float top = bez.y + 56, bottom = bez.yMax - 44;
+            float sc = Mathf.Min((bez.width - 60) / tex.width, (bottom - top) / tex.height);
+            var r = new Rect(w / 2 - tex.width * sc / 2, top, tex.width * sc, tex.height * sc);
+            var old = GUI.color;
+            GUI.color = new Color(0.75f, 1f, 0.82f, 0.95f);
+            GUI.DrawTexture(r, tex);
+            GUI.color = old;
+            var ast = new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = false, fontSize = 12 };
+            foreach (var kv in J.D(MXData.Map["areas"]))
+            {
+                if (!AreaDressing.NAMES.ContainsKey(kv.Key)) continue;
+                var ar = MX.Area(kv.Key);
+                float cx = r.x + (ar.x + ar.width * 0.5f) * sc, cy = r.y + (ar.y + ar.height * 0.5f) * sc;
+                Lbl(new Rect(cx - 80, cy - 9, 160, 18), AreaDressing.NAMES[kv.Key], ast, new Color(0.6f, 1f, 0.7f, 0.7f));
+            }
+            foreach (var kv in camSnap)
+            {
+                var t = MX.Tile(kv.Value);
+                Color c = MXData.KindColor(kv.Key);
+                float px = r.x + (t.x + 0.5f) * sc, py = r.y + (t.y + 0.5f) * sc;
+                float pulse = 0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 6f);
+                Box(new Rect(px - 9, py - 9, 18, 18), new Color(c.r, c.g, c.b, 0.25f * pulse));
+                Box(new Rect(px - 5, py - 5, 10, 10), c);
+                Lbl(new Rect(px + 9, py - 10, 160, 20), MXData.Name(kv.Key), new GUIStyle(sSmall) { fontSize = 12, wordWrap = false }, c);
+            }
+            var pt = MX.Tile(player.transform.position);
+            float ppx = r.x + (pt.x + 0.5f) * sc, ppy = r.y + (pt.y + 0.5f) * sc;
+            Box(new Rect(ppx - 4, ppy - 4, 8, 8), new Color(0.3f, 0.6f, 1f, 0.5f + 0.5f * Mathf.Sin(Time.time * 8f)));
+            Lbl(new Rect(ppx + 8, ppy - 10, 60, 20), "YOU", new GUIStyle(sSmall) { fontSize = 12, wordWrap = false }, new Color(0.5f, 0.75f, 1f));
+            Box(new Rect(bez.x + 4, bez.yMax - 40, bez.width - 8, 36), new Color(0.06f, 0.02f, 0.09f, 0.9f));
+            Lbl(new Rect(bez.x + 16, bez.yMax - 40, bez.width - 32, 36), (InOffice() ? "OFFICE POWER  -  free to watch" : "PORTABLE LINK  -  drains your battery") + "      Omega 090 and Sudden do not show up on camera.",
+                new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false }, new Color(0.75f, 0.9f, 0.8f));
+            for (float y = bez.y + 4; y < bez.yMax - 4; y += 4) Box(new Rect(bez.x + 4, y, bez.width - 8, 1), new Color(0, 0, 0, 0.18f));
+            Box(new Rect(bez.x + 4, bez.y + Mathf.Repeat(Time.unscaledTime * 90f, bez.height - 8), bez.width - 8, 6), new Color(0.6f, 1f, 0.7f, 0.05f));
+            if (Random.value < 0.02f) Box(new Rect(bez.x + 4, bez.y + 4, bez.width - 8, bez.height - 8), new Color(0.7f, 1f, 0.8f, 0.05f));
+        }
+
+        // temporary: render the HUD at a forced virtual size, so the settings page can be checked at 16:9 and 16:10
+        public int dbgW, dbgH;
+
+        void DrawDeath(float w, float h)
+        {
+            if (js != null && deadT < SCARE_LEN)
+            {
+                if (js.Flash > 0f) Box(new Rect(0, 0, w, h), new Color(0.72f, 0f, 0f, Mathf.Clamp01(js.Flash * 0.6f)));
+                if (js.Black > 0f) Box(new Rect(0, 0, w, h), new Color(0, 0, 0, Mathf.Clamp01(js.Black)));
+                return;
+            }
+            if (deadT < SCARE_LEN)
+            {
+                // Exceller's darkness, your wounds (blood, claw marks, the red closing in), a flash on every hit, then the fade at the kill
+                if (sDark > 0f) Box(new Rect(0, 0, w, h), new Color(0, 0, 0, sDark));
+                if (sIntro && sAreaTint.a > 0f) Box(new Rect(0, 0, w, h), sAreaTint);
+                DrawHurt(w, h);
+                float fade = Mathf.Clamp01((deadT - (SCARE_LEN - 0.3f)) / 0.3f);
+                Box(new Rect(0, 0, w, h), new Color(0.55f, 0, 0, Mathf.Max(sFlash * 0.55f, fade * 0.97f)));
+                if (killWhite > 0f) Box(new Rect(0, 0, w, h), new Color(1f, 1f, 1f, Mathf.Clamp01(killWhite * 0.9f)));
+                return;
+            }
+            Box(new Rect(0, 0, w, h), new Color(0.05f, 0, 0, 0.95f));
+            Lbl(new Rect(0, h * 0.12f, w, 80), "CAUGHT", sBig, new Color(0.9f, 0.15f, 0.2f));
+            Lbl(new Rect(0, h * 0.12f + 80, w, 40), deathWhy, sMid, Color.white);
+            if (sBeat != null && !string.IsNullOrEmpty(sBeat.move))
+                Lbl(new Rect(0, h * 0.12f + 118, w, 30), sBeat.move, new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = true }, new Color(0.9f, 0.55f, 0.55f, 0.85f));
+            var story = MXData.Story;
+            var dd = story != null && story.ContainsKey("DEATH") ? J.D(story["DEATH"]) : null;
+            if (dd != null && J.Has(dd, deathKind))
+            {
+                var info = J.D(dd[deathKind]);
+                Lbl(new Rect(0, h * 0.36f, w, 40), "\"" + J.GS(info, "quote") + "\"", sMid, MXData.KindColor(deathKind));
+                float y = h * 0.46f;
+                foreach (var t in J.L(J.Get(info, "tips")))
+                {
+                    Lbl(new Rect(w * 0.2f, y, w * 0.6f, 50), "- " + J.S(t), sText, new Color(0.85f, 0.85f, 0.85f));
+                    y += 48;
+                }
+            }
+            Lbl(new Rect(0, h - 80, w, 30), "Press R to retry from the last checkpoint", sCenter, new Color(1, 1, 1, 0.5f + 0.5f * Mathf.Sin(Time.time * 3f)));
+        }
+
+        // ================================================================ settings (Esc)
+        // every control applies the moment it moves and is written to PlayerPrefs right away
+        public int quality = 1;
+
+        void ApplyQuality(int q, bool save)
+        {
+            quality = Mathf.Clamp(q, 0, 2);
+            if (quality == 0)       // Low: no shadows, no AA, one light - the WebGL-safe preset
+            { QualitySettings.shadows = ShadowQuality.Disable; QualitySettings.antiAliasing = 0; QualitySettings.pixelLightCount = 1; QualitySettings.shadowDistance = 14f; }
+            else if (quality == 1)  // Medium
+            { QualitySettings.shadows = ShadowQuality.HardOnly; QualitySettings.antiAliasing = 0; QualitySettings.pixelLightCount = 2; QualitySettings.shadowDistance = 30f; }
+            else                    // High
+            { QualitySettings.shadows = ShadowQuality.All; QualitySettings.antiAliasing = 2; QualitySettings.pixelLightCount = 4; QualitySettings.shadowDistance = 55f; }
+            if (save) PlayerPrefs.SetInt("mx_qual", quality);
+        }
+
+        void ResetSettings()
+        {
+            player.sensitivity = 0.46f; player.invertY = false; player.fov = 72f;
+            brightness = 1f; textScale = 0.8f;
+            Sfx.master = 1f; Sfx.music = 1f; Sfx.sfx = 1f; Sfx.ApplyVolumes();
+            subsOn = true; objOn = true; hintsOn = true;
+            ApplyQuality(1, false);
+            PlayerPrefs.SetFloat("mx_sens", 0.46f); PlayerPrefs.SetFloat("mx_fov", 72f);
+            PlayerPrefs.SetFloat("mx_bright", 1f); PlayerPrefs.SetFloat("mx_text", 0.8f);
+            PlayerPrefs.SetFloat("mx_vol", 1f); PlayerPrefs.SetFloat("mx_volm", 1f); PlayerPrefs.SetFloat("mx_vols", 1f);
+            PlayerPrefs.SetInt("mx_invy", 0); PlayerPrefs.SetInt("mx_qual", 1);
+            PlayerPrefs.SetInt("mx_subs", 1); PlayerPrefs.SetInt("mx_obj", 1); PlayerPrefs.SetInt("mx_hints", 1);
+            PlayerPrefs.Save();
+        }
+
+        void DrawPause(float w, float h)
+        {
+            Box(new Rect(0, 0, w, h), new Color(0.03f, 0.0f, 0.05f, 0.97f));
+            Logo(w / 2 - 100, h * 0.045f, 1.4f);
+            Lbl(new Rect(0, h * 0.045f + 50, w, 28), "PAUSED  -  SETTINGS", sMid, new Color(0.85f, 0.8f, 0.95f));
+            Box(new Rect(w * 0.5f - 70, h * 0.045f + 82, 140, 3), BRAND_GOLD);
+
+            float colW = 300f, lx = w * 0.5f - colW - 34f, rx = w * 0.5f + 34f;
+            float y0 = h * 0.045f + 102f, rowH = 54f;
+            var tb = new GUIStyle(sBtn) { fontSize = 15 };
+
+            // left: the mouse and the picture
+            SetRow(lx, y0, colW, "Mouse sensitivity", player.sensitivity, 0.1f, 3f, "0.00", v =>
+            { player.sensitivity = v; PlayerPrefs.SetFloat("mx_sens", v); });
+            SetRow(lx, y0 + rowH, colW, "Field of view", player.fov, 60f, 100f, "0", v =>
+            { player.fov = v; PlayerPrefs.SetFloat("mx_fov", v); });
+            SetRow(lx, y0 + rowH * 2f, colW, "Brightness", brightness, 0.5f, 2f, "0.00", v =>
+            { brightness = v; PlayerPrefs.SetFloat("mx_bright", v); });
+            SetRow(lx, y0 + rowH * 3f, colW, "Text size", textScale, 0.6f, 1.4f, "0.00", v =>
+            { textScale = v; PlayerPrefs.SetFloat("mx_text", v); });
+            // right: the mix and the toggles
+            SetRow(rx, y0, colW, "Master volume", Sfx.master, 0f, 1f, "0.00", v =>
+            { Sfx.master = v; Sfx.ApplyVolumes(); PlayerPrefs.SetFloat("mx_vol", v); });
+            SetRow(rx, y0 + rowH, colW, "Music volume", Sfx.music, 0f, 1f, "0.00", v =>
+            { Sfx.music = v; Sfx.ApplyVolumes(); PlayerPrefs.SetFloat("mx_volm", v); });
+            SetRow(rx, y0 + rowH * 2f, colW, "SFX volume", Sfx.sfx, 0f, 1f, "0.00", v =>
+            { Sfx.sfx = v; PlayerPrefs.SetFloat("mx_vols", v); });
+            float ry = y0 + rowH * 3f + 2f;
+            if (GUI.Button(new Rect(rx, ry, 145, 32), "Invert Y: " + (player.invertY ? "ON" : "OFF"), tb))
+            { player.invertY = !player.invertY; PlayerPrefs.SetInt("mx_invy", player.invertY ? 1 : 0); }
+            if (GUI.Button(new Rect(rx + 155, ry, 145, 32), "Fullscreen: " + (Screen.fullScreen ? "ON" : "OFF"), tb))
+            { Screen.fullScreen = !Screen.fullScreen; PlayerPrefs.SetInt("mx_full", Screen.fullScreen ? 1 : 0); }
+            string[] qn = { "LOW", "MED", "HIGH" };
+            float qw = colW / 3f;
+            for (int i = 0; i < 3; i++)
+            {
+                var old = GUI.backgroundColor;
+                if (i == quality) GUI.backgroundColor = BRAND_GOLD;
+                if (GUI.Button(new Rect(rx + i * qw, ry + 40, qw - 6f, 32), qn[i], tb) && quality != i) ApplyQuality(i, true);
+                GUI.backgroundColor = old;
+            }
+            Lbl(new Rect(rx, ry + 76, colW, 20), "LOW is WebGL-safe (no shadows, no AA)", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false }, new Color(0.75f, 0.68f, 0.9f, 0.85f));
+
+            // the bottom block: three toggles, three actions, then resume on its own row
+            float bw = 200f, gap = 12f, bx = w * 0.5f - (bw * 1.5f + gap);
+            float by = ry + 112f;
+            if (GUI.Button(new Rect(bx, by, bw, 34), "Subtitles: " + (subsOn ? "ON" : "OFF"), tb))
+            { subsOn = !subsOn; PlayerPrefs.SetInt("mx_subs", subsOn ? 1 : 0); }
+            if (GUI.Button(new Rect(bx + bw + gap, by, bw, 34), "Objective: " + (objOn ? "ON" : "OFF"), tb))
+            { objOn = !objOn; PlayerPrefs.SetInt("mx_obj", objOn ? 1 : 0); }
+            if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by, bw, 34), "Controls: " + (hintsOn ? "ON" : "OFF"), tb))
+            { hintsOn = !hintsOn; PlayerPrefs.SetInt("mx_hints", hintsOn ? 1 : 0); }
+            if (GUI.Button(new Rect(bx, by + 42, bw, 34), "Reset to defaults", tb)) ResetSettings();
+            if (GUI.Button(new Rect(bx + bw + gap, by + 42, bw, 34), "Graphics", tb)) gfxOpen = true;
+            if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by + 42, bw, 34), "Restart part", tb))
+            { paused = false; PlayerPrefs.Save(); Time.timeScale = 1f; StartChapter(chapter, true); }
+            if (GUI.Button(new Rect(w * 0.5f - 130, by + 86, 260, 40), "RESUME", sBtn)) { paused = false; gfxOpen = false; PlayerPrefs.Save(); }
+            Lbl(new Rect(0, h - 28, w, 22), "Esc to resume   -   LIFE CO. reminds you: never wake a sleeping MX.", sSmall, new Color(0.7f, 0.6f, 0.85f));
+        }
+        // one labelled slider: the name on the left, its value on the right, the bar underneath
+        float SetRow(float x, float y, float wdt, string label, float val, float lo, float hi, string fmt, System.Action<float> apply)
+        {
+            Lbl(new Rect(x, y, wdt * 0.62f, 22), label, new GUIStyle(sText) { alignment = TextAnchor.MiddleLeft, wordWrap = false, fontSize = 16 }, new Color(0.95f, 0.92f, 1f));
+            Lbl(new Rect(x + wdt * 0.62f, y, wdt * 0.38f, 22), val.ToString(fmt), new GUIStyle(sText) { alignment = TextAnchor.MiddleRight, wordWrap = false, fontSize = 16 }, BRAND_GOLD);
+            float nv = GUI.HorizontalSlider(new Rect(x, y + 25, wdt, 16), val, lo, hi);
+            if (Mathf.Abs(nv - val) > 0.0005f) apply(nv);
+            return nv;
+        }
+
+        // "X IS APPROACHING" / "HAS WOKEN UP" alerts: cards stacked in the top-right corner.
+        // New ones slide in from the edge with a flash of that MX's colour.
+        readonly Dictionary<string, float> warnSeen = new Dictionary<string, float>();
+        void DrawWarnings(float w)
+        {
+            float now = Time.unscaledTime;
+            var showing = new HashSet<string>();
+            foreach (var kv in warnings) showing.Add(kv.Key);
+            var gone = new List<string>();
+            foreach (var k in warnSeen.Keys) if (!showing.Contains(k)) gone.Add(k);
+            foreach (var k in gone) warnSeen.Remove(k);
+
+            float y = chaseMode ? 48f : 14f;
+            float pulse = 0.7f + 0.3f * Mathf.Sin(Time.time * 7f);
+            var st = new GUIStyle(sWarn) { alignment = TextAnchor.MiddleLeft, fontSize = Mathf.Max(11, sWarn.fontSize - 3) };
+            foreach (var kv in warnings)
+            {
+                float seen;
+                if (!warnSeen.TryGetValue(kv.Key, out seen)) { seen = now; warnSeen[kv.Key] = now; }
+                float t = Mathf.Clamp01((now - seen) / 0.28f);
+                float ease = 1f - (1f - t) * (1f - t) * (1f - t);
+                float tw = st.CalcSize(new GUIContent(kv.Key)).x;
+                float bw = tw + 52f;
+                float x = w - 14f - bw + (1f - ease) * (bw + 24f);
+                var r = new Rect(x, y, bw, 30);
+                Color c = kv.Value;
+                Box(r, new Color(0.03f, 0.02f, 0.04f, 0.78f));
+                Box(new Rect(r.x, r.y, 4, r.height), new Color(c.r, c.g, c.b, 1f));
+                Box(new Rect(r.x, r.yMax - 2, r.width, 2), new Color(c.r, c.g, c.b, 0.35f + 0.5f * pulse));
+                if (t < 1f) Box(r, new Color(c.r, c.g, c.b, (1f - t) * 0.55f));
+                var old = GUI.color;
+                GUI.color = new Color(c.r, c.g, c.b, pulse);
+                GUI.DrawTexture(new Rect(r.x + 11, r.y + 5, 22, 20), tri);
+                GUI.color = old;
+                Lbl(new Rect(r.x + 40, r.y, tw + 10, 30), kv.Key, st, Color.Lerp(c, Color.white, 0.35f));
+                y += 35f;
+            }
+        }
+    }
+}

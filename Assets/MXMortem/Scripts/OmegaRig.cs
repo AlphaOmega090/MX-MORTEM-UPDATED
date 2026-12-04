@@ -1797,29 +1797,38 @@ if (r.name.StartsWith("Screen")) continue;
 
         static void BuildAnchorScreen(OmegaRig rig, GameObject inst, Transform root, float worldHeight)
         {
-            // preferred: the TV's own front glass, cut out of the model as "Screen_TV" with the face mapped across it,
-            // so the face IS the screen (exact shape, curve and corners), not a panel stuck on in front
+            // The authored TV glass is recessed behind the front bezel; only its lower band
+            // clears the casing, which cuts the expression off at the mouth. When the model
+            // carries a front ScreenAnchor, hang the face there and keep the glass hidden.
+            Transform anchor = null;
+            foreach (var t in inst.GetComponentsInChildren<Transform>(true)) if (t.name.StartsWith("ScreenAnchor")) { anchor = t; break; }
             foreach (var sr in inst.GetComponentsInChildren<Renderer>(true))
             {
                 if (!sr.name.StartsWith("Screen_TV")) continue;
-                var lit = Shader.Find("Universal Render Pipeline/Lit");
-                var gm = new Material(lit != null ? lit : Shader.Find("Standard")) { name = "Omega090_TV_Glass" };
-                var ft = rig.faceAnim != null ? rig.faceAnim : rig.atlas;
-                gm.SetTexture("_BaseMap", ft); gm.mainTexture = ft;
-                gm.SetColor("_BaseColor", new Color(0.18f, 0.18f, 0.2f));   // dark glass where the face isn't lit
-                gm.SetFloat("_Smoothness", 0.88f); gm.SetFloat("_Glossiness", 0.88f); gm.SetFloat("_Metallic", 0f);
-                gm.EnableKeyword("_EMISSION");
-                gm.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
-                gm.SetTexture("_EmissionMap", ft); gm.SetColor("_EmissionColor", Color.white * 1.35f);
-                if (gm.HasProperty("_Cull")) gm.SetFloat("_Cull", 0f);
-                sr.sharedMaterials = new[] { gm };
-                sr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                rig.screenR = sr; rig.screenM = gm; rig.face = -1;
-                Debug.Log("RIG omega screen: the face plays on the TV glass itself (" + sr.name + ")");
-                return;
+                if (anchor == null)
+                {
+                    // no front anchor: keep the authored glass path intact
+                    var lit = Shader.Find("Universal Render Pipeline/Lit");
+                    var gm = new Material(lit != null ? lit : Shader.Find("Standard")) { name = "Omega090_TV_Glass" };
+                    var ft = rig.faceAnim != null ? rig.faceAnim : rig.atlas;
+                    gm.SetTexture("_BaseMap", ft); gm.mainTexture = ft;
+                    gm.SetColor("_BaseColor", new Color(0.18f, 0.18f, 0.2f));   // dark glass where the face isn't lit
+                    gm.SetFloat("_Smoothness", 0.88f); gm.SetFloat("_Glossiness", 0.88f); gm.SetFloat("_Metallic", 0f);
+                    gm.EnableKeyword("_EMISSION");
+                    gm.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+                    gm.SetTexture("_EmissionMap", ft); gm.SetColor("_EmissionColor", Color.white * 1.35f);
+                    if (gm.HasProperty("_Cull")) gm.SetFloat("_Cull", 0f);
+                    sr.sharedMaterials = new[] { gm };
+                    sr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    rig.screenR = sr; rig.screenM = gm; rig.face = -1;
+                    Debug.Log("RIG omega screen: the face plays on the TV glass itself (" + sr.name + ")");
+                    return;
+                }
+                var glassName = sr.name;
+                sr.name = "TV_Glass_Hidden";
+                sr.enabled = false;
+                Debug.Log("RIG omega screen: hiding recessed " + glassName + "; using the front anchor panel");
             }
-            Transform anchor = null;
-            foreach (var t in inst.GetComponentsInChildren<Transform>(true)) if (t.name.StartsWith("ScreenAnchor")) { anchor = t; break; }
             if (anchor == null) { Debug.LogWarning("RIG omega: no ScreenAnchor on the rigged model"); return; }
             // exported free-standing at the TV's front (bone-parented markers don't survive FBX); the model is still in
             // its bind pose here, so hang it on the head bone now and it will turn with his head from then on
@@ -1848,14 +1857,21 @@ if (r.name.StartsWith("Screen")) continue;
             // the TV glass bows out ~4 mm (model scale) at its middle: bend the panel the same way so its edges sit on the glass
             var qs = quad.transform.localScale; float bow = 0.006f / 1.054f * worldHeight;
             quad.transform.localScale = new Vector3(qs.x, qs.y, bow / Mathf.Max(1e-5f, Mathf.Abs(q.z)));
-            var sh = Shader.Find("Universal Render Pipeline/Unlit");
+            var sh = Shader.Find("Universal Render Pipeline/Lit");
+            if (sh == null) sh = Shader.Find("Standard");
             if (sh == null) sh = Shader.Find("Unlit/Texture");
             var m = new Material(sh);
             m.name = "Omega090_Expression_Screen";
             var tex = rig.faceAnim != null ? rig.faceAnim : rig.atlas;
             m.SetTexture("_BaseMap", tex); m.mainTexture = tex;
             if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", Color.white);
+            if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0f);
+            if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", 0f);
+            if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", 0f);
             if (m.HasProperty("_Cull")) m.SetInt("_Cull", 0);
+            if (m.HasProperty("_EmissionMap")) m.SetTexture("_EmissionMap", tex);
+            if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", Color.white * 1.35f);
+            m.EnableKeyword("_EMISSION");
             var r = quad.GetComponent<Renderer>();
             r.sharedMaterial = m;
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;

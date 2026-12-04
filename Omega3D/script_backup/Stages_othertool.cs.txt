@@ -1,0 +1,266 @@
+// MX Mortem - one stage per MX (World & Concept Brief §18). Every room is built around a character's stage; the
+// machinery is only the set behind it. Common kit: a raised deck, a backdrop wall, a lit plinth with the MX on it,
+// a themed floor medallion, a rope line and a sign - plus each character's own set.
+// Map key "stages": [kind, x0, y0, x1, y1, face, deckHeight?]   face = the side the guests stand on (N/S/E/W)
+// The display figure is the same as the MX's pod: hidden while that MX is out roaming in this part of the story.
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace MXMortem
+{
+    public static class Stages
+    {
+        static Material gold, velvet, rope, black, white, cream, bulb, chrome;
+        static GameObject Box(Transform p, Vector3 pos, Vector3 s, Material m, float ry = 0f) { var g = MX.Prim(PrimitiveType.Cube, p, pos, s, m); if (ry != 0f) g.transform.localRotation = Quaternion.Euler(0, ry, 0); return g; }
+        static GameObject Cyl(Transform p, Vector3 pos, Vector3 s, Material m) { return MX.Prim(PrimitiveType.Cylinder, p, pos, s, m); }
+        static GameObject Ball(Transform p, Vector3 pos, Vector3 s, Material m) { return MX.Prim(PrimitiveType.Sphere, p, pos, s, m); }
+        static Material C(float r, float g, float b, float sm = 0.35f, float em = 0f) { return MX.Mat(new Color(r, g, b), sm, em); }
+
+        struct Theme { public string title, sub; public Color main, accent; }
+        static Theme T(string kind)
+        {
+            switch (kind)
+            {
+                case "omega": return new Theme { title = "THE MAIN STAGE", sub = "OMEGA 090", main = new Color(0.32f, 0.08f, 0.45f), accent = new Color(0.1f, 0.85f, 0.9f) };
+                case "teacher": return new Theme { title = "CLASS IS IN SESSION", sub = "WITH OMEGA 030", main = new Color(0.12f, 0.3f, 0.18f), accent = new Color(0.95f, 0.92f, 0.8f) };
+                case "exceller": return new Theme { title = "THE GREENHOUSE GALA", sub = "STARRING EXCELLER", main = new Color(0.1f, 0.32f, 0.14f), accent = new Color(1f, 0.55f, 0.75f) };
+                case "kabob": return new Theme { title = "KABOB'S KITCHEN LIVE", sub = "COOKING WITH KABOB", main = new Color(0.55f, 0.1f, 0.08f), accent = new Color(1f, 0.82f, 0.3f) };
+                case "snicker": return new Theme { title = "STORAGE SHENANIGANS", sub = "SNICKEE'S COMEDY HOUR", main = new Color(0.55f, 0.36f, 0.12f), accent = new Color(1f, 0.9f, 0.25f) };
+                case "aagar": return new Theme { title = "THE HALL OF AAGAR", sub = "", main = new Color(0.12f, 0.14f, 0.3f), accent = new Color(0.95f, 0.72f, 0.25f) };
+                case "hush": return new Theme { title = "HUSH'S QUIET CORNER", sub = "STORIES AT BEDTIME", main = new Color(0.16f, 0.12f, 0.26f), accent = new Color(1f, 0.85f, 0.55f) };
+                case "tick": return new Theme { title = "TICK'S THEATRE", sub = "ONE MINUTE SHOWS", main = new Color(0.4f, 0.04f, 0.08f), accent = new Color(0.95f, 0.75f, 0.3f) };
+                case "x": return new Theme { title = "X MARKS THE SPOT", sub = "A PIRATE ADVENTURE", main = new Color(0.08f, 0.32f, 0.5f), accent = new Color(1f, 0.85f, 0.4f) };
+                case "echo": return new Theme { title = "THE ECHO CHAMBER", sub = "...CHAMBER ...CHAMBER", main = new Color(0.1f, 0.1f, 0.14f), accent = new Color(0.4f, 0.9f, 1f) };
+                case "sudden": return new Theme { title = "SUDDEN'S SURPRISE", sub = "WATCH THE BOX!", main = new Color(0.5f, 0.12f, 0.45f), accent = new Color(1f, 0.85f, 0.2f) };
+                case "pup": return new Theme { title = "PUPPY PLAYTIME", sub = "TRICKS FOR TREATS", main = new Color(0.15f, 0.35f, 0.7f), accent = new Color(1f, 0.6f, 0.2f) };
+                case "vellum": return new Theme { title = "VELLUM'S STORYTIME", sub = "THE LIFE CO. STORY", main = new Color(0.45f, 0.3f, 0.55f), accent = new Color(1f, 0.85f, 0.55f) };
+                default: return new Theme { title = MXData.Name(kind).ToUpper(), sub = "", main = MXData.KindColor(kind) * 0.5f, accent = Color.white };
+            }
+        }
+
+        public static void Build(Level lv)
+        {
+            if (!J.Has(MXData.Map, "stages")) return;
+            gold = MX.Mat(new Color(0.95f, 0.72f, 0.25f), 0.75f, 0.12f, 0.75f);
+            velvet = MX.Mat(new Color(0.55f, 0.03f, 0.08f), 0.25f);
+            rope = MX.Mat(new Color(0.6f, 0.05f, 0.1f), 0.3f);
+            black = MX.Mat(new Color(0.05f, 0.05f, 0.06f), 0.4f);
+            white = MX.Mat(new Color(0.92f, 0.92f, 0.9f), 0.4f);
+            cream = MX.Mat(new Color(0.9f, 0.84f, 0.7f), 0.35f);
+            bulb = MX.Mat(new Color(1f, 0.86f, 0.55f), 0.5f, 3.2f);
+            chrome = MX.Mat(new Color(0.8f, 0.82f, 0.85f), 0.9f, 0f, 1f);
+            var root = new GameObject("MXStages").transform; root.SetParent(lv.transform, false);
+            foreach (var o in J.L(MXData.Map["stages"]))
+            {
+                var l = J.L(o);
+                string kind = J.S(l[0]);
+                int x0 = J.I(l[1]), y0 = J.I(l[2]), x1 = J.I(l[3]), y1 = J.I(l[4]);
+                string face = J.S(l[5]);
+                float deckH = l.Count > 6 ? J.F(l[6]) : 0.45f;
+                float baseY = l.Count > 7 ? J.F(l[7]) : 0f;   // stages up on a deck sit at its height
+                Vector2Int fv = face == "N" ? Vector2Int.down : face == "S" ? Vector2Int.up : face == "E" ? Vector2Int.right : Vector2Int.left;
+                Vector3 fw = new Vector3(fv.x, 0, -fv.y);
+                bool alongX = fv.y != 0;
+                float w = ((alongX ? x1 - x0 : y1 - y0) + 1) * MX.S, d = ((alongX ? y1 - y0 : x1 - x0) + 1) * MX.S;
+                var st = new GameObject("stage_" + kind).transform; st.SetParent(root, false);
+                st.position = MX.W(new Vector2((x0 + x1) * 0.5f, (y0 + y1) * 0.5f), baseY);
+                st.rotation = Quaternion.LookRotation(fw);   // local +z points at the guests
+                var th = T(kind);
+                Kit(st, kind, th, w, d, deckH);
+                Set(st, kind, th, w, d, deckH);
+                for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++)
+                    if (lv.InB(new Vector2Int(x, y)) && baseY < 0.5f) { lv.dynBlock[x, y] = true; lv.staticBlock[x, y] = true; }
+            }
+        }
+
+        // ---------------- the kit every stage shares
+        static void Kit(Transform st, string kind, Theme th, float w, float d, float h)
+        {
+            var main = MX.Mat(th.main, 0.3f);
+            var mainDk = MX.Mat(th.main * 0.55f, 0.3f);
+            var acc = MX.Mat(th.accent, 0.5f, 1.4f);
+            float back = -d * 0.5f;
+            // raised deck with a gold nosing and a skirt
+            var deck = MX.Prim(PrimitiveType.Cube, st, new Vector3(0, h * 0.5f, 0), new Vector3(w, h, d), MX.Mat(new Color(0.3f, 0.17f, 0.09f), 0.5f), true);
+            Box(st, new Vector3(0, h - 0.02f, d * 0.5f - 0.04f), new Vector3(w + 0.04f, 0.06f, 0.1f), gold);
+            Box(st, new Vector3(0, h * 0.5f, d * 0.5f + 0.01f), new Vector3(w, h - 0.06f, 0.02f), mainDk);
+            for (int i = 0; i < 8; i++) Ball(st, new Vector3(-w * 0.45f + i * w * 0.9f / 7f, h * 0.5f, d * 0.5f + 0.04f), Vector3.one * 0.12f, bulb);   // footlights
+            // backdrop wall with a gold frame
+            float bh = 4.6f;
+            Box(st, new Vector3(0, h + bh * 0.5f, back + 0.12f), new Vector3(w, bh, 0.2f), main);
+            Box(st, new Vector3(0, h + bh, back + 0.2f), new Vector3(w + 0.1f, 0.18f, 0.14f), gold);
+            foreach (float sx in new[] { -w * 0.5f, w * 0.5f }) Box(st, new Vector3(sx, h + bh * 0.5f, back + 0.2f), new Vector3(0.18f, bh, 0.14f), gold);
+            // sign: a marquee over the backdrop, with bulbs
+            var sg = new GameObject("stage_sign").transform; sg.SetParent(st, false);
+            sg.localPosition = new Vector3(0, h + bh + 0.75f, back + 0.25f); sg.localRotation = Quaternion.Euler(0, 180f, 0);
+            float sw = Mathf.Min(w + 0.4f, 9f);
+            Box(sg, Vector3.zero, new Vector3(sw, 1.2f, 0.12f), black);
+            Box(sg, new Vector3(0, 0, 0.04f), new Vector3(sw + 0.2f, 1.4f, 0.06f), gold);
+            MX.Text(sg, new Vector3(0, th.sub == "" ? 0f : 0.18f, -0.08f), th.title, th.accent, Mathf.Min(0.07f, sw / th.title.Length * 0.085f), 96);
+            if (th.sub != "") MX.Text(sg, new Vector3(0, -0.32f, -0.08f), th.sub, Color.white, 0.032f, 64);
+            for (int i = 0; i <= 12; i++) { float x = Mathf.Lerp(-sw * 0.5f, sw * 0.5f, i / 12f); Ball(sg, new Vector3(x, 0.66f, -0.08f), Vector3.one * 0.1f, bulb); Ball(sg, new Vector3(x, -0.66f, -0.08f), Vector3.one * 0.1f, bulb); }
+            // lit plinth and the character on it
+            float pz = back + d * 0.42f;
+            Cyl(st, new Vector3(0, h + 0.2f, pz), new Vector3(1.6f, 0.2f, 1.6f), mainDk);
+            Cyl(st, new Vector3(0, h + 0.42f, pz), new Vector3(1.7f, 0.03f, 1.7f), acc);
+            var fig = new GameObject("stage_mx_" + kind).transform; fig.SetParent(st, false);
+            fig.localPosition = new Vector3(0, h + 0.45f, pz); fig.localRotation = Quaternion.identity;
+            float fh = Mathf.Min(Grand.ExhibitHeight(kind), bh - 0.6f) * (kind == "pup" ? 0.5f : 0.92f);
+            if (!Grand.FinalExhibit(fig, kind, fh)) MXModel.Build(kind, fig, 0.75f * fh / 3.2f, null);
+            var lvl = Level.I;
+            if (lvl != null) lvl.stageModels[kind] = fig.gameObject;
+            // a spotlight on a short boom in front, aimed at the figure
+            Vector3 lp = new Vector3(0, h + bh + 0.4f, d * 0.5f + 1.8f);
+            var can = Cyl(st, lp, new Vector3(0.35f, 0.25f, 0.35f), black);
+            can.transform.LookAt(fig.position + Vector3.up * fh * 0.6f); can.transform.Rotate(90, 0, 0);
+            var sp = new GameObject("stage_spot").AddComponent<Light>(); sp.transform.SetParent(st, false);
+            sp.transform.localPosition = lp; sp.transform.LookAt(fig.position + Vector3.up * fh * 0.5f);
+            sp.type = LightType.Spot; sp.spotAngle = 46f; sp.range = 16f; sp.intensity = 5f; sp.color = Color.Lerp(Color.white, th.accent, 0.35f); sp.shadows = LightShadows.None;
+            // medallion on the floor in front, and a rope line with brass stanchions
+            float fz = d * 0.5f + 1.4f;
+            var med = Cyl(st, new Vector3(0, 0.012f, fz), new Vector3(2.6f, 0.01f, 2.6f), gold);
+            Cyl(st, new Vector3(0, 0.02f, fz), new Vector3(2.3f, 0.01f, 2.3f), main);
+            Cyl(st, new Vector3(0, 0.026f, fz), new Vector3(0.9f, 0.01f, 0.9f), acc);
+            float rz = d * 0.5f + 0.55f; int posts = Mathf.Max(3, Mathf.RoundToInt(w / 2f) + 1);
+            Vector3 prev = Vector3.zero;
+            for (int i = 0; i < posts; i++)
+            {
+                float x = Mathf.Lerp(-w * 0.5f, w * 0.5f, i / (float)(posts - 1));
+                var post = new Vector3(x, 0, rz);
+                Cyl(st, post + Vector3.up * 0.5f, new Vector3(0.07f, 0.5f, 0.07f), gold);
+                Cyl(st, post + Vector3.up * 0.02f, new Vector3(0.32f, 0.02f, 0.32f), gold);
+                Ball(st, post + Vector3.up * 1.02f, Vector3.one * 0.12f, gold);
+                if (i > 0 && i != posts / 2)   // a gap in the middle of the rope
+                {
+                    var rp = Cyl(st, (prev + post) * 0.5f + Vector3.up * 0.8f, new Vector3(0.05f, (x - prev.x) * 0.5f, 0.05f), rope);
+                    rp.transform.localRotation = Quaternion.Euler(0, 0, 90f);
+                }
+                prev = post;
+            }
+        }
+
+        // ---------------- each character's own set
+        static void Set(Transform st, string k, Theme th, float w, float d, float h)
+        {
+            float back = -d * 0.5f, top = h;
+            var acc = MX.Mat(th.accent, 0.4f, 1.2f);
+            switch (k)
+            {
+                case "teacher":   // classroom diorama: blackboard, little desks facing her, a bell and a stool
+                    Box(st, new Vector3(0, top + 2.3f, back + 0.25f), new Vector3(w * 0.6f, 1.6f, 0.06f), C(0.08f, 0.2f, 0.12f));
+                    Box(st, new Vector3(0, top + 2.3f, back + 0.28f), new Vector3(w * 0.62f, 1.7f, 0.03f), MX.Mat(new Color(0.45f, 0.3f, 0.15f), 0.5f));
+                    MX.Text(st, new Vector3(0, top + 2.45f, back + 0.33f), "A + B = ?", Color.white, 0.04f, 64).transform.localRotation = Quaternion.Euler(0, 180f, 0);
+                    foreach (float x in new[] { -w * 0.32f, w * 0.32f })
+                    {
+                        Box(st, new Vector3(x, top + 0.45f, d * 0.25f), new Vector3(0.8f, 0.06f, 0.55f), MX.Mat(new Color(0.55f, 0.38f, 0.2f), 0.4f));
+                        foreach (float lx in new[] { -0.35f, 0.35f }) Box(st, new Vector3(x + lx, top + 0.22f, d * 0.25f), new Vector3(0.05f, 0.45f, 0.5f), C(0.2f, 0.2f, 0.22f));
+                    }
+                    Cyl(st, new Vector3(w * 0.4f, top + 3.4f, back + 0.4f), new Vector3(0.35f, 0.08f, 0.35f), gold);   // school bell
+                    Cyl(st, new Vector3(-w * 0.18f, top + 0.35f, back + 1.1f), new Vector3(0.45f, 0.35f, 0.45f), C(0.6f, 0.4f, 0.2f));
+                    break;
+                case "exceller":   // flower arch, dais, watering cans, prize ribbon
+                    for (int i = 0; i <= 14; i++)
+                    {
+                        float a = Mathf.PI * i / 14f;
+                        Vector3 p = new Vector3(Mathf.Cos(a) * w * 0.32f, top + 0.2f + Mathf.Sin(a) * 3.4f, back + 1.1f);
+                        Ball(st, p, Vector3.one * 0.5f, i % 3 == 0 ? MX.Mat(new Color(1f, 0.45f, 0.7f), 0.3f) : i % 3 == 1 ? MX.Mat(new Color(1f, 0.9f, 0.4f), 0.3f) : MX.Mat(new Color(0.2f, 0.55f, 0.2f), 0.3f));
+                    }
+                    foreach (float x in new[] { -w * 0.38f, w * 0.38f }) { Cyl(st, new Vector3(x, top + 0.25f, d * 0.2f), new Vector3(0.35f, 0.25f, 0.35f), C(0.3f, 0.6f, 0.35f, 0.7f)); Box(st, new Vector3(x + 0.25f, top + 0.4f, d * 0.2f), new Vector3(0.4f, 0.06f, 0.06f), C(0.3f, 0.6f, 0.35f, 0.7f), 0f); }
+                    Cyl(st, new Vector3(w * 0.15f, top + 3.0f, back + 0.3f), new Vector3(0.6f, 0.03f, 0.6f), MX.Mat(new Color(0.2f, 0.4f, 0.9f), 0.4f, 0.6f)).transform.localRotation = Quaternion.Euler(90, 0, 0);
+                    break;
+                case "kabob":   // cooking show: camera crane, APPLAUSE sign, hanging pans, a bench for the audience
+                    Box(st, new Vector3(0, top + 0.55f, back + 1.2f), new Vector3(w * 0.55f, 1.1f, 0.9f), chrome);
+                    for (int i = 0; i < 5; i++) { float x = -w * 0.3f + i * w * 0.15f; Cyl(st, new Vector3(x, top + 3.6f, back + 0.6f), new Vector3(0.02f, 0.3f, 0.02f), black); Cyl(st, new Vector3(x, top + 3.25f, back + 0.6f), new Vector3(0.4f, 0.03f, 0.4f), C(0.2f, 0.2f, 0.22f, 0.7f)); }
+                    var ap = new GameObject("applause").transform; ap.SetParent(st, false); ap.localPosition = new Vector3(w * 0.32f, top + 3.9f, back + 0.3f); ap.localRotation = Quaternion.Euler(0, 180f, 0);
+                    Box(ap, Vector3.zero, new Vector3(2.2f, 0.6f, 0.1f), black); MX.Text(ap, new Vector3(0, 0, -0.06f), "APPLAUSE", new Color(1f, 0.25f, 0.2f), 0.04f, 64);
+                    var crane = new GameObject("camera_crane").transform; crane.SetParent(st, false); crane.localPosition = new Vector3(-w * 0.5f - 0.8f, 0, d * 0.5f + 0.4f);
+                    Cyl(crane, new Vector3(0, 1.2f, 0), new Vector3(0.18f, 1.2f, 0.18f), black);
+                    var arm = Box(crane, new Vector3(0.8f, 2.5f, -0.6f), new Vector3(0.15f, 0.15f, 2.4f), black); arm.transform.localRotation = Quaternion.Euler(-15f, 30f, 0);
+                    Box(crane, new Vector3(1.4f, 2.8f, -1.6f), new Vector3(0.45f, 0.4f, 0.7f), C(0.12f, 0.12f, 0.13f));
+                    break;
+                case "snicker":   // crate backdrop, a spotlight hung from the rack, a banana peel
+                    for (int i = 0; i < 6; i++) Box(st, new Vector3(-w * 0.35f + (i % 3) * w * 0.35f, top + 0.5f + (i / 3) * 1.0f, back + 0.75f), new Vector3(0.95f, 0.95f, 0.95f), C(0.55f, 0.38f, 0.18f, 0.2f));
+                    Box(st, new Vector3(w * 0.1f, top + 0.03f, d * 0.3f), new Vector3(0.45f, 0.04f, 0.18f), MX.Mat(new Color(1f, 0.88f, 0.2f), 0.4f), 25f);
+                    Cyl(st, new Vector3(-w * 0.4f, top + 4.2f, back + 0.5f), new Vector3(0.3f, 0.25f, 0.3f), black);
+                    break;
+                case "aagar":   // shrine: stillness, rope, spotlight (his statue plinth is in the Hall)
+                    break;
+                case "hush":   // armchair, lamp, rug, a giant open book
+                    Cyl(st, new Vector3(0, top + 0.012f, d * 0.1f), new Vector3(2.6f, 0.01f, 2.0f), MX.Mat(new Color(0.5f, 0.15f, 0.2f), 0.2f));
+                    Box(st, new Vector3(w * 0.3f, top + 0.35f, back + 1.1f), new Vector3(1.0f, 0.7f, 0.9f), MX.Mat(new Color(0.35f, 0.1f, 0.15f), 0.2f));
+                    Box(st, new Vector3(w * 0.3f, top + 0.9f, back + 0.7f), new Vector3(1.0f, 0.9f, 0.2f), MX.Mat(new Color(0.35f, 0.1f, 0.15f), 0.2f));
+                    Cyl(st, new Vector3(-w * 0.32f, top + 0.8f, back + 0.8f), new Vector3(0.06f, 0.8f, 0.06f), gold);
+                    Cyl(st, new Vector3(-w * 0.32f, top + 1.7f, back + 0.8f), new Vector3(0.5f, 0.25f, 0.5f), MX.Mat(new Color(1f, 0.85f, 0.55f), 0.3f, 2.2f));
+                    var bk = new GameObject("giant_book").transform; bk.SetParent(st, false); bk.localPosition = new Vector3(0, top + 2.6f, back + 0.4f);
+                    Box(bk, new Vector3(-0.85f, 0, 0), new Vector3(1.6f, 2.0f, 0.08f), cream, 12f); Box(bk, new Vector3(0.85f, 0, 0), new Vector3(1.6f, 2.0f, 0.08f), cream, -12f);
+                    Box(bk, new Vector3(0, 0, 0.06f), new Vector3(3.5f, 2.1f, 0.05f), MX.Mat(new Color(0.3f, 0.1f, 0.4f), 0.3f));
+                    break;
+                case "tick":   // a miniature proscenium inside the big house, with a clock face behind
+                    var clock = Cyl(st, new Vector3(0, top + 2.6f, back + 0.3f), new Vector3(2.6f, 0.05f, 2.6f), cream); clock.transform.localRotation = Quaternion.Euler(90, 0, 0);
+                    Cyl(st, new Vector3(0, top + 2.6f, back + 0.28f), new Vector3(2.8f, 0.04f, 2.8f), gold).transform.localRotation = Quaternion.Euler(90, 0, 0);
+                    for (int i = 0; i < 12; i++) { float a = i / 12f * Mathf.PI * 2f; Box(st, new Vector3(Mathf.Sin(a) * 1.1f, top + 2.6f + Mathf.Cos(a) * 1.1f, back + 0.36f), new Vector3(0.08f, 0.22f, 0.02f), black, 0f).transform.localRotation = Quaternion.Euler(0, 0, -a * Mathf.Rad2Deg); }
+                    Box(st, new Vector3(0, top + 2.95f, back + 0.38f), new Vector3(0.06f, 0.7f, 0.02f), black);
+                    Box(st, new Vector3(0.25f, top + 2.6f, back + 0.39f), new Vector3(0.5f, 0.06f, 0.02f), black);
+                    foreach (float sx in new[] { -w * 0.42f, w * 0.42f }) Box(st, new Vector3(sx, top + 1.7f, back + 0.9f), new Vector3(0.3f, 3.4f, 0.3f), velvet);
+                    Box(st, new Vector3(0, top + 3.6f, back + 0.9f), new Vector3(w * 0.9f, 0.5f, 0.3f), velvet);
+                    break;
+                case "x":   // treasure island: sand, chest, palm, painted ocean
+                    Box(st, new Vector3(0, top + 2.0f, back + 0.24f), new Vector3(w * 0.95f, 2.0f, 0.03f), MX.Mat(new Color(0.15f, 0.45f, 0.75f), 0.4f, 0.3f));
+                    Cyl(st, new Vector3(0, top + 0.03f, d * 0.05f), new Vector3(w * 0.8f, 0.04f, d * 0.6f), MX.Mat(new Color(0.9f, 0.78f, 0.45f), 0.1f));
+                    Box(st, new Vector3(w * 0.3f, top + 0.35f, d * 0.15f), new Vector3(0.9f, 0.6f, 0.55f), MX.Mat(new Color(0.45f, 0.25f, 0.1f), 0.4f));
+                    Box(st, new Vector3(w * 0.3f, top + 0.55f, d * 0.15f), new Vector3(0.95f, 0.08f, 0.6f), gold);
+                    var palm = new GameObject("palm").transform; palm.SetParent(st, false); palm.localPosition = new Vector3(-w * 0.35f, top, back + 1.2f);
+                    Cyl(palm, new Vector3(0, 1.6f, 0), new Vector3(0.25f, 1.6f, 0.25f), MX.Mat(new Color(0.45f, 0.3f, 0.15f), 0.3f));
+                    for (int i = 0; i < 6; i++) { var lf = Box(palm, new Vector3(0, 3.2f, 0), new Vector3(0.35f, 0.06f, 1.8f), MX.Mat(new Color(0.15f, 0.55f, 0.2f), 0.3f)); lf.transform.localRotation = Quaternion.Euler(-20f, i * 60f, 0); lf.transform.localPosition += lf.transform.forward * 0.8f; }
+                    var xm = MX.Text(st, new Vector3(0, top + 0.06f, d * 0.05f), "X", new Color(0.8f, 0.1f, 0.1f), 0.12f, 96); xm.transform.localRotation = Quaternion.Euler(90, 180f, 0);
+                    break;
+                case "echo":   // parabolic microphones, hanging bells, a recording booth
+                    for (int i = 0; i < 2; i++)
+                    {
+                        float x = (i == 0 ? -1 : 1) * w * 0.35f;
+                        Cyl(st, new Vector3(x, top + 0.8f, back + 1.0f), new Vector3(0.06f, 0.8f, 0.06f), chrome);
+                        var dish = Ball(st, new Vector3(x, top + 1.8f, back + 1.0f), new Vector3(1.2f, 1.2f, 0.35f), chrome); dish.transform.localRotation = Quaternion.Euler(0, i == 0 ? 25f : -25f, 0);
+                    }
+                    for (int i = 0; i < 5; i++) { float x = -w * 0.3f + i * w * 0.15f; Cyl(st, new Vector3(x, top + 3.8f, back + 0.8f), new Vector3(0.02f, 0.4f, 0.02f), black); Ball(st, new Vector3(x, top + 3.3f, back + 0.8f), new Vector3(0.35f, 0.4f, 0.35f), gold); }
+                    var on = new GameObject("on_air").transform; on.SetParent(st, false); on.localPosition = new Vector3(0, top + 4.0f, back + 0.3f); on.localRotation = Quaternion.Euler(0, 180f, 0);
+                    Box(on, Vector3.zero, new Vector3(1.6f, 0.45f, 0.08f), black); MX.Text(on, new Vector3(0, 0, -0.05f), "ON AIR", new Color(1f, 0.2f, 0.2f), 0.035f, 64);
+                    break;
+                case "sudden":   // a giant jack-in-the-box with a crank, streamers
+                    var jb = new GameObject("jack_box").transform; jb.SetParent(st, false); jb.localPosition = new Vector3(w * 0.32f, top, back + 1.0f);
+                    Box(jb, new Vector3(0, 0.7f, 0), new Vector3(1.4f, 1.4f, 1.4f), MX.Mat(new Color(0.85f, 0.15f, 0.2f), 0.4f));
+                    Box(jb, new Vector3(0, 1.42f, -0.7f), new Vector3(1.45f, 0.06f, 1.4f), MX.Mat(new Color(0.2f, 0.35f, 0.85f), 0.4f), 0f).transform.localRotation = Quaternion.Euler(-55f, 0, 0);
+                    Cyl(jb, new Vector3(0.8f, 0.8f, 0), new Vector3(0.08f, 0.15f, 0.08f), gold).transform.localRotation = Quaternion.Euler(0, 0, 90f);
+                    Box(jb, new Vector3(0.95f, 0.65f, 0), new Vector3(0.06f, 0.4f, 0.06f), gold);
+                    for (int i = 0; i < 10; i++) { float x = -w * 0.45f + i * w * 0.1f; Box(st, new Vector3(x, top + 3.9f, back + 0.4f), new Vector3(0.12f, 0.9f, 0.02f), i % 2 == 0 ? MX.Mat(new Color(1f, 0.85f, 0.2f), 0.3f) : MX.Mat(new Color(0.9f, 0.3f, 0.6f), 0.3f)); }
+                    break;
+                case "pup":   // ramps, hoops and a paddling pool
+                    var rmp = Box(st, new Vector3(-w * 0.3f, top + 0.3f, d * 0.05f), new Vector3(1.0f, 0.08f, 1.8f), MX.Mat(new Color(1f, 0.6f, 0.2f), 0.3f)); rmp.transform.localRotation = Quaternion.Euler(-18f, 0, 0);
+                    for (int i = 0; i < 2; i++)
+                    {
+                        float x = (i == 0 ? 0.1f : 0.32f) * w;
+                        for (int s = 0; s < 12; s++) { float a = s / 12f * Mathf.PI * 2f; Ball(st, new Vector3(x + Mathf.Cos(a) * 0.55f, top + 0.8f + Mathf.Sin(a) * 0.55f, d * 0.1f), Vector3.one * 0.12f, i == 0 ? MX.Mat(new Color(0.9f, 0.2f, 0.2f), 0.4f) : MX.Mat(new Color(0.2f, 0.5f, 0.95f), 0.4f)); }
+                    }
+                    Cyl(st, new Vector3(w * 0.32f, top + 0.15f, back + 1.0f), new Vector3(1.5f, 0.15f, 1.5f), MX.Mat(new Color(0.3f, 0.6f, 1f), 0.4f));
+                    Cyl(st, new Vector3(w * 0.32f, top + 0.27f, back + 1.0f), new Vector3(1.3f, 0.02f, 1.3f), MX.Mat(new Color(0.5f, 0.85f, 1f), 0.95f, 0.3f));
+                    break;
+                case "vellum":   // reading rug, cushions, a giant storybook
+                    Cyl(st, new Vector3(0, top + 0.012f, d * 0.1f), new Vector3(w * 0.7f, 0.01f, d * 0.55f), MX.Mat(new Color(0.6f, 0.4f, 0.75f), 0.2f));
+                    for (int i = 0; i < 4; i++) Ball(st, new Vector3(-w * 0.3f + i * w * 0.2f, top + 0.2f, d * 0.25f), new Vector3(0.8f, 0.35f, 0.8f), i % 2 == 0 ? MX.Mat(new Color(1f, 0.6f, 0.4f), 0.2f) : MX.Mat(new Color(0.4f, 0.7f, 1f), 0.2f));
+                    var sb = new GameObject("storybook").transform; sb.SetParent(st, false); sb.localPosition = new Vector3(0, top + 2.7f, back + 0.4f);
+                    Box(sb, new Vector3(-0.95f, 0, 0), new Vector3(1.8f, 2.3f, 0.08f), cream, 10f); Box(sb, new Vector3(0.95f, 0, 0), new Vector3(1.8f, 2.3f, 0.08f), cream, -10f);
+                    Box(sb, new Vector3(0, 0, 0.06f), new Vector3(3.9f, 2.4f, 0.05f), MX.Mat(new Color(0.55f, 0.12f, 0.12f), 0.3f));
+                    var tl = MX.Text(sb, new Vector3(-0.95f, 0.5f, -0.06f), "ONCE UPON\nA TIME...", new Color(0.25f, 0.15f, 0.1f), 0.025f, 64); tl.transform.localRotation = Quaternion.Euler(0, 190f, 0);
+                    break;
+                case "omega":   // the main stage: curtains drawn back and star lights on the backdrop
+                    for (int s = 0; s < 2; s++)
+                    {
+                        float sx = (s == 0 ? -1 : 1) * w * 0.42f;
+                        for (int i = 0; i < 4; i++) Cyl(st, new Vector3(sx + (s == 0 ? 1 : -1) * i * 0.3f, top + 2.4f, back + 0.5f), new Vector3(0.36f, 2.3f, 0.28f), i % 2 == 0 ? velvet : MX.Mat(new Color(0.35f, 0.02f, 0.05f), 0.2f));
+                    }
+                    var rnd = new System.Random(90);
+                    for (int i = 0; i < 26; i++) Ball(st, new Vector3(((float)rnd.NextDouble() - 0.5f) * w * 0.7f, top + 1.2f + (float)rnd.NextDouble() * 3.2f, back + 0.24f), Vector3.one * 0.09f, bulb);
+                    break;
+            }
+        }
+    }
+}

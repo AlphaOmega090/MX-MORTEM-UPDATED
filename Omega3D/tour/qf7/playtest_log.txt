@@ -1,0 +1,69 @@
+PLAYTEST opening cutscene skipped by QF5 (the VHS intro plays instead): True
+PLAYTEST part 1 start pos=(39, 55) enemies=10
+PLAYTEST part 1 step 0 'Power the hall shutter: charge your hands at the entrance socket (E), then press E at the shutter panel' flag=shutter_on state=play
+PLAYTEST part 1 step 1 'Open the Kabob Kitchen keypad door. Read the Founders' Day poster and the statue plaques' flag=door_kitchen state=play
+PLAYTEST part 1 step 2 'Kabob's pantry is locked until the show is ON AIR. Read the camera sheet and set the 3 feed dials at the control desk' flag=pantry_open state=play
+PLAYTEST part 1 step 3 'Find the red keycard in Kabob's pantry (hold E to pull it in). Throw a toy (Q) to distract Kabob' flag=card_red state=play
+PLAYTEST part 1 step 4 'The stage has no power. Crank the Theater's backup generator (E, then spin the mouse in circles). It's LOUD' flag=theater_gen state=play
+PLAYTEST part 1 step 5 'Fly the stage curtain: climb to the balcony and pull the CURTAIN RIG lever' flag=curtain_up state=play
+PLAYTEST cutscene START lights_out
+PLAYTEST cutscene END lights_out after 17.3s, state=play
+PLAYTEST part 1 step 6 'Beat the memory board on the stage' flag=simon_done state=play
+PLAYTEST part 1 ended by its last step -> now part 2, standing at (71, 39)
+PLAYTEST part 2 start pos=(71, 39) enemies=13
+PLAYTEST part 2 step 0 'Find the MX mask backstage in the Theater' flag=got_mask state=play
+PLAYTEST part 2 step 1 'The Play Wing has no power. Crank all 4 generators: three in the POWER PLANT (east of the Daycare), and one up on the PLAZA catwalk (stairs or a grapple hook)' flag=plant_gens state=play
+PLAYTEST part 2 step 2 'Find 4 glowing power cells (Power Plant and Freight Depot) and slot them into the Plant's cell bank' flag=plant_bank state=play
+PLAYTEST part 2 step 3 'The Daycare nap room is locked. Play the toy memory game outside it (E) to open it - one of the toy parts is inside' flag=naproom_open state=play
+PLAYTEST part 2 step 4 'Wear the mask (M) and find 3 toy parts in the Daycare, MX Pups and Play Area. Don't run near the Pups' flag=parts_toybench state=play
+PLAYTEST part 2 step 5 'Build the Squeaky Bone at the toy bench in the Play Area (E)' flag=bone_built state=play
+PLAYTEST part 2 step 6 'Fix the wiring panel in MX Pups to power the service lift' flag=wires_done state=play
+PLAYTEST bone thrown at Exceller -> cutscene=True
+PLAYTEST cutscene START exceller_down
+PLAYTEST cutscene END exceller_down after 29.8s, state=play
+PLAYTEST exceller_down=True exceller still hunting=False
+PLAYTEST part 2 step 7 'Exceller is hunting you! Throw the Squeaky Bone (Q) right at him - the Pups will swarm him' flag=exceller_down state=play
+PLAYTEST part 2 step 8 'Take the service lift down' flag= state=play
+PLAYTEST cutscene START lift_down
+PLAYTEST cutscene END lift_down after 3.6s, state=play
+PLAYTEST finished part 2 -> now part 3 state=play moved 143.6m (lift=True)
+PLAYTEST part 3 start pos=(6, 49) enemies=18
+PLAYTEST part 3 step 0 'The storage catwalk has its own feed: climb the stairs and throw the STORAGE FEED breaker before you go looking for the green card' flag=storage_breaker state=play
+PLAYTEST part 3 step 1 'Get the green keycard from the Security Office in Storage (crawl through the kitchen vents)' flag=card_green state=play
+PLAYTEST part 3 step 2 'A stalled train blocks the MX Express tunnel. Set the 3 track switches at the west end of the platform from the route card' flag=track_switched state=play
+PLAYTEST part 3 step 3 'The east buffers panel feeds the catwalk: read the code off the yard note by the tracks, then enter it on the catwalk keypad' flag=express_breaker state=play
+PLAYTEST part 3 step 4 'The Innovation fuse is live: climb the catwalk on the east wall and throw the MASTER BREAKER (green card) before you pull the fuse' flag=innov_breaker state=play
+PLAYTEST part 3 step 5 'Restore power: find 2 fuses (Innovation and the MX Express tunnel) and put them in the fuse box in the Power room' flag=power_on state=play
+PLAYTEST part 3 step 6 'The fuses only run the lights. Crank all 4 generators in the GENERATOR HALL (south through the MX Express) to power the Innovation socket' flag=hall_gens state=play
+PLAYTEST part 3 step 7 'Charge your hands at the Innovation socket and carry the power to the Assembler plug in Production' flag=assembler_on state=play
+PLAYTEST part 3 step 8 'The power core was shipped to the FREIGHT DEPOT vault (past the Power Plant). Magnet-drag the crate onto the yellow plate: HOLD E and look at it' flag=depot_crate state=play
+PLAYTEST part 3 step 9 'The depot catwalk carries the vault crane's power: set the three feeds to the manifest's settings' flag=depot_breaker state=play
+PLAYTEST part 3 step 10 'The cart is locked to the vault crane's hook. Pull the CRANE lever to release it' flag=crane_down state=play
+PLAYTEST part 3 step 11 'The core is on a high shelf. Drag the cart under it, jump on the cart and grab the core' flag=depot_cart state=play
+PLAYTEST cutscene START omega_wakes
+PLAYTEST cutscene END omega_wakes after 16.2s, state=play
+PLAYTEST part 3 step 12 'Bring the gear, spring and power core to the Assembler in Production and build the Lift Key' flag=liftkey_built state=play
+PLAYTEST part 3 step 13 'RUN! Get to the entrance and slam the shutter (hold E at the lever)' flag= state=play
+PLAYTEST chase was running at part end
+PLAYTEST finished part 3 -> now part 4 state=play moved 0.0m (lift=False)
+PLAYTEST part 4 start pos=(39, 58) enemies=15
+PLAYTEST part 4 step 0 'Power the Classroom door: carry power from the Production socket to the door panel' flag=class_power state=play
+PLAYTEST part 4 step 1 'The classroom corridor is dead: climb the stairs at the east end and throw the CLASSROOM FEED breaker' flag=class_breaker state=play
+PLAYTEST part 4 step 2 'Solve today's lesson on the Classroom B chalkboard. The answers open Classroom A upstairs' flag=door_classA state=play
+PLAYTEST part 4 step 3 'Omega 030 hid the yellow keycard in the HOOK YARD booth (east of the Plaza). There's no floor over the sludge: RIGHT CLICK the yellow hooks and swing from hook to hook' flag=card_yellow state=play
+PLAYTEST part 4 step 4 'The back of COLD STORAGE is frozen shut. Set the 3 thermostats by the entrance to the defrost chart' flag=freezer_thawed state=play
+PLAYTEST part 4 step 5 'The bridge lever has no power. Take the passage south of the booth to COLD STORAGE and crank the 2 generators, then climb the HOOK YARD catwalk for the third' flag=cold_gens state=play
+PLAYTEST part 4 step 6 'Pull the BRIDGE LEVER in the booth to drop a bridge, then get back over the sludge' flag=yard_bridge state=play
+PLAYTEST part 4 step 7 'Open the Greenhouse (yellow door) and set the 3 sprinkler valves to match the plant tags' flag=valves_done state=play
+PLAYTEST part 4 step 8 'A secret door opened in the Greenhouse's north wall. Go through it' flag=ending_ready state=play
+PLAYTEST going through the secret door
+PLAYTEST ending phase -> intro at 0.0s  prompt='' fade=1.00 amb=RGBA(0.347, 0.368, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=True camParent=Player
+PLAYTEST ending phase -> tube at 1.7s  prompt='' fade=0.00 amb=RGBA(0.347, 0.368, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=True camParent=Player
+PLAYTEST ending phase -> burst at 22.5s  prompt='' fade=0.00 amb=RGBA(0.347, 0.368, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=True camParent=Player
+PLAYTEST ending phase -> roar at 27.8s  prompt='' fade=0.00 amb=RGBA(0.347, 0.368, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=True camParent=Player
+PLAYTEST ending phase -> charge at 29.3s  prompt='RUN!' fade=0.00 amb=RGBA(0.347, 0.368, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=True camParent=Player
+PLAYTEST ending phase -> brawl at 31.8s  prompt='INTO THE VENT behind the tank!' fade=0.00 amb=RGBA(0.347, 0.368, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=True camParent=none
+PLAYTEST ending phase -> chase at 44.0s  prompt='RUN! Through the vent!' fade=0.00 amb=RGBA(0.347, 0.368, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=True camParent=Player
+PLAYTEST ending phase -> ride at 61.4s  prompt='' fade=0.00 amb=RGBA(0.347, 0.368, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=True camParent=Player
+PLAYTEST ending phase -> drop at 117.1s  prompt='' fade=0.00 amb=RGBA(0.347, 0.368, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=True camParent=Player
+PLAYTEST ending phase -> black at 119.0s  prompt='' fade=1.00 amb=RGBA(0.347, 0.368, 0.365, 1.496) fog=0.009 lamps=1.45 camEnabled=True camParent=Player

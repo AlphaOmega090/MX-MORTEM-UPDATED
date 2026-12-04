@@ -92,7 +92,7 @@ namespace MXMortem
             {
                 var r = new Rect(cx - 250 + i * 126, y + 30, 120, 38);
                 if (i == gfxQuality) Box(new Rect(r.x - 3, r.y - 3, r.width + 6, r.height + 6), new Color(1f, 0.8f, 0.2f));
-                if (GUI.Button(r, QNAMES[i], tb)) { gfxQuality = i; if (i == 0 && gfxScale > 0.75f) gfxScale = 0.7f; if (i >= 2 && gfxScale < 1f) gfxScale = 1f; ApplyGfx(); SaveGfx(); }
+                if (PlatformUI.Button(r, QNAMES[i], tb)) { gfxQuality = i; if (i == 0 && gfxScale > 0.75f) gfxScale = 0.7f; if (i >= 2 && gfxScale < 1f) gfxScale = 1f; ApplyGfx(); SaveGfx(); }
             }
             y += 90;
             Lbl(new Rect(0, y, w, 26), "Frame rate cap" + (gfxVsync ? "  (VSync is on)" : ""), lab, Color.white);
@@ -100,19 +100,19 @@ namespace MXMortem
             {
                 var r = new Rect(cx - 250 + i * 101, y + 30, 95, 38);
                 if (i == gfxFps && !gfxVsync) Box(new Rect(r.x - 3, r.y - 3, r.width + 6, r.height + 6), new Color(1f, 0.8f, 0.2f));
-                if (GUI.Button(r, FPS_CAPS[i] < 0 ? "MAX" : FPS_CAPS[i].ToString(), tb)) { gfxFps = i; gfxVsync = false; ApplyGfx(); SaveGfx(); }
+                if (PlatformUI.Button(r, FPS_CAPS[i] < 0 ? "MAX" : FPS_CAPS[i].ToString(), tb)) { gfxFps = i; gfxVsync = false; ApplyGfx(); SaveGfx(); }
             }
             y += 90;
             Lbl(new Rect(0, y, w, 26), "Render scale: " + Mathf.RoundToInt(gfxScale * 100f) + "%   (lower = faster, blurrier)", lab, Color.white);
-            float ns = GUI.HorizontalSlider(new Rect(cx - 170, y + 32, 340, 20), gfxScale, 0.5f, 1f);
+            float ns = PlatformUI.Slider(new Rect(cx - 170, y + 32, 340, 20), gfxScale, 0.5f, 1f);
             if (Mathf.Abs(ns - gfxScale) > 0.01f) { gfxScale = Mathf.Round(ns * 20f) / 20f; ApplyGfx(); SaveGfx(); }
             y += 66;
-            if (GUI.Button(new Rect(cx - 255, y, 165, 38), "VSync: " + (gfxVsync ? "ON" : "OFF"), tb)) { gfxVsync = !gfxVsync; ApplyGfx(); SaveGfx(); }
-            if (GUI.Button(new Rect(cx - 82, y, 165, 38), "Fullscreen: " + (Screen.fullScreen ? "ON" : "OFF"), tb)) Screen.fullScreen = !Screen.fullScreen;
-            if (GUI.Button(new Rect(cx + 91, y, 165, 38), "Show FPS: " + (gfxShowFps ? "ON" : "OFF"), tb)) { gfxShowFps = !gfxShowFps; SaveGfx(); }
+            if (PlatformUI.Button(new Rect(cx - 255, y, 165, 38), "VSync: " + (gfxVsync ? "ON" : "OFF"), tb)) { gfxVsync = !gfxVsync; ApplyGfx(); SaveGfx(); }
+            if (PlatformUI.Button(new Rect(cx - 82, y, 165, 38), "Fullscreen: " + (Screen.fullScreen ? "ON" : "OFF"), tb)) Screen.fullScreen = !Screen.fullScreen;
+            if (PlatformUI.Button(new Rect(cx + 91, y, 165, 38), "Show FPS: " + (gfxShowFps ? "ON" : "OFF"), tb)) { gfxShowFps = !gfxShowFps; SaveGfx(); }
             y += 56;
             Lbl(new Rect(w * 0.15f, y, w * 0.7f, 40), "Low turns off light shadows and post effects and halves textures. Struggling PC? Try LOW + 30 or 60 FPS + 70% scale.", sSmall, new Color(0.75f, 0.8f, 0.9f));
-            if (GUI.Button(new Rect(cx - 120, y + 50, 240, 46), "Back", sBtn)) gfxOpen = false;
+            if (PlatformUI.Button(new Rect(cx - 120, y + 50, 240, 46), "Back", sBtn)) gfxOpen = false;
         }
 
         void DrawFpsCounter(float w)

@@ -527,6 +527,20 @@ namespace MXMortem
             uiScale = Mathf.Max(0.5f, Screen.height / 720f);
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(uiScale, uiScale, 1f));
             float w = VW, h = VH;
+
+            // The touch layer only draws what the current screen can use. Menus are pure
+            // IMGUI; the generator's cord/crank need look/swipe; the panel needs clicks.
+            if (state == "play" && !paused)
+            {
+                if (ui == "crank" && crankP != null && (GenStage() == 0 || GenStage() == 2))
+                    PlatformInput.SetTouchOverlay(PlatformInput.OverlayLook);
+                else if (ui == "")
+                    PlatformInput.SetTouchOverlay(PlatformInput.OverlayGame);
+                else
+                    PlatformInput.SetTouchOverlay(PlatformInput.OverlayUi);
+            }
+            else if (paused) PlatformInput.SetTouchOverlay(PlatformInput.OverlayUi);
+            else PlatformInput.SetTouchOverlay(PlatformInput.OverlayHidden);
             switch (state)
             {
                 case "boot":
@@ -670,7 +684,7 @@ namespace MXMortem
                 // OPTIONS opens the game's own settings page (its RESUME button is the way back to the menu)
                 Box(new Rect(0, 0, w, h), new Color(0.03f, 0f, 0.05f, 0.93f));
                 if (gfxOpen) DrawGfx(w, h); else DrawPause(w, h);
-                if (GUI.Button(new Rect(w - 210, h - 118, 195, 34), "BACK TO MENU", sBtn)) { paused = false; gfxOpen = false; }
+                if (PlatformUI.Button(new Rect(w - 210, h - 118, 195, 34), "BACK TO MENU", sBtn)) { paused = false; gfxOpen = false; }
                 Lbl(new Rect(0, h - 26, w, 22), "Esc to go back", sSmall, new Color(0.7f, 0.6f, 0.85f));
                 return;
             }
@@ -687,11 +701,11 @@ namespace MXMortem
             {
                 string nm = names[i2];
                 var rr = new Rect(bx, by + i2 * (bh + 12f), bw, bh);
-                bool over = rr.Contains(mp);
+                bool over = rr.Contains(mp) || PlatformUI.IsFocused(rr);
                 Box(rr, new Color(0.05f, 0.01f, 0.07f, over ? 0.85f : 0.55f));
                 Box(new Rect(rr.x, rr.y, 4, rr.height), over ? BRAND_GOLD : BRAND_RED);
                 Lbl(new Rect(rr.x + 18, rr.y, rr.width - 20, rr.height), nm, menuStyle, over ? Color.white : new Color(0.86f, 0.8f, 0.92f));
-                if (GUI.Button(rr, GUIContent.none, GUIStyle.none)) menuAction = acts[i2];
+                if (PlatformUI.Button(rr, GUIContent.none, GUIStyle.none)) menuAction = acts[i2];
             }
             Lbl(new Rect(bx, by + (hasSave ? 4 : 3) * (bh + 12f) + 16f, 480, 24), "ENTER / click     LIFE CO.  1991", sSmall, new Color(0.75f, 0.65f, 0.88f, 0.85f));
         }
@@ -729,7 +743,7 @@ namespace MXMortem
                     Box(new Rect(r.x - 4, r.y - 4, r.width + 8, r.height + 8), new Color(0.06f, 0.06f, 0.07f));
                     Box(r, genBtns[i] ? new Color(0.25f, 0.95f, 0.4f) : new Color(0.9f, 0.15f, 0.12f, 0.75f + 0.25f * Mathf.Sin(Time.time * 7f + i)));
                     Lbl(r, genBtns[i] ? "ON" : "OFF", sMid, new Color(0.05f, 0.05f, 0.05f));
-                    if (GUI.Button(r, "", GUIStyle.none)) PressGenButton(i);
+                    if (PlatformUI.Button(r, "", GUIStyle.none)) PressGenButton(i);
                 }
                 Lbl(new Rect(px, py + ph - 44, pw, 30), "Click the red ones. Clicking a green one turns it back OFF.   (E to let go)", sSmall, new Color(0.8f, 0.85f, 0.9f));
                 return;
@@ -882,29 +896,61 @@ namespace MXMortem
             float ctrlA = ctrlOn ? Mathf.Clamp01(hudPlayT / 0.4f) * Mathf.Clamp01((8.5f - hudPlayT) / 0.8f) : 0f;
 
             // subtitles and messages
-            float baseY = objA > 0.01f ? h - 96 : (ctrlA > 0.01f ? h - 40 : h - 14);
-            // a dialogue line and a system message can fire together; show the dialogue, not both on top of each other
-            if (subsOn && msgT > 0f && msg != "" && !(subsOn && subT > 0f && sub != "")) { baseY -= SubTall(msg); SubLbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubTall(msg)), msg, new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT))); }
-            if (subsOn && subT > 0f && sub != "")
+            if (PlatformInput.TouchUi)
             {
-                string full = MXData.Name(subWho) + ": " + sub;
-                float sh = SubTall(full);
-                baseY -= sh + 4f;
-                Color sc = MXData.KindColor(subWho);
-                SubLbl(new Rect(w * 0.1f, baseY, w * 0.8f, sh), full, new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
+                // The touch controls own the bottom of the screen. Put narrative
+                // text below the inventory/objective strip instead of under the
+                // D-pad, tool strip and action buttons.
+                float ty = 110f;
+                bool hasSub = subsOn && subT > 0f && sub != "";
+                // a dialogue line and a system message can fire together; show the dialogue, not both on top of each other
+                if (hasSub)
+                {
+                    string full = MXData.Name(subWho) + ": " + sub;
+                    float sh = SubTall(full);
+                    Color sc = MXData.KindColor(subWho);
+                    SubLbl(new Rect(w * 0.1f, ty, w * 0.8f, sh), full, new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
+                    ty += sh + 4f;
+                }
+                if (subsOn && msgT > 0f && msg != "" && !hasSub)
+                    SubLbl(new Rect(w * 0.1f, ty, w * 0.8f, SubTall(msg)), msg, new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT)));
+            }
+            else
+            {
+                float baseY = objA > 0.01f ? h - 96 : (ctrlA > 0.01f ? h - 40 : h - 14);
+                // a dialogue line and a system message can fire together; show the dialogue, not both on top of each other
+                if (subsOn && msgT > 0f && msg != "" && !(subsOn && subT > 0f && sub != "")) { baseY -= SubTall(msg); SubLbl(new Rect(w * 0.1f, baseY, w * 0.8f, SubTall(msg)), msg, new Color(msgCol.r, msgCol.g, msgCol.b, Mathf.Clamp01(msgT))); }
+                if (subsOn && subT > 0f && sub != "")
+                {
+                    string full = MXData.Name(subWho) + ": " + sub;
+                    float sh = SubTall(full);
+                    baseY -= sh + 4f;
+                    Color sc = MXData.KindColor(subWho);
+                    SubLbl(new Rect(w * 0.1f, baseY, w * 0.8f, sh), full, new Color(sc.r, sc.g, sc.b, Mathf.Clamp01(subT)));
+                }
             }
             if (objA > 0.01f)
             {
                 var objStyle = new GUIStyle(sText) { alignment = TextAnchor.MiddleLeft, wordWrap = false, fontSize = Mathf.RoundToInt(19 * Mathf.Min(1f, textScale + 0.1f)) };
                 float ow = Mathf.Min(w - 150, objStyle.CalcSize(new GUIContent(obj)).x + 150);
-                Box(new Rect(10, h - 70, ow, 32), new Color(0.06f, 0.02f, 0.09f, 0.65f * objA));
-                Box(new Rect(10, h - 70, 112, 32), new Color(BRAND_PURPLE.r, BRAND_PURPLE.g, BRAND_PURPLE.b, objA));
-                Box(new Rect(10, h - 40, ow, 2), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, 0.6f * objA));
-                Lbl(new Rect(18, h - 70, 110, 32), "OBJECTIVE", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false, font = sMid.font }, new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, objA));
-                Lbl(new Rect(132, h - 70, ow - 130, 32), obj, objStyle, new Color(1f, 0.93f, 0.7f, objA));
+                // The touch action cluster owns the bottom-right corner. On touch,
+                // put the objective under the inventory strip instead of letting the
+                // LIGHT/GRAB buttons sit underneath it.
+                float objY = PlatformInput.TouchUi ? 72f : h - 70f;
+                Box(new Rect(10, objY, ow, 32), new Color(0.06f, 0.02f, 0.09f, 0.65f * objA));
+                Box(new Rect(10, objY, 112, 32), new Color(BRAND_PURPLE.r, BRAND_PURPLE.g, BRAND_PURPLE.b, objA));
+                Box(new Rect(10, objY + 30, ow, 2), new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, 0.6f * objA));
+                Lbl(new Rect(18, objY, 110, 32), "OBJECTIVE", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false, font = sMid.font }, new Color(BRAND_GOLD.r, BRAND_GOLD.g, BRAND_GOLD.b, objA));
+                Lbl(new Rect(132, objY, ow - 130, 32), obj, objStyle, new Color(1f, 0.93f, 0.7f, objA));
             }
             Lbl(new Rect(w * 0.5f - 260, 8, 520, 22), "LIFE CO.  -  TOYS THAT LOVE YOU BACK", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter, wordWrap = false }, new Color(0.8f, 0.6f, 1f, 0.35f));
-            if (ctrlA > 0.01f) Lbl(new Rect(16, h - 34, w - 32, 22), "WASD move | Shift sprint | Space jump | Ctrl sneak | E use | F light | 1/2/3 switch tool | Right-click use tool | Q throw | M mask | Hold C cams | Tab/P pause", sSmall, new Color(0.7f, 0.7f, 0.7f, 0.8f * ctrlA));
+            if (ctrlA > 0.01f)
+            {
+                string hint = PlatformInput.TouchUi
+                    ? "STICK move | DRAG look | TAP buttons"
+                    : "WASD move | Shift sprint | Space jump | Ctrl sneak | E use | F light | 1/2/3 switch tool | Right-click use tool | Q throw | M mask | Hold C cams | Tab/P pause";
+                Lbl(new Rect(16, h - 34, w - 32, 22), hint, sSmall, new Color(0.7f, 0.7f, 0.7f, 0.8f * ctrlA));
+            }
 
             switch (ui)
             {
@@ -946,7 +992,7 @@ namespace MXMortem
             for (int i = 0; i < 12; i++)
             {
                 var b = new Rect(r.x + 20 + (i % 3) * 95, r.y + 110 + (i / 3) * 80, 85, 70);
-                if (GUI.Button(b, keys[i], sBtn)) KeypadPress(keys[i]);
+                if (PlatformUI.Button(b, keys[i], sBtn)) KeypadPress(keys[i]);
             }
             Lbl(new Rect(r.x, r.yMax - 40, r.width, 30), "Number keys work too. Esc to leave.", sSmall, Color.gray);
         }
@@ -961,7 +1007,7 @@ namespace MXMortem
                 var b = new Rect(r.x + 30 + (i % 2) * 195, r.y + 30 + (i / 2) * 195, 185, 185);
                 Box(b, simonLit == i ? Color.Lerp(c[i], Color.white, 0.5f) : c[i] * 0.55f);
                 Lbl(b, (i + 1).ToString(), sBig, new Color(1, 1, 1, 0.4f));
-                if (GUI.Button(b, "", GUIStyle.none)) SimonPress(i);
+                if (PlatformUI.Button(b, "", GUIStyle.none)) SimonPress(i);
             }
             Lbl(new Rect(r.x + 20, r.yMax - 80, r.width - 40, 60), simonMsg, sCenter, Color.white);
         }
@@ -993,7 +1039,7 @@ namespace MXMortem
                         else Box(new Rect(c.x - 6, d.y > 0 ? c.y : c.y - half, 12, half), lc);
                     }
                     Box(new Rect(c.x - 8, c.y - 8, 16, 16), lc);
-                    if (GUI.Button(b, "", GUIStyle.none)) WiresRotate(x, y);
+                    if (PlatformUI.Button(b, "", GUIStyle.none)) WiresRotate(x, y);
                 }
             Lbl(new Rect(r.x, r.yMax - 44, r.width, 30), vwE != null ? "Click tiles to connect the power." : "Esc to leave", sSmall, Color.gray);
         }
@@ -1146,13 +1192,13 @@ namespace MXMortem
                 float x = w * 0.5f - colW - 20f + (i / half) * (colW + 40f), y = y0 + (i % half) * rowH;
                 Lbl(new Rect(x, y, 190, 32), Inp.RebindNames[i], new GUIStyle(sText) { alignment = TextAnchor.MiddleLeft }, Color.white);
                 string lab = waitIdx == i ? "press a key..." : Inp.KeyLabel(Inp.Bound(Inp.Rebindable[i]));
-                if (GUI.Button(new Rect(x + 200, y, 130, 32), lab, tb)) waitIdx = i;
+                if (PlatformUI.Button(new Rect(x + 200, y, 130, 32), lab, tb)) waitIdx = i;
             }
             if (waitIdx >= 0) { var nk = Inp.NextPressed(); if (nk.HasValue) { Inp.Rebind(Inp.Rebindable[waitIdx], nk.Value); PlayerPrefs.Save(); waitIdx = -1; } }
             float by = y0 + half * rowH + 14f;
             Lbl(new Rect(0, by, w, 24), "Mouse:  right button = Magnet / Laser / Grapple (whichever tool is selected)", sSmall, new Color(0.8f, 0.85f, 0.95f));
-            if (GUI.Button(new Rect(w * 0.5f - 250, by + 36, 220, 38), "Reset keys", sBtn)) { Inp.ResetKeys(); waitIdx = -1; }
-            if (GUI.Button(new Rect(w * 0.5f + 30, by + 36, 220, 38), "BACK", sBtn)) { keysOpen = false; waitIdx = -1; }
+            if (PlatformUI.Button(new Rect(w * 0.5f - 250, by + 36, 220, 38), "Reset keys", sBtn)) { Inp.ResetKeys(); waitIdx = -1; }
+            if (PlatformUI.Button(new Rect(w * 0.5f + 30, by + 36, 220, 38), "BACK", sBtn)) { keysOpen = false; waitIdx = -1; }
         }
         void DrawInventory(float w, float h)
         {
@@ -1182,7 +1228,7 @@ namespace MXMortem
             Lbl(new Rect(x + 12, y, 420, 24), "Found " + tapes + " of " + J.L(J.Get(ch, "tapes")).Count + (carriedTapes.Count > 0 ? "   (carrying " + carriedTapes.Count + ")" : ""), ls, Color.white); y += 40;
             Lbl(new Rect(x, y, 440, 26), "Tools  (right mouse button)", ls, BRAND_GOLD); y += 28;
             Lbl(new Rect(x + 12, y, 420, 24), "1 Magnet   2 Grapple   3 Laser", ls, Color.white);
-            if (GUI.Button(new Rect(w * 0.5f - 130, h - 90, 260, 40), "BACK", sBtn)) invOpen = false;
+            if (PlatformUI.Button(new Rect(w * 0.5f - 130, h - 90, 260, 40), "BACK", sBtn)) invOpen = false;
         }
 
         void DrawPause(float w, float h)
@@ -1220,9 +1266,9 @@ namespace MXMortem
             SetRow(rx, y0 + rowH * 2f, colW, "SFX volume", Sfx.sfx, 0f, 1f, "0.00", v =>
             { Sfx.sfx = v; PlayerPrefs.SetFloat("mx_vols", v); });
             float ry = y0 + rowH * 3f + 2f;
-            if (GUI.Button(new Rect(rx, ry, 145, 32), "Invert Y: " + (player.invertY ? "ON" : "OFF"), tb))
+            if (PlatformUI.Button(new Rect(rx, ry, 145, 32), "Invert Y: " + (player.invertY ? "ON" : "OFF"), tb))
             { player.invertY = !player.invertY; PlayerPrefs.SetInt("mx_invy", player.invertY ? 1 : 0); }
-            if (GUI.Button(new Rect(rx + 155, ry, 145, 32), "Fullscreen: " + (Screen.fullScreen ? "ON" : "OFF"), tb))
+            if (PlatformUI.Button(new Rect(rx + 155, ry, 145, 32), "Fullscreen: " + (Screen.fullScreen ? "ON" : "OFF"), tb))
             { Screen.fullScreen = !Screen.fullScreen; PlayerPrefs.SetInt("mx_full", Screen.fullScreen ? 1 : 0); }
             string[] qn = { "LOW", "MED", "HIGH" };
             float qw = colW / 3f;
@@ -1230,7 +1276,7 @@ namespace MXMortem
             {
                 var old = GUI.backgroundColor;
                 if (i == quality) GUI.backgroundColor = BRAND_GOLD;
-                if (GUI.Button(new Rect(rx + i * qw, ry + 40, qw - 6f, 32), qn[i], tb) && quality != i) ApplyQuality(i, true);
+                if (PlatformUI.Button(new Rect(rx + i * qw, ry + 40, qw - 6f, 32), qn[i], tb) && quality != i) ApplyQuality(i, true);
                 GUI.backgroundColor = old;
             }
             Lbl(new Rect(rx, ry + 76, colW, 20), "LOW is WebGL-safe (no shadows, no AA)", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleLeft, wordWrap = false }, new Color(0.75f, 0.68f, 0.9f, 0.85f));
@@ -1238,19 +1284,27 @@ namespace MXMortem
             // the bottom block: three toggles, three actions, then resume on its own row
             float bw = 200f, gap = 12f, bx = w * 0.5f - (bw * 1.5f + gap);
             float by = ry + 112f;
-            if (GUI.Button(new Rect(bx, by, bw, 34), "Subtitles: " + (subsOn ? "ON" : "OFF"), tb))
+            if (PlatformUI.Button(new Rect(bx, by, bw, 34), "Subtitles: " + (subsOn ? "ON" : "OFF"), tb))
             { subsOn = !subsOn; PlayerPrefs.SetInt("mx_subs", subsOn ? 1 : 0); }
-            if (GUI.Button(new Rect(bx + bw + gap, by, bw, 34), "Objective: " + (objOn ? "ON" : "OFF"), tb))
+            if (PlatformUI.Button(new Rect(bx + bw + gap, by, bw, 34), "Objective: " + (objOn ? "ON" : "OFF"), tb))
             { objOn = !objOn; PlayerPrefs.SetInt("mx_obj", objOn ? 1 : 0); }
-            if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by, bw, 34), "Controls: " + (hintsOn ? "ON" : "OFF"), tb))
+            if (PlatformUI.Button(new Rect(bx + (bw + gap) * 2f, by, bw, 34), "Controls: " + (hintsOn ? "ON" : "OFF"), tb))
             { hintsOn = !hintsOn; PlayerPrefs.SetInt("mx_hints", hintsOn ? 1 : 0); }
-            if (GUI.Button(new Rect(bx, by + 42, bw, 34), "Reset to defaults", tb)) ResetSettings();
-            if (GUI.Button(new Rect(bx + bw + gap, by + 42, bw, 34), "Graphics", tb)) gfxOpen = true;
-            if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by + 42, bw, 34), "Controls / Keys", tb)) keysOpen = true;
-            if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by + 42, bw, 34), "Restart part", tb))
+            if (PlatformUI.Button(new Rect(bx, by + 42, bw, 34), "Reset to defaults", tb)) ResetSettings();
+            if (PlatformUI.Button(new Rect(bx + bw + gap, by + 42, bw, 34), "Graphics", tb)) gfxOpen = true;
+            if (PlatformUI.Button(new Rect(bx + (bw + gap) * 2f, by + 42, bw, 34), "Controls / Keys", tb)) keysOpen = true;
+            // Desktop keeps the original shared slot and label exactly as it was. With a
+            // pad, the button moves to a free slot so it can be focused independently of
+            // Controls / Keys (the two used to occupy the same rect).
+            if (PlatformInput.GamepadActive)
+            {
+                if (PlatformUI.Button(new Rect(w * 0.5f - 330, by + 86, 190, 40), "RESTART PART", sBtn))
+                { paused = false; PlayerPrefs.Save(); Time.timeScale = 1f; StartChapter(chapter, true); }
+            }
+            else if (GUI.Button(new Rect(bx + (bw + gap) * 2f, by + 42, bw, 34), "Restart part", tb))
             { paused = false; PlayerPrefs.Save(); Time.timeScale = 1f; StartChapter(chapter, true); }
-            if (GUI.Button(new Rect(w * 0.5f + 140, by + 86, 190, 40), "INVENTORY", sBtn)) invOpen = true;
-            if (GUI.Button(new Rect(w * 0.5f - 130, by + 86, 260, 40), "RESUME", sBtn)) { paused = false; gfxOpen = false; PlayerPrefs.Save(); }
+            if (PlatformUI.Button(new Rect(w * 0.5f + 140, by + 86, 190, 40), "INVENTORY", sBtn)) invOpen = true;
+            if (PlatformUI.Button(new Rect(w * 0.5f - 130, by + 86, 260, 40), "RESUME", sBtn)) { paused = false; gfxOpen = false; PlayerPrefs.Save(); }
             DrawObjectives(w, h);
             Lbl(new Rect(0, h - 28, w, 22), "Esc to resume   -   LIFE CO. reminds you: never wake a sleeping MX.", sSmall, new Color(0.7f, 0.6f, 0.85f));
         }
@@ -1324,7 +1378,7 @@ namespace MXMortem
         {
             Lbl(new Rect(x, y, wdt * 0.62f, 22), label, new GUIStyle(sText) { alignment = TextAnchor.MiddleLeft, wordWrap = false, fontSize = 16 }, new Color(0.95f, 0.92f, 1f));
             Lbl(new Rect(x + wdt * 0.62f, y, wdt * 0.38f, 22), val.ToString(fmt), new GUIStyle(sText) { alignment = TextAnchor.MiddleRight, wordWrap = false, fontSize = 16 }, BRAND_GOLD);
-            float nv = GUI.HorizontalSlider(new Rect(x, y + 25, wdt, 16), val, lo, hi);
+            float nv = PlatformUI.Slider(new Rect(x, y + 25, wdt, 16), val, lo, hi);
             if (Mathf.Abs(nv - val) > 0.0005f) apply(nv);
             return nv;
         }

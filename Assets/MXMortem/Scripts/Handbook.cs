@@ -52,9 +52,13 @@ namespace MXMortem
         {
             if (ui == "book")
             {
-                if (Inp.Down(K.D) || Inp.Down(K.Right)) bookPage = Mathf.Min(BOOK.Length - 1, bookPage + 1);
-                if (Inp.Down(K.A) || Inp.Down(K.Left)) bookPage = Mathf.Max(0, bookPage - 1);
-                if (Inp.Down(K.H) || Inp.Down(K.E) || Inp.Down(K.Enter)) CloseUI();
+                // With a pad, D-pad moves the visible page-button focus; A activates the focused
+                // button. Keyboard A/D and left/right keep their old page-turn behavior.
+                if (Inp.Down(K.D) || (!PlatformInput.GamepadActive && Inp.Down(K.Right))) bookPage = Mathf.Min(BOOK.Length - 1, bookPage + 1);
+                if (Inp.Down(K.A) || (!PlatformInput.GamepadActive && Inp.Down(K.Left))) bookPage = Mathf.Max(0, bookPage - 1);
+                // With a pad, A belongs to the focused page button; B (mapped to Esc)
+                // closes the book. Keyboard E/Enter keep their old close behavior.
+                if (Inp.Down(K.H) || Inp.Down(K.Esc) || (!PlatformInput.GamepadActive && (Inp.Down(K.E) || Inp.Down(K.Enter)))) CloseUI();
                 return;
             }
             if (ui == "" && Inp.Down(K.H)) OpenBook(bookPage);
@@ -112,8 +116,8 @@ namespace MXMortem
             DrawBookAnim(pg.anim, ar, ink);
             // page turning
             var nav = new GUIStyle(sBtn) { fontSize = 18 };
-            if (bookPage > 0 && GUI.Button(new Rect(left.x + 20, left.yMax - 44, 120, 34), "< prev", nav)) bookPage--;
-            if (bookPage < BOOK.Length - 1 && GUI.Button(new Rect(right.xMax - 140, right.yMax - 44, 120, 34), "next >", nav)) bookPage++;
+            if (bookPage > 0 && PlatformUI.Button(new Rect(left.x + 20, left.yMax - 44, 120, 34), "< prev", nav)) bookPage--;
+            if (bookPage < BOOK.Length - 1 && PlatformUI.Button(new Rect(right.xMax - 140, right.yMax - 44, 120, 34), "next >", nav)) bookPage++;
             Lbl(new Rect(r.x, r.yMax + 18, r.width, 24), "page " + (bookPage + 1) + " / " + BOOK.Length + "   -   A / D to turn   -   H or E to close", new GUIStyle(sSmall) { alignment = TextAnchor.MiddleCenter }, new Color(1f, 1f, 1f, 0.8f));
         }
 

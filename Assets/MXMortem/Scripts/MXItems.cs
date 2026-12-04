@@ -17,6 +17,9 @@ namespace MXMortem
             public Spec(string p, float s) { path = p; size = s; }
         }
 
+        // part_core is built procedurally in Build(), so only its drawn size lives here
+        const float PART_CORE_SIZE = 0.30f;
+
         static readonly Dictionary<string, Spec> Map = new Dictionary<string, Spec>
         {
             { "card_red",    new Spec("Collectables/SF_keycard_b", 0.09f) },
@@ -33,7 +36,6 @@ namespace MXMortem
             { "note",        new Spec("Collectables/office_notepads/office_notepads", 0.30f) },
             { "part_gear",   new Spec("Collectables/MX_gear", 0.30f) },
             { "part_spring", new Spec("Collectables/MX_spring", 0.28f) },
-            { "part_core",   new Spec("Collectables/circuit_board/circuit_board", 0.30f) },
             { "part_battery",new Spec("Collectables/SF_powercell", 0.16f) },
             { "laser",       new Spec("Technician/Tool_Laser", 0.32f) },
             { "grapple",     new Spec("Technician/Tool_Grapple", 0.30f) },
@@ -45,16 +47,28 @@ namespace MXMortem
         // Builds the model under the item and returns the child, or null when there is nothing to draw.
         public static GameObject Build(string type, Transform parent, Color tint, float y = 0.12f)
         {
-            var prefab = Load(type);
-            if (prefab == null) return null;
-            var go = Object.Instantiate(prefab, parent, false);
-            go.name = "model_" + type;
-            go.transform.localRotation = Quaternion.identity;
+            GameObject go;
+            if (type == "part_core")
+            {
+                // the Power Core has no downloaded asset: build the containment core from simple shapes and
+                // let the normal fit/centre code below seat it on the floor like every other pickup
+                go = new GameObject("model_part_core");
+                go.transform.SetParent(parent, false);
+                CollectModels.PowerCore(go.transform);
+            }
+            else
+            {
+                var prefab = Load(type);
+                if (prefab == null) return null;
+                go = Object.Instantiate(prefab, parent, false);
+                go.name = "model_" + type;
+                go.transform.localRotation = Quaternion.identity;
+            }
             // the imported prefab is whatever size the artist made it: fit the tallest side to the spec
             if (!Bounds(go, out var b)) { Object.Destroy(go); return null; }
             float big = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
             if (big < 1e-4f) { Object.Destroy(go); return null; }
-            float k = Map[type].size / big;
+            float k = (type == "part_core" ? PART_CORE_SIZE : Map[type].size) / big;
             go.transform.localScale = Vector3.one * k;
             // centre it on the item and stand it a little above the floor, so it reads as a pickup
             if (Bounds(go, out var b2))

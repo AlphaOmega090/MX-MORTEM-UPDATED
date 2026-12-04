@@ -1,0 +1,177 @@
+// SESSION M2 - the Mixamo bodies that replace the K1b procedural clips.
+// The mesh, materials and scale come from the files in Resources/MixamoMX; the in-game model whose
+// UVs they share supplies the materials, so each Mixamo body reads exactly like its old twin.
+using UnityEngine;
+
+namespace MXMortem
+{
+    public static class MXM2View
+    {
+        public static readonly string[] Names =
+        {
+            "Aagar", "Allas", "Echo", "Exceller", "Hush", "Kabob", "Omega030",
+            "Omega090", "Snickee", "Sudden", "Tick", "Vellum", "X"
+        };
+
+        public static string BodySlot(string mx) { return (mx == "Exceller" || mx == "Snickee") ? "Skin" : "Idle"; }
+
+        public static string PrefabPath(string mx) { return "MixamoMX/" + mx + "/" + mx + "@" + mx + "_" + BodySlot(mx); }
+
+        public static string NameFor(string kind)
+        {
+            if (kind == "omega") return "Omega090";
+            if (kind == "teacher") return "Omega030";
+            if (kind == "snicker") return "Snickee";
+            if (kind == "aagar") return "Aagar";
+            if (kind == "kabob") return "Kabob";
+            string s = OmegaRig.SheetName(kind);
+            for (int i = 0; i < Names.Length; i++)
+                if (string.Equals(Names[i], s, System.StringComparison.OrdinalIgnoreCase)) return Names[i];
+            return null;
+        }
+
+        // Instantiates the Mixamo body under parent, scaled so it stands targetHeight tall with its feet
+        // on the parent's floor. Returns the body (or null when the file is missing).
+        public static GameObject Build(Transform parent, string mx, float targetHeight)
+        {
+            Transform ignored;
+            return Build(parent, mx, targetHeight, out ignored);
+        }
+
+        public static GameObject Build(Transform parent, string mx, float targetHeight, out Transform head)
+        {
+            head = null;
+            var prefab = Resources.Load<GameObject>(PrefabPath(mx));
+            if (prefab == null) { Debug.LogWarning("M2: no Mixamo body for " + mx); return null; }
+            var go = Object.Instantiate(prefab, parent, false);
+            go.name = "mixamo_" + mx;
+
+            // height and feet come from the skeleton BEFORE anything animates: eleven of the exported
+            // skinned bounds are degenerate (0.011 m), so the mesh bounds can never be trusted here.
+            float low0, top0;
+            if (!Skeleton(go, out low0, out top0)) { Debug.LogWarning("M2 " + mx + ": no mixamorig skeleton"); }
+            float h = Mathf.Max(0.01f, top0 - low0);
+            float k = Mathf.Clamp(targetHeight / h, 0.0005f, 400f);
+            float y0 = go.transform.position.y;
+            float parentY = parent != null ? parent.position.y : 0f;
+            go.transform.localScale *= k;
+            float lowNew = y0 + (low0 - y0) * k;
+            go.transform.position += Vector3.up * (parentY - lowNew);
+
+            head = Find(go, "mixamorig:Head") ?? Find(go, "Head");
+            var an = go.GetComponentInChildren<Animator>();
+            if (an == null) an = go.AddComponent<Animator>();
+            var ctrl = Resources.Load<RuntimeAnimatorController>("MixamoMX/" + mx + "/" + mx);
+            if (ctrl != null) an.runtimeAnimatorController = ctrl;
+            an.applyRootMotion = false;
+            an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>(true)) r.updateWhenOffscreen = true;
+            return go;
+        }
+
+        // The old body already wears the right texture for these UVs (OmegaRig built that material from
+        // the FINAL model's base colour), so the Mixamo body is dressed from it. The TV glass is not a
+        // body material and is skipped: MXM2Body hangs the screen on the new head instead.
+        public static void CopyMaterials(GameObject body, OmegaRig rig, string mx)
+        {
+            Material[] mats = null;
+            if (rig != null)
+            {
+                foreach (var r in rig.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (r == null || r.name.StartsWith("Screen")) continue;
+                    if (r.sharedMaterials.Length > 0 && r.sharedMaterials[0] != null) { mats = r.sharedMaterials; break; }
+                }
+            }
+            if (mats == null)
+            {
+                var orig = Resources.Load<GameObject>("Omega/FinalModels/" + mx + "_Gameplay_Rigged");
+                if (orig != null)
+                {
+                    var os = orig.GetComponentInChildren<SkinnedMeshRenderer>(true);
+                    if (os != null) mats = os.sharedMaterials;
+                }
+            }
+            if (mats == null || mats.Length == 0) return;
+            foreach (var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                int n = r.sharedMesh != null ? Mathf.Max(1, r.sharedMesh.subMeshCount) : 1;
+                var arr = new Material[n];
+                for (int i = 0; i < n; i++) arr[i] = mats[Mathf.Min(i, mats.Length - 1)];
+                r.sharedMaterials = arr;
+                r.updateWhenOffscreen = true;
+            }
+        }
+
+        // Omega 090's TV face: the panel the original hangs in front of its own TV is re-hung on
+        // mixamorig:Head, in front of the new head, at the same world size, wearing the very material
+        // OmegaRig animates. The expression atlas, the glitch and the red eye keep working untouched.
+        public static void DressScreen(OmegaRig rig, GameObject body, Transform head, float height)
+        {
+            if (rig == null || head == null) return;
+            Renderer src = null;
+            foreach (var r in rig.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r == null || !r.name.StartsWith("Screen")) continue;
+                src = r; break;
+            }
+            if (src == null || src.sharedMaterial == null) return;
+            float faceW = height * 0.19f, faceH = height * 0.145f;
+            var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            quad.name = "Screen_Expression_Panel";
+            Object.Destroy(quad.GetComponent<Collider>());
+            quad.transform.SetParent(head, false);
+            Vector3 fwd = rig.transform != null ? rig.transform.forward : Vector3.forward;
+            quad.transform.rotation = Quaternion.LookRotation(-fwd, Vector3.up);
+            quad.transform.position = head.position + fwd * (faceH * 0.55f) + Vector3.up * (faceH * 0.06f);
+            var ls = quad.transform.lossyScale;
+            quad.transform.localScale = new Vector3(faceW / Mathf.Max(1e-5f, Mathf.Abs(ls.x)), faceH / Mathf.Max(1e-5f, Mathf.Abs(ls.y)), 1f);
+            var qr = quad.GetComponent<Renderer>();
+            qr.sharedMaterial = src.sharedMaterial;
+            qr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            qr.receiveShadows = false;
+        }
+
+        static Transform Find(GameObject go, string name)
+        {
+            foreach (var t in go.GetComponentsInChildren<Transform>(true)) if (t.name == name) return t;
+            foreach (var t in go.GetComponentsInChildren<Transform>(true))
+                if (t.name.EndsWith(name, System.StringComparison.OrdinalIgnoreCase)) return t;
+            return null;
+        }
+
+        // Skeleton height: hips to HeadTop_End, plus the hips' own height above the soles. Never the
+        // skinned bounds - the exported files report a 1 cm mesh while the bones are full size.
+        public static bool Skeleton(GameObject go, out float low, out float high)
+        {
+            low = float.MaxValue; high = float.MinValue;
+            var hips = Find(go, "mixamorig:Hips") ?? Find(go, "Hips");
+            var top = Find(go, "mixamorig:HeadTop_End") ?? Find(go, "HeadTop_End");
+            float foot = float.MaxValue;
+            foreach (var n in new[] { "mixamorig:LeftToe_End", "mixamorig:RightToe_End", "mixamorig:LeftToeBase", "mixamorig:RightToeBase", "mixamorig:LeftFoot", "mixamorig:RightFoot", "LeftToe_End", "RightToe_End", "LeftFoot", "RightFoot" })
+            {
+                var t = Find(go, n);
+                if (t != null) foot = Mathf.Min(foot, t.position.y);
+            }
+            if (foot == float.MaxValue)
+                foreach (var t in go.GetComponentsInChildren<Transform>(true)) foot = Mathf.Min(foot, t.position.y);
+            if (hips == null || top == null) return false;
+            low = foot;
+            high = top.position.y;
+            if (high <= low) { low = Mathf.Min(hips.position.y, foot); high = Mathf.Max(high, low + 0.01f); return false; }
+            return true;
+        }
+
+        public static float Height(GameObject go)
+        {
+            float low, high;
+            return Skeleton(go, out low, out high) ? high - low : 0f;
+        }
+
+        public static float MinY(GameObject go)
+        {
+            float low, high;
+            return Skeleton(go, out low, out high) ? low : 0f;
+        }
+    }
+}

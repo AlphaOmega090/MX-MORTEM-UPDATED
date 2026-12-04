@@ -1,0 +1,1 @@
+BODYLOG stand found=True layer=9 chain=Body[(1.000, 1.000, 1.000)]<PlayerBody[(1.000, 1.000, 1.000)]< r=Technician_Body mat=Universal Render Pipeline/Lit cull=2 bbC=(143.00, 0.41, -78.43) bbS=(0.74, 1.29, 1.69)

@@ -37,11 +37,11 @@ namespace MXMortem
             }
             return null;
         }
-        static bool RawHeld(K k) { var c = Ctl(k); return FakeHeld(k) || c != null && c.isPressed || (k == K.Shift && Keyboard.current != null && Keyboard.current.rightShiftKey.isPressed); }
-        static bool RawDown(K k) { var c = Ctl(k); return FakeDown(k) || c != null && c.wasPressedThisFrame; }
-        public static Vector2 MouseDelta() { return Mouse.current == null ? Vector2.zero : Mouse.current.delta.ReadValue() * 0.08f; }
-        public static bool MouseDown(int b) { if (FakeClick(b)) return true; if (Mouse.current == null) return false; return b == 0 ? Mouse.current.leftButton.wasPressedThisFrame : Mouse.current.rightButton.wasPressedThisFrame; }
-        public static bool MouseHeld(int b) { if (Mouse.current == null) return false; return b == 0 ? Mouse.current.leftButton.isPressed : Mouse.current.rightButton.isPressed; }
+        static bool RawHeld(K k) { var c = Ctl(k); return FakeHeld(k) || PlatformInput.Held(k) || c != null && c.isPressed || (k == K.Shift && Keyboard.current != null && Keyboard.current.rightShiftKey.isPressed); }
+        static bool RawDown(K k) { var c = Ctl(k); return FakeDown(k) || PlatformInput.Down(k) || c != null && c.wasPressedThisFrame; }
+        public static Vector2 MouseDelta() { return (Mouse.current == null ? Vector2.zero : Mouse.current.delta.ReadValue() * 0.08f) + PlatformInput.LookDelta; }
+        public static bool MouseDown(int b) { if (FakeClick(b) || PlatformInput.MouseDown(b)) return true; if (Mouse.current == null) return false; return b == 0 ? Mouse.current.leftButton.wasPressedThisFrame : Mouse.current.rightButton.wasPressedThisFrame; }
+        public static bool MouseHeld(int b) { if (PlatformInput.MouseHeld(b)) return true; if (Mouse.current == null) return false; return b == 0 ? Mouse.current.leftButton.isPressed : Mouse.current.rightButton.isPressed; }
 #else
         static KeyCode Code(K k)
         {
@@ -60,11 +60,11 @@ namespace MXMortem
             }
             return KeyCode.None;
         }
-        static bool RawHeld(K k) { return FakeHeld(k) || Input.GetKey(Code(k)) || (k == K.Shift && Input.GetKey(KeyCode.RightShift)); }
-        static bool RawDown(K k) { return FakeDown(k) || Input.GetKeyDown(Code(k)); }
-        public static Vector2 MouseDelta() { return new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * 2f; }
-        public static bool MouseDown(int b) { return FakeClick(b) || Input.GetMouseButtonDown(b); }
-        public static bool MouseHeld(int b) { return Input.GetMouseButton(b); }
+        static bool RawHeld(K k) { return FakeHeld(k) || PlatformInput.Held(k) || Input.GetKey(Code(k)) || (k == K.Shift && Input.GetKey(KeyCode.RightShift)); }
+        static bool RawDown(K k) { return FakeDown(k) || PlatformInput.Down(k) || Input.GetKeyDown(Code(k)); }
+        public static Vector2 MouseDelta() { return new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * 2f + PlatformInput.LookDelta; }
+        public static bool MouseDown(int b) { return FakeClick(b) || PlatformInput.MouseDown(b) || Input.GetMouseButtonDown(b); }
+        public static bool MouseHeld(int b) { return PlatformInput.MouseHeld(b) || Input.GetMouseButton(b); }
 #endif
         // QF13: rebindable keys. Game code asks for an action key (K.W, K.E ...); the player's choice decides which physical key answers.
         public static readonly K[] Rebindable = { K.W, K.S, K.A, K.D, K.Shift, K.Ctrl, K.Space, K.E, K.F, K.M, K.Q, K.R, K.N1, K.N2, K.N3, K.C, K.P, K.Tab };

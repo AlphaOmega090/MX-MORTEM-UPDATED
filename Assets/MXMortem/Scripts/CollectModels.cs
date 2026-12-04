@@ -136,6 +136,43 @@ namespace MXMortem
             l.type = LightType.Point; l.color = new Color(1f, 0.3f, 0.15f); l.range = 1.5f; l.intensity = 0.5f;
         }
 
+        // power core: a containment core built from simple shapes - steel cradle and cage, brass end caps,
+        // a glowing cyan plasma chamber, copper windings and a hazard band.
+        public static void PowerCore(Transform t)
+        {
+            var steel = M(new Color(0.30f, 0.33f, 0.38f), 0.7f, 0f, 0.85f);
+            var dark = M(new Color(0.07f, 0.08f, 0.10f), 0.6f, 0f, 0.5f);
+            var brass = M(new Color(0.85f, 0.65f, 0.25f), 0.75f, 0f, 0.9f);
+            var copper = M(new Color(0.75f, 0.42f, 0.18f), 0.6f, 0.15f, 0.8f);
+            var yel = M(new Color(0.95f, 0.75f, 0.1f), 0.5f, 0.25f);
+            var plasma = M(new Color(0.18f, 0.85f, 1f), 0.55f, 2.2f);
+            // cradle, lower cap and hazard ring
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.025f, 0), new Vector3(0.32f, 0.025f, 0.32f), dark);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.065f, 0), new Vector3(0.27f, 0.035f, 0.27f), steel);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.065f, 0), new Vector3(0.278f, 0.012f, 0.278f), yel);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.10f, 0), new Vector3(0.22f, 0.018f, 0.22f), brass);
+            // the glowing plasma chamber
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.26f, 0), new Vector3(0.17f, 0.155f, 0.17f), plasma);
+            // four cage posts around the chamber
+            for (int i = 0; i < 4; i++)
+            {
+                float a = i * Mathf.PI * 0.5f + Mathf.PI * 0.25f;
+                P(PrimitiveType.Cube, t, new Vector3(Mathf.Cos(a) * 0.10f, 0.26f, Mathf.Sin(a) * 0.10f), new Vector3(0.022f, 0.30f, 0.022f), steel);
+            }
+            // three copper windings
+            for (int i = 0; i < 3; i++)
+                P(PrimitiveType.Cylinder, t, new Vector3(0, 0.14f + i * 0.12f, 0), new Vector3(0.205f, 0.012f, 0.205f), copper);
+            // top cap, hazard band and terminal
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.44f, 0), new Vector3(0.27f, 0.035f, 0.27f), steel);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.44f, 0), new Vector3(0.278f, 0.012f, 0.278f), yel);
+            P(PrimitiveType.Cylinder, t, new Vector3(0, 0.485f, 0), new Vector3(0.10f, 0.025f, 0.10f), brass);
+            P(PrimitiveType.Sphere, t, new Vector3(0, 0.52f, 0), new Vector3(0.06f, 0.05f, 0.06f), plasma);
+            foreach (float x in new[] { -0.075f, 0.075f })
+                P(PrimitiveType.Cylinder, t, new Vector3(x, 0.485f, 0), new Vector3(0.028f, 0.03f, 0.028f), dark);
+            var l = new GameObject("glow").AddComponent<Light>(); l.transform.SetParent(t, false); l.transform.localPosition = new Vector3(0, 0.27f, 0);
+            l.type = LightType.Point; l.color = new Color(0.3f, 0.9f, 1f); l.range = 1.8f; l.intensity = 0.8f;
+        }
+
         // battery: big D-cell, yellow wrap with a bolt, steel cap and nub
         public static void Battery(Transform t)
         {
