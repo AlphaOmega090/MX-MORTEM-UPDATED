@@ -14,6 +14,47 @@ public static class PlatformBuild
         Build(BuildTarget.WebGL, "Builds/WebGL", "WebGL");
     }
 
+    [MenuItem("MX Mortem/Platform/Build itch.io WebGL (Compact)")]
+    public static void BuildItchWebGL()
+    {
+        ConfigureCompactWebGLTextures();
+        var previousSubtarget = EditorUserBuildSettings.webGLBuildSubtarget;
+        try
+        {
+            // ETC2 is supported by WebGL 2 / OpenGL ES 3 browsers on current desktop
+            // and mobile devices. The WebGL loader falls back to in-build decompression
+            // on static hosts such as itch.io, which do not set Content-Encoding.
+            EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.ETC2;
+            Build(BuildTarget.WebGL, "Builds/WebGL-Itch", "WebGL itch.io compact");
+        }
+        finally
+        {
+            EditorUserBuildSettings.webGLBuildSubtarget = previousSubtarget;
+        }
+    }
+
+    static void ConfigureCompactWebGLTextures()
+    {
+        string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/MXMortem/Resources" });
+        foreach (string guid in guids)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) continue;
+
+            var settings = importer.GetPlatformTextureSettings("WebGL");
+            settings.name = "WebGL";
+            settings.overridden = true;
+            settings.maxTextureSize = 1024;
+            settings.format = TextureImporterFormat.Automatic;
+            settings.textureCompression = TextureImporterCompression.Compressed;
+            settings.crunchedCompression = true;
+            settings.compressionQuality = 50;
+            importer.SetPlatformTextureSettings(settings);
+            importer.SaveAndReimport();
+        }
+    }
+
     [MenuItem("MX Mortem/Platform/Build Android")]
     public static void BuildAndroid()
     {
@@ -70,16 +111,16 @@ public static class PlatformBuild
             options = BuildOptions.None
         };
         // Static hosts such as GitHub Pages and itch.io do not add Content-Encoding
-        // for the compressed .unityweb files. Unity's loader then needs its in-build
-        // decompression fallback (the current build uses gzip for a much faster build).
+        // for compressed .unityweb files. Keep Unity's in-build decompression fallback.
         bool oldFallback = PlayerSettings.WebGL.decompressionFallback;
         var oldFormat = PlayerSettings.WebGL.compressionFormat;
         bool oldStrip = PlayerSettings.stripEngineCode;
         if (target == BuildTarget.WebGL)
         {
             PlayerSettings.WebGL.decompressionFallback = true;
-            // Gzip builds much faster than Brotli; the fallback loader reads either marker.
-            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+            // Brotli keeps the uploaded browser package smaller; the fallback loader
+            // handles it when the static host does not provide Content-Encoding.
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
             // WebGL IL2CPP strips engine classes that are only reached through serialized
             // scenes or runtime primitive creation. That removed SphereCollider and
             // CapsuleCollider from the player, so level geometry and characters could not
