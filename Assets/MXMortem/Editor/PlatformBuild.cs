@@ -25,7 +25,7 @@ public static class PlatformBuild
             // and mobile devices. The WebGL loader falls back to in-build decompression
             // on static hosts such as itch.io, which do not set Content-Encoding.
             EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.ETC2;
-            Build(BuildTarget.WebGL, "Builds/WebGL-Itch", "WebGL itch.io compact", true);
+            Build(BuildTarget.WebGL, "Builds/WebGL-Itch", "WebGL itch.io compact");
         }
         finally
         {
@@ -43,6 +43,11 @@ public static class PlatformBuild
             if (importer == null) continue;
 
             var settings = importer.GetPlatformTextureSettings("WebGL");
+            if (settings.overridden && settings.maxTextureSize == 1024 &&
+                settings.format == TextureImporterFormat.Automatic &&
+                settings.textureCompression == TextureImporterCompression.Compressed &&
+                settings.crunchedCompression && settings.compressionQuality == 50)
+                continue;
             settings.name = "WebGL";
             settings.overridden = true;
             settings.maxTextureSize = 1024;
