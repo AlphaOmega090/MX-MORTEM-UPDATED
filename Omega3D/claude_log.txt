@@ -158181,3 +158181,248 @@ ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLE
 
 [Error]   graphicsApiMask: 2048 -> 67584
 
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+Error after 4 attempt(s): Unknown -  -- Result type: SettingsResult -- Url: https://generators.ai.unity.com -- Trace Id aeee299a-39c6-4d43-b2f5-86c009d9f22f => 
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+1 URP assets included in build
+- Mobile_RPAsset - Assets/Settings/Mobile_RPAsset.asset
+	 - Mobile_Renderer - Assets/Settings/Mobile_Renderer.asset - UnityEngine.Rendering.Universal.UniversalRendererData
+
+Pipeline: this build does not include the Pipeline (Project Settings > Pipeline > Runtime), so its assemblies and settings are excluded from it.
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/PlatformInput.cs(109,17): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2312,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/PlatformInput.cs(109,17): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2312,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/768 = 0% - Total = 0/768 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/1248 = 0% - Total = 0/2016 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/128 = 0% - Total = 0/2144 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/4 = 0% - Total = 0/2148 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/1536 = 0% - Total = 0/3685 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/2496 = 0% - Total = 0/6181 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/256 = 0% - Total = 0/6437 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/8 = 0% - Total = 0/6445 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/1536 = 0% - Total = 0/7983 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/2496 = 0% - Total = 0/10479 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/256 = 0% - Total = 0/10735 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/8 = 0% - Total = 0/10743 = 0%
+[Warning] Pre-baked collision is disabled on 21 mesh(es) referenced by Mesh Collider components in this build. In future versions of Unity, the build process will no longer automatically pre-bake collision for these meshes; enable pre-baked collision in the Mesh import settings. Use Project Auditor (Window > Analysis > Project Auditor > Game Objects) to find and fix similar issues across the project. Affected meshes:
+ - 'L88_Plaster_Ceiling_Rubble_Pile.005' (triangle collision is disabled)
+ - 'F05_a_single_loose_sheet_of_yellowed_paper' (triangle collision is disabled)
+ - 'F12_a_lidded_plastic_storage_tote' (triangle collision is disabled)
+ - 'F08_a_school_globe_on_a_weighted_stand_READY' (triangle collision is disabled)
+ - 'F01_a_stack_of_battered_hardback_school_textbook' (triangle collision is disabled)
+ - 'F13_a_taped_cardboard_box' (triangle collision is disabled)
+ - 'F09_a_slumped_canvas_student_backpack' (triangle collision is disabled)
+ - 'E03_an_illuminated_emergency_exit_sign' (triangle collision is disabled)
+ - 'E02_a_red_fire_alarm_pull_station' (triangle collision is disabled)
+ - 'E01_a_red_fire_extinguisher_in_a_recessed_wall_c_READY' (triangle collision is disabled)
+ - 'C09_a_wall_mounted_coat_hook_rail' (triangle collision is disabled)
+ - 'C07_a_beige_wall_telephone_with_a_coiled_cord_READY' (triangle collision is disabled)
+ - 'C01_a_long_dark_green_school_chalkboard_with_an' (triangle collision is disabled)
+ - 'C02_a_white_dry_erase_board_with_an_aluminium_fr' (triangle collision is disabled)
+ - 'C03_a_framed_cork_bulletin_board' (triangle collision is disabled)
+ - 'C05_a_round_institutional_wall_clock_in_a_protec_READY' (triangle collision is disabled)
+ - 'B09_a_low_wooden_classroom_cubby_sto' (triangle collision is disabled)
+ - 'B08_an_open_wooden_classroom_bookshe' (triangle collision is disabled)
+ - 'B07_a_grey_steel_four_drawer_filing_cabinet_READY' (triangle collision is disabled)
+ - 'B04_a_two_student_shared_school_table_desk' (triangle collision is disabled)
+ - 'B05_a_grey_steel_teacher_s_tanker_desk_READY' (triangle collision is disabled)
+[Warning] /Users/adhiparamkusham/MX Mortem/Library/Bee/artifacts/WebGL/il2cppOutput/cpp: [Assembly-CSharp] - System.Boolean MXMortem.Game/<Tour>d__964::MoveNext() - Method was given it's own cpp file because it is large and costly to compile
+PLATFORMBUILD WebGL itch.io compact result=Succeeded size=495930575 errors=0
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: hiding recessed Screen_TV; using the front anchor panel
+RIG omega screen: ScreenAnchor_a1.274_w0.1552 width 0.71 m  anchor(local to root)=(0.04, 3.80, 0.33) height=4.60 headBone=(0.00, 3.38, -0.02)
+DRESSSCAN storage open=114 cand=6
+DRESS storage big=5 small=20 skipped=1
+DRESSSCAN greenhouse open=343 cand=23
+DRESS greenhouse big=19 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=205 cand=26
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=248 cand=25
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=309 cand=29
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=320 cand=35
+DRESS plaza big=16 small=26 skipped=1
+DRESSSCAN production open=407 cand=34
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=547 cand=71
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=153 cand=6
+DRESS innovation big=4 small=24 skipped=1
+DRESSSCAN depot open=469 cand=65
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=5
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=0
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=4
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=2
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=46/46 ind=13/13 sheets=95 unused=none
+POSTERPACK ent=46 ind=13 sheets=95
+WALLART pieces=5 posters=95
+DECKWALLS hid 3 solid 4
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: hiding recessed Screen_TV; using the front anchor panel
+RIG omega screen: ScreenAnchor_a1.274_w0.1552 width 0.71 m  anchor(local to root)=(0.04, 3.80, 0.33) height=4.60 headBone=(0.00, 3.38, -0.02)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2SCREEN model_omega panel fitted to glass (0.78, 0.66, 0.39) at (79.20, 3.11, -50.19)
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=2
+MXFACE Omega090 no kit, screens=2
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF10 boot tape bounds=(18.891, 10.478, 2.653) scale=0.0106
+QF8 boot cam=(0.00, -398.91, 0.07) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=320
+ENEMYDUMP state=boot ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=136
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.60 footY=0.63
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+MXVOICE sal intro_vo
+ENEMYDUMP state=title ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=136
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: hiding recessed Screen_TV; using the front anchor panel
+RIG omega screen: ScreenAnchor_a1.274_w0.1552 width 0.71 m  anchor(local to root)=(0.04, 3.80, 0.33) height=4.60 headBone=(0.00, 3.38, -0.02)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2SCREEN model_omega panel fitted to glass (0.78, 0.66, 0.39) at (79.20, 3.11, -50.19)
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=2
+MXFACE Omega090 no kit, screens=2
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.39 footY=0.38
+MXVOICE sal allas_02
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=72 | aagar:sleep:FROZEN:SLEEP:d=69 | tick:sleep:FROZEN:SLEEP:d=57 | pup:linger:FROZEN:d=76 | pup:linger:FROZEN:d=103 | secbot:linger:FROZEN:d=33 | secbot:linger:FROZEN:d=64 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=129
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=70 | aagar:sleep:FROZEN:SLEEP:d=68 | tick:sleep:FROZEN:SLEEP:d=56 | pup:linger:FROZEN:d=76 | pup:linger:FROZEN:d=104 | secbot:linger:FROZEN:d=32 | secbot:linger:FROZEN:d=63 | teacher:sleep:FROZEN:SLEEP:d=50 | omega:sleep:FROZEN:SLEEP:d=58 | vellum:linger:FROZEN:d=130
+MXVOICE sal saldgs_13
+MXVOICE sal allas_03
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=58 | aagar:sleep:FROZEN:SLEEP:d=58 | tick:sleep:FROZEN:SLEEP:d=46 | pup:linger:FROZEN:d=74 | pup:linger:FROZEN:d=106 | secbot:linger:FROZEN:d=20 | secbot:linger:FROZEN:d=55 | teacher:sleep:FROZEN:SLEEP:d=40 | omega:sleep:FROZEN:SLEEP:d=47 | vellum:linger:FROZEN:d=127
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=56 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:FROZEN:SLEEP:d=53 | pup:linger:FROZEN:d=89 | pup:linger:FROZEN:d=124 | secbot:linger:d=9 | secbot:linger:FROZEN:d=36 | teacher:sleep:FROZEN:SLEEP:d=48 | omega:sleep:FROZEN:SLEEP:d=49 | vellum:linger:FROZEN:d=141
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=51 | aagar:sleep:FROZEN:SLEEP:d=63 | tick:sleep:FROZEN:SLEEP:d=54 | pup:linger:FROZEN:d=96 | pup:linger:FROZEN:d=133 | secbot:linger:d=13 | secbot:linger:FROZEN:d=25 | teacher:sleep:FROZEN:SLEEP:d=51 | omega:sleep:FROZEN:SLEEP:d=48 | vellum:linger:FROZEN:d=147
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
