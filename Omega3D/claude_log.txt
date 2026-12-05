@@ -156825,3 +156825,1171 @@ STRIPPING: Shader Graphs/RSG_Lit (ShadowCaster pass) (Vertex) - Remaining shader
  - 'B07_a_grey_steel_four_drawer_filing_cabinet_READY' (triangle collision is disabled)
  - 'B04_a_two_student_shared_school_table_desk' (triangle collision is disabled)
  - 'B05_a_grey_steel_teacher_s_tanker_desk_READY' (triangle collision is disabled)
+[Warning] /Users/adhiparamkusham/MX Mortem/Library/Bee/artifacts/WebGL/il2cppOutput/cpp: [Assembly-CSharp] - System.Boolean MXMortem.Game/<Tour>d__964::MoveNext() - Method was given it's own cpp file because it is large and costly to compile
+PLATFORMBUILD WebGL itch.io compact result=Succeeded size=458194355 errors=6
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(178,89): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(178,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,116): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,63): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,115): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,62): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,116): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,63): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,115): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,62): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+CLAUDETOOLS ready 2026-12-04T17:36:46.9506430-06:00
+Exception after retry attempts: System.ArgumentNullException: Value cannot be null.
+Parameter name: userId
+  at AiEditorToolsSdk.Builder.ValidateArgs (System.String orgId, System.String userId, System.String projectId, System.Net.Http.HttpClient httpClient, System.String baseUrl, AiEditorToolsSdk.Domain.Abstractions.Services.ILogger logger, AiEditorToolsSdk.Domain.Abstractions.Services.IUnityAuthenticationTokenProvider unityAuthenticationTokenProvider) [0x0001b] in <22fd71ce3233479cb6a63c9a40e92903>:0 
+  at AiEditorToolsSdk.Builder.Build (System.String orgId, System.String userId, System.String projectId, System.Net.Http.HttpClient httpClient, System.String baseUrl, AiEditorToolsSdk.Domain.Abstractions.Services.ILogger logger, AiEditorToolsSdk.Domain.Abstractions.Services.IUnityAuthenticationTokenProvider unityAuthenticationTokenProvider, AiEditorToolsSdk.Domain.Abstractions.Services.ITraceIdProvider traceIdProvider, AiEditorToolsSdk.Domain.Abstractions.Services.IPackageInfoProvider packageInfoProvider, System.Nullable`1[T] defaultOperationTimeout, System.Boolean enableDebugLogging, System.String client) [0x00000] in <22fd71ce3233479cb6a63c9a40e92903>:0 
+  at Unity.AI.Toolkit.Accounts.Services.Core.AccountApi.Request[TResponse] (System.Func`3[T1,T2,TResult] callback) [0x000e3] in ./Library/PackageCache/com.unity.ai.assistant@b2c71963ca57/Modules/Unity.AI.Toolkit.Accounts/Services/Core/AccountApi.cs:150 
+CLAUDETOOLS ready 2026-12-04T17:36:51.7814520-06:00
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/d58fb6c6ccaa04f2d9c572157a6e969c'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.AssetImporter:GetAtPath (string)
+    PlatformBuild:ConfigureCompactWebGLTextures () (at Assets/MXMortem/Editor/PlatformBuild.cs:42)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:20)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/dbe90b34a30ee470099d6dd43b921787'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.AssetImporter:GetAtPath (string)
+    PlatformBuild:ConfigureCompactWebGLTextures () (at Assets/MXMortem/Editor/PlatformBuild.cs:42)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:20)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/0cf1735d234e64a9ab2f7171be21c25c'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.AssetImporter:GetAtPath (string)
+    PlatformBuild:ConfigureCompactWebGLTextures () (at Assets/MXMortem/Editor/PlatformBuild.cs:42)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:20)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/9e5e431157f904840af1dd86530f4751'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.AssetImporter:GetAtPath (string)
+    PlatformBuild:ConfigureCompactWebGLTextures () (at Assets/MXMortem/Editor/PlatformBuild.cs:42)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:20)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/a2f1ee9267c2542678a931e759330bfb'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.AssetImporter:GetAtPath (string)
+    PlatformBuild:ConfigureCompactWebGLTextures () (at Assets/MXMortem/Editor/PlatformBuild.cs:42)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:20)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/452e6f41635e7481ebf480333f39b3c2'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.AssetImporter:GetAtPath (string)
+    PlatformBuild:ConfigureCompactWebGLTextures () (at Assets/MXMortem/Editor/PlatformBuild.cs:42)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:20)
+    
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+1 URP assets included in build
+- Mobile_RPAsset - Assets/Settings/Mobile_RPAsset.asset
+	 - Mobile_Renderer - Assets/Settings/Mobile_Renderer.asset - UnityEngine.Rendering.Universal.UniversalRendererData
+
+Pipeline: this build does not include the Pipeline (Project Settings > Pipeline > Runtime), so its assemblies and settings are excluded from it.
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/PlatformInput.cs(109,17): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2312,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/d58fb6c6ccaa04f2d9c572157a6e969c'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string,bool) (at Assets/MXMortem/Editor/PlatformBuild.cs:137)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:28)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/dbe90b34a30ee470099d6dd43b921787'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string,bool) (at Assets/MXMortem/Editor/PlatformBuild.cs:137)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:28)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/0cf1735d234e64a9ab2f7171be21c25c'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string,bool) (at Assets/MXMortem/Editor/PlatformBuild.cs:137)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:28)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/9e5e431157f904840af1dd86530f4751'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string,bool) (at Assets/MXMortem/Editor/PlatformBuild.cs:137)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:28)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/a2f1ee9267c2542678a931e759330bfb'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string,bool) (at Assets/MXMortem/Editor/PlatformBuild.cs:137)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:28)
+    
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/452e6f41635e7481ebf480333f39b3c2'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+    PlatformBuild:Build (UnityEditor.BuildTarget,string,string,bool) (at Assets/MXMortem/Editor/PlatformBuild.cs:137)
+    PlatformBuild:BuildItchWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:28)
+    
+[Assert] Assertion failed on expression: 'res'
+[Assert] Assertion failed on expression: 'res'
+[Assert] Assertion failed on expression: 'res'
+[Assert] Assertion failed on expression: 'res'
+[Assert] Assertion failed on expression: 'res'
+[Assert] Assertion failed on expression: 'res'
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/768 = 0% - Total = 0/768 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/1248 = 0% - Total = 0/2016 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/128 = 0% - Total = 0/2144 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/4 = 0% - Total = 0/2148 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/1536 = 0% - Total = 0/3685 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/2496 = 0% - Total = 0/6181 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/256 = 0% - Total = 0/6437 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/8 = 0% - Total = 0/6445 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/1536 = 0% - Total = 0/7983 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/2496 = 0% - Total = 0/10479 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/256 = 0% - Total = 0/10735 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/8 = 0% - Total = 0/10743 = 0%
+[Warning] Pre-baked collision is disabled on 21 mesh(es) referenced by Mesh Collider components in this build. In future versions of Unity, the build process will no longer automatically pre-bake collision for these meshes; enable pre-baked collision in the Mesh import settings. Use Project Auditor (Window > Analysis > Project Auditor > Game Objects) to find and fix similar issues across the project. Affected meshes:
+ - 'L88_Plaster_Ceiling_Rubble_Pile.005' (triangle collision is disabled)
+ - 'F05_a_single_loose_sheet_of_yellowed_paper' (triangle collision is disabled)
+ - 'F12_a_lidded_plastic_storage_tote' (triangle collision is disabled)
+ - 'F08_a_school_globe_on_a_weighted_stand_READY' (triangle collision is disabled)
+ - 'F01_a_stack_of_battered_hardback_school_textbook' (triangle collision is disabled)
+ - 'F13_a_taped_cardboard_box' (triangle collision is disabled)
+ - 'F09_a_slumped_canvas_student_backpack' (triangle collision is disabled)
+ - 'E03_an_illuminated_emergency_exit_sign' (triangle collision is disabled)
+ - 'E02_a_red_fire_alarm_pull_station' (triangle collision is disabled)
+ - 'E01_a_red_fire_extinguisher_in_a_recessed_wall_c_READY' (triangle collision is disabled)
+ - 'C09_a_wall_mounted_coat_hook_rail' (triangle collision is disabled)
+ - 'C07_a_beige_wall_telephone_with_a_coiled_cord_READY' (triangle collision is disabled)
+ - 'C01_a_long_dark_green_school_chalkboard_with_an' (triangle collision is disabled)
+ - 'C02_a_white_dry_erase_board_with_an_aluminium_fr' (triangle collision is disabled)
+ - 'C03_a_framed_cork_bulletin_board' (triangle collision is disabled)
+ - 'C05_a_round_institutional_wall_clock_in_a_protec_READY' (triangle collision is disabled)
+ - 'B09_a_low_wooden_classroom_cubby_sto' (triangle collision is disabled)
+ - 'B08_an_open_wooden_classroom_bookshe' (triangle collision is disabled)
+ - 'B07_a_grey_steel_four_drawer_filing_cabinet_READY' (triangle collision is disabled)
+ - 'B04_a_two_student_shared_school_table_desk' (triangle collision is disabled)
+ - 'B05_a_grey_steel_teacher_s_tanker_desk_READY' (triangle collision is disabled)
+[Warning] /Users/adhiparamkusham/MX Mortem/Library/Bee/artifacts/WebGL/il2cppOutput/cpp: [Assembly-CSharp] - System.Boolean MXMortem.Game/<Tour>d__964::MoveNext() - Method was given it's own cpp file because it is large and costly to compile
+PLATFORMBUILD WebGL itch.io compact result=Succeeded size=458228735 errors=6
+[Warning] Assets/MXMortem/Scripts/PlatformInput.cs(109,17): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2312,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(178,89): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(178,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,116): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,63): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,115): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,62): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,116): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,63): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,115): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,62): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+CLAUDETOOLS ready 2026-12-04T18:24:07.2887410-06:00
+Exception after retry attempts: System.ArgumentNullException: Value cannot be null.
+Parameter name: userId
+  at AiEditorToolsSdk.Builder.ValidateArgs (System.String orgId, System.String userId, System.String projectId, System.Net.Http.HttpClient httpClient, System.String baseUrl, AiEditorToolsSdk.Domain.Abstractions.Services.ILogger logger, AiEditorToolsSdk.Domain.Abstractions.Services.IUnityAuthenticationTokenProvider unityAuthenticationTokenProvider) [0x0001b] in <22fd71ce3233479cb6a63c9a40e92903>:0 
+  at AiEditorToolsSdk.Builder.Build (System.String orgId, System.String userId, System.String projectId, System.Net.Http.HttpClient httpClient, System.String baseUrl, AiEditorToolsSdk.Domain.Abstractions.Services.ILogger logger, AiEditorToolsSdk.Domain.Abstractions.Services.IUnityAuthenticationTokenProvider unityAuthenticationTokenProvider, AiEditorToolsSdk.Domain.Abstractions.Services.ITraceIdProvider traceIdProvider, AiEditorToolsSdk.Domain.Abstractions.Services.IPackageInfoProvider packageInfoProvider, System.Nullable`1[T] defaultOperationTimeout, System.Boolean enableDebugLogging, System.String client) [0x00000] in <22fd71ce3233479cb6a63c9a40e92903>:0 
+  at Unity.AI.Toolkit.Accounts.Services.Core.AccountApi.Request[TResponse] (System.Func`3[T1,T2,TResult] callback) [0x000e3] in ./Library/PackageCache/com.unity.ai.assistant@b2c71963ca57/Modules/Unity.AI.Toolkit.Accounts/Services/Core/AccountApi.cs:150 
+CLAUDETOOLS ready 2026-12-04T18:24:10.1801480-06:00
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/d58fb6c6ccaa04f2d9c572157a6e969c'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.AssetDatabase:LoadMainAssetAtPath (string)
+    PlatformBuild:ReimportBuildErrorModelsAndCleanWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:112)
+    
+[Error] PLATFORMBUILD Missing model to reimport: Assets/MXMortem/Resources/FinalMXModels/FINAL_090_MODEL.glb
+    UnityEngine.Debug:LogError (object)
+    PlatformBuild:ReimportBuildErrorModelsAndCleanWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:114)
+    
+[Error] PLATFORMBUILD Missing model to reimport: Assets/MXMortem/Resources/FinalMXModels/FINAL_090_MODEL.glb
+    UnityEngine.Debug:LogError (object)
+    PlatformBuild:ReimportBuildErrorModelsAndCleanWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:114)
+    
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(178,89): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(178,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,116): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,63): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,115): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,62): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,116): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,63): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,115): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,62): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Assert] Assertion failed on expression: 'res'
+[Error] Error loading the file 'VirtualArtifacts/Primary/d58fb6c6ccaa04f2d9c572157a6e969c'. File is either empty or corrupted, please verify the file contents.
+    UnityEditor.AssetDatabase:LoadMainAssetAtPath (string)
+    PlatformBuild:ReimportBuildErrorModelsAndCleanWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:112)
+    
+[Error] PLATFORMBUILD Missing model to reimport: Assets/MXMortem/Resources/FinalMXModels/FINAL_090_MODEL.glb
+    UnityEngine.Debug:LogError (object)
+    PlatformBuild:ReimportBuildErrorModelsAndCleanWebGL () (at Assets/MXMortem/Editor/PlatformBuild.cs:114)
+    
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(178,89): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(178,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,116): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,63): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,115): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,62): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,116): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(217,63): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,115): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(239,62): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(285,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(441,60): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(459,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,84): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Editor/ClaudeTools.cs(483,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+CLAUDETOOLS ready 2026-12-04T18:26:46.7985470-06:00
+Exception after retry attempts: System.ArgumentNullException: Value cannot be null.
+Parameter name: userId
+  at AiEditorToolsSdk.Builder.ValidateArgs (System.String orgId, System.String userId, System.String projectId, System.Net.Http.HttpClient httpClient, System.String baseUrl, AiEditorToolsSdk.Domain.Abstractions.Services.ILogger logger, AiEditorToolsSdk.Domain.Abstractions.Services.IUnityAuthenticationTokenProvider unityAuthenticationTokenProvider) [0x0001b] in <22fd71ce3233479cb6a63c9a40e92903>:0 
+  at AiEditorToolsSdk.Builder.Build (System.String orgId, System.String userId, System.String projectId, System.Net.Http.HttpClient httpClient, System.String baseUrl, AiEditorToolsSdk.Domain.Abstractions.Services.ILogger logger, AiEditorToolsSdk.Domain.Abstractions.Services.IUnityAuthenticationTokenProvider unityAuthenticationTokenProvider, AiEditorToolsSdk.Domain.Abstractions.Services.ITraceIdProvider traceIdProvider, AiEditorToolsSdk.Domain.Abstractions.Services.IPackageInfoProvider packageInfoProvider, System.Nullable`1[T] defaultOperationTimeout, System.Boolean enableDebugLogging, System.String client) [0x00000] in <22fd71ce3233479cb6a63c9a40e92903>:0 
+  at Unity.AI.Toolkit.Accounts.Services.Core.AccountApi.Request[TResponse] (System.Func`3[T1,T2,TResult] callback) [0x000e3] in ./Library/PackageCache/com.unity.ai.assistant@b2c71963ca57/Modules/Unity.AI.Toolkit.Accounts/Services/Core/AccountApi.cs:150 
+CLAUDETOOLS ready 2026-12-04T18:26:49.2258820-06:00
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+CLAUDETOOLS ready 2026-12-04T18:28:05.2607030-06:00
+CLAUDETOOLS ready 2026-12-04T18:28:08.8241780-06:00
+[Warning] File 'MX_Roar_exceller' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 96.732048 mm
+	'LeftLowerLeg' : position error = 342.956940 mm
+	'LeftFoot' : position error = 409.102570 mm
+	'LeftToes' : position error = 174.026505 mm
+	'RightUpperLeg' : position error = 96.709007 mm
+	'RightLowerLeg' : position error = 342.956940 mm
+	'RightFoot' : position error = 409.102417 mm
+	'RightToes' : position error = 174.029922 mm
+
+[Warning] File 'MX_Jog_aagar' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.315018 mm
+	'LeftLowerLeg' : position error = 350.916565 mm
+	'LeftFoot' : position error = 418.688538 mm
+	'LeftToes' : position error = 178.203278 mm
+	'RightUpperLeg' : position error = 99.237129 mm
+	'RightLowerLeg' : position error = 350.916870 mm
+	'RightFoot' : position error = 418.688538 mm
+	'RightToes' : position error = 178.195892 mm
+
+[Warning] File 'MX_Idle_tick' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 96.845245 mm
+	'LeftLowerLeg' : position error = 342.219788 mm
+	'LeftFoot' : position error = 408.259521 mm
+	'LeftToes' : position error = 173.752426 mm
+	'RightUpperLeg' : position error = 96.557938 mm
+	'RightLowerLeg' : position error = 342.219818 mm
+	'RightFoot' : position error = 408.258942 mm
+	'RightToes' : position error = 173.753540 mm
+
+[Warning] File 'MX_Jog_echo' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Roar_echo' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] A polygon of Mesh 'spinning_teacups' in Assets/MXMortem/Resources/Props/Amusement/spinning_teacups.fbx is self-intersecting and has been discarded.
+[Warning] A polygon of Mesh 'spinning_teacups' in Assets/MXMortem/Resources/Props/Amusement/spinning_teacups.fbx is self-intersecting and has been discarded.
+[Warning] A polygon of Mesh 'spinning_teacups' in Assets/MXMortem/Resources/Props/Amusement/spinning_teacups.fbx is self-intersecting and has been discarded.
+[Warning] A polygon of Mesh 'spinning_teacups' in Assets/MXMortem/Resources/Props/Amusement/spinning_teacups.fbx is self-intersecting and has been discarded.
+[Warning] A polygon of Mesh 'spinning_teacups' in Assets/MXMortem/Resources/Props/Amusement/spinning_teacups.fbx is self-intersecting and has been discarded.
+[Warning] A polygon of Mesh 'spinning_teacups' in Assets/MXMortem/Resources/Props/Amusement/spinning_teacups.fbx is self-intersecting and has been discarded.
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 97.614555 mm
+	'LeftLowerLeg' : position error = 344.938385 mm
+	'LeftFoot' : position error = 411.502625 mm
+	'LeftToes' : position error = 175.132507 mm
+	'RightUpperLeg' : position error = 97.324966 mm
+	'RightLowerLeg' : position error = 344.938354 mm
+	'RightFoot' : position error = 411.502136 mm
+	'RightToes' : position error = 175.133896 mm
+
+[Warning] File 'MX_Idle_echo' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 98.450890 mm
+	'LeftLowerLeg' : position error = 347.863403 mm
+	'LeftFoot' : position error = 415.045837 mm
+	'LeftToes' : position error = 176.652893 mm
+	'RightUpperLeg' : position error = 98.373680 mm
+	'RightLowerLeg' : position error = 347.863617 mm
+	'RightFoot' : position error = 415.045471 mm
+	'RightToes' : position error = 176.645462 mm
+
+[Warning] File 'MX_Jog_tick' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 97.991425 mm
+	'LeftLowerLeg' : position error = 347.421692 mm
+	'LeftFoot' : position error = 414.428986 mm
+	'LeftToes' : position error = 176.292374 mm
+	'RightUpperLeg' : position error = 97.968079 mm
+	'RightLowerLeg' : position error = 347.421936 mm
+	'RightFoot' : position error = 414.428314 mm
+	'RightToes' : position error = 176.295547 mm
+
+[Warning] File 'MX_Walk_aagar' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 100.405853 mm
+	'LeftLowerLeg' : position error = 354.770996 mm
+	'LeftFoot' : position error = 423.287201 mm
+	'LeftToes' : position error = 180.160599 mm
+	'RightUpperLeg' : position error = 100.327103 mm
+	'RightLowerLeg' : position error = 354.771210 mm
+	'RightFoot' : position error = 423.287262 mm
+	'RightToes' : position error = 180.153137 mm
+
+[Warning] File 'MX_Walk_tick' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 370.454773 mm
+	'LeftLowerLeg' : position error = 211.022049 mm
+	'LeftFoot' : position error = 395.980652 mm
+	'LeftToes' : position error = 173.352966 mm
+	'RightUpperLeg' : position error = 369.933777 mm
+	'RightLowerLeg' : position error = 211.000839 mm
+	'RightFoot' : position error = 395.991089 mm
+	'RightToes' : position error = 173.580093 mm
+
+[Warning] File 'MX_Roar_snicker' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_kabob_lift' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_omega_lift' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 97.057564 mm
+	'LeftLowerLeg' : position error = 343.995392 mm
+	'LeftFoot' : position error = 410.415710 mm
+	'LeftToes' : position error = 174.923645 mm
+	'RightUpperLeg' : position error = 97.473701 mm
+	'RightLowerLeg' : position error = 343.995392 mm
+	'RightFoot' : position error = 410.415680 mm
+	'RightToes' : position error = 174.932556 mm
+
+[Warning] File 'MX_Walk_snicker' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Jog_teacher' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_sudden_squeeze' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 97.504951 mm
+	'LeftLowerLeg' : position error = 345.184601 mm
+	'LeftFoot' : position error = 411.806061 mm
+	'LeftToes' : position error = 175.222855 mm
+	'RightUpperLeg' : position error = 97.469711 mm
+	'RightLowerLeg' : position error = 345.184601 mm
+	'RightFoot' : position error = 411.805573 mm
+	'RightToes' : position error = 175.221420 mm
+
+[Warning] File 'MX_Idle_hush' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Roar_hush' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Roar_teacher' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_x_glitch' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Roar_kabob' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 97.795227 mm
+	'LeftLowerLeg' : position error = 346.726379 mm
+	'LeftFoot' : position error = 413.599426 mm
+	'LeftToes' : position error = 175.939346 mm
+	'RightUpperLeg' : position error = 97.771935 mm
+	'RightLowerLeg' : position error = 346.726349 mm
+	'RightFoot' : position error = 413.598938 mm
+	'RightToes' : position error = 175.942795 mm
+
+[Warning] File 'MX_Idle_aagar' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.488846 mm
+	'LeftLowerLeg' : position error = 352.077026 mm
+	'LeftFoot' : position error = 420.006592 mm
+	'LeftToes' : position error = 178.789154 mm
+	'RightUpperLeg' : position error = 99.459877 mm
+	'RightLowerLeg' : position error = 352.076965 mm
+	'RightFoot' : position error = 420.006470 mm
+	'RightToes' : position error = 178.785507 mm
+
+[Warning] File 'MX_Walk_sudden' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 97.509827 mm
+	'LeftLowerLeg' : position error = 345.201721 mm
+	'LeftFoot' : position error = 411.826447 mm
+	'LeftToes' : position error = 175.231583 mm
+	'RightUpperLeg' : position error = 97.474579 mm
+	'RightLowerLeg' : position error = 345.201752 mm
+	'RightFoot' : position error = 411.825928 mm
+	'RightToes' : position error = 175.230118 mm
+
+[Warning] File 'MX_Attack_hush' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 102.168533 mm
+	'LeftLowerLeg' : position error = 361.559875 mm
+	'LeftFoot' : position error = 431.319427 mm
+	'LeftToes' : position error = 183.604691 mm
+	'RightUpperLeg' : position error = 102.138779 mm
+	'RightLowerLeg' : position error = 361.560059 mm
+	'RightFoot' : position error = 431.319183 mm
+	'RightToes' : position error = 183.601074 mm
+
+[Warning] File 'MX_Idle_sudden' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.442085 mm
+	'LeftLowerLeg' : position error = 352.042297 mm
+	'LeftFoot' : position error = 419.987366 mm
+	'LeftToes' : position error = 178.704071 mm
+	'RightUpperLeg' : position error = 99.406136 mm
+	'RightLowerLeg' : position error = 352.042450 mm
+	'RightFoot' : position error = 419.986847 mm
+	'RightToes' : position error = 178.702499 mm
+
+[Warning] File 'MX_Jog_hush' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Attack_allas' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 96.263916 mm
+	'LeftLowerLeg' : position error = 341.182465 mm
+	'LeftFoot' : position error = 407.059875 mm
+	'LeftToes' : position error = 173.493408 mm
+	'RightUpperLeg' : position error = 96.676659 mm
+	'RightLowerLeg' : position error = 341.182465 mm
+	'RightFoot' : position error = 407.059448 mm
+	'RightToes' : position error = 173.502060 mm
+
+[Warning] File 'MX_Jog_snicker' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Look_allas' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Look_aagar' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 96.105110 mm
+	'LeftLowerLeg' : position error = 341.650055 mm
+	'LeftFoot' : position error = 407.575470 mm
+	'LeftToes' : position error = 173.437759 mm
+	'RightUpperLeg' : position error = 96.382790 mm
+	'RightLowerLeg' : position error = 341.650085 mm
+	'RightFoot' : position error = 407.575470 mm
+	'RightToes' : position error = 173.428192 mm
+
+[Warning] File 'MX_Jog_x' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 100.114731 mm
+	'LeftLowerLeg' : position error = 354.979828 mm
+	'LeftFoot' : position error = 423.592834 mm
+	'LeftToes' : position error = 180.332840 mm
+	'RightUpperLeg' : position error = 100.101540 mm
+	'RightLowerLeg' : position error = 354.980011 mm
+	'RightFoot' : position error = 423.592682 mm
+	'RightToes' : position error = 180.332169 mm
+
+[Warning] File 'MX_Attack_kabob' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 97.561638 mm
+	'LeftLowerLeg' : position error = 344.751251 mm
+	'LeftFoot' : position error = 411.279236 mm
+	'LeftToes' : position error = 175.037491 mm
+	'RightUpperLeg' : position error = 97.272202 mm
+	'RightLowerLeg' : position error = 344.751343 mm
+	'RightFoot' : position error = 411.279083 mm
+	'RightToes' : position error = 175.038910 mm
+
+[Warning] File 'MX_Walk_echo' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_sudden_lift' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 142.865616 mm
+	'LeftLowerLeg' : position error = 505.581268 mm
+	'LeftFoot' : position error = 603.128357 mm
+	'LeftToes' : position error = 256.740479 mm
+	'RightUpperLeg' : position error = 142.824005 mm
+	'RightLowerLeg' : position error = 505.581146 mm
+	'RightFoot' : position error = 603.127808 mm
+	'RightToes' : position error = 256.735138 mm
+
+[Warning] File 'MX_Jog_sudden' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 137.715591 mm
+	'LeftLowerLeg' : position error = 275.264984 mm
+	'LeftFoot' : position error = 475.876282 mm
+	'LeftToes' : position error = 116.374107 mm
+	'RightUpperLeg' : position error = 112.149475 mm
+	'RightLowerLeg' : position error = 276.541046 mm
+	'RightFoot' : position error = 475.642181 mm
+	'RightToes' : position error = 115.750793 mm
+
+[Warning] File 'MX_Kill_tick_grab' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Look_sudden' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_exceller_bite' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.891121 mm
+	'LeftLowerLeg' : position error = 355.109161 mm
+	'LeftFoot' : position error = 423.631927 mm
+	'LeftToes' : position error = 180.270294 mm
+	'RightUpperLeg' : position error = 100.179733 mm
+	'RightLowerLeg' : position error = 355.109344 mm
+	'RightFoot' : position error = 423.631775 mm
+	'RightToes' : position error = 180.260361 mm
+
+[Warning] File 'MX_Attack_x' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_kabob_grab' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Roar_tick' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Look_snicker' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 100.132881 mm
+	'LeftLowerLeg' : position error = 177.864273 mm
+	'LeftFoot' : position error = 391.124969 mm
+	'LeftToes' : position error = 186.418823 mm
+	'RightUpperLeg' : position error = 75.731796 mm
+	'RightLowerLeg' : position error = 177.011398 mm
+	'RightFoot' : position error = 385.356171 mm
+	'RightToes' : position error = 180.302872 mm
+
+[Warning] File 'MX_Creep_tick' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_teacher_stab_face' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 98.198410 mm
+	'LeftLowerLeg' : position error = 346.950897 mm
+	'LeftFoot' : position error = 413.889526 mm
+	'LeftToes' : position error = 176.228607 mm
+	'RightUpperLeg' : position error = 97.884354 mm
+	'RightLowerLeg' : position error = 346.950867 mm
+	'RightFoot' : position error = 413.889069 mm
+	'RightToes' : position error = 176.127274 mm
+
+[Warning] File 'MX_Idle_omega' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 159.816177 mm
+	'LeftLowerLeg' : position error = 400.745270 mm
+	'LeftFoot' : position error = 363.157227 mm
+	'LeftToes' : position error = 191.670380 mm
+	'RightUpperLeg' : position error = 154.580444 mm
+	'RightLowerLeg' : position error = 400.745239 mm
+	'RightFoot' : position error = 363.157227 mm
+	'RightToes' : position error = 146.290100 mm
+
+[Warning] File 'MX_Look_exceller' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_echo_grab' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Roar_x' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Look_teacher' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 100.544800 mm
+	'LeftLowerLeg' : position error = 355.240845 mm
+	'LeftFoot' : position error = 423.778961 mm
+	'LeftToes' : position error = 180.439468 mm
+	'RightUpperLeg' : position error = 100.223244 mm
+	'RightLowerLeg' : position error = 355.241028 mm
+	'RightFoot' : position error = 423.778778 mm
+	'RightToes' : position error = 180.335709 mm
+
+[Warning] File 'MX_Attack_omega' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Creep_hush' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.581444 mm
+	'LeftLowerLeg' : position error = 355.035645 mm
+	'LeftFoot' : position error = 423.028198 mm
+	'LeftToes' : position error = 180.367050 mm
+	'RightUpperLeg' : position error = 100.135010 mm
+	'RightLowerLeg' : position error = 355.035828 mm
+	'RightFoot' : position error = 423.028015 mm
+	'RightToes' : position error = 180.310226 mm
+
+[Warning] File 'MX_Attack_exceller' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 97.893509 mm
+	'LeftLowerLeg' : position error = 349.017792 mm
+	'LeftFoot' : position error = 415.857880 mm
+	'LeftToes' : position error = 177.309906 mm
+	'RightUpperLeg' : position error = 98.437698 mm
+	'RightLowerLeg' : position error = 349.017761 mm
+	'RightFoot' : position error = 415.857513 mm
+	'RightToes' : position error = 177.253830 mm
+
+[Warning] File 'MX_Walk_exceller' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Idle_vellum' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 96.622681 mm
+	'LeftLowerLeg' : position error = 344.487061 mm
+	'LeftFoot' : position error = 410.459442 mm
+	'LeftToes' : position error = 175.008057 mm
+	'RightUpperLeg' : position error = 97.159813 mm
+	'RightLowerLeg' : position error = 344.487030 mm
+	'RightFoot' : position error = 410.458923 mm
+	'RightToes' : position error = 174.952866 mm
+
+[Warning] File 'MX_Idle_exceller' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 98.811852 mm
+	'LeftLowerLeg' : position error = 349.118011 mm
+	'LeftFoot' : position error = 416.474854 mm
+	'LeftToes' : position error = 177.329422 mm
+	'RightUpperLeg' : position error = 98.495834 mm
+	'RightLowerLeg' : position error = 349.118225 mm
+	'RightFoot' : position error = 416.474548 mm
+	'RightToes' : position error = 177.227371 mm
+
+[Warning] File 'MX_Walk_omega' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.705124 mm
+	'LeftLowerLeg' : position error = 353.497437 mm
+	'LeftFoot' : position error = 421.676514 mm
+	'LeftToes' : position error = 179.375290 mm
+	'RightUpperLeg' : position error = 99.681381 mm
+	'RightLowerLeg' : position error = 353.497620 mm
+	'RightFoot' : position error = 421.675995 mm
+	'RightToes' : position error = 179.378723 mm
+
+[Warning] File 'MX_Attack_aagar' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Crawl_omega' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.308220 mm
+	'LeftLowerLeg' : position error = 351.972137 mm
+	'LeftFoot' : position error = 419.932770 mm
+	'LeftToes' : position error = 178.979904 mm
+	'RightUpperLeg' : position error = 99.734009 mm
+	'RightLowerLeg' : position error = 351.972351 mm
+	'RightFoot' : position error = 419.933075 mm
+	'RightToes' : position error = 178.989243 mm
+
+[Warning] File 'MX_Attack_snicker' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Look_hush' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Roar_omega' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_kabob_bite' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_hush_watch' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Jog_allas' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.546738 mm
+	'LeftLowerLeg' : position error = 351.765961 mm
+	'LeftFoot' : position error = 419.647614 mm
+	'LeftToes' : position error = 178.599014 mm
+	'RightUpperLeg' : position error = 99.251419 mm
+	'RightLowerLeg' : position error = 351.765991 mm
+	'RightFoot' : position error = 419.647369 mm
+	'RightToes' : position error = 178.600372 mm
+
+[Warning] File 'MX_Attack_echo' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Look_omega' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Attack_teacher' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_teacher_pushdown' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 360.154022 mm
+	'LeftLowerLeg' : position error = 210.885513 mm
+	'LeftFoot' : position error = 392.380920 mm
+	'LeftToes' : position error = 157.151886 mm
+	'RightUpperLeg' : position error = 360.012024 mm
+	'RightLowerLeg' : position error = 210.730057 mm
+	'RightFoot' : position error = 392.497589 mm
+	'RightToes' : position error = 157.012970 mm
+
+[Warning] File 'MX_Kill_omega_twist_arm' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_omega_neckbreak' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Look_vellum' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Creep_sudden' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 97.291847 mm
+	'LeftLowerLeg' : position error = 343.747620 mm
+	'LeftFoot' : position error = 410.068054 mm
+	'LeftToes' : position error = 174.601562 mm
+	'RightUpperLeg' : position error = 96.980690 mm
+	'RightLowerLeg' : position error = 343.747833 mm
+	'RightFoot' : position error = 410.068268 mm
+	'RightToes' : position error = 174.501221 mm
+
+[Warning] File 'MX_Jog_omega' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_omega_leggrab' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 147.436783 mm
+	'LeftLowerLeg' : position error = 369.703430 mm
+	'LeftFoot' : position error = 335.026947 mm
+	'LeftToes' : position error = 176.823608 mm
+	'RightUpperLeg' : position error = 142.606628 mm
+	'RightLowerLeg' : position error = 369.703430 mm
+	'RightFoot' : position error = 335.026947 mm
+	'RightToes' : position error = 134.958435 mm
+
+[Warning] File 'MX_Look_tick' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_x_charge' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Walk_vellum' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Roar_sudden' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 96.752747 mm
+	'LeftLowerLeg' : position error = 343.059326 mm
+	'LeftFoot' : position error = 409.367859 mm
+	'LeftToes' : position error = 174.276978 mm
+	'RightUpperLeg' : position error = 96.739998 mm
+	'RightLowerLeg' : position error = 343.059448 mm
+	'RightFoot' : position error = 409.367645 mm
+	'RightToes' : position error = 174.276245 mm
+
+[Warning] File 'MX_Walk_kabob' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 96.116356 mm
+	'LeftLowerLeg' : position error = 342.681763 mm
+	'LeftFoot' : position error = 408.308319 mm
+	'LeftToes' : position error = 174.090851 mm
+	'RightUpperLeg' : position error = 96.650665 mm
+	'RightLowerLeg' : position error = 342.681915 mm
+	'RightFoot' : position error = 408.308014 mm
+	'RightToes' : position error = 174.036026 mm
+
+[Warning] File 'MX_Jog_exceller' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_sudden_throw' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_echo_bite' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Walk_allas' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_tick_bite' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Walk_teacher' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Roar_aagar' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 98.076080 mm
+	'LeftLowerLeg' : position error = 347.751434 mm
+	'LeftFoot' : position error = 414.967133 mm
+	'LeftToes' : position error = 176.660645 mm
+	'RightUpperLeg' : position error = 98.063164 mm
+	'RightLowerLeg' : position error = 347.751587 mm
+	'RightFoot' : position error = 414.967072 mm
+	'RightToes' : position error = 176.659988 mm
+
+[Warning] File 'MX_Idle_kabob' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 96.899010 mm
+	'LeftLowerLeg' : position error = 344.472534 mm
+	'LeftFoot' : position error = 410.942780 mm
+	'LeftToes' : position error = 174.870590 mm
+	'RightUpperLeg' : position error = 97.178978 mm
+	'RightLowerLeg' : position error = 344.472504 mm
+	'RightFoot' : position error = 410.942322 mm
+	'RightToes' : position error = 174.860916 mm
+
+[Warning] File 'MX_Idle_x' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_omega_drop' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Idle_allas' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] A polygon of Mesh 'school_bell' in Assets/MXMortem/Resources/Props/School/school_bell.fbx is self-intersecting and has been discarded.
+[Warning] A polygon of Mesh 'school_bell' in Assets/MXMortem/Resources/Props/School/school_bell.fbx is self-intersecting and has been discarded.
+[Warning] File 'MX_Kill_exceller_impale' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 93.750923 mm
+	'LeftLowerLeg' : position error = 166.528214 mm
+	'LeftFoot' : position error = 366.196625 mm
+	'LeftToes' : position error = 174.537491 mm
+	'RightUpperLeg' : position error = 70.905029 mm
+	'RightLowerLeg' : position error = 165.729538 mm
+	'RightFoot' : position error = 360.795532 mm
+	'RightToes' : position error = 168.811264 mm
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.766785 mm
+	'LeftLowerLeg' : position error = 353.746094 mm
+	'LeftFoot' : position error = 422.120544 mm
+	'LeftToes' : position error = 179.706161 mm
+	'RightUpperLeg' : position error = 99.753639 mm
+	'RightLowerLeg' : position error = 353.746399 mm
+	'RightFoot' : position error = 422.120331 mm
+	'RightToes' : position error = 179.705475 mm
+
+[Warning] File 'MX_Jog_kabob' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Idle_teacher' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_x_grab_neck' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_hush_punt' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_hush_grab' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_teacher_stab_body' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 98.692513 mm
+	'LeftLowerLeg' : position error = 350.848328 mm
+	'LeftFoot' : position error = 418.548828 mm
+	'LeftToes' : position error = 178.107269 mm
+	'RightUpperLeg' : position error = 98.977661 mm
+	'RightLowerLeg' : position error = 350.848358 mm
+	'RightFoot' : position error = 418.548645 mm
+	'RightToes' : position error = 178.097458 mm
+
+[Warning] File 'MX_Walk_x' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 98.481026 mm
+	'LeftLowerLeg' : position error = 348.639923 mm
+	'LeftFoot' : position error = 415.928131 mm
+	'LeftToes' : position error = 176.976730 mm
+	'RightUpperLeg' : position error = 98.445427 mm
+	'RightLowerLeg' : position error = 348.640045 mm
+	'RightFoot' : position error = 415.927856 mm
+	'RightToes' : position error = 176.975418 mm
+
+[Warning] File 'MX_Walk_hush' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Jog_vellum' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Attack_vellum' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Look_echo' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.993782 mm
+	'LeftLowerLeg' : position error = 353.314972 mm
+	'LeftFoot' : position error = 421.550201 mm
+	'LeftToes' : position error = 179.421265 mm
+	'RightUpperLeg' : position error = 99.915352 mm
+	'RightLowerLeg' : position error = 353.315033 mm
+	'RightFoot' : position error = 421.549896 mm
+	'RightToes' : position error = 179.413788 mm
+
+[Warning] File 'MX_Attack_tick' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_teacher_glare' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Kill_omega_neckgrab' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] File 'MX_Look_x' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 126.748833 mm
+	'LeftLowerLeg' : position error = 253.344650 mm
+	'LeftFoot' : position error = 437.980530 mm
+	'LeftToes' : position error = 107.106842 mm
+	'RightUpperLeg' : position error = 103.218636 mm
+	'RightLowerLeg' : position error = 254.519104 mm
+	'RightFoot' : position error = 437.765137 mm
+	'RightToes' : position error = 106.533157 mm
+
+[Warning] File 'MX_Kill_omega_catch_punch' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 97.271980 mm
+	'LeftLowerLeg' : position error = 344.755341 mm
+	'LeftFoot' : position error = 411.322693 mm
+	'LeftToes' : position error = 175.310211 mm
+	'RightUpperLeg' : position error = 97.689041 mm
+	'RightLowerLeg' : position error = 344.755310 mm
+	'RightFoot' : position error = 411.322174 mm
+	'RightToes' : position error = 175.319000 mm
+
+[Warning] File 'MX_Idle_snicker' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Warning] Rig Error:  Avatar Rig Configuration mis-match. Bone length in configuration does not match position in animation file:
+	'LeftUpperLeg' : position error = 99.840843 mm
+	'LeftLowerLeg' : position error = 353.322540 mm
+	'LeftFoot' : position error = 421.492554 mm
+	'LeftToes' : position error = 179.421631 mm
+	'RightUpperLeg' : position error = 99.811768 mm
+	'RightLowerLeg' : position error = 353.322723 mm
+	'RightFoot' : position error = 421.492188 mm
+	'RightToes' : position error = 179.417862 mm
+
+[Warning] File 'MX_Attack_sudden' has animation import warnings. See Import Messages in Animation Import Settings for more details.
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus.
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [StartupConfigRewrite] refreshed 6 client config(s).
+[AI Toolkit] Entitlements for org '2475993468632' (billed to '2475993468632'): subscription=False, seat=False, seatExempt=False, assistant=True, generators=True
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+CLAUDETOOLS ready 2026-12-04T18:30:45.6321220-06:00
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+1 URP assets included in build
+- Mobile_RPAsset - Assets/Settings/Mobile_RPAsset.asset
+	 - Mobile_Renderer - Assets/Settings/Mobile_Renderer.asset - UnityEngine.Rendering.Universal.UniversalRendererData
+
+Pipeline: this build does not include the Pipeline (Project Settings > Pipeline > Runtime), so its assemblies and settings are excluded from it.
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Boot3D.cs(221,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXCutAnim.cs(127,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/MXFace.cs(379,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/PlatformInput.cs(109,17): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/Tour.cs(1732,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+[Warning] Assets/MXMortem/Scripts/TourQF11.cs(152,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,15): warning CS0414: The field 'SlidingGlassDoor.open' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Game.cs(2312,34): warning CS0414: The field 'Game.introLogged' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Outdoors.cs(247,29): warning CS0414: The field 'SlidingGlassDoor.hold' is assigned but its value is never used
+[Warning] Assets/MXMortem/Scripts/Jumpscare.cs(17,36): warning UAC1001: Field 'seq' type 'MXMortem.JumpscareChoreo.Seq' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.6/Documentation/Manual/script-serialization-analyzer.html#uac1001)
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/768 = 0% - Total = 0/768 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/1248 = 0% - Total = 0/2016 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/128 = 0% - Total = 0/2144 = 0%
+STRIPPING: Shader Graphs/glTF-pbrSpecularGlossiness (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/4 = 0% - Total = 0/2148 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/1536 = 0% - Total = 0/3685 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/2496 = 0% - Total = 0/6181 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/256 = 0% - Total = 0/6437 = 0%
+STRIPPING: Shader Graphs/glTF-pbrMetallicRoughness (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/8 = 0% - Total = 0/6445 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (BuiltIn Forward pass) (Vertex) - Remaining shader variants = 0/1536 = 0% - Total = 0/7983 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (BuiltIn ForwardAdd pass) (Vertex) - Remaining shader variants = 0/2496 = 0% - Total = 0/10479 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (BuiltIn Deferred pass) (Vertex) - Remaining shader variants = 0/256 = 0% - Total = 0/10735 = 0%
+STRIPPING: Shader Graphs/RSG_Lit (ShadowCaster pass) (Vertex) - Remaining shader variants = 0/8 = 0% - Total = 0/10743 = 0%
+[Warning] Pre-baked collision is disabled on 21 mesh(es) referenced by Mesh Collider components in this build. In future versions of Unity, the build process will no longer automatically pre-bake collision for these meshes; enable pre-baked collision in the Mesh import settings. Use Project Auditor (Window > Analysis > Project Auditor > Game Objects) to find and fix similar issues across the project. Affected meshes:
+ - 'L88_Plaster_Ceiling_Rubble_Pile.005' (triangle collision is disabled)
+ - 'F05_a_single_loose_sheet_of_yellowed_paper' (triangle collision is disabled)
+ - 'F12_a_lidded_plastic_storage_tote' (triangle collision is disabled)
+ - 'F08_a_school_globe_on_a_weighted_stand_READY' (triangle collision is disabled)
+ - 'F01_a_stack_of_battered_hardback_school_textbook' (triangle collision is disabled)
+ - 'F13_a_taped_cardboard_box' (triangle collision is disabled)
+ - 'F09_a_slumped_canvas_student_backpack' (triangle collision is disabled)
+ - 'E03_an_illuminated_emergency_exit_sign' (triangle collision is disabled)
+ - 'E02_a_red_fire_alarm_pull_station' (triangle collision is disabled)
+ - 'E01_a_red_fire_extinguisher_in_a_recessed_wall_c_READY' (triangle collision is disabled)
+ - 'C09_a_wall_mounted_coat_hook_rail' (triangle collision is disabled)
+ - 'C07_a_beige_wall_telephone_with_a_coiled_cord_READY' (triangle collision is disabled)
+ - 'C01_a_long_dark_green_school_chalkboard_with_an' (triangle collision is disabled)
+ - 'C02_a_white_dry_erase_board_with_an_aluminium_fr' (triangle collision is disabled)
+ - 'C03_a_framed_cork_bulletin_board' (triangle collision is disabled)
+ - 'C05_a_round_institutional_wall_clock_in_a_protec_READY' (triangle collision is disabled)
+ - 'B09_a_low_wooden_classroom_cubby_sto' (triangle collision is disabled)
+ - 'B08_an_open_wooden_classroom_bookshe' (triangle collision is disabled)
+ - 'B07_a_grey_steel_four_drawer_filing_cabinet_READY' (triangle collision is disabled)
+ - 'B04_a_two_student_shared_school_table_desk' (triangle collision is disabled)
+ - 'B05_a_grey_steel_teacher_s_tanker_desk_READY' (triangle collision is disabled)
+Error after 4 attempt(s): SdkTimeout -  -- Result type: SettingsResult -- Url: https://generators.ai.unity.com -- Trace Id  => aeee299a-39c6-4d43-b2f5-86c009d9f22f
