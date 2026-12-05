@@ -566,9 +566,9 @@ namespace MXMortem
             Box(en, new Vector3(xc, H - 0.06f, zc), new Vector3(16f, 0.04f, 9f), MX.Mat(new Color(0.12f, 0.2f, 0.45f), 0.8f, 1.1f));
             for (int i = 0; i <= 8; i++) Box(en, new Vector3(xc - 8f + i * 2f, H - 0.15f, zc), new Vector3(0.14f, 0.2f, 9.1f), steel);
             for (int i = 0; i <= 4; i++) Box(en, new Vector3(xc, H - 0.15f, zc - 4.5f + i * 2.25f), new Vector3(16.1f, 0.2f, 0.14f), steel);
-            Shaft(en, new Vector3(xc - 2f, H - 0.2f, zc), new Vector3(0.25f, -1f, 0.15f).normalized, H, 4.2f, new Color(0.55f, 0.7f, 1f), 0.016f, true);
-            Shaft(en, new Vector3(xc + 3f, H - 0.2f, zc + 1f), new Vector3(0.25f, -1f, 0.15f).normalized, H, 2.4f, new Color(0.55f, 0.7f, 1f), 0.02f, true);
-            Point(en, new Vector3(xc, H - 2f, zc), new Color(0.55f, 0.68f, 1f), 16f, 1.2f);
+            Shaft(en, new Vector3(xc - 2f, H - 0.2f, zc), new Vector3(0.25f, -1f, 0.15f).normalized, H, 2.3f, new Color(0.55f, 0.7f, 1f), 0.003f, true);
+            Shaft(en, new Vector3(xc + 3f, H - 0.2f, zc + 1f), new Vector3(0.25f, -1f, 0.15f).normalized, H, 1.4f, new Color(0.55f, 0.7f, 1f), 0.004f, true);
+            Point(en, new Vector3(xc, H - 2f, zc), new Color(0.55f, 0.68f, 1f), 16f, 0.8f);
 
             // WELCOME TO LIFE CO. over the way into the factory (north)
             {
