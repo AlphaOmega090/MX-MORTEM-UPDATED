@@ -157993,3 +157993,191 @@ STRIPPING: Shader Graphs/RSG_Lit (ShadowCaster pass) (Vertex) - Remaining shader
  - 'B04_a_two_student_shared_school_table_desk' (triangle collision is disabled)
  - 'B05_a_grey_steel_teacher_s_tanker_desk_READY' (triangle collision is disabled)
 Error after 4 attempt(s): SdkTimeout -  -- Result type: SettingsResult -- Url: https://generators.ai.unity.com -- Trace Id  => aeee299a-39c6-4d43-b2f5-86c009d9f22f
+Error after 5 attempt(s): SdkTimeout -  -- Result type: SettingsResult -- Url: https://generators.ai.unity.com -- Trace Id  => aeee299a-39c6-4d43-b2f5-86c009d9f22f
+[Warning] /Users/adhiparamkusham/MX Mortem/Library/Bee/artifacts/WebGL/il2cppOutput/cpp: [Assembly-CSharp] - System.Boolean MXMortem.Game/<Tour>d__964::MoveNext() - Method was given it's own cpp file because it is large and costly to compile
+PLATFORMBUILD WebGL itch.io compact result=Succeeded size=776940307 errors=0
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] [Auth] Token refresh unavailable; continuing with the cached access token.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] Token refresh timed out after 30 seconds.
+[Error] Token refresh failed or was not needed.
+    UnityEngine.Debug:LogError (object)
+    Unity.AI.Toolkit.Accounts.Services.Core.Auth/<ForceRefreshTokenInternal>d__13:MoveNext () (at ./Library/PackageCache/com.unity.ai.assistant@b2c71963ca57/Modules/Unity.AI.Toolkit.Accounts/Services/Core/Auth.cs:182)
+    System.Threading.Tasks.TaskCompletionSource`1<bool>:TrySetResult (bool)
+    Unity.AI.Toolkit.Accounts.Services.Core.Auth/<>c__DisplayClass13_0:<ForceRefreshTokenInternal>b__0 (bool) (at ./Library/PackageCache/com.unity.ai.assistant@b2c71963ca57/Modules/Unity.AI.Toolkit.Accounts/Services/Core/Auth.cs:154)
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[Warning] Token refresh timed out after 30 seconds.
+[Warning] [Auth] Token refresh unavailable; continuing with the cached access token.
+[Warning] STATUE snicker: displayed from the FINAL Snickee model
+[Warning] STATUE teacher: displayed from the FINAL Omega_030 model
+[Warning] STATUE exceller: displayed from the FINAL Exceller model
+RIG omega screen: hiding recessed Screen_TV; using the front anchor panel
+RIG omega screen: ScreenAnchor_a1.274_w0.1552 width 0.71 m  anchor(local to root)=(0.04, 3.80, 0.33) height=4.60 headBone=(0.00, 3.38, -0.02)
+PROPFIT stove native (0.94, 1.35, 0.74) -> (0.91, 1.30, 0.71)
+PROPFIT fridge native (0.92, 2.00, 0.81) -> (1.20, 2.60, 1.05)
+DRESSSCAN storage open=114 cand=6
+DRESS storage big=5 small=20 skipped=1
+DRESSSCAN greenhouse open=343 cand=23
+DRESS greenhouse big=19 small=50 skipped=1
+DRESSSCAN kitchen open=330 cand=12
+DRESS kitchen big=15 small=40 skipped=1
+DRESSSCAN classrooms open=205 cand=26
+DRESS classrooms big=18 small=44 skipped=2
+DRESSSCAN daycare open=248 cand=25
+DRESS daycare big=12 small=26 skipped=2
+DRESSSCAN playwing open=309 cand=29
+DRESS playwing big=12 small=18 skipped=1
+DRESSSCAN plaza open=320 cand=35
+DRESS plaza big=16 small=26 skipped=1
+DRESSSCAN production open=407 cand=34
+DRESS production big=18 small=34 skipped=1
+DRESSSCAN powerplant open=547 cand=71
+DRESS powerplant big=14 small=26 skipped=1
+DRESSSCAN genhall open=472 cand=159
+DRESS genhall big=14 small=26 skipped=1
+DRESSSCAN innovation open=153 cand=6
+DRESS innovation big=4 small=24 skipped=1
+DRESSSCAN depot open=469 cand=65
+DRESS depot big=18 small=34 skipped=1
+POSTERS kitchen n=6
+POSTERS storage n=5
+POSTERS hall n=6
+POSTERS theater n=6
+POSTERS innovation n=6
+POSTERS production n=6
+POSTERS classrooms n=6
+POSTERS greenhouse n=0
+POSTERS playwing n=6
+POSTERS express n=6
+POSTERS plaza n=6
+POSTERS daycare n=6
+POSTERS powerplant n=6
+POSTERS depot n=6
+POSTERS hookyard n=4
+POSTERS genhall n=6
+POSTERS coldstore n=6
+POSTERS lobby n=2
+POSTERFIT maxOverhang=0.00m
+POSTERUSE ent=46/46 ind=13/13 sheets=95 unused=none
+POSTERPACK ent=46 ind=13 sheets=95
+WALLART pieces=5 posters=95
+DECKWALLS hid 3 solid 4
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: hiding recessed Screen_TV; using the front anchor panel
+RIG omega screen: ScreenAnchor_a1.274_w0.1552 width 0.71 m  anchor(local to root)=(0.04, 3.80, 0.33) height=4.60 headBone=(0.00, 3.38, -0.02)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2SCREEN model_omega panel fitted to glass (0.78, 0.66, 0.39) at (79.20, 3.11, -50.19)
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+QF9 UV Screen_Expression_Panel uv=0.000,0.000 .. 1.000,1.000 mesh=Quad
+QF9 FACE glass=0.64x0.55 aspect=1.16 cell=1.00 cellUv=0.86x1.00
+QF9 UV Screen_TV.001 uv=0.000,0.000 .. 1.000,1.000 mesh=Screen_TV.001
+MXFACE Omega090 screens=2
+MXFACE Omega090 no kit, screens=2
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+QF10 boot tape bounds=(18.891, 10.478, 2.653) scale=0.0106
+QF8 boot cam=(0.00, -398.92, 0.30) enabled=True rig=(0.00, -400.00, 0.00) renderers=16 lights=320
+ENEMYDUMP state=intro ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=136
+MXVOICE sal intro_vo
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.60 footY=0.63
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+ENEMYDUMP state=title ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=71 | aagar:sleep:FROZEN:SLEEP:d=71 | tick:sleep:FROZEN:SLEEP:d=59 | pup:linger:FROZEN:d=82 | pup:linger:FROZEN:d=111 | secbot:linger:FROZEN:d=29 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=60 | vellum:linger:FROZEN:d=136
+M2BODY kabob mx=Kabob authored=3.80 scale=1.00 drawn=3.80 measured=4.18
+MXFACE Kabob eye material rebuilt on 2 parts
+MXFACE Kabob eyes=2 lenses=0 jaw=Kabob_Mesh_FINAL_Kabob.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY aagar mx=Aagar authored=3.40 scale=1.00 drawn=3.40 measured=3.74
+MXFACE Aagar eye material rebuilt on 2 parts
+MXFACE Aagar eyes=2 lenses=0 jaw=Aagar_Mesh_FINAL_Aagar.001 blink=0 wide=1 slit=2 jawShape=0 head=mixamorig:Head
+M2BODY tick mx=Tick authored=3.20 scale=1.00 drawn=3.20 measured=3.51
+MXFACE Tick eye material rebuilt on 2 parts
+MXFACE Tick eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+M2BODY teacher mx=Omega030 authored=3.30 scale=1.00 drawn=3.30 measured=3.68
+MXFACE Omega030 eyes=0 lenses=2 jaw=- blink=-1 wide=-1 slit=-1 jawShape=-1 head=mixamorig:Head
+RIG omega screen: hiding recessed Screen_TV; using the front anchor panel
+RIG omega screen: ScreenAnchor_a1.274_w0.1552 width 0.71 m  anchor(local to root)=(0.04, 3.80, 0.33) height=4.60 headBone=(0.00, 3.38, -0.02)
+M2BODY omega mx=Omega090 authored=4.60 scale=1.00 drawn=4.60 measured=5.09
+M2SCREEN model_omega panel fitted to glass (0.78, 0.66, 0.39) at (79.20, 3.11, -50.19)
+M2UPRIGHT Omega090 borrowing 3 clips: Idle=Snickee,Walk=Allas,Run=Omega030
+MXFACE Omega090 screens=2
+MXFACE Omega090 no kit, screens=2
+M2BODY vellum mx=Vellum authored=3.40 scale=1.00 drawn=3.40 measured=3.69
+M2UPRIGHT Vellum borrowing 1 clips: Walk=Allas
+MXFACE Vellum eye material rebuilt on 2 parts
+MXFACE Vellum eyes=2 lenses=0 jaw=- blink=0 wide=1 slit=2 jawShape=-1 head=mixamorig:Head
+MXVOICE sal saldgs_12
+M2FIT kabob mx=Kabob target=3.80 drawn=3.80 footY=0.67
+M2FIT aagar mx=Aagar target=3.40 drawn=3.40 footY=0.63
+M2FIT tick mx=Tick target=3.20 drawn=3.20 footY=0.56
+M2FIT teacher mx=Omega030 target=3.30 drawn=3.30 footY=0.60
+M2FIT omega mx=Omega090 target=4.60 drawn=4.57 footY=0.62
+M2FIT vellum mx=Vellum target=3.40 drawn=3.40 footY=0.38
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=70 | aagar:sleep:FROZEN:SLEEP:d=70 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=81 | pup:linger:FROZEN:d=110 | secbot:linger:FROZEN:d=28 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=135
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=70 | aagar:sleep:FROZEN:SLEEP:d=70 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=81 | pup:linger:FROZEN:d=110 | secbot:linger:FROZEN:d=28 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=135
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=70 | aagar:sleep:FROZEN:SLEEP:d=70 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=81 | pup:linger:FROZEN:d=110 | secbot:linger:FROZEN:d=28 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=135
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=70 | aagar:sleep:FROZEN:SLEEP:d=70 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=81 | pup:linger:FROZEN:d=110 | secbot:linger:FROZEN:d=28 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=135
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=70 | aagar:sleep:FROZEN:SLEEP:d=70 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=81 | pup:linger:FROZEN:d=110 | secbot:linger:FROZEN:d=28 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=135
+ENEMYDUMP state=play ch=0 dormant=True chase=False n=10 | kabob:sleep:FROZEN:SLEEP:d=70 | aagar:sleep:FROZEN:SLEEP:d=70 | tick:sleep:FROZEN:SLEEP:d=58 | pup:linger:FROZEN:d=81 | pup:linger:FROZEN:d=110 | secbot:linger:FROZEN:d=28 | secbot:linger:FROZEN:d=57 | teacher:sleep:FROZEN:SLEEP:d=53 | omega:sleep:FROZEN:SLEEP:d=59 | vellum:linger:FROZEN:d=135
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
+[Error] EnvironmentDependencyValues requested are different than current active one (requested -> active):
+
+[Error]   graphicsApiMask: 2048 -> 67584
+
