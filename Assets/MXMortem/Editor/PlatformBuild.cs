@@ -25,7 +25,7 @@ public static class PlatformBuild
             // and mobile devices. The WebGL loader falls back to in-build decompression
             // on static hosts such as itch.io, which do not set Content-Encoding.
             EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.ETC2;
-            Build(BuildTarget.WebGL, "Builds/WebGL-Itch", "WebGL itch.io compact");
+            Build(BuildTarget.WebGL, "Builds/WebGL-Itch", "WebGL itch.io compact", true);
         }
         finally
         {
@@ -90,7 +90,37 @@ public static class PlatformBuild
         BuildWebGL();
     }
 
-    static void Build(BuildTarget target, string output, string label)
+    public static void BuildItchWebGLBatch()
+    {
+        BuildItchWebGL();
+    }
+
+    [MenuItem("MX Mortem/Platform/Reimport Build Error Models and Clean WebGL")]
+    public static void ReimportBuildErrorModelsAndCleanWebGL()
+    {
+        string[] paths =
+        {
+            "Assets/MXMortem/Resources/FinalMXModels/FINAL_090_MODEL.glb",
+            "Assets/MXMortem/Resources/FinalMXModels/FINAL_Exceller_MODEL.glb",
+            "Assets/MXMortem/Resources/FinalMXModels/FINAL_Omega_030_MODEL.glb",
+            "Assets/MXMortem/Resources/FinalMXModels/FINAL_Snickee_MODEL.glb",
+            "Assets/MXMortem/Resources/Omega/FinalModels/Pup_Gameplay_Static.glb",
+            "Assets/MXMortem/Resources/Omega/FinalModels/Secbot_Gameplay_Static.glb"
+        };
+        foreach (string path in paths)
+        {
+            string absolutePath = Path.Combine(Application.dataPath, path.Substring("Assets/".Length));
+            if (!File.Exists(absolutePath))
+            {
+                Debug.LogError("PLATFORMBUILD Model file not found for reimport: " + path);
+                return;
+            }
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+        }
+        BuildItchWebGL();
+    }
+
+    static void Build(BuildTarget target, string output, string label, bool cleanBuildCache = false)
     {
         var group = BuildPipeline.GetBuildTargetGroup(target);
         if (EditorUserBuildSettings.activeBuildTarget != target)
@@ -108,7 +138,7 @@ public static class PlatformBuild
             scenes = new[] { Scene },
             locationPathName = output,
             target = target,
-            options = BuildOptions.None
+            options = cleanBuildCache ? BuildOptions.CleanBuildCache : BuildOptions.None
         };
         // Static hosts such as GitHub Pages and itch.io do not add Content-Encoding
         // for compressed .unityweb files. Keep Unity's in-build decompression fallback.
