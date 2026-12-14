@@ -112,3 +112,14 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Unreleased art and dev leftovers - keep local only
+Omega3D/*_tpose.png
+Omega3D/*_sheet*.png
+Omega3D/poster_collages/
+Omega3D/tour/
+Omega3D/_unused/
+Omega3D/script_backup/
+Omega3D/backup_1122/
+Assets/MXMortem/Resources/Posters/
+Assets/MXMortem/Resources/Posters.meta
